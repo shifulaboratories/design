@@ -28,7 +28,7 @@ async function code(source: string, lang: string) {
 }
 
 function Code({ html }: { html: string }) {
-  return <div className="overflow-x-auto rounded-xl bg-[#141416] p-5" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="overflow-x-auto border border-border bg-[#101010] p-5" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 function H2({ id, n, children }: { id: string; n: string; children: React.ReactNode }) {

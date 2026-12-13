@@ -64,8 +64,8 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
         <Demo />
       </ComponentPreview>
 
-      <dl className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="p-5 rounded-2xl border border-border bg-surface shadow-ui">
+      <dl className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
+        <div className="bg-background p-5">
           <dt className="label text-muted">Uses</dt>
           <dd className="mt-2 flex flex-wrap gap-2 text-sm">
             {entry.registryDependencies?.length
@@ -77,11 +77,11 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
               : "Nothing else"}
           </dd>
         </div>
-        <div className="p-5 rounded-2xl border border-border bg-surface shadow-ui">
+        <div className="bg-background p-5">
           <dt className="label text-muted">Packages</dt>
           <dd className="mt-2 font-mono text-xs">{["clsx", "tailwind-merge", ...(entry.dependencies ?? [])].join(" · ")}</dd>
         </div>
-        <div className="p-5 rounded-2xl border border-border bg-surface shadow-ui">
+        <div className="bg-background p-5">
           <dt className="label text-muted">Registry JSON</dt>
           <dd className="mt-2 text-sm">
             <a href={`/r/${entry.name}.json`} className="underline decoration-border underline-offset-4 hover:text-accent">
@@ -91,24 +91,24 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
         </div>
       </dl>
 
-      <nav className="mt-10 grid gap-3 sm:grid-cols-2">
+      <nav className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
         {prev ? (
-          <Link href={`/components/${prev.name}`} className="flex flex-col gap-1 p-5 transition-shadow hover:shadow-md rounded-2xl border border-border bg-surface shadow-ui">
+          <Link href={`/components/${prev.name}`} className="flex flex-col gap-1 bg-background p-5 hover:bg-surface">
             <span className="label text-muted">← Previous</span>
             <span>{prev.title}</span>
           </Link>
         ) : (
-          <span />
+          <span className="bg-background" />
         )}
         {next ? (
-          <Link href={`/components/${next.name}`} className="flex flex-col items-end gap-1 p-5 transition-shadow hover:shadow-md rounded-2xl border border-border bg-surface shadow-ui">
+          <Link href={`/components/${next.name}`} className="flex flex-col items-end gap-1 bg-background p-5 hover:bg-surface">
             <span className="label flex items-center gap-1 text-muted">
               Next <ArrowRight className="size-3" />
             </span>
             <span>{next.title}</span>
           </Link>
         ) : (
-          <span />
+          <span className="bg-background" />
         )}
       </nav>
     </div>

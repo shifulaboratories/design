@@ -4,9 +4,9 @@ export default function PricingDemo() {
   return (
     <Pricing
       plans={[
-        { name: "Reader", price: "$0", description: "The guides and rankings, free forever.", features: ["Every published guide", "Tool rankings", "Weekly digest"], cta: { label: "Start reading", href: "#" } },
-        { name: "Operator", price: "$24", period: "/mo", featured: true, description: "The tools that do the work.", features: ["Everything in Reader", "All rung-3 tools", "Templates and exports", "Email support"], cta: { label: "Start free trial", href: "#" } },
-        { name: "Firm", price: "$180", period: "/mo", description: "For teams running the trade together.", features: ["Everything in Operator", "Ten seats", "Shared workspaces", "Priority support"], cta: { label: "Talk to us", href: "#" } },
+        { name: "Starter", price: "$0", description: "For trying it out on a side project.", features: ["One workspace", "Core features", "Community support"], cta: { label: "Start free", href: "#" } },
+        { name: "Studio", price: "$24", period: "/mo", featured: true, description: "For a small team shipping every week.", features: ["Everything in Starter", "Unlimited projects", "Exports and templates", "Email support"], cta: { label: "Start free trial", href: "#" } },
+        { name: "Agency", price: "$180", period: "/mo", description: "For agencies running many client sites.", features: ["Everything in Studio", "Ten seats", "Client workspaces", "Priority support"], cta: { label: "Talk to us", href: "#" } },
       ]}
     />
   );

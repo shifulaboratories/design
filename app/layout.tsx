@@ -3,7 +3,7 @@ import { Geist, Inter, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 
 import { PreviewThemeProvider } from "@/components/site/preview-theme";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { defaultTheme, themeStyle } from "@/lib/themes";
+import { getTheme, themeStyle } from "@/lib/themes";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${geist.variable} ${inter.variable} h-full`}
-      style={themeStyle(defaultTheme)}
+      style={themeStyle(getTheme("shifu"))}
     >
       <body className="flex min-h-full flex-col">
         <PreviewThemeProvider>

@@ -50,7 +50,7 @@ export const registry: RegistryEntry[] = [
   { name: "steps", title: "Steps", category: "sections", registryDependencies: ["eyebrow"], layout: "full", description: "Numbered steps that climb, for how-it-works sections." },
   { name: "index-list", title: "Index list", category: "sections", registryDependencies: ["badge"], dependencies: ["lucide-react"], layout: "full", description: "A numbered, ruled list for portfolios and directories." },
   { name: "logo-cloud", title: "Logo cloud", category: "sections", layout: "full", description: "An edge-faded marquee that pauses on hover." },
-  { name: "pricing", title: "Pricing", category: "sections", registryDependencies: ["button", "badge"], dependencies: ["lucide-react"], layout: "full", description: "Three plans with a featured middle tier." },
+  { name: "pricing", title: "Pricing", category: "sections", registryDependencies: ["button", "badge"], dependencies: ["lucide-react"], layout: "full", description: "Three plans with a featured middle tier, for your own product's pricing page." },
   { name: "testimonial", title: "Testimonial", category: "sections", registryDependencies: ["avatar"], layout: "full", description: "One large quote with attribution." },
   { name: "faq", title: "FAQ", category: "sections", registryDependencies: ["eyebrow"], dependencies: ["lucide-react"], layout: "full", description: "Accordion on native <details>, no JavaScript needed." },
   { name: "cta-banner", title: "CTA banner", category: "sections", registryDependencies: ["button"], dependencies: ["lucide-react"], layout: "full", description: "An accent-filled closing call to action." },

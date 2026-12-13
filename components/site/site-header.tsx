@@ -20,16 +20,16 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm text-muted transition-colors hover:text-foreground">
+            <Link key={n.href} href={n.href} className="label text-muted transition-colors hover:text-foreground">
               {n.label}
             </Link>
           ))}
-          <a href={GITHUB_URL} className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground">
+          <a href={GITHUB_URL} className="label flex items-center gap-1 text-muted transition-colors hover:text-foreground">
             GitHub <ArrowUpRight className="size-3" />
           </a>
         </nav>
         <div className="ml-auto flex items-center gap-3 max-sm:-mr-2">
-          <span className="label hidden text-muted lg:inline">Preview</span>
+          <span className="label hidden text-muted lg:inline">Preview theme</span>
           <ThemePicker />
         </div>
       </div>
