@@ -30,7 +30,7 @@ export function SiteHeader() {
             GitHub <ArrowUpRight className="size-3" />
           </a>
         </nav>
-        <div className="ml-auto flex items-center gap-3 max-sm:-mr-2">
+        <div className="ml-auto flex min-w-0 items-center gap-3 max-sm:-mr-2">
           <span className="label hidden text-muted lg:inline">Preview theme</span>
           <ThemePicker />
         </div>

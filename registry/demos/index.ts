@@ -1,4 +1,11 @@
 import type { ComponentType } from "react";
+import ThinkingIndicator from "./thinking-indicator";
+import ReasoningTrace from "./reasoning-trace";
+import TaskRows from "./task-rows";
+import ToolCalls from "./tool-calls";
+import ApprovalCard from "./approval-card";
+import PromptComposer from "./prompt-composer";
+import RecommendationCard from "./recommendation-card";
 import ActivityFeed from "./activity-feed";
 import Avatar from "./avatar";
 import Badge from "./badge";
@@ -51,4 +58,11 @@ export const demos: Record<string, ComponentType> = {
   switch: Switch,
   testimonial: Testimonial,
   "trust-chips": TrustChips,
+  "thinking-indicator": ThinkingIndicator,
+  "reasoning-trace": ReasoningTrace,
+  "task-rows": TaskRows,
+  "tool-calls": ToolCalls,
+  "approval-card": ApprovalCard,
+  "prompt-composer": PromptComposer,
+  "recommendation-card": RecommendationCard,
 };

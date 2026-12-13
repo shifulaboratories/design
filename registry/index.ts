@@ -3,7 +3,7 @@
  * `scripts/build-registry.ts` reads this to emit public/r/*.json for the shadcn CLI.
  */
 
-export type Category = "primitives" | "blocks" | "sections";
+export type Category = "primitives" | "blocks" | "agent" | "sections";
 
 export type RegistryEntry = {
   name: string;
@@ -29,6 +29,7 @@ export type RegistryEntry = {
 export const categories: { slug: Category; title: string; description: string }[] = [
   { slug: "primitives", title: "Primitives", description: "Buttons, inputs, badges and the small parts everything else is made of." },
   { slug: "blocks", title: "Blocks", description: "Product UI: stat cards, boards, tables and feeds for dashboards." },
+  { slug: "agent", title: "Agent UI", description: "Thinking states, task rows, tool calls, approvals and a composer for AI products." },
   { slug: "sections", title: "Sections", description: "Full-width marketing sections you stack into a page." },
 ];
 
@@ -49,6 +50,14 @@ export const registry: RegistryEntry[] = [
   { name: "data-table", title: "Data table", category: "blocks", description: "Typed columns, numeric alignment and a caption bar.", tags: ["table", "rows", "list", "dashboard", "data"], useWhen: "Showing many records with comparable columns." },
   { name: "activity-feed", title: "Activity feed", category: "blocks", description: "A timestamped timeline with tone dots.", tags: ["timeline", "log", "history", "events"], useWhen: "Showing recent events in time order." },
   { name: "trust-chips", title: "Trust chips", category: "blocks", description: "A joined row of proof points for under a CTA.", tags: ["proof", "social proof", "badges", "conversion"], useWhen: "Under a CTA to list short reassurances like 'No card needed'." },
+  // Agent UI (designed in Porcelain, works in every theme)
+  { name: "thinking-indicator", title: "Thinking indicator", category: "agent", description: "A pixel-grid or dot loader with shimmering label and elapsed time.", tags: ["loading", "ai", "agent", "spinner", "status", "streaming"], useWhen: "While an agent or model is working and the person is waiting on it.", theme: "porcelain" },
+  { name: "reasoning-trace", title: "Reasoning trace", category: "agent", dependencies: ["lucide-react"], description: "A collapsible list of the steps an agent took, with live status.", tags: ["ai", "agent", "steps", "thinking", "chain of thought", "timeline"], useWhen: "Showing what an agent did or is doing, folded under a one-line summary.", theme: "porcelain" },
+  { name: "task-rows", title: "Task rows", category: "agent", dependencies: ["lucide-react"], description: "Capsule rows for agent tasks: done, running, failed or queued, each expandable.", tags: ["ai", "agent", "tasks", "status", "jobs", "progress", "queue"], useWhen: "Listing background tasks or jobs with their live status.", theme: "porcelain" },
+  { name: "tool-calls", title: "Tool calls", category: "agent", dependencies: ["lucide-react"], description: "Compact chips for edits, commands, reads and searches, plus a changed-files strip.", tags: ["ai", "agent", "tool use", "code", "diff", "files", "terminal"], useWhen: "Showing the tool calls and file edits an agent made in a reply.", theme: "porcelain" },
+  { name: "approval-card", title: "Approval card", category: "agent", dependencies: ["lucide-react"], description: "Questions an agent asks before acting, one at a time, with skip and continue.", tags: ["ai", "agent", "human in the loop", "question", "form", "confirm", "wizard"], useWhen: "When an agent needs the person to choose before it carries on.", theme: "porcelain" },
+  { name: "prompt-composer", title: "Prompt composer", category: "agent", dependencies: ["lucide-react"], description: "Auto-growing chat input with source chips, a model picker and a send button.", tags: ["ai", "chat", "input", "composer", "prompt", "message", "textarea"], useWhen: "The input at the bottom of any chat or agent screen.", theme: "porcelain" },
+  { name: "recommendation-card", title: "Recommendation card", category: "agent", registryDependencies: ["button"], dependencies: ["lucide-react"], description: "An agent's suggestion with a confidence meter, alternatives and actions.", tags: ["ai", "agent", "suggestion", "insight", "confidence", "next step"], useWhen: "When an agent proposes one action and the person accepts or declines it.", theme: "porcelain" },
   // Sections
   { name: "navbar", title: "Navbar", category: "sections", registryDependencies: ["button"], dependencies: ["lucide-react"], layout: "full", description: "Edge-to-edge or floating top navigation.", tags: ["header", "navigation", "menu", "landing"], useWhen: "The top of any marketing or docs page." },
   { name: "hero", title: "Hero", category: "sections", registryDependencies: ["button", "eyebrow"], dependencies: ["lucide-react"], layout: "full", description: "Line-by-line headline, supporting copy and two actions.", tags: ["landing", "headline", "above the fold", "marketing"], useWhen: "The first section of a landing page." },
