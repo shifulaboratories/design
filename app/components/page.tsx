@@ -21,7 +21,7 @@ export default function ComponentsPage() {
       <PageHeader
         eyebrow={`${registry.length} components`}
         title="Every part, live in your theme."
-        description="Primitives, product blocks and full marketing sections. Switch the preview theme at the top right to see each one restyle. Click through for the source."
+        description="Primitives, product blocks, agent UI and full marketing sections. Switch the preview theme at the top right to see each one restyle. Click through for the source."
       />
       <div className="mx-auto max-w-7xl px-5 py-12">
         <Gallery
