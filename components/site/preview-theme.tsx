@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { defaultTheme, getTheme, themes, themeStyle, type Theme } from "@/lib/themes";
 
-const STORAGE_KEY = "sd-preview-theme";
+const STORAGE_KEY = "sd-preview-theme-v2";
 
 type Ctx = { theme: Theme; setTheme: (slug: string) => void };
 const PreviewThemeContext = React.createContext<Ctx>({ theme: defaultTheme, setTheme: () => {} });
@@ -75,9 +75,9 @@ export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; cl
             title={`${t.name} theme`}
             onClick={() => setTheme(t.slug)}
             className={cn(
-              "group flex items-center gap-2 border transition-colors",
-              size === "lg" ? "h-10 px-3" : "h-8 px-2",
-              active ? "border-foreground" : "border-border hover:border-muted",
+              "group flex items-center gap-2 rounded-control border transition-colors",
+              size === "lg" ? "h-10 px-3.5" : "h-8 px-2",
+              active ? "border-foreground/40 bg-surface shadow-ui" : "border-transparent hover:bg-surface-2",
             )}
           >
             <Swatch theme={t} />
@@ -95,10 +95,10 @@ export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; cl
 
 export function Swatch({ theme, className }: { theme: Theme; className?: string }) {
   return (
-    <span className={cn("flex h-4 overflow-hidden border border-border", className)} aria-hidden>
-      <span className="w-2.5" style={{ background: theme.tokens.background }} />
-      <span className="w-2.5" style={{ background: theme.tokens.foreground }} />
-      <span className="w-2.5" style={{ background: theme.tokens.accent }} />
+    <span className={cn("flex h-4 overflow-hidden rounded-full border border-border", className)} aria-hidden>
+      <span className="w-2" style={{ background: theme.tokens.background }} />
+      <span className="w-2" style={{ background: theme.tokens.foreground }} />
+      <span className="w-2" style={{ background: theme.tokens.accent }} />
     </span>
   );
 }

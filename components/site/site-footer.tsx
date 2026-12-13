@@ -29,7 +29,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="label mx-auto flex max-w-7xl justify-between px-5 py-5 text-muted">
-          <span>Know the trade · Pick the tools · Do the work</span>
+          <span>Know the trade. Pick the tools. Do the work.</span>
           <span>© 2026 Shifu Labs</span>
         </div>
       </div>

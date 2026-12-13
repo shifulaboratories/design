@@ -21,7 +21,7 @@ export function SegmentedControl<T extends string>({
   return (
     <div
       role="tablist"
-      className={cn("inline-flex items-center gap-0.5 rounded-ui border border-border bg-surface-2 p-0.5", className)}
+      className={cn("inline-flex items-center gap-0.5 rounded-control border border-border bg-surface-2 p-0.5", className)}
     >
       {options.map((o) => (
         <button
@@ -34,7 +34,7 @@ export function SegmentedControl<T extends string>({
             onValueChange?.(o.value);
           }}
           className={cn(
-            "label-case h-7 rounded-[max(0px,calc(var(--radius)-2px))] px-3 text-[11px] transition-colors",
+            "label-case h-7 rounded-control px-3 text-[11px] transition-colors",
             current === o.value ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
           )}
         >

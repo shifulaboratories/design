@@ -7,12 +7,12 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Shifu (the house style), Paper, Ledger and Signal.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Shifu (the shifulab.com look), Paper, Ledger and Signal.
 - **Components** (`components/ui/`): 25 single-file React components in three groups: primitives, product blocks and marketing sections.
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
-npx shadcn@latest add https://design.shifulab.com/r/theme-shifu.json
+npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json
 npx shadcn@latest add https://design.shifulab.com/r/hero.json
 ```
 
@@ -35,7 +35,7 @@ npm run build      # builds the registry, then next build
 1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
 3. Add one line to `registry/index.ts`.
-4. Check it in all four themes with the picker in the header.
+4. Check it in every theme with the picker in the header.
 
 ## Add a theme
 

@@ -23,6 +23,7 @@ export type ThemeTokens = {
   danger: string;
   radius: string;
   "pill-radius": string;
+  "control-radius": string;
   shadow: string;
   "display-font": string;
   "body-font": string;
@@ -32,6 +33,7 @@ export type ThemeTokens = {
   "label-font": string;
   "label-transform": string;
   "label-tracking": string;
+  "label-size": string;
 };
 
 export type Theme = {
@@ -48,13 +50,94 @@ export type Theme = {
 const INSTRUMENT = "var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif";
 const INSTRUMENT_SERIF = "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif";
 const GEIST = "var(--font-geist), 'Geist', system-ui, sans-serif";
+const INTER = "var(--font-inter), 'Inter', system-ui, sans-serif";
 const MONO = "var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace";
 
 export const themes: Theme[] = [
   {
+    slug: "soft",
+    name: "Soft",
+    tagline: "Rounded and clean",
+    description:
+      "Quiet greys, white cards on soft inset panels, pill buttons and generous radius. The everyday default for product sites and tools.",
+    mode: "light",
+    fonts: [
+      { name: "Inter", role: "Display and body" },
+      { name: "JetBrains Mono", role: "Numbers and code" },
+    ],
+    tokens: {
+      background: "#fafafa",
+      surface: "#ffffff",
+      "surface-2": "#f3f3f4",
+      foreground: "#18181b",
+      muted: "#71717a",
+      border: "rgb(24 24 27 / 0.08)",
+      primary: "#18181b",
+      "primary-foreground": "#fafafa",
+      accent: "#ff5a1f",
+      "accent-foreground": "#ffffff",
+      success: "#16a34a",
+      warning: "#d97706",
+      danger: "#dc2626",
+      radius: "14px",
+      "pill-radius": "999px",
+      "control-radius": "999px",
+      shadow: "0 1px 2px rgb(24 24 27 / 0.04), 0 2px 8px -2px rgb(24 24 27 / 0.06)",
+      "display-font": INTER,
+      "body-font": INTER,
+      "mono-font": MONO,
+      "display-tracking": "-0.035em",
+      "display-weight": "600",
+      "label-font": INTER,
+      "label-transform": "none",
+      "label-tracking": "-0.005em",
+      "label-size": "0.75rem",
+    },
+  },
+  {
+    slug: "soft-night",
+    name: "Soft Night",
+    tagline: "Rounded and clean, after dark",
+    description:
+      "The Soft theme on graphite. Same radius and pill controls, with lifted surfaces instead of shadows.",
+    mode: "dark",
+    fonts: [
+      { name: "Inter", role: "Display and body" },
+      { name: "JetBrains Mono", role: "Numbers and code" },
+    ],
+    tokens: {
+      background: "#1b1c1f",
+      surface: "#232428",
+      "surface-2": "#2a2b30",
+      foreground: "#f4f4f5",
+      muted: "#a1a1aa",
+      border: "rgb(244 244 245 / 0.08)",
+      primary: "#f4f4f5",
+      "primary-foreground": "#18181b",
+      accent: "#ff6a33",
+      "accent-foreground": "#18181b",
+      success: "#4ade80",
+      warning: "#fbbf24",
+      danger: "#f87171",
+      radius: "14px",
+      "pill-radius": "999px",
+      "control-radius": "999px",
+      shadow: "0 0 0 1px rgb(255 255 255 / 0.02), 0 4px 16px -6px rgb(0 0 0 / 0.5)",
+      "display-font": INTER,
+      "body-font": INTER,
+      "mono-font": MONO,
+      "display-tracking": "-0.035em",
+      "display-weight": "600",
+      "label-font": INTER,
+      "label-transform": "none",
+      "label-tracking": "-0.005em",
+      "label-size": "0.75rem",
+    },
+  },
+  {
     slug: "shifu",
     name: "Shifu",
-    tagline: "The house style",
+    tagline: "The shifulab.com look",
     description:
       "Near-black ground, warm paper ink, one hot orange. Square corners, mono labels in caps. The look of shifulab.com.",
     mode: "dark",
@@ -78,6 +161,7 @@ export const themes: Theme[] = [
       danger: "#ff6b5a",
       radius: "0px",
       "pill-radius": "0px",
+      "control-radius": "0px",
       shadow: "none",
       "display-font": INSTRUMENT,
       "body-font": INSTRUMENT,
@@ -87,6 +171,7 @@ export const themes: Theme[] = [
       "label-font": MONO,
       "label-transform": "uppercase",
       "label-tracking": "0.16em",
+      "label-size": "0.6875rem",
     },
   },
   {
@@ -116,6 +201,7 @@ export const themes: Theme[] = [
       danger: "#d93a2b",
       radius: "12px",
       "pill-radius": "999px",
+      "control-radius": "10px",
       shadow: "0 1px 2px rgb(20 20 20 / 0.04), 0 4px 16px -4px rgb(20 20 20 / 0.08)",
       "display-font": GEIST,
       "body-font": GEIST,
@@ -125,6 +211,7 @@ export const themes: Theme[] = [
       "label-font": GEIST,
       "label-transform": "none",
       "label-tracking": "0em",
+      "label-size": "0.75rem",
     },
   },
   {
@@ -155,6 +242,7 @@ export const themes: Theme[] = [
       danger: "#a8392b",
       radius: "4px",
       "pill-radius": "999px",
+      "control-radius": "4px",
       shadow: "none",
       "display-font": INSTRUMENT_SERIF,
       "body-font": INSTRUMENT,
@@ -164,6 +252,7 @@ export const themes: Theme[] = [
       "label-font": MONO,
       "label-transform": "uppercase",
       "label-tracking": "0.12em",
+      "label-size": "0.6875rem",
     },
   },
   {
@@ -193,6 +282,7 @@ export const themes: Theme[] = [
       danger: "#f87171",
       radius: "8px",
       "pill-radius": "999px",
+      "control-radius": "8px",
       shadow: "0 0 0 1px rgb(255 255 255 / 0.02), 0 8px 24px -8px rgb(0 0 0 / 0.6)",
       "display-font": GEIST,
       "body-font": GEIST,
@@ -202,6 +292,7 @@ export const themes: Theme[] = [
       "label-font": MONO,
       "label-transform": "uppercase",
       "label-tracking": "0.08em",
+      "label-size": "0.6875rem",
     },
   },
 ];
@@ -257,6 +348,7 @@ export const THEME_INLINE_CSS = `@theme inline {
   --color-danger: var(--danger);
   --radius-ui: var(--radius);
   --radius-pill: var(--pill-radius);
+  --radius-control: var(--control-radius);
   --shadow-ui: var(--shadow);
   --font-display: var(--display-font);
   --font-sans: var(--body-font);
@@ -267,7 +359,7 @@ export const THEME_INLINE_CSS = `@theme inline {
   font-family: var(--label-font);
   text-transform: var(--label-transform);
   letter-spacing: var(--label-tracking);
-  font-size: 0.6875rem;
+  font-size: var(--label-size);
   line-height: 1rem;
 }
 

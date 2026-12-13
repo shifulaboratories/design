@@ -27,7 +27,7 @@ const utilityCss = {
     "font-family": "var(--label-font)",
     "text-transform": "var(--label-transform)",
     "letter-spacing": "var(--label-tracking)",
-    "font-size": "0.6875rem",
+    "font-size": "var(--label-size)",
     "line-height": "1rem",
   },
   "@utility label-case": {
@@ -59,6 +59,7 @@ const themeMap = {
   "color-danger": "var(--danger)",
   "radius-ui": "var(--radius)",
   "radius-pill": "var(--pill-radius)",
+  "radius-control": "var(--control-radius)",
   "shadow-ui": "var(--shadow)",
   "font-display": "var(--display-font)",
   "font-sans": "var(--body-font)",

@@ -19,11 +19,11 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)] opacity-60" />
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-40 right-0 size-[640px] rounded-full bg-accent/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pt-20 pb-16 md:pt-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div className="flex min-w-0 flex-col gap-8">
-            <Eyebrow>Shifu Labs · Open-source design library</Eyebrow>
+            <Badge tone="accent" className="self-start">Shifu Labs · Open source</Badge>
             <h1 className="display text-[clamp(3rem,8vw,6.5rem)]">
               <span className="block">Pick a theme.</span>
               <span className="block">Copy a part.</span>
@@ -47,17 +47,17 @@ export default function Home() {
           <div className="flex min-w-0 flex-col gap-3">
             <p className="label text-muted">Install any part with the shadcn CLI</p>
             <Command value="npx shadcn@latest add https://design.shifulab.com/r/hero.json" />
-            <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-shifu.json" />
+            <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json" />
           </div>
         </div>
-        <dl className="relative mx-auto grid max-w-7xl grid-cols-2 border-t border-border md:grid-cols-4">
+        <dl className="relative mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 md:grid-cols-4">
           {[
             ["Components", String(registry.length).padStart(2, "0")],
             ["Themes", String(themes.length).padStart(2, "0")],
             ["Stack", "Tailwind v4"],
             ["License", "MIT"],
           ].map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-1 border-border px-5 py-6 not-first:border-l max-md:nth-3:border-l-0 max-md:nth-[n+3]:border-t">
+            <div key={k} className="flex flex-col gap-1 px-5 py-5 rounded-2xl border border-border bg-surface shadow-ui">
               <dt className="label text-muted">{k}</dt>
               <dd className="display text-3xl">{v}</dd>
             </div>
@@ -70,7 +70,7 @@ export default function Home() {
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="flex flex-col gap-4">
             <Eyebrow index="01">Theming</Eyebrow>
-            <h2 className="display max-w-2xl text-4xl md:text-5xl">One set of parts. Four looks.</h2>
+            <h2 className="display max-w-2xl text-4xl md:text-5xl">One set of parts. Many looks.</h2>
             <p className="max-w-xl text-muted">
               Every component reads the same twenty-odd tokens. Switch the theme and the same markup turns into a
               different site. Your choice follows you across the library.
@@ -78,7 +78,7 @@ export default function Home() {
           </div>
           <ThemePicker size="lg" className="flex-wrap" />
         </div>
-        <PreviewScope className="overflow-hidden border border-border">
+        <PreviewScope className="overflow-hidden rounded-3xl border border-border shadow-ui">
           <Navbar
             floating
             brand="Northwind Ops"
@@ -131,13 +131,13 @@ export default function Home() {
           <Eyebrow index="02">The library</Eyebrow>
           <h2 className="display max-w-2xl text-4xl md:text-5xl">From a single button to a whole page.</h2>
         </div>
-        <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {categories.map((c) => {
             const Demo = demos[featured[c.slug]];
             const count = registry.filter((r) => r.category === c.slug).length;
             return (
-              <div key={c.slug} className="group relative flex flex-col bg-background">
-                <PreviewScope className="pointer-events-none relative h-56 overflow-hidden border-b border-border">
+              <div key={c.slug} className="group relative flex flex-col p-1.5 transition-shadow hover:shadow-md rounded-2xl border border-border bg-surface shadow-ui">
+                <PreviewScope className="pointer-events-none relative h-56 overflow-hidden rounded-xl">
                   <div
                     className={c.slug === "sections" ? "absolute inset-x-0 top-0 origin-top-left" : "flex h-full items-center justify-center"}
                     style={c.slug === "sections" ? { width: "200%", transform: "scale(0.5)" } : { zoom: 0.75 }}
@@ -146,9 +146,9 @@ export default function Home() {
                     <Demo />
                   </div>
                 </PreviewScope>
-                <div className="flex flex-col gap-2 p-6">
+                <div className="flex flex-col gap-2 p-4">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="text-xl font-medium">{c.title}</h3>
+                    <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
                     <span className="label text-muted">{count} parts</span>
                   </div>
                   <p className="text-sm text-muted">{c.description}</p>
@@ -175,16 +175,16 @@ export default function Home() {
             is yours to change. Nothing breaks when we ship an update.
           </p>
         </div>
-        <ol className="grid gap-px border border-border bg-border md:grid-cols-3">
+        <ol className="grid gap-4 md:grid-cols-3">
           {[
-            ["Pick a theme", "Start from Shifu, Paper, Ledger or Signal. Paste its tokens into your globals.css, or install it with one command.", "/themes"],
+            ["Pick a theme", "Start from Soft, Shifu, Paper, Ledger or Signal. Paste its tokens into your globals.css, or install it with one command.", "/themes"],
             ["Copy a part", "Open any component, check it in your theme, and copy the file or run the shadcn command.", "/components"],
             ["Make it yours", "Change the tokens for a new look. Edit the file for a new behaviour. There is no upstream to fight.", "/docs"],
           ].map(([title, body, href], i) => (
-            <li key={title} className="flex flex-col gap-10 bg-background p-6 md:p-8">
-              <span className="display text-6xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <li key={title} className="flex flex-col gap-10 p-6 md:p-8 rounded-2xl border border-border bg-surface shadow-ui">
+              <span className="display text-5xl text-muted/50">{String(i + 1).padStart(2, "0")}</span>
               <div className="mt-auto flex flex-col gap-2">
-                <h3 className="text-xl font-medium">{title}</h3>
+                <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
                 <p className="text-sm leading-relaxed text-muted">{body}</p>
                 <Link href={href} className="label mt-3 text-foreground hover:text-accent">
                   Go → 

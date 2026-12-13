@@ -29,29 +29,29 @@ export function ComponentPreview({
     { id: "usage", label: "Usage" },
   ];
   return (
-    <div className="border border-border">
-      <div className="flex items-center border-b border-border">
+    <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-ui">
+      <div className="flex items-center gap-1 border-b border-border p-2">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "label h-11 border-r border-border px-5 transition-colors",
-              tab === t.id ? "bg-surface text-foreground" : "text-muted hover:text-foreground",
+              "h-8 rounded-control px-3.5 text-[13px] transition-colors",
+              tab === t.id ? "bg-surface-2 font-medium text-foreground" : "text-muted hover:text-foreground",
             )}
           >
             {t.label}
           </button>
         ))}
         {tab !== "preview" && (
-          <CopyButton className="mr-2 ml-auto" label="Copy" value={tab === "code" ? source : demo} />
+          <CopyButton className="ml-auto" label="Copy" value={tab === "code" ? source : demo} />
         )}
       </div>
       {tab === "preview" ? (
         <PreviewScope
           className={cn(
-            "min-h-[360px]",
+            "m-2 mt-0 min-h-[360px] rounded-xl",
             layout === "center" ? "flex items-center justify-center p-8 md:p-14" : "overflow-x-auto",
           )}
         >
@@ -59,7 +59,7 @@ export function ComponentPreview({
         </PreviewScope>
       ) : (
         <div
-          className="max-h-[640px] overflow-auto bg-[#101010] p-5"
+          className="m-2 mt-0 max-h-[640px] overflow-auto rounded-xl bg-[#141416] p-5"
           dangerouslySetInnerHTML={{ __html: tab === "code" ? sourceHtml : demoHtml }}
         />
       )}

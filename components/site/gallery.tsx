@@ -36,7 +36,7 @@ export function Gallery({
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
-        <label className="flex h-10 flex-1 items-center gap-3 border border-border px-3 focus-within:border-foreground">
+        <label className="flex h-10 flex-1 items-center gap-3 rounded-control border border-border bg-surface px-4 shadow-ui focus-within:border-foreground/30">
           <Search className="size-4 text-muted" />
           <input
             value={query}
@@ -45,15 +45,15 @@ export function Gallery({
             className="h-full flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
           />
         </label>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 rounded-control bg-surface-2 p-1">
           {[{ slug: "all", title: "All" }, ...categories].map((c) => (
             <button
               key={c.slug}
               type="button"
               onClick={() => setCat(c.slug)}
               className={cn(
-                "label h-10 border px-4 transition-colors",
-                cat === c.slug ? "border-foreground text-foreground" : "border-border text-muted hover:text-foreground",
+                "h-8 rounded-control px-4 text-[13px] transition-colors",
+                cat === c.slug ? "bg-surface font-medium text-foreground shadow-ui" : "text-muted hover:text-foreground",
               )}
             >
               {c.title}
@@ -69,19 +69,19 @@ export function Gallery({
           if (!group.length) return null;
           return (
             <section key={c.slug} id={c.slug} className="flex flex-col gap-5 scroll-mt-24">
-              <div className="flex items-baseline justify-between border-b border-border pb-3">
-                <h2 className="text-xl font-medium">{c.title}</h2>
+              <div className="flex items-baseline justify-between pb-1">
+                <h2 className="text-lg font-semibold tracking-tight">{c.title}</h2>
                 <p className="label text-muted">{group.length} items</p>
               </div>
               <div className={cn("grid gap-4 [&>*]:min-w-0", c.slug === "sections" ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3")}>
                 {group.map((item) => (
                   <div
                     key={item.name}
-                    className="group relative flex flex-col border border-border transition-colors hover:border-foreground"
+                    className="group relative flex flex-col rounded-2xl border border-border bg-surface p-1.5 shadow-ui transition-shadow hover:shadow-md"
                   >
                     <PreviewScope
                       className={cn(
-                        "pointer-events-none relative h-60 overflow-hidden border-b border-border",
+                        "pointer-events-none relative h-60 overflow-hidden rounded-xl",
                         item.layout === "center" && "flex items-center justify-center p-6",
                       )}
                     >
@@ -99,7 +99,7 @@ export function Gallery({
                         {thumbs[item.name]}
                       </div>
                     </PreviewScope>
-                    <div className="flex items-start justify-between gap-4 p-4">
+                    <div className="flex items-start justify-between gap-4 px-3 pt-3 pb-2">
                       <div>
                         <p className="text-sm font-medium">{item.title}</p>
                         <p className="mt-1 text-xs text-muted">{item.description}</p>

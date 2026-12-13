@@ -28,7 +28,7 @@ async function code(source: string, lang: string) {
 }
 
 function Code({ html }: { html: string }) {
-  return <div className="overflow-x-auto border border-border bg-[#101010] p-5" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="overflow-x-auto rounded-xl bg-[#141416] p-5" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 function H2({ id, n, children }: { id: string; n: string; children: React.ReactNode }) {
@@ -106,13 +106,13 @@ export default function Page() {
             item. If your project already uses shadcn, add a theme and then any component by URL. The CLI pulls in
             the <code>cn()</code> helper and anything the component depends on.
           </p>
-          <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-shifu.json" />
+          <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json" />
           <Command value="npx shadcn@latest add https://design.shifulab.com/r/pricing.json" />
 
           <H2 id="manual" n="03">By hand</H2>
           <p>
             Paste a theme into <code>app/globals.css</code> under <code>@import &quot;tailwindcss&quot;;</code>.
-            This is the Shifu theme. Every theme has a Copy CSS button on the <Link className="text-foreground underline underline-offset-4" href="/themes">themes page</Link>.
+            This is the Soft theme, the default. Every theme has a Copy CSS button on the <Link className="text-foreground underline underline-offset-4" href="/themes">themes page</Link>.
           </p>
           <Code html={cssHtml} />
           <p>
@@ -124,7 +124,7 @@ export default function Page() {
           </p>
           <Code html={usageHtml} />
           <p>
-            Load the fonts the theme lists (for Shifu: Instrument Sans and JetBrains Mono) with{" "}
+            Load the fonts the theme lists (for Soft: Inter and JetBrains Mono) with{" "}
             <code>next/font/google</code> or a stylesheet. The tokens fall back to system fonts if you skip this.
           </p>
 
@@ -133,9 +133,9 @@ export default function Page() {
             Colours: <code>background</code>, <code>surface</code>, <code>surface-2</code>, <code>foreground</code>,{" "}
             <code>muted</code>, <code>border</code>, <code>primary</code>, <code>accent</code>, plus{" "}
             <code>success</code>, <code>warning</code> and <code>danger</code>. Shape: <code>radius</code>,{" "}
-            <code>pill-radius</code> and <code>shadow</code>. Type: <code>display-font</code>, <code>body-font</code>,{" "}
-            <code>mono-font</code>, the display tracking and weight, and three <code>label-*</code> tokens that decide
-            whether small labels are mono caps (Shifu) or plain sentence case (Paper).
+            <code>pill-radius</code>, <code>control-radius</code> (buttons and tabs) and <code>shadow</code>. Type: <code>display-font</code>, <code>body-font</code>,{" "}
+            <code>mono-font</code>, the display tracking and weight, and four <code>label-*</code> tokens that decide
+            whether small labels are mono caps (Shifu) or plain sentence case (Soft).
           </p>
 
           <H2 id="utilities" n="05">Utilities you get</H2>
@@ -164,7 +164,7 @@ export default function Page() {
             <a className="text-foreground underline underline-offset-4" href="https://github.com/shifulaboratories/design">GitHub</a>.
             A new component is three files: the component in <code>components/ui/</code>, a demo in{" "}
             <code>registry/demos/</code> and one line in <code>registry/index.ts</code>. Keep it to one file, use
-            only tokens for colour and shape, and check it in all four themes.
+            only tokens for colour and shape, and check it in every theme.
           </p>
         </article>
       </div>

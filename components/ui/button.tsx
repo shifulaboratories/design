@@ -23,7 +23,7 @@ export function buttonVariants({
   className,
 }: { variant?: Variant; size?: Size; className?: string } = {}) {
   return cn(
-    "label-case inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-ui font-medium transition-[opacity,background-color] duration-150",
+    "label-case inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control font-medium transition-[opacity,background-color] duration-150",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-40",
     variants[variant],
     sizes[size],

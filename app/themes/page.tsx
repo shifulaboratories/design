@@ -35,11 +35,11 @@ export default function ThemesPage() {
         title="Tokens first. Components follow."
         description="A theme is a short list of CSS variables: colours, radius, shadow, three fonts and how labels are set. Paste one into your globals.css and every component in the library takes on that look."
       />
-      <div className="mx-auto flex max-w-7xl flex-col gap-16 px-5 py-14">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10">
         {themes.map((theme, i) => (
-          <section key={theme.slug} id={theme.slug} className="scroll-mt-24 border border-border">
-            <div className="grid gap-px bg-border lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
-              <div className="flex flex-col gap-5 bg-background p-6 md:p-8">
+          <section key={theme.slug} id={theme.slug} className="scroll-mt-24 overflow-hidden p-1.5 rounded-2xl border border-border bg-surface shadow-ui">
+            <div className="grid gap-1.5 lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
+              <div className="flex flex-col gap-5 p-5 md:p-7">
                 <p className="label text-muted">
                   <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> · {theme.tagline}
                 </p>
@@ -70,7 +70,7 @@ export default function ThemesPage() {
                   <CopyButton value={themeToCss(theme)} label="Copy CSS" className="self-start" />
                 </div>
               </div>
-              <ThemeScope theme={theme} className="flex flex-col gap-6 p-6 md:p-8">
+              <ThemeScope theme={theme} className="flex flex-col gap-6 rounded-xl p-6 md:p-8">
                 <div className="flex flex-col gap-2">
                   <p className="label text-muted">Specimen</p>
                   <p className="display text-5xl">Know the trade.</p>
