@@ -34,16 +34,32 @@ npm run build      # builds the registry, then next build
 
 1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
-3. Add one line to `registry/index.ts`.
+3. Add one line to `registry/index.ts`, with `tags` and a one-sentence `useWhen` so agents can find it.
 4. Check it in every theme with the picker in the header.
 
 ## Add a theme
 
 Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry.
 
+## Your kit and the MCP server
+
+People heart components and themes and leave notes as they browse. That kit lives in `localStorage` and needs no account (`components/site/kit.tsx`).
+
+On `/kit` they can create an **agent key**. The key syncs the kit to the server (`/api/kit`) and lets an MCP client read it. The MCP endpoint is `/api/mcp` (Streamable HTTP, stateless, `lib/mcp.ts`). It works without a key; with `Authorization: Bearer <key>` (or `?key=`) results are ranked by the person's favourites and notes (`lib/kit.ts`).
+
+```bash
+claude mcp add --transport http shifu-design https://design.shifulab.com/api/mcp --header "Authorization: Bearer sdk_…"
+```
+
+Tools: `get_my_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
+
+Storage: set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis or Vercel KV). Without them kits are kept in memory, which is fine for local dev but lost on restart. Keys are stored only as SHA-256 hashes.
+
+`npm test` covers ranking and the MCP tools.
+
 ## Deploy
 
-Any Node host works; Vercel is the simplest. Import the repo, keep the default build command (`npm run build`), then add `design.shifulab.com` as a domain and point a `CNAME` record for `design` at the target Vercel gives you.
+Any Node host works; Vercel is the simplest. Import the repo, keep the default build command (`npm run build`), then add `design.shifulab.com` as a domain and point a `CNAME` record for `design` at the target Vercel gives you. Add an Upstash Redis store from the Vercel Marketplace so agent keys persist.
 
 ## License
 

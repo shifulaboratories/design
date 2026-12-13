@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Wordmark } from "./logo";
+import { KitLink } from "./kit-link";
 import { ThemePicker } from "./preview-theme";
 
 export const GITHUB_URL = "https://github.com/shifulaboratories/design";
@@ -24,6 +25,7 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
+          <KitLink />
           <a href={GITHUB_URL} className="label flex items-center gap-1 text-muted transition-colors hover:text-foreground">
             GitHub <ArrowUpRight className="size-3" />
           </a>
@@ -39,6 +41,7 @@ export function SiteHeader() {
             {n.label}
           </Link>
         ))}
+        <KitLink />
       </nav>
     </header>
   );

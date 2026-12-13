@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ComponentPreview } from "@/components/site/component-preview";
 import { Command } from "@/components/site/copy-button";
+import { KitPanel } from "@/components/site/kit-panel";
 import { categories, getEntry, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import sources from "@/registry/__generated__/sources.json";
@@ -63,6 +64,8 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
       >
         <Demo />
       </ComponentPreview>
+
+      <KitPanel name={entry.name} title={entry.title} />
 
       <dl className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
         <div className="bg-background p-5">
