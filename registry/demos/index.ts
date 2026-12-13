@@ -1,0 +1,54 @@
+import type { ComponentType } from "react";
+import ActivityFeed from "./activity-feed";
+import Avatar from "./avatar";
+import Badge from "./badge";
+import Button from "./button";
+import Card from "./card";
+import CtaBanner from "./cta-banner";
+import DataTable from "./data-table";
+import Eyebrow from "./eyebrow";
+import Faq from "./faq";
+import FeatureGrid from "./feature-grid";
+import Hero from "./hero";
+import IndexList from "./index-list";
+import Input from "./input";
+import KanbanBoard from "./kanban-board";
+import LogoCloud from "./logo-cloud";
+import Navbar from "./navbar";
+import Pricing from "./pricing";
+import Progress from "./progress";
+import SegmentedControl from "./segmented-control";
+import SiteFooter from "./site-footer";
+import StatCard from "./stat-card";
+import Steps from "./steps";
+import Switch from "./switch";
+import Testimonial from "./testimonial";
+import TrustChips from "./trust-chips";
+
+export const demos: Record<string, ComponentType> = {
+  "activity-feed": ActivityFeed,
+  avatar: Avatar,
+  badge: Badge,
+  button: Button,
+  card: Card,
+  "cta-banner": CtaBanner,
+  "data-table": DataTable,
+  eyebrow: Eyebrow,
+  faq: Faq,
+  "feature-grid": FeatureGrid,
+  hero: Hero,
+  "index-list": IndexList,
+  input: Input,
+  "kanban-board": KanbanBoard,
+  "logo-cloud": LogoCloud,
+  navbar: Navbar,
+  pricing: Pricing,
+  progress: Progress,
+  "segmented-control": SegmentedControl,
+  "site-footer": SiteFooter,
+  "stat-card": StatCard,
+  steps: Steps,
+  switch: Switch,
+  testimonial: Testimonial,
+  "trust-chips": TrustChips,
+};
