@@ -14,7 +14,7 @@ const nav = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-8 px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-5 md:gap-8">
         <Link href="/" aria-label="Shifu Design Library home">
           <Wordmark />
         </Link>
@@ -28,7 +28,7 @@ export function SiteHeader() {
             GitHub <ArrowUpRight className="size-3" />
           </a>
         </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-3 max-sm:-mr-2">
           <span className="label hidden text-muted lg:inline">Preview</span>
           <ThemePicker />
         </div>

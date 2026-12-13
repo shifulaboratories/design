@@ -63,7 +63,7 @@ export function PreviewScope(props: Omit<React.ComponentProps<typeof ThemeScope>
 export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
   const { theme, setTheme } = usePreviewTheme();
   return (
-    <div role="radiogroup" aria-label="Preview theme" className={cn("flex items-center", size === "lg" ? "gap-2" : "gap-1", className)}>
+    <div role="radiogroup" aria-label="Preview theme" className={cn("flex items-center", size === "lg" ? "gap-2" : "gap-0.5 sm:gap-1", className)}>
       {themes.map((t) => {
         const active = t.slug === theme.slug;
         return (
@@ -76,7 +76,7 @@ export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; cl
             onClick={() => setTheme(t.slug)}
             className={cn(
               "group flex items-center gap-2 rounded-control border transition-colors",
-              size === "lg" ? "h-10 px-3.5" : "h-8 px-2",
+              size === "lg" ? "h-10 px-3.5" : "h-8 px-1.5 sm:px-2",
               active ? "border-foreground/40 bg-surface shadow-ui" : "border-transparent hover:bg-surface-2",
             )}
           >
