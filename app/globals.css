@@ -98,3 +98,9 @@ body,
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* Skip layout and paint for sections until they scroll near the viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

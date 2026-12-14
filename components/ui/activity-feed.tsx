@@ -17,7 +17,42 @@ const dot = {
   danger: "bg-danger",
 };
 
-export function ActivityFeed({ items, className }: { items: Activity[]; className?: string }) {
+/**
+ * A timestamped timeline with tone dots.
+ * `loading` draws skeleton rows, `error` replaces the list with a message,
+ * and an empty `items` shows `empty`.
+ */
+export function ActivityFeed({
+  items,
+  loading = false,
+  error,
+  empty = "No activity yet.",
+  className,
+}: {
+  items: Activity[];
+  loading?: boolean;
+  error?: React.ReactNode;
+  empty?: React.ReactNode;
+  className?: string;
+}) {
+  if (loading)
+    return (
+      <ol className={cn("flex flex-col gap-5", className)} aria-busy="true" aria-label="Loading activity">
+        {Array.from({ length: 3 }, (_, i) => (
+          <li key={i} className="grid grid-cols-[64px_16px_1fr] items-center gap-3">
+            <span className="ml-auto h-2.5 w-10 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+            <span className="mx-auto size-2 rounded-full bg-surface-2" />
+            <span className="h-3 w-2/3 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+          </li>
+        ))}
+      </ol>
+    );
+  if (error || items.length === 0)
+    return (
+      <p role={error ? "alert" : undefined} className={cn("py-6 text-center text-sm", error ? "text-danger" : "text-muted", className)}>
+        {error ?? empty}
+      </p>
+    );
   return (
     <ol className={cn("relative flex flex-col", className)}>
       {items.map((item, i) => (

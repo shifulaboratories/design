@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { NOTE_MAX } from "@/lib/kit";
 import { FavoriteButton, useKit } from "./kit";
 

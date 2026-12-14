@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { Eye, EyeOff, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Command, CopyButton } from "./copy-button";
@@ -85,7 +85,16 @@ export function KitView({ components, themes }: { components: Item[]; themes: Th
     }
   };
 
-  if (!k.ready) return <div className="mx-auto max-w-7xl px-5 py-14 text-sm text-muted">Loading your kit…</div>;
+  // Reserve the page's height while the kit loads from storage, so the footer doesn't jump.
+  if (!k.ready)
+    return (
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-5 px-5 py-14" aria-busy="true">
+        <span className="sr-only">Loading your kit…</span>
+        <div className="h-8 w-48 animate-pulse bg-surface motion-reduce:animate-none" />
+        <div className="h-40 animate-pulse bg-surface motion-reduce:animate-none" />
+        <div className="h-40 animate-pulse bg-surface motion-reduce:animate-none" />
+      </div>
+    );
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-16 px-5 py-14">
