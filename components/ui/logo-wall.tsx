@@ -72,7 +72,7 @@ export function LogoWall({ eyebrow, title, stat, logos, columns = 4, className }
           return (
             <li key={l.name}>
               {l.href ? (
-                <a href={l.href} aria-label={l.name} className={cn(cell, "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent")}>
+                <a href={l.href} aria-label={l.logo ? [l.name, l.caption].filter(Boolean).join(" ") : undefined} className={cn(cell, "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent")}>
                   {body}
                 </a>
               ) : (

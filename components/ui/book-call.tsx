@@ -134,7 +134,7 @@ export function BookCall({
                   }}
                   className={cn(pill(day === d.id), "flex flex-col items-center gap-0.5 py-2 rounded-[calc(var(--radius)*0.7)]")}
                 >
-                  <span className="text-[11px] font-normal opacity-70">{d.label}</span>
+                  <span className="text-[11px] font-normal">{d.label}</span>
                   <span className="text-base tabular-nums">{d.date}</span>
                 </button>
               ))}

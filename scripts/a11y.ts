@@ -112,12 +112,16 @@ async function main() {
   }
   await sitePage.context().close();
 
+  // A11Y_ONLY=name,name checks just those components (handy while fixing one).
+  const only = process.env.A11Y_ONLY?.split(",").filter(Boolean);
+  const entries = only ? registry.filter((e) => only.includes(e.name)) : registry;
+
   // Themes run in parallel, one browser context each (A11Y_CONCURRENCY, default 4).
   const queue = [...themeSlugs];
   const workers = Array.from({ length: Math.max(1, Number(process.env.A11Y_CONCURRENCY ?? 4)) }, async () => {
     for (let theme = queue.shift(); theme; theme = queue.shift()) {
       const page = await newPage(theme);
-      for (const entry of registry) {
+      for (const entry of entries) {
         const path = `/components/${entry.name}`;
         await load(page, path);
         await page.keyboard.press("Tab");
@@ -125,7 +129,7 @@ async function main() {
         await checkFocusRings(page, path, theme);
       }
       await page.context().close();
-      process.stdout.write(`checked ${registry.length} components in ${theme}\n`);
+      process.stdout.write(`checked ${entries.length} components in ${theme}\n`);
     }
   });
   await Promise.all(workers);

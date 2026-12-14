@@ -55,9 +55,9 @@ const loadLabel: Record<Load, string> = { light: "Under 50%", healthy: "50–89%
 const tints = [
   "bg-[#fde4e4] text-[#b42318]",
   "bg-[#dde8fd] text-[#1d4ed8]",
-  "bg-[#dcf3e4] text-[#15803d]",
+  "bg-[#dcf3e4] text-[#166534]",
   "bg-[#ede4fd] text-[#6d28d9]",
-  "bg-[#fdebd8] text-[#c2410c]",
+  "bg-[#fdebd8] text-[#9a3412]",
   "bg-[#d8f1f4] text-[#0e7490]",
 ];
 
@@ -126,7 +126,7 @@ export function TeamCapacity({ weeks, members, title = "Team capacity", unit = "
                     title={`${m.name}, week of ${w}: ${h}${unit} of ${m.capacity}${unit} (${Math.round(pct)}%)`}
                     className={cn("rounded-[8px] py-2 text-center text-[12.5px] font-semibold tabular-nums", loadStyle[load])}
                   >
-                    {Math.round(pct)}%<span className="block text-[10px] font-normal opacity-80">{h}{unit}</span>
+                    {Math.round(pct)}%<span className="block text-[10px] font-normal">{h}{unit}</span>
                   </span>
                 );
               })}

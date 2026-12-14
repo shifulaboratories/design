@@ -110,12 +110,12 @@ export function DocumentReview({
             return (
               <li key={f.label} className={cn("-mx-2 grid grid-cols-[1fr_auto_auto] items-center gap-3 rounded-[calc(var(--radius)*0.7)] px-2 py-1.5", low && !ok && "bg-warning/8")}>
                 <span className="flex min-w-0 flex-col">
-                  <span className="text-xs text-muted">{f.label}</span>
+                  <span className={cn("text-xs", low && !ok ? "text-foreground/80" : "text-muted")}>{f.label}</span>
                   <span className="truncate font-medium tabular-nums">{f.value}</span>
                 </span>
-                <span className="flex items-center gap-2 text-[11px] text-muted tabular-nums">
+                <span className={cn("flex items-center gap-2 text-[11px] tabular-nums", low && !ok ? "text-foreground/80" : "text-muted")}>
                   {f.page !== undefined && <span>p. {f.page}</span>}
-                  <span className={cn("rounded-pill px-1.5 py-px", low ? "bg-warning/15 text-warning" : "bg-surface-2")}>
+                  <span className={cn("rounded-pill px-1.5 py-px", low ? "bg-warning/10 text-warning" : "bg-surface-2")}>
                     {Math.round(f.confidence * 100)}%
                   </span>
                 </span>
@@ -154,9 +154,9 @@ export function DocumentReview({
                 <Icon className={cn("mt-0.5 size-3.5 shrink-0", s.tone)} aria-label={`${s.label} severity`} />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="font-medium">{it.title}</span>
-                  {it.detail && <span className="text-xs text-muted">{it.detail}</span>}
+                  {it.detail && <span className="text-xs text-foreground/80">{it.detail}</span>}
                 </div>
-                {it.page !== undefined && <span className="text-[11px] text-muted tabular-nums">p. {it.page}</span>}
+                {it.page !== undefined && <span className="text-[11px] text-foreground/80 tabular-nums">p. {it.page}</span>}
               </div>
             );
           })}

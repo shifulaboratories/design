@@ -65,9 +65,9 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 const tintClass: Record<NotificationTint, string> = {
   blue: "bg-[#dde8fd] text-[#1d4ed8]",
-  green: "bg-[#dcf3e4] text-[#15803d]",
+  green: "bg-[#dcf3e4] text-[#166534]",
   violet: "bg-[#ede4fd] text-[#6d28d9]",
-  orange: "bg-[#fdebd8] text-[#c2410c]",
+  orange: "bg-[#fdebd8] text-[#9a3412]",
   teal: "bg-[#d8f1f4] text-[#0e7490]",
   rose: "bg-[#fde4e4] text-[#b42318]",
 };

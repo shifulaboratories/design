@@ -57,7 +57,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visi
 
 const tints = [
   "bg-[#dde8fd] text-[#1d4ed8]",
-  "bg-[#dcf3e4] text-[#15803d]",
+  "bg-[#dcf3e4] text-[#166534]",
   "bg-[#ede4fd] text-[#6d28d9]",
   "bg-[#fdebd8] text-[#9a3412]",
   "bg-[#d8f1f4] text-[#0e7490]",
