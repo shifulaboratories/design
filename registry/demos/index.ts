@@ -46,6 +46,16 @@ import SplitHeroDemo from "./split-hero";
 import BentoFeaturesDemo from "./bento-features";
 import CompareTableDemo from "./compare-table";
 import TestimonialWallDemo from "./testimonial-wall";
+import AutomationRuleDemo from "./automation-rule";
+import RunHealthDemo from "./run-health";
+import HoursSavedDemo from "./hours-saved";
+import IntegrationRecipesDemo from "./integration-recipes";
+import ApprovalQueueDemo from "./approval-queue";
+import SopChecklistDemo from "./sop-checklist";
+import BookingCalendarDemo from "./booking-calendar";
+import InvoiceTableDemo from "./invoice-table";
+import TeamCapacityDemo from "./team-capacity";
+import ClientPortalDemo from "./client-portal";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -95,4 +105,14 @@ export const demos: Record<string, ComponentType> = {
   "bento-features": BentoFeaturesDemo,
   "compare-table": CompareTableDemo,
   "testimonial-wall": TestimonialWallDemo,
+  "automation-rule": AutomationRuleDemo,
+  "run-health": RunHealthDemo,
+  "hours-saved": HoursSavedDemo,
+  "integration-recipes": IntegrationRecipesDemo,
+  "approval-queue": ApprovalQueueDemo,
+  "sop-checklist": SopChecklistDemo,
+  "booking-calendar": BookingCalendarDemo,
+  "invoice-table": InvoiceTableDemo,
+  "team-capacity": TeamCapacityDemo,
+  "client-portal": ClientPortalDemo,
 };
