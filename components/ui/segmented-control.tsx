@@ -34,7 +34,7 @@ export function SegmentedControl<T extends string>({
             onValueChange?.(o.value);
           }}
           className={cn(
-            "label-case h-7 rounded-control px-3 text-[11px] transition-colors",
+            "label-case h-[calc(var(--control-height,2.5rem)*0.7)] rounded-control px-3 text-[11px] transition-colors",
             current === o.value ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
           )}
         >

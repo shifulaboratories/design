@@ -47,6 +47,17 @@ import BentoFeaturesDemo from "./bento-features";
 import CompareTableDemo from "./compare-table";
 import TestimonialWallDemo from "./testimonial-wall";
 
+import IssueRowsDemo from "./issue-rows";
+import ShortcutListDemo from "./shortcut-list";
+import BalanceCardDemo from "./balance-card";
+import TransactionTableDemo from "./transaction-table";
+import ChapterHeaderDemo from "./chapter-header";
+import BigQuoteDemo from "./big-quote";
+import FloatingDockDemo from "./floating-dock";
+import ToastStackDemo from "./toast-stack";
+import ServicePickerDemo from "./service-picker";
+import VisitTrackerDemo from "./visit-tracker";
+
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
   avatar: Avatar,
@@ -95,4 +106,14 @@ export const demos: Record<string, ComponentType> = {
   "bento-features": BentoFeaturesDemo,
   "compare-table": CompareTableDemo,
   "testimonial-wall": TestimonialWallDemo,
+  "issue-rows": IssueRowsDemo,
+  "shortcut-list": ShortcutListDemo,
+  "balance-card": BalanceCardDemo,
+  "transaction-table": TransactionTableDemo,
+  "chapter-header": ChapterHeaderDemo,
+  "big-quote": BigQuoteDemo,
+  "floating-dock": FloatingDockDemo,
+  "toast-stack": ToastStackDemo,
+  "service-picker": ServicePickerDemo,
+  "visit-tracker": VisitTrackerDemo,
 };

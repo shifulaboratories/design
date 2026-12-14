@@ -135,7 +135,11 @@ export default function Page() {
             <code>success</code>, <code>warning</code> and <code>danger</code>. Shape: <code>radius</code>,{" "}
             <code>pill-radius</code>, <code>control-radius</code> (buttons and tabs) and <code>shadow</code>. Type: <code>display-font</code>, <code>body-font</code>,{" "}
             <code>mono-font</code>, the display tracking and weight, and four <code>label-*</code> tokens that decide
-            whether small labels are mono caps (Shifu) or plain sentence case (Soft).
+            whether small labels are mono caps (Shifu) or plain sentence case (Soft). Four optional tokens
+            change feel rather than colour: <code>control-height</code> (button and input height; Field uses 3rem,
+            Console 2rem), <code>numeric</code> (tabular figures in Console and Ledger Pro), <code>canvas</code> (a
+            gradient behind the page in Glass) and <code>surface-blur</code> (frosted surfaces in Glass). Leave them out
+            and they default to 2.5rem, normal and none.
           </p>
 
           <H2 id="utilities" n="05">Utilities you get</H2>

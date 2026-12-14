@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { codeToHtml } from "shiki";
 import { registry } from "../registry/index";
-import { portable, themes } from "../lib/themes";
+import { portable, themes, themeTokens } from "../lib/themes";
 
 const ROOT = join(__dirname, "..");
 const BASE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
@@ -40,6 +40,16 @@ const utilityCss = {
     "letter-spacing": "var(--display-tracking)",
     "font-weight": "var(--display-weight)",
     "line-height": "1.02",
+  },
+  "@layer base": {
+    body: {
+      "background-image": "var(--canvas, none)",
+      "font-variant-numeric": "var(--numeric, normal)",
+    },
+    ".bg-surface, .bg-surface-2": {
+      "-webkit-backdrop-filter": "var(--surface-blur, none)",
+      "backdrop-filter": "var(--surface-blur, none)",
+    },
   },
 };
 
@@ -85,7 +95,7 @@ async function main() {
   // Themes
   for (const theme of themes) {
     const light: Record<string, string> = {};
-    for (const [k, v] of Object.entries(theme.tokens)) light[k] = portable(v);
+    for (const [k, v] of Object.entries(themeTokens(theme))) light[k] = portable(v);
     write(`theme-${theme.slug}`, {
       type: "registry:theme",
       title: `${theme.name} theme`,

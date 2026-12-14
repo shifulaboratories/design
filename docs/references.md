@@ -59,15 +59,26 @@ Last reviewed: December 2026.
 5. One headline number, then supporting detail (Stripe, Baremetrics, Resend).
 6. Small moments of delight in B2B: celebratory states, friendly empty states (Asana, Notion).
 
+## Built in December 2026
+
+Five themes aimed at the kinds of sites Shifu builds for clients. Each ships with two signature components, and every component in the library works in all five.
+
+| Theme | What we took, and from where | Signature components |
+| --- | --- | --- |
+| **Console** | Linear and Raycast: near-black panels, one accent, mono IDs, 32px controls, keyboard first. | Issue rows, Shortcut list |
+| **Ledger Pro** | Stripe, Mercury and Ramp: tabular figures everywhere, hairline rules instead of shadows, green and red reserved for money. | Balance card, Transaction table |
+| **Editorial** | Awwwards and Godly editorial picks: a big serif display face (Fraunces), spaced caps labels, square cards, pill buttons. | Chapter header, Big quote |
+| **Glass** | beUI: a gradient canvas, translucent surfaces with a backdrop blur and a bright top edge, springy motion. | Floating dock, Toast stack |
+| **Field** | Field-service and clinic booking apps: 48px touch targets, high contrast, amber only for urgent. | Service picker, Visit tracker |
+
+Console, Glass and Field needed tokens the first themes did not: `control-height`, `numeric`, `canvas` and `surface-blur`. They are optional and default to the old behaviour.
+
 ## Theme ideas for later
 
 Each one is a token set plus, where noted, a handful of components that show it off.
 
 | Idea | Look | Modelled on | Components to add |
 | --- | --- | --- | --- |
-| **Console** | Near-black, single violet or green accent, 6px radius, mono labels, dense rows | Linear, Raycast | Command menu, keyboard shortcut hints, issue list rows |
-| **Ledger Pro** | Off-white, tabular numbers everywhere, very thin rules, green and red only for money | Stripe, Mercury, Ramp | Balance card, transaction table, sparkline stat |
-| **Glass** | Light gradient canvas, frosted floating surfaces, springy motion | beUI | Floating toolbar, toast stack, dock |
 | **Records** | Spreadsheet-like white, tag pills, relationship meters | Attio | Records table with tags, filter bar, relationship strength meter |
 | **Canvas** | Dot-grid background, nodes and edges, soft shadows | Railway, Figma | Node card, edge connector, minimap |
 | **Editorial Night** | Black, big serif display, generous leading, slow fades | Awwwards and Godly editorial picks | Big quote, chapter header, image caption |

@@ -67,6 +67,22 @@
   }
 }
 
+/*
+ * Optional tokens (see tokenDefaults in lib/themes.ts): a gradient canvas,
+ * frosted surfaces and page-wide numeric style. Keep in sync with THEME_INLINE_CSS.
+ */
+body,
+[data-theme] {
+  background-image: var(--canvas, none);
+  font-variant-numeric: var(--numeric, normal);
+}
+
+.bg-surface,
+.bg-surface-2 {
+  -webkit-backdrop-filter: var(--surface-blur, none);
+  backdrop-filter: var(--surface-blur, none);
+}
+
 /* Site-only helpers */
 .shiki {
   background: transparent !important;
