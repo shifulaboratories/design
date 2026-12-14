@@ -12,6 +12,7 @@ const nav = [
   { label: "Components", href: "/components" },
   { label: "Recipes", href: "/recipes" },
   { label: "Themes", href: "/themes" },
+  { label: "Showcase", href: "/showcase" },
   { label: "Docs", href: "/docs" },
 ];
 
@@ -22,7 +23,7 @@ export function SiteHeader() {
         <Link href="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-5 md:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="label whitespace-nowrap text-muted transition-colors hover:text-foreground">
               {n.label}
