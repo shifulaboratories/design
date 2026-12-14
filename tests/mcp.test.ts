@@ -72,3 +72,12 @@ test("favorite_component saves through the context and needs a key", async () =>
   assert.deepEqual(saved!.favorites, ["faq"]);
   assert.equal(saved!.notes.faq, "two columns");
 });
+
+test("starter kits list and return install steps with the page source", async () => {
+  const list = text(await call("tools/call", { name: "get_starter_kit", arguments: {} }));
+  for (const slug of ["crm", "client-portal", "ops-dashboard", "agency-site"]) assert.match(list, new RegExp(`- ${slug}:`));
+  const crm = text(await call("tools/call", { name: "get_starter_kit", arguments: { slug: "crm" } }));
+  assert.match(crm, /template-crm\.json/);
+  assert.match(crm, /app\/crm\/page\.tsx/);
+  assert.match(crm, /export default function CrmPage/);
+});
