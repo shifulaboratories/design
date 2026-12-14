@@ -1,0 +1,30 @@
+name: Component request
+description: Suggest a component or theme for the library.
+labels: ["component request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: A kebab-case name, like deal-card or automation-run-log.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: One of the categories in registry/index.ts, like primitives, blocks, agent or sections.
+    validations:
+      required: true
+  - type: textarea
+    id: use-when
+    attributes:
+      label: Use when
+      description: One sentence telling an agent when to pick this component. This becomes its useWhen.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What it shows
+      description: The data it takes, the states it needs (empty, loading, error) and any reference screenshots or links.

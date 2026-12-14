@@ -7,8 +7,14 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
-- **Components** (`components/ui/`): 47 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
+- **Components** (`components/ui/`): 101 single-file React components in eight groups: primitives, product blocks, dashboard & SaaS, CRM & workflows, agent UI, automation, biz ops and marketing sections.
+- **Starter kits** (`registry/templates/`, listed in `registry/templates.ts`): whole pages built only from library components, each in one theme: a CRM (Cobalt), a client portal (Porcelain), an internal ops dashboard (Signal) and an agency site (Ledger). One command installs the theme, the components and the page:
+
+  ```bash
+  npx shadcn@latest add https://design.shifulab.com/r/template-crm.json
+  ```
+
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
@@ -36,11 +42,19 @@ npm run a11y       # axe + keyboard focus check on every page, every component i
 
 Every component is written so an agent (or a person) can paste one file and go: one file, imports limited to React, `lucide-react` and `cn`, a JSDoc header with a purpose line, a "Use when" line and a minimal usage example, data-driven props with defaults, and only theme token utilities for colour, shape and type. Give its registry entry `tags`, a one-sentence `useWhen`, and `theme` if it was designed in a particular theme; the agent manifest and MCP server read those.
 
-1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
-2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
-3. Add one line to `registry/index.ts`, with `tags` and a one-sentence `useWhen` so agents can find it.
-4. Check it in every theme with the picker in the header.
+1. Run `npm run new:component -- <name> --category blocks` to scaffold the component, its demo and its registry entry.
+2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
+3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
+4. Check it in every theme with the picker in the header, then run `npm run check:components`.
 5. Hold the house standard: every interactive element gets a hover state and `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`; animations get `motion-reduce:` fallbacks; components that show data take `loading`, `error` and an empty message. `npm run a11y` must pass.
+
+CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Add a starter kit
+
+1. Write the page in `registry/templates/<slug>.tsx`. Import only from `@/components/ui/*`, `lucide-react` and `@/lib/utils`, with sample data inline and a JSDoc header like the others.
+2. Add an entry to `registry/templates.ts` (theme, route, the components it imports, sections, `useWhen`) and to `registry/templates/index.ts`.
+3. `npm test` checks the components list matches the imports.
 
 ## Add a theme
 
@@ -56,15 +70,24 @@ On `/kit` they can create an **agent key**. The key syncs the kit to the server 
 claude mcp add --transport http shifu-design https://design.shifulab.com/api/mcp --header "Authorization: Bearer sdk_…"
 ```
 
-Tools: `get_my_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
+Tools: `get_my_kit`, `get_starter_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
 
-Storage: set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis or Vercel KV). Without them kits are kept in memory, which is fine for local dev but lost on restart. Keys are stored only as SHA-256 hashes.
+Storage: on Cloudflare, kits live in the `KIT` Workers KV namespace bound in `wrangler.jsonc`. On other hosts, set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis or Vercel KV). With neither, kits are kept in memory, which is fine for local dev but lost on restart. Keys are stored only as SHA-256 hashes.
 
 `npm test` covers ranking and the MCP tools.
 
 ## Deploy
 
-Any Node host works; Vercel is the simplest. Import the repo, keep the default build command (`npm run build`), then add `design.shifulab.com` as a domain and point a `CNAME` record for `design` at the target Vercel gives you. Add an Upstash Redis store from the Vercel Marketplace so agent keys persist.
+design.shifulab.com runs on Cloudflare Workers (free plan) through the [OpenNext adapter](https://opennext.js.org/cloudflare). `wrangler.jsonc` holds the Worker name, the `KIT` KV binding and the custom domain; `open-next.config.ts` serves every prerendered page from static assets.
+
+```bash
+npm run preview   # build for Workers and run it locally in workerd
+npm run deploy    # build and deploy (needs `wrangler login` or CLOUDFLARE_API_TOKEN)
+```
+
+Production deploys come from Cloudflare Workers Builds, connected to this repo: every push to `main` builds with `npx opennextjs-cloudflare build` and deploys with `npx opennextjs-cloudflare deploy`, on Cloudflare's build minutes rather than GitHub Actions. The free Workers plan caps the compressed Worker at 3 MB; keep big generated data (like highlighted sources) out of server imports.
+
+Any Node host works too (`npm run build && npm start`), with Upstash for kit storage.
 
 ## License
 

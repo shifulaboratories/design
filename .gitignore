@@ -43,3 +43,11 @@ next-env.d.ts
 # generated
 /public/r
 /registry/__generated__
+
+# visual snapshot tests
+/.visual
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars

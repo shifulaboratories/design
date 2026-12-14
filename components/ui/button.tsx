@@ -12,9 +12,10 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-8 gap-1.5 px-3 text-[11px]",
-  md: "h-10 gap-2 px-4 text-xs",
-  lg: "h-12 gap-2.5 px-6 text-[13px]",
+  // Heights (and, in roomier themes, text) follow --control-height: 2.5rem by default, so 32 / 40 / 48px.
+  sm: "h-[calc(var(--control-height,2.5rem)*0.8)] gap-1.5 px-3 text-[max(11px,calc(var(--control-height,2.5rem)*0.275))]",
+  md: "h-[var(--control-height,2.5rem)] gap-2 px-4 text-[max(0.75rem,calc(var(--control-height,2.5rem)*0.3))]",
+  lg: "h-[calc(var(--control-height,2.5rem)*1.2)] gap-2.5 px-6 text-[max(13px,calc(var(--control-height,2.5rem)*0.325))]",
 };
 
 export function buttonVariants({

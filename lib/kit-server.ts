@@ -1,7 +1,8 @@
 /**
  * Server-side storage for synced kits, keyed by a hash of the agent key.
  *
- * Uses Redis over REST (Upstash or Vercel KV) when KV_REST_API_URL and
+ * On Cloudflare it uses the `KIT` Workers KV binding (wrangler.jsonc). Elsewhere
+ * it uses Redis over REST (Upstash or Vercel KV) when KV_REST_API_URL and
  * KV_REST_API_TOKEN are set, and an in-memory map otherwise (fine for local
  * dev, lost on restart). Keys are never stored in plain text.
  *
@@ -9,6 +10,7 @@
  * only places that would need to check a plan or count usage.
  */
 import { createHash, randomBytes } from "node:crypto";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { emptyKit, sanitizeKit, type Kit } from "./kit";
 
 export type StoredKit = Kit & { createdAt: number; lastUsedAt?: number; calls?: number };
@@ -18,6 +20,21 @@ const memory = new Map<string, string>();
 
 const REST_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const REST_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+
+type KVStore = {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string): Promise<void>;
+  delete(key: string): Promise<void>;
+};
+
+/** The Workers KV namespace bound as `KIT`, when running on Cloudflare. */
+function kv(): KVStore | null {
+  try {
+    return ((getCloudflareContext().env as Record<string, unknown>).KIT as KVStore | undefined) ?? null;
+  } catch {
+    return null;
+  }
+}
 
 async function redis(command: (string | number)[]): Promise<unknown> {
   const res = await fetch(REST_URL!, {
@@ -31,11 +48,15 @@ async function redis(command: (string | number)[]): Promise<unknown> {
 }
 
 async function get(id: string): Promise<string | null> {
+  const store = kv();
+  if (store) return store.get(id);
   if (!REST_URL || !REST_TOKEN) return memory.get(id) ?? null;
   return (await redis(["GET", id])) as string | null;
 }
 
 async function set(id: string, value: string): Promise<void> {
+  const store = kv();
+  if (store) return store.put(id, value);
   if (!REST_URL || !REST_TOKEN) {
     memory.set(id, value);
     return;
@@ -44,6 +65,8 @@ async function set(id: string, value: string): Promise<void> {
 }
 
 async function del(id: string): Promise<void> {
+  const store = kv();
+  if (store) return store.delete(id);
   if (!REST_URL || !REST_TOKEN) {
     memory.delete(id);
     return;

@@ -2,12 +2,15 @@
  * Builds the registry:
  *  - public/r/<name>.json   shadcn-compatible items (npx shadcn add <url>)
  *  - public/r/registry.json index of every item
- *  - registry/__generated__/sources.json  source + highlighted HTML for the site
+ *  - registry/__generated__/sources.json  source + highlighted HTML for the site (read from disk at build time)
+ *  - registry/__generated__/sources-raw.json  source only, bundled into the server for the MCP endpoint
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { registry } from "../registry/index";
-import { portable, themes } from "../lib/themes";
+import { portable, themes, themeTokens } from "../lib/themes";
+import { templateTarget, templates } from "../registry/templates";
+import { recipes } from "../registry/recipes/index";
 import { highlight } from "../lib/highlight";
 
 const ROOT = join(__dirname, "..");
@@ -39,6 +42,16 @@ const utilityCss = {
     "letter-spacing": "var(--display-tracking)",
     "font-weight": "var(--display-weight)",
     "line-height": "1.02",
+  },
+  "@layer base": {
+    body: {
+      "background-image": "var(--canvas, none)",
+      "font-variant-numeric": "var(--numeric, normal)",
+    },
+    ".bg-surface, .bg-surface-2": {
+      "-webkit-backdrop-filter": "var(--surface-blur, none)",
+      "backdrop-filter": "var(--surface-blur, none)",
+    },
   },
 };
 
@@ -84,7 +97,7 @@ async function main() {
   // Themes
   for (const theme of themes) {
     const light: Record<string, string> = {};
-    for (const [k, v] of Object.entries(theme.tokens)) light[k] = portable(v);
+    for (const [k, v] of Object.entries(themeTokens(theme))) light[k] = portable(v);
     write(`theme-${theme.slug}`, {
       type: "registry:theme",
       title: `${theme.name} theme`,
@@ -112,6 +125,42 @@ async function main() {
     });
   }
 
+  // Compose recipes: one item installs the screen and every part it uses.
+  const recipeSources: Record<string, { source: string; sourceHtml: string }> = {};
+  for (const recipe of recipes) {
+    const source = read(`registry/recipes/${recipe.slug}.tsx`);
+    recipeSources[recipe.slug] = { source, sourceHtml: await highlight(source) };
+    write(`recipe-${recipe.slug}`, {
+      type: "registry:block",
+      title: `${recipe.title} recipe`,
+      description: recipe.description,
+      dependencies: [],
+      registryDependencies: [url("utils"), ...recipe.components.map(url)],
+      files: [{ path: `components/recipes/${recipe.slug}.tsx`, type: "registry:component", content: source }],
+      meta: { recipe: true, tags: recipe.tags, theme: recipe.theme },
+    });
+  }
+  writeFileSync(join(GEN, "recipes.json"), JSON.stringify(recipeSources));
+
+  // Starter kits: a theme, the components a page uses and the page itself.
+  const templateSources: Record<string, { source: string; sourceHtml: string }> = {};
+  for (const t of templates) {
+    const source = read(`registry/templates/${t.slug}.tsx`);
+    templateSources[t.slug] = { source, sourceHtml: await highlight(source) };
+    const deps = new Set<string>(["lucide-react"]);
+    for (const c of t.components) for (const d of registry.find((e) => e.name === c)?.dependencies ?? []) deps.add(d);
+    write(`template-${t.slug}`, {
+      type: "registry:block",
+      title: `${t.title} starter kit`,
+      description: t.description,
+      dependencies: [...deps],
+      registryDependencies: [url("utils"), url(`theme-${t.theme}`), ...t.components.map(url)],
+      files: [{ path: `registry/templates/${t.slug}.tsx`, type: "registry:page", target: templateTarget(t), content: source }],
+      meta: { kind: "template", theme: t.theme, tags: t.tags, useWhen: t.useWhen, components: t.components },
+    });
+  }
+  writeFileSync(join(GEN, "templates.json"), JSON.stringify(templateSources));
+
   // Agent-facing index: everything an agent needs to choose, without the source.
   writeFileSync(
     join(OUT, "manifest.json"),
@@ -133,6 +182,26 @@ async function main() {
           dependencies: ["clsx", "tailwind-merge", ...(e.dependencies ?? [])],
           install: url(e.name),
         })),
+        recipes: recipes.map((r) => ({
+          slug: r.slug,
+          title: r.title,
+          description: r.description,
+          components: r.components,
+          theme: r.theme,
+          tags: r.tags,
+          install: url(`recipe-${r.slug}`),
+        })),
+        templates: templates.map((t) => ({
+          slug: t.slug,
+          title: t.title,
+          description: t.description,
+          theme: t.theme,
+          tags: t.tags,
+          useWhen: t.useWhen,
+          components: t.components,
+          target: templateTarget(t),
+          install: url(`template-${t.slug}`),
+        })),
       },
       null,
       2,
@@ -148,6 +217,10 @@ async function main() {
     ),
   );
   writeFileSync(join(GEN, "sources.json"), JSON.stringify(sources));
+  writeFileSync(
+    join(GEN, "sources-raw.json"),
+    JSON.stringify(Object.fromEntries(Object.entries(sources).map(([k, v]) => [k, { source: v.source, demo: v.demo }]))),
+  );
   console.log(`registry: ${index.length} items → public/r`);
 }
 

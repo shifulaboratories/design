@@ -4,13 +4,22 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ComponentPreview } from "@/components/site/component-preview";
-import { Command } from "@/components/site/copy-button";
+import { UseActions } from "@/components/site/use-actions";
+import { componentPrompt, installCommand } from "@/lib/links";
+import { hasPlayground } from "@/registry/playground-names";
 import { KitPanel } from "@/components/site/kit-panel";
 import { categories, getEntry, registry } from "@/registry";
 import { demos } from "@/registry/demos";
-import sources from "@/registry/__generated__/sources.json";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 type Sources = Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }>;
+
+// Read from disk rather than imported: every page here is prerendered, and
+// importing 5 MB of highlighted HTML would bloat the server bundle.
+let sources: Sources | undefined;
+const loadSources = () =>
+  (sources ??= JSON.parse(readFileSync(join(process.cwd(), "registry/__generated__/sources.json"), "utf8")) as Sources);
 
 export const dynamicParams = false;
 
@@ -29,7 +38,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
   const entry = getEntry(name);
   if (!entry) notFound();
   const Demo = demos[name];
-  const src = (sources as Sources)[name];
+  const src = loadSources()[name];
   const i = registry.indexOf(entry);
   const prev = registry[i - 1];
   const next = registry[i + 1];
@@ -45,17 +54,32 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
           <Eyebrow>{category.title}</Eyebrow>
           <h1 className="display text-5xl md:text-6xl">{entry.title}</h1>
           <p className="max-w-xl text-muted">{entry.description}</p>
+          {entry.tags?.length ? (
+            <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+              {entry.tags.map((t) => (
+                <li key={t}>
+                  <Link
+                    href={`/components?tag=${encodeURIComponent(t)}`}
+                    className="label inline-flex h-7 items-center border border-border px-2.5 text-muted transition-colors hover:border-foreground hover:text-foreground"
+                  >
+                    #{t}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
-        <div className="flex min-w-0 flex-col gap-3">
-          <p className="label text-muted">Install</p>
-          <Command value={`npx shadcn@latest add https://design.shifulab.com/r/${entry.name}.json`} />
-          <p className="text-xs text-muted">
-            Or copy the file from the Component tab into <code className="font-mono">components/ui/{entry.name}.tsx</code>.
-          </p>
-        </div>
+        <UseActions
+          command={installCommand([entry.name])}
+          code={src.source}
+          prompt={componentPrompt(entry)}
+          v0Name={entry.name}
+        />
       </div>
 
       <ComponentPreview
+        name={entry.name}
+        hasPlayground={hasPlayground(entry.name)}
         layout={entry.layout ?? "center"}
         source={src.source}
         sourceHtml={src.sourceHtml}

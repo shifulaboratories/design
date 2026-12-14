@@ -7,6 +7,7 @@ import { Navbar } from "@/components/ui/navbar";
 import { StatCard } from "@/components/ui/stat-card";
 import { TrustChips } from "@/components/ui/trust-chips";
 import { Badge } from "@/components/ui/badge";
+import { BuiltByShifu } from "@/components/site/built-by-shifu";
 import { Command } from "@/components/site/copy-button";
 import { LazyMount } from "@/components/site/lazy-mount";
 import { PreviewScope, ThemePicker } from "@/components/site/preview-theme";
@@ -14,7 +15,7 @@ import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { themes } from "@/lib/themes";
 
-const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", agent: "task-rows", sections: "pricing" };
+const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", crm: "deal-pipeline", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", sections: "pricing" };
 
 export default function Home() {
   return (
@@ -135,7 +136,7 @@ export default function Home() {
         </div>
         <div className="grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
           {categories.map((c) => {
-            const Demo = demos[featured[c.slug]];
+            const Demo = demos[featured[c.slug] ?? registry.find((r) => r.category === c.slug)?.name ?? ""] ?? (() => null);
             const count = registry.filter((r) => r.category === c.slug).length;
             return (
               <div key={c.slug} className="group relative flex flex-col bg-background">
@@ -198,6 +199,8 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      <BuiltByShifu index="04" />
     </>
   );
 }

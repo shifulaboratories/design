@@ -1,0 +1,159 @@
+name: CI
+
+# Kept lean on purpose:
+#  - Draft PRs run nothing. Add the `run-ci` label to a draft to run it anyway.
+#  - Docs-only changes run nothing.
+#  - A new push cancels the run it supersedes.
+#  - Pushes to main run only the quick checks (the PR already ran the heavy job).
+#  - The heavy job (visual snapshots + accessibility) runs once per push to a ready PR,
+#    on one runner, sharing one install and one build.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE", ".github/ISSUE_TEMPLATE/**", ".github/PULL_REQUEST_TEMPLATE.md"]
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE", ".github/ISSUE_TEMPLATE/**", ".github/PULL_REQUEST_TEMPLATE.md"]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Lint, types, format, tests, build
+    # Drafts skip unless labelled run-ci; other labels don't start a run.
+    if: github.event_name == 'push' || ((github.event.action != 'labeled' || github.event.label.name == 'run-ci' || github.event.label.name == 'visual-change') && (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cache the Next.js build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci --no-audit --no-fund
+      - name: Generate registry and route types
+        run: npm run registry && npx next typegen
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run check:components
+      - run: npm test
+      - run: npm run build
+
+  heavy:
+    name: Visual snapshots and accessibility
+    # Only after the quick checks pass, so a lint error never pays for a 6-minute run.
+    needs: checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the PR
+        uses: actions/checkout@v4
+        with:
+          path: head
+      - name: Check out the base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+      - name: Cache Playwright's Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('head/package-lock.json') }}
+      - name: Cache the Next.js builds
+        uses: actions/cache@v4
+        with:
+          path: |
+            base/.next/cache
+            head/.next/cache
+          key: next-pair-${{ hashFiles('head/package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-pair-${{ hashFiles('head/package-lock.json') }}-
+
+      - name: Install
+        run: |
+          (cd base && npm ci --no-audit --no-fund) &
+          (cd head && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium) &
+          wait
+
+      - name: Build the base branch
+        working-directory: base
+        run: npm run build
+
+      - name: Record the baseline from the base branch
+        working-directory: head
+        run: |
+          (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3200 > /dev/null && break; sleep 1; done
+          VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --update-snapshots=all --reporter=dot
+          pkill -f "next start -p 3200" || true
+
+      - name: Build the PR
+        working-directory: head
+        run: npm run build
+
+      - name: Start the PR build
+        working-directory: head
+        run: |
+          (npx next start -p 3100 > ../head-server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100 > /dev/null && break; sleep 1; done
+
+      - name: Compare the PR with the baseline
+        id: compare
+        working-directory: head
+        continue-on-error: true
+        run: VISUAL_BASE_URL=http://127.0.0.1:3100 npx playwright test
+
+      - name: Accessibility (axe + keyboard focus, every theme)
+        working-directory: head
+        run: A11Y_URL=http://127.0.0.1:3100 npm run a11y
+
+      - name: Upload the diff report
+        if: always() && steps.compare.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-report
+          path: |
+            head/.visual/report
+            head/.visual/results
+          retention-days: 7
+
+      - name: Decide on visual changes
+        if: always() && steps.compare.outcome == 'failure'
+        env:
+          INTENDED: ${{ contains(github.event.pull_request.labels.*.name, 'visual-change') }}
+        run: |
+          {
+            echo "### Visual snapshots changed"
+            echo "Some existing components render differently from the base branch."
+            echo "Download the **visual-diff-report** artifact and open report/index.html to see each diff."
+            echo "If the change is intended, add the \`visual-change\` label to this PR."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$INTENDED" = "true" ]; then
+            echo "::notice title=Visual snapshots::Changes accepted by the visual-change label."
+          else
+            echo "::error title=Visual snapshots::Existing components changed. Review the visual-diff-report artifact, then add the visual-change label if this is intended."
+            exit 1
+          fi

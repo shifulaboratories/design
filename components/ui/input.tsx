@@ -5,7 +5,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-ui border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted",
+        "h-[var(--control-height,2.5rem)] w-full rounded-ui border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted",
         "outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20",
         className,
       )}

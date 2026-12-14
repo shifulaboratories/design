@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FavoriteButton, useKit } from "./kit";
 import { LazyMount } from "./lazy-mount";
-import { PreviewScope } from "./preview-theme";
+import { PreviewScope, usePreviewTheme } from "./preview-theme";
 
 export type GalleryItem = {
   name: string;
@@ -14,29 +14,86 @@ export type GalleryItem = {
   description: string;
   category: string;
   layout: "center" | "full";
+  tags: string[];
+  /** Theme it was designed in; undefined means the original Soft set. */
+  theme?: string;
 };
 
-/** Filterable grid of live, theme-aware thumbnails. Thumbnails are passed in pre-rendered. */
+type Filters = { q: string; cat: string; theme: string; tag: string };
+const EMPTY: Filters = { q: "", cat: "all", theme: "all", tag: "" };
+const PARAM: Record<keyof Filters, string> = { q: "q", cat: "category", theme: "theme", tag: "tag" };
+
+/**
+ * Filterable grid of live, theme-aware thumbnails. Thumbnails are passed in
+ * pre-rendered. Filters (search, category, designed-for theme, tag, saved)
+ * live in the URL so a filtered view can be shared and ⌘K can link to one.
+ */
 export function Gallery({
   items,
   categories,
   thumbs,
+  themes,
 }: {
   items: GalleryItem[];
   categories: { slug: string; title: string; description: string }[];
   thumbs: Record<string, React.ReactNode>;
+  themes: { slug: string; name: string }[];
 }) {
-  const [query, setQuery] = React.useState("");
-  const [cat, setCat] = React.useState<string>("all");
+  const [f, setF] = React.useState<Filters>(EMPTY);
   const { kit, ready } = useKit();
+  const { setTheme } = usePreviewTheme();
+
+  // Read filters from the URL on load and on back/forward.
+  React.useEffect(() => {
+    const read = () => {
+      const p = new URLSearchParams(window.location.search);
+      setF({
+        q: p.get(PARAM.q) ?? "",
+        cat: p.get(PARAM.cat) ?? "all",
+        theme: p.get(PARAM.theme) ?? "all",
+        tag: p.get(PARAM.tag) ?? "",
+      });
+    };
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, []);
+
+  const update = (patch: Partial<Filters>) => {
+    const next = { ...f, ...patch };
+    setF(next);
+    const p = new URLSearchParams();
+    for (const key of Object.keys(PARAM) as (keyof Filters)[]) {
+      if (next[key] && next[key] !== EMPTY[key]) p.set(PARAM[key], next[key]);
+    }
+    const qs = p.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  };
+
+  const query = f.q;
+  const cat = f.cat;
   const q = query.trim().toLowerCase();
   const saved = cat === "saved";
   const visible = items.filter(
     (i) =>
       (cat === "all" || saved || i.category === cat) &&
       (!saved || kit.favorites.includes(i.name)) &&
-      (!q || i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)),
+      (f.theme === "all" || (i.theme ?? "general") === f.theme) &&
+      (!f.tag || i.tags.includes(f.tag)) &&
+      (!q ||
+        i.title.toLowerCase().includes(q) ||
+        i.description.toLowerCase().includes(q) ||
+        i.tags.some((t) => t.includes(q))),
   );
+  const designedIn = [...new Set(items.map((i) => i.theme ?? "general"))];
+  const themeOptions = [
+    { slug: "all", name: "Any theme" },
+    ...designedIn.map((slug) => ({
+      slug,
+      name: slug === "general" ? "Core set" : (themes.find((t) => t.slug === slug)?.name ?? slug),
+    })),
+  ];
+  const filtered = f.q || f.tag || f.theme !== "all" || f.cat !== "all";
 
   // The first row is on screen at load, so it renders on the server; the rest mount as they scroll in.
   const eager = new Set(visible.slice(0, 3).map((i) => i.name));
@@ -48,8 +105,9 @@ export function Gallery({
           <Search className="size-4 text-muted" />
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search components…"
+            onChange={(e) => update({ q: e.target.value })}
+            placeholder="Search names, descriptions and tags…"
+            aria-label="Search components"
             className="h-full flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
           />
         </label>
@@ -58,7 +116,8 @@ export function Gallery({
             <button
               key={c.slug}
               type="button"
-              onClick={() => setCat(c.slug)}
+              onClick={() => update({ cat: c.slug })}
+              aria-pressed={cat === c.slug}
               className={cn(
                 "label h-10 border px-4 transition-colors",
                 cat === c.slug ? "border-foreground text-foreground" : "border-border text-muted hover:text-foreground",
@@ -68,6 +127,50 @@ export function Gallery({
             </button>
           ))}
         </div>
+      </div>
+      <div className="-mt-6 flex flex-wrap items-center gap-2">
+        <label htmlFor="gallery-theme" className="label text-muted">
+          Designed in
+        </label>
+        <select
+          id="gallery-theme"
+          value={f.theme}
+          onChange={(e) => {
+            const theme = e.target.value;
+            update({ theme });
+            // Show the set in the theme it was made for.
+            if (theme !== "all" && theme !== "general") setTheme(theme);
+          }}
+          className="label h-8 border border-border bg-background px-2 text-foreground hover:border-muted focus-visible:outline focus-visible:outline-accent"
+        >
+          {themeOptions.map((t) => (
+            <option key={t.slug} value={t.slug}>
+              {t.name}
+            </option>
+          ))}
+        </select>
+        {f.tag && (
+          <button
+            type="button"
+            onClick={() => update({ tag: "" })}
+            className="label inline-flex h-8 items-center gap-1.5 border border-foreground px-2.5 text-foreground"
+            aria-label={`Remove tag filter ${f.tag}`}
+          >
+            #{f.tag} <X className="size-3" />
+          </button>
+        )}
+        {filtered && (
+          <button
+            type="button"
+            onClick={() => update(EMPTY)}
+            className="label h-8 px-2 text-muted underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Clear filters
+          </button>
+        )}
+        <p className="label ml-auto text-muted" aria-live="polite">
+          {visible.length} of {items.length}
+        </p>
       </div>
 
       {categories
@@ -85,7 +188,7 @@ export function Gallery({
                 {group.map((item) => (
                   <div
                     key={item.name}
-                    className="group relative flex flex-col border border-border transition-colors hover:border-foreground"
+                    className="group relative flex flex-col border border-border transition-colors focus-within:border-foreground hover:border-foreground"
                   >
                     <PreviewScope
                       className={cn(
@@ -104,7 +207,7 @@ export function Gallery({
                           style={
                             item.layout === "full"
                               ? { width: "200%", transform: "scale(0.5)" }
-                              : { zoom: item.category === "blocks" ? 0.6 : 0.8 }
+                              : { zoom: ["blocks", "dashboard", "crm"].includes(item.category) ? 0.6 : 0.8 }
                           }
                           inert
                         >
@@ -130,7 +233,12 @@ export function Gallery({
         (saved && !kit.favorites.length ? (
           <p className="text-sm text-muted">Nothing saved yet. Tap the heart on any component to add it to your kit.</p>
         ) : (
-          <p className="text-sm text-muted">Nothing matches “{query}”.</p>
+          <div className="flex flex-col items-start gap-3 border border-dashed border-border p-8">
+            <p className="text-sm">Nothing matches those filters.</p>
+            <button type="button" onClick={() => update(EMPTY)} className="label text-accent hover:underline">
+              Clear filters
+            </button>
+          </div>
         ))}
     </div>
   );
