@@ -74,7 +74,7 @@ export function TaskRows({ tasks, className }: { tasks: Task[]; className?: stri
         return (
           <li key={i} className={shell}>
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-3 py-2.5 pr-3 pl-2.5 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-3 rounded-[inherit] py-2.5 pr-3 pl-2.5 transition-colors hover:bg-surface-2/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                 {row}
                 <ChevronDown className="size-3.5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" aria-hidden />
               </summary>

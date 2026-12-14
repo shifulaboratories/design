@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { ArrowRight, Lock, Server, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -8,6 +8,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { TrustChips } from "@/components/ui/trust-chips";
 import { Badge } from "@/components/ui/badge";
 import { Command } from "@/components/site/copy-button";
+import { LazyMount } from "@/components/site/lazy-mount";
 import { PreviewScope, ThemePicker } from "@/components/site/preview-theme";
 import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
@@ -127,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-5 py-20">
+      <section className="cv-auto mx-auto max-w-7xl px-5 py-20">
         <div className="mb-10 flex flex-col gap-4">
           <Eyebrow index="02">The library</Eyebrow>
           <h2 className="display max-w-2xl text-4xl md:text-5xl">From a single button to a whole page.</h2>
@@ -139,13 +140,15 @@ export default function Home() {
             return (
               <div key={c.slug} className="group relative flex flex-col bg-background">
                 <PreviewScope className="pointer-events-none relative h-56 overflow-hidden border-b border-border">
-                  <div
-                    className={c.slug === "sections" ? "absolute inset-x-0 top-0 origin-top-left" : "flex h-full items-center justify-center"}
-                    style={c.slug === "sections" ? { width: "200%", transform: "scale(0.5)" } : { zoom: 0.75 }}
-                    inert
-                  >
-                    <Demo />
-                  </div>
+                  <LazyMount>
+                    <div
+                      className={c.slug === "sections" ? "absolute inset-x-0 top-0 origin-top-left" : "flex h-full items-center justify-center"}
+                      style={c.slug === "sections" ? { width: "200%", transform: "scale(0.5)" } : { zoom: 0.75 }}
+                      inert
+                    >
+                      <Demo />
+                    </div>
+                  </LazyMount>
                 </PreviewScope>
                 <div className="flex flex-col gap-2 p-6">
                   <div className="flex items-baseline justify-between">
@@ -165,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Method */}
-      <section className="mx-auto max-w-7xl px-5 py-20">
+      <section className="cv-auto mx-auto max-w-7xl px-5 py-20">
         <div className="mb-12 grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
             <Eyebrow index="03">How it works</Eyebrow>

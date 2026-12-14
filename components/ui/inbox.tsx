@@ -274,7 +274,8 @@ export function Inbox({
               ))}
             </div>
           </div>
-          <ul id={`${ids}-list`} role="tabpanel" className="min-h-0 flex-1 overflow-y-auto">
+          <div id={`${ids}-list`} role="tabpanel" className="min-h-0 flex-1 overflow-y-auto">
+          <ul>
             {list.length === 0 && (
               <li className="flex flex-col items-center gap-2 px-4 py-10 text-center text-[13px] text-muted">
                 <InboxIcon className="size-5" />
@@ -292,13 +293,13 @@ export function Inbox({
                     aria-current={active || undefined}
                     className={cn(
                       "flex w-full gap-2.5 border-b border-border px-3 py-2.5 text-left transition-colors",
-                      active ? "bg-accent/8" : "hover:bg-surface-2/60",
+                      active ? "bg-surface-2 shadow-[inset_2px_0_0_var(--accent)]" : "hover:bg-surface-2/60",
                       focus,
                       "focus-visible:outline-offset-[-2px]",
                     )}
                   >
                     <span className="relative shrink-0">
-                      <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-accent/12 text-[11px] font-semibold text-accent">
+                      <span aria-hidden className={cn("flex size-8 items-center justify-center rounded-full text-[11px] font-semibold text-accent", active ? "bg-surface" : "bg-accent/12")}>
                         {initials(c.contact)}
                       </span>
                       <span className="absolute -right-0.5 -bottom-0.5 flex size-4 items-center justify-center rounded-full bg-surface text-muted ring-1 ring-border">
@@ -321,6 +322,7 @@ export function Inbox({
               );
             })}
           </ul>
+          </div>
         </div>
 
         {/* Thread */}

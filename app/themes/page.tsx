@@ -38,7 +38,7 @@ export default function ThemesPage() {
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-16 px-5 py-14">
         {themes.map((theme, i) => (
-          <section key={theme.slug} id={theme.slug} className="scroll-mt-24 border border-border">
+          <section key={theme.slug} id={theme.slug} className={`scroll-mt-24 border border-border ${i > 0 ? "cv-auto" : ""}`}>
             <div className="grid gap-px bg-border lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
               <div className="flex flex-col gap-5 bg-background p-6 md:p-8">
                 <p className="label text-muted">
@@ -106,8 +106,8 @@ export default function ThemesPage() {
                     <Input placeholder="you@company.com" />
                   </Field>
                   <div className="flex flex-col justify-end gap-3">
-                    <Progress value={68} />
-                    <Progress value={50} tone="success" segments={8} />
+                    <Progress value={68} label="Storage used" />
+                    <Progress value={50} tone="success" segments={8} label="Setup steps done" />
                   </div>
                 </div>
               </ThemeScope>

@@ -103,6 +103,7 @@ export function DealPipeline({
   const [over, setOver] = React.useState<string | null>(null);
   const [announce, setAnnounce] = React.useState("");
   const cardRefs = React.useRef(new Map<string, HTMLDivElement>());
+  const hintId = React.useId();
 
   // Reset local order when the parent passes a new deals array.
   const [source, setSource] = React.useState(initialDeals);
@@ -214,6 +215,9 @@ export function DealPipeline({
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>
+      <p id={hintId} className="sr-only">
+        Drag to another stage, or press the left or right arrow key to move this deal.
+      </p>
       <dl className="grid grid-cols-3 gap-1.5 pb-1.5">
         {[
           { label: "Open pipeline", value: fmt.format(openTotal), sub: `${open.length} deals` },
@@ -283,7 +287,7 @@ export function DealPipeline({
                           tabIndex={0}
                           draggable
                           aria-roledescription="Draggable deal"
-                          aria-label={`${d.name}, ${fmtFull.format(d.amount)}, ${stage.title}. Press left or right arrow to change stage.`}
+                          aria-describedby={hintId}
                           onDragStart={(e) => {
                             e.dataTransfer.setData("text/plain", d.id);
                             e.dataTransfer.effectAllowed = "move";

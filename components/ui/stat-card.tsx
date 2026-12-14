@@ -38,7 +38,7 @@ export function StatCard({
         {value}
         {unit && <span className="ml-1.5 text-sm font-normal tracking-normal text-muted">{unit}</span>}
       </p>
-      {progress !== undefined && <Progress value={progress} tone={tone} segments={segments} />}
+      {progress !== undefined && <Progress value={progress} tone={tone} segments={segments} label={label} />}
       {footer && <div className="text-xs text-muted">{footer}</div>}
     </div>
   );

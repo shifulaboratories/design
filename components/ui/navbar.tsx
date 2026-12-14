@@ -27,13 +27,13 @@ export function Navbar({
           floating && "rounded-ui border border-border bg-surface/80 shadow-ui backdrop-blur",
         )}
       >
-        <a href={brandHref} className="text-sm font-semibold tracking-tight">
+        <a href={brandHref} className="rounded-control text-sm font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           {brand}
         </a>
         <ul className="hidden flex-1 items-center gap-6 md:flex">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} className="label text-muted transition-colors hover:text-foreground">
+              <a href={l.href} className="label rounded-control text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 {l.label}
               </a>
             </li>

@@ -16,11 +16,11 @@ export function LogoCloud({
 }) {
   return (
     <section className={cn("flex flex-col gap-6 py-12", className)}>
-      <style>{`@keyframes sd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
+      <style>{`@keyframes sd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.sd-marquee{animation:none!important;flex-wrap:wrap;justify-content:center;width:auto}.sd-marquee>[aria-hidden=true]{display:none}}`}</style>
       {label && <p className="label text-center text-muted">{label}</p>}
       <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <div
-          className="flex w-max gap-14 group-hover:[animation-play-state:paused]"
+          className="sd-marquee flex w-max gap-14 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
           style={{ animation: `sd-marquee ${speed}s linear infinite` }}
         >
           {[...items, ...items].map((item, i) => (
