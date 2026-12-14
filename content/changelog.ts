@@ -1,0 +1,61 @@
+/**
+ * The "new this week" feed. Newest first. Add an entry whenever something ships;
+ * the RSS feed at /changelog/rss.xml reads the same list.
+ */
+
+export type ChangeTag = "Components" | "Themes" | "Agents" | "Site" | "Guides" | "Tools";
+
+export type ChangelogEntry = {
+  /** ISO date it shipped. */
+  date: string;
+  title: string;
+  body: string;
+  tags: ChangeTag[];
+  /** Where to see it on the site. */
+  href?: string;
+};
+
+export const changelog: ChangelogEntry[] = [
+  {
+    date: "2026-12-14",
+    title: "Playbooks, guides and two free tools",
+    body: "Five \"how we'd build it\" playbooks for real kinds of businesses, four step-by-step guides, a workflow ROI calculator and a ten-question stack audit.",
+    tags: ["Guides", "Tools", "Site"],
+    href: "/resources",
+  },
+  {
+    date: "2026-12-13",
+    title: "Cobalt theme and 15 components",
+    body: "A crisp light theme with white cards in grey trays and a cobalt accent, plus fifteen parts drawn in it: app frame, metric tiles, pipeline board, entity list, task queue, cited answer and more.",
+    tags: ["Themes", "Components"],
+    href: "/themes",
+  },
+  {
+    date: "2026-12-13",
+    title: "Porcelain themes and Agent UI",
+    body: "Porcelain and Porcelain Night, and a new Agent UI category: thinking indicator, reasoning trace, task rows, tool calls, approval card, prompt composer and recommendation card.",
+    tags: ["Themes", "Components", "Agents"],
+    href: "/components#agent",
+  },
+  {
+    date: "2026-12-13",
+    title: "Your kit and the MCP server",
+    body: "Heart components and themes, leave notes, and connect any MCP agent. It searches the library, plans pages and installs parts, putting your favourites first.",
+    tags: ["Agents", "Site"],
+    href: "/kit",
+  },
+  {
+    date: "2026-12-13",
+    title: "Soft becomes the default theme",
+    body: "A rounded, clean light theme with pill controls is now the default for every component, with Soft Night alongside. The site itself keeps the Shifu look.",
+    tags: ["Themes"],
+    href: "/themes",
+  },
+  {
+    date: "2026-12-13",
+    title: "First release",
+    body: "The Shifu Design Library goes up: themes, copy-paste React components and a shadcn registry so every part installs with one command.",
+    tags: ["Site", "Components", "Themes"],
+    href: "/components",
+  },
+];

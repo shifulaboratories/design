@@ -14,6 +14,7 @@ const nav = [
   { label: "Themes", href: "/themes" },
   { label: "Showcase", href: "/showcase" },
   { label: "Docs", href: "/docs" },
+  { label: "Resources", href: "/resources" },
 ];
 
 export function SiteHeader() {
@@ -40,7 +41,7 @@ export function SiteHeader() {
           <ThemePicker />
         </div>
       </div>
-      <nav className="flex gap-5 border-t border-border px-5 py-2 md:hidden">
+      <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 whitespace-nowrap md:hidden">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="label text-muted">
             {n.label}
