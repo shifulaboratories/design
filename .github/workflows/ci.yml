@@ -1,10 +1,20 @@
 name: CI
 
+# Kept lean on purpose:
+#  - Draft PRs run nothing. Add the `run-ci` label to a draft to run it anyway.
+#  - Docs-only changes run nothing.
+#  - A new push cancels the run it supersedes.
+#  - Pushes to main run only the quick checks (the PR already ran the heavy job).
+#  - The heavy job (visual snapshots + accessibility) runs once per push to a ready PR,
+#    on one runner, sharing one install and one build.
+
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE", ".github/ISSUE_TEMPLATE/**", ".github/PULL_REQUEST_TEMPLATE.md"]
   push:
     branches: [main]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE", ".github/ISSUE_TEMPLATE/**", ".github/PULL_REQUEST_TEMPLATE.md"]
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -19,51 +29,38 @@ env:
 jobs:
   checks:
     name: Lint, types, format, tests, build
+    # Drafts skip unless labelled run-ci; other labels don't start a run.
+    if: github.event_name == 'push' || ((github.event.action != 'labeled' || github.event.label.name == 'run-ci' || github.event.label.name == 'visual-change') && (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: Cache the Next.js build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci --no-audit --no-fund
       - name: Generate registry and route types
         run: npm run registry && npx next typegen
-      - name: Lint
-        run: npm run lint
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Component format
-        run: npm run check:components
-      - name: Unit tests
-        run: npm test
-      - name: Build
-        run: npm run build
-
-  a11y:
-    name: Accessibility (axe + keyboard focus, every theme)
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run check:components
+      - run: npm test
       - run: npm run build
-      - name: Run axe and the keyboard pass
-        run: |
-          (npx next start -p 3000 > server.log 2>&1 &)
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000 > /dev/null && break; sleep 1; done
-          A11Y_URL=http://127.0.0.1:3000 npm run a11y
 
-  visual:
-    name: Visual snapshots
+  heavy:
+    name: Visual snapshots and accessibility
+    # Only after the quick checks pass, so a lint error never pays for a 6-minute run.
+    needs: checks
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - name: Check out the PR
         uses: actions/checkout@v4
@@ -81,14 +78,29 @@ jobs:
           cache-dependency-path: |
             head/package-lock.json
             base/package-lock.json
+      - name: Cache Playwright's Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('head/package-lock.json') }}
+      - name: Cache the Next.js builds
+        uses: actions/cache@v4
+        with:
+          path: |
+            base/.next/cache
+            head/.next/cache
+          key: next-pair-${{ hashFiles('head/package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-pair-${{ hashFiles('head/package-lock.json') }}-
+
+      - name: Install
+        run: |
+          (cd base && npm ci --no-audit --no-fund) &
+          (cd head && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium) &
+          wait
 
       - name: Build the base branch
         working-directory: base
-        run: npm ci && npm run build
-
-      - name: Install the PR and Chromium
-        working-directory: head
-        run: npm ci && npx playwright install --with-deps chromium
+        run: npm run build
 
       - name: Record the baseline from the base branch
         working-directory: head
@@ -102,24 +114,34 @@ jobs:
         working-directory: head
         run: npm run build
 
+      - name: Start the PR build
+        working-directory: head
+        run: |
+          (npx next start -p 3100 > ../head-server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100 > /dev/null && break; sleep 1; done
+
       - name: Compare the PR with the baseline
         id: compare
         working-directory: head
         continue-on-error: true
-        run: npx playwright test
+        run: VISUAL_BASE_URL=http://127.0.0.1:3100 npx playwright test
+
+      - name: Accessibility (axe + keyboard focus, every theme)
+        working-directory: head
+        run: A11Y_URL=http://127.0.0.1:3100 npm run a11y
 
       - name: Upload the diff report
-        if: steps.compare.outcome == 'failure'
+        if: always() && steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: visual-diff-report
           path: |
             head/.visual/report
             head/.visual/results
-          retention-days: 14
+          retention-days: 7
 
-      - name: Decide
-        if: steps.compare.outcome == 'failure'
+      - name: Decide on visual changes
+        if: always() && steps.compare.outcome == 'failure'
         env:
           INTENDED: ${{ contains(github.event.pull_request.labels.*.name, 'visual-change') }}
         run: |

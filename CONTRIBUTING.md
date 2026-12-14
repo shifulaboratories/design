@@ -72,4 +72,4 @@ npm run lint && npm run typecheck && npm run check:components && npm test && npm
 npm start & npm run a11y
 ```
 
-CI runs the same, plus the visual snapshots, on every pull request. Fill in the PR template's checklist.
+CI runs the same, plus the visual snapshots and the accessibility check, once you mark the PR ready for review. To keep Actions minutes down, draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.
