@@ -7,6 +7,7 @@ import { Navbar } from "@/components/ui/navbar";
 import { StatCard } from "@/components/ui/stat-card";
 import { TrustChips } from "@/components/ui/trust-chips";
 import { Badge } from "@/components/ui/badge";
+import { BuiltByShifu } from "@/components/site/built-by-shifu";
 import { Command } from "@/components/site/copy-button";
 import { PreviewScope, ThemePicker } from "@/components/site/preview-theme";
 import { categories, registry } from "@/registry";
@@ -195,6 +196,8 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      <BuiltByShifu index="04" />
     </>
   );
 }

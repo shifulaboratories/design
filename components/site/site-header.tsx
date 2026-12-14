@@ -9,6 +9,7 @@ export const GITHUB_URL = "https://github.com/shifulaboratories/design";
 const nav = [
   { label: "Components", href: "/components" },
   { label: "Themes", href: "/themes" },
+  { label: "Showcase", href: "/showcase" },
   { label: "Docs", href: "/docs" },
 ];
 
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="Shifu Design Library home">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 whitespace-nowrap md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="label text-muted transition-colors hover:text-foreground">
               {n.label}
@@ -31,7 +32,7 @@ export function SiteHeader() {
           </a>
         </nav>
         <div className="ml-auto flex min-w-0 items-center gap-3 max-sm:-mr-2">
-          <span className="label hidden text-muted lg:inline">Preview theme</span>
+          <span className="label hidden whitespace-nowrap text-muted 2xl:inline">Preview theme</span>
           <ThemePicker />
         </div>
       </div>
