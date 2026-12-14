@@ -9,6 +9,12 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 - **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
 - **Components** (`components/ui/`): 47 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
+- **Starter kits** (`registry/templates/`, listed in `registry/templates.ts`): whole pages built only from library components, each in one theme: a CRM (Cobalt), a client portal (Porcelain), an internal ops dashboard (Signal) and an agency site (Ledger). One command installs the theme, the components and the page:
+
+  ```bash
+  npx shadcn@latest add https://design.shifulab.com/r/template-crm.json
+  ```
+
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
@@ -39,6 +45,12 @@ Every component is written so an agent (or a person) can paste one file and go: 
 3. Add one line to `registry/index.ts`, with `tags` and a one-sentence `useWhen` so agents can find it.
 4. Check it in every theme with the picker in the header.
 
+## Add a starter kit
+
+1. Write the page in `registry/templates/<slug>.tsx`. Import only from `@/components/ui/*`, `lucide-react` and `@/lib/utils`, with sample data inline and a JSDoc header like the others.
+2. Add an entry to `registry/templates.ts` (theme, route, the components it imports, sections, `useWhen`) and to `registry/templates/index.ts`.
+3. `npm test` checks the components list matches the imports.
+
 ## Add a theme
 
 Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry.
@@ -53,7 +65,7 @@ On `/kit` they can create an **agent key**. The key syncs the kit to the server 
 claude mcp add --transport http shifu-design https://design.shifulab.com/api/mcp --header "Authorization: Bearer sdk_…"
 ```
 
-Tools: `get_my_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
+Tools: `get_my_kit`, `get_starter_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
 
 Storage: set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis or Vercel KV). Without them kits are kept in memory, which is fine for local dev but lost on restart. Keys are stored only as SHA-256 hashes.
 

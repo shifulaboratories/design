@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { codeToHtml } from "shiki";
 import { registry } from "../registry/index";
+import { templateTarget, templates } from "../registry/templates";
 import { portable, themes } from "../lib/themes";
 
 const ROOT = join(__dirname, "..");
@@ -113,6 +114,25 @@ async function main() {
     });
   }
 
+  // Starter kits: a theme, the components a page uses and the page itself.
+  const templateSources: Record<string, { source: string; sourceHtml: string }> = {};
+  for (const t of templates) {
+    const source = read(`registry/templates/${t.slug}.tsx`);
+    templateSources[t.slug] = { source, sourceHtml: await highlight(source) };
+    const deps = new Set<string>(["lucide-react"]);
+    for (const c of t.components) for (const d of registry.find((e) => e.name === c)?.dependencies ?? []) deps.add(d);
+    write(`template-${t.slug}`, {
+      type: "registry:block",
+      title: `${t.title} starter kit`,
+      description: t.description,
+      dependencies: [...deps],
+      registryDependencies: [url("utils"), url(`theme-${t.theme}`), ...t.components.map(url)],
+      files: [{ path: `registry/templates/${t.slug}.tsx`, type: "registry:page", target: templateTarget(t), content: source }],
+      meta: { kind: "template", theme: t.theme, tags: t.tags, useWhen: t.useWhen, components: t.components },
+    });
+  }
+  writeFileSync(join(GEN, "templates.json"), JSON.stringify(templateSources));
+
   // Agent-facing index: everything an agent needs to choose, without the source.
   writeFileSync(
     join(OUT, "manifest.json"),
@@ -133,6 +153,17 @@ async function main() {
           registryDependencies: e.registryDependencies ?? [],
           dependencies: ["clsx", "tailwind-merge", ...(e.dependencies ?? [])],
           install: url(e.name),
+        })),
+        templates: templates.map((t) => ({
+          slug: t.slug,
+          title: t.title,
+          description: t.description,
+          theme: t.theme,
+          tags: t.tags,
+          useWhen: t.useWhen,
+          components: t.components,
+          target: templateTarget(t),
+          install: url(`template-${t.slug}`),
         })),
       },
       null,

@@ -7,17 +7,21 @@
  */
 import { registry, categories, getEntry } from "@/registry";
 import sourcesJson from "@/registry/__generated__/sources.json";
+import templateSourcesJson from "@/registry/__generated__/templates.json";
+import { getTemplate, templateTarget, templates } from "@/registry/templates";
 import { getTheme, themes, themeToCss } from "@/lib/themes";
 import { emptyKit, NOTE_MAX, rankComponents, type Kit } from "@/lib/kit";
 
 export const SITE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
 const sources = sourcesJson as Record<string, { source: string; demo: string }>;
+const templateSources = templateSourcesJson as Record<string, { source: string }>;
 
 export const SERVER_INFO = { name: "shifu-design", title: "Shifu Design Library", version: "0.1.0" };
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 export const INSTRUCTIONS = `Shifu Design Library: copy-paste React + Tailwind v4 components with swappable themes.
 Workflow for building a page or site:
+0. If the project is a CRM, client portal, internal ops dashboard or agency site, call get_starter_kit first: one command installs a whole working page you then adapt.
 1. Call get_my_kit once. It returns the person's favourite components, favourite themes and their notes. Respect notes as instructions about how they like a component used.
 2. Call get_theme for the theme to use (their first favourite theme, else "soft") and add its CSS and the cn() helper to the project once.
 3. Call plan_page for each page, or search_components for a specific need. Results are already ranked with the person's favourites and notes weighted in; prefer the top result unless it clearly doesn't fit.
@@ -279,6 +283,41 @@ const tools: Tool[] = [
       }
       await save({ ...kit, favorites, notes, updatedAt: Date.now() });
       return `Saved. ${name} is ${args.favorite !== false ? "in" : "no longer in"} their favourites${typeof args.note === "string" ? ", note updated" : ""}.`;
+    },
+  },
+  {
+    name: "get_starter_kit",
+    title: "Get a starter kit",
+    description: `Whole pages built from library components in one theme, installed with one command. Omit slug to list them. Kits: ${templates.map((t) => `${t.slug} (${t.useWhen})`).join(" ")}`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", enum: templates.map((t) => t.slug) },
+        include_source: { type: "boolean", default: true, description: "Include the page source." },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+    run: (args) => {
+      const slug = str(args.slug);
+      if (!slug)
+        return `Starter kits:\n${templates
+          .map((t) => `- ${t.slug}: ${t.title}, ${t.theme} theme. ${t.useWhen}`)
+          .join("\n")}\n\nCall get_starter_kit with a slug for install steps and the page source.`;
+      const t = getTemplate(slug);
+      if (!t) return `Unknown starter kit "${slug}". Use one of: ${templates.map((x) => x.slug).join(", ")}.`;
+      const parts = [
+        `# ${t.title} starter kit (${t.theme} theme)`,
+        t.description,
+        `Install everything (theme, components, page): ${installCmd(`template-${t.slug}`)}`,
+        `The page is written to ${templateTarget(t)}. Load the theme's fonts: ${getTheme(t.theme).fonts.map((f) => f.name).join(", ")}.`,
+        `Components: ${t.components.join(", ")}`,
+        `Sections: ${t.sections.join(" · ")}`,
+        `Sample data is for: ${t.example}. Replace it with the person's own business, then wire the arrays to real data.`,
+      ];
+      if (args.include_source !== false)
+        parts.push(`\n## ${templateTarget(t)}\n\`\`\`tsx\n${templateSources[t.slug].source.trim()}\n\`\`\``);
+      return parts.join("\n");
     },
   },
 ];

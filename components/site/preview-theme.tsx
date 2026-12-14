@@ -75,7 +75,7 @@ export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; cl
             title={`${t.name} theme`}
             onClick={() => setTheme(t.slug)}
             className={cn(
-              "group flex shrink-0 items-center gap-2 border transition-colors",
+              "group relative flex shrink-0 items-center gap-2 border transition-colors",
               size === "lg" ? "h-10 px-3" : "h-8 px-1.5 sm:px-2",
               active ? "border-foreground" : "border-border hover:border-muted",
             )}
