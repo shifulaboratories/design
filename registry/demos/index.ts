@@ -46,6 +46,17 @@ import SplitHeroDemo from "./split-hero";
 import BentoFeaturesDemo from "./bento-features";
 import CompareTableDemo from "./compare-table";
 import TestimonialWallDemo from "./testimonial-wall";
+import ContactRecordDemo from "./contact-record";
+import CompanyProfileDemo from "./company-profile";
+import LeadScoreChipDemo from "./lead-score-chip";
+import DealPipelineDemo from "./deal-pipeline";
+import DealStageTimelineDemo from "./deal-stage-timeline";
+import CrmActivityFeedDemo from "./crm-activity-feed";
+import InboxDemo from "./inbox";
+import LeadCaptureFormDemo from "./lead-capture-form";
+import WorkflowBuilderDemo from "./workflow-builder";
+import AutomationRunLogDemo from "./automation-run-log";
+import SyncStatusDemo from "./sync-status";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -95,4 +106,15 @@ export const demos: Record<string, ComponentType> = {
   "bento-features": BentoFeaturesDemo,
   "compare-table": CompareTableDemo,
   "testimonial-wall": TestimonialWallDemo,
+  "contact-record": ContactRecordDemo,
+  "company-profile": CompanyProfileDemo,
+  "lead-score-chip": LeadScoreChipDemo,
+  "deal-pipeline": DealPipelineDemo,
+  "deal-stage-timeline": DealStageTimelineDemo,
+  "crm-activity-feed": CrmActivityFeedDemo,
+  "inbox": InboxDemo,
+  "lead-capture-form": LeadCaptureFormDemo,
+  "workflow-builder": WorkflowBuilderDemo,
+  "automation-run-log": AutomationRunLogDemo,
+  "sync-status": SyncStatusDemo,
 };

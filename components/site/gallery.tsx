@@ -96,7 +96,7 @@ export function Gallery({
                         style={
                           item.layout === "full"
                             ? { width: "200%", transform: "scale(0.5)" }
-                            : { zoom: item.category === "blocks" ? 0.6 : 0.8 }
+                            : { zoom: item.category === "blocks" || item.category === "crm" ? 0.6 : 0.8 }
                         }
                         inert
                       >
