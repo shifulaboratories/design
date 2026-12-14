@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Lint, types, format, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generate registry and route types
+        run: npm run registry && npx next typegen
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Component format
+        run: npm run check:components
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  visual:
+    name: Visual snapshots
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the PR
+        uses: actions/checkout@v4
+        with:
+          path: head
+      - name: Check out the base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+
+      - name: Build the base branch
+        working-directory: base
+        run: npm ci && npm run build
+
+      - name: Install the PR and Chromium
+        working-directory: head
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Record the baseline from the base branch
+        working-directory: head
+        run: |
+          (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3200 > /dev/null && break; sleep 1; done
+          VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --update-snapshots=all --reporter=dot
+          pkill -f "next start -p 3200" || true
+
+      - name: Build the PR
+        working-directory: head
+        run: npm run build
+
+      - name: Compare the PR with the baseline
+        id: compare
+        working-directory: head
+        continue-on-error: true
+        run: npx playwright test
+
+      - name: Upload the diff report
+        if: steps.compare.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-report
+          path: |
+            head/.visual/report
+            head/.visual/results
+          retention-days: 14
+
+      - name: Decide
+        if: steps.compare.outcome == 'failure'
+        env:
+          INTENDED: ${{ contains(github.event.pull_request.labels.*.name, 'visual-change') }}
+        run: |
+          {
+            echo "### Visual snapshots changed"
+            echo "Some existing components render differently from the base branch."
+            echo "Download the **visual-diff-report** artifact and open report/index.html to see each diff."
+            echo "If the change is intended, add the \`visual-change\` label to this PR."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$INTENDED" = "true" ]; then
+            echo "::notice title=Visual snapshots::Changes accepted by the visual-change label."
+          else
+            echo "::error title=Visual snapshots::Existing components changed. Review the visual-diff-report artifact, then add the visual-change label if this is intended."
+            exit 1
+          fi

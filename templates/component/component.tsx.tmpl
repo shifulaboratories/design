@@ -1,0 +1,48 @@
+/**
+ * __Pascal__: __PURPOSE__
+ *
+ * Use when: __USE_WHEN__
+ *
+ * Usage:
+ * ```tsx
+ * <__Pascal__ title="Quarterly revenue" items={[{ label: "Booked", value: "$1.2M" }]} />
+ * ```
+ */
+// Add "use client"; above this header only if the component needs state or event handlers.
+import * as React from "react";
+import { cn } from "@/lib/utils";
+// Allowed imports: react, lucide-react (icons), @/lib/utils (cn) and other files in @/components/ui
+// (list those in registryDependencies). Nothing else: the file must paste into any project.
+
+export type __Pascal__Item = {
+  /** Short label shown above the value. */
+  label: string;
+  value: string;
+};
+
+export type __Pascal__Props = {
+  title: string;
+  /** Data drives the markup: pass realistic defaults so the component renders with no props but title. */
+  items?: __Pascal__Item[];
+  className?: string;
+};
+
+export function __Pascal__({ title, items = [], className }: __Pascal__Props) {
+  // Colour, shape and type come only from theme tokens:
+  // bg-background, bg-surface, bg-surface-2, text-foreground, text-muted, border-border,
+  // bg-primary / text-primary-foreground, text-accent, text-success / warning / danger,
+  // rounded-ui / rounded-control / rounded-pill, shadow-ui, and the label / display utilities.
+  return (
+    <section className={cn("rounded-ui border border-border bg-surface p-5 shadow-ui", className)}>
+      <h3 className="label text-muted">{title}</h3>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+        {items.map((item) => (
+          <div key={item.label} className="flex flex-col gap-1">
+            <dt className="text-sm text-muted">{item.label}</dt>
+            <dd className="display text-2xl text-foreground">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}

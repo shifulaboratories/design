@@ -34,10 +34,12 @@ npm run build      # builds the registry, then next build
 
 Every component is written so an agent (or a person) can paste one file and go: one file, imports limited to React, `lucide-react` and `cn`, a JSDoc header with a purpose line, a "Use when" line and a minimal usage example, data-driven props with defaults, and only theme token utilities for colour, shape and type. Give its registry entry `tags`, a one-sentence `useWhen`, and `theme` if it was designed in a particular theme; the agent manifest and MCP server read those.
 
-1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
-2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
-3. Add one line to `registry/index.ts`, with `tags` and a one-sentence `useWhen` so agents can find it.
-4. Check it in every theme with the picker in the header.
+1. Run `npm run new:component -- <name> --category blocks` to scaffold the component, its demo and its registry entry.
+2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
+3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
+4. Check it in every theme with the picker in the header, then run `npm run check:components`.
+
+CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Add a theme
 
