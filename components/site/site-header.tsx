@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { ArrowUpRight } from "lucide-react";
 import { Wordmark } from "./logo";
 import { KitLink } from "./kit-link";
@@ -16,7 +16,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-5 md:gap-8">
-        <Link href="/" aria-label="Shifu Design Library home">
+        <Link href="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark />
         </Link>
         <nav className="hidden items-center gap-6 md:flex">

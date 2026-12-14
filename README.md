@@ -26,6 +26,8 @@ Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript, Shiki for code h
 npm install
 npm run dev        # builds the registry, then starts next dev
 npm run build      # builds the registry, then next build
+npm test           # kit, MCP and theme contrast tests
+npm run a11y       # axe + keyboard focus check on every page, every component in every theme (needs a running build; set A11Y_URL)
 ```
 
 `npm run registry` runs `scripts/build-registry.ts`, which writes `public/r/` and `registry/__generated__/` (both git-ignored).
@@ -38,12 +40,13 @@ Every component is written so an agent (or a person) can paste one file and go: 
 2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
 4. Check it in every theme with the picker in the header, then run `npm run check:components`.
+5. Hold the house standard: every interactive element gets a hover state and `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`; animations get `motion-reduce:` fallbacks; components that show data take `loading`, `error` and an empty message. `npm run a11y` must pass.
 
 CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Add a theme
 
-Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry.
+Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry. `tests/contrast.test.ts` checks its colours meet WCAG AA, including tone and accent text on their own tinted chips.
 
 ## Your kit and the MCP server
 
