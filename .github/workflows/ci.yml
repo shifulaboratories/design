@@ -41,6 +41,24 @@ jobs:
       - name: Build
         run: npm run build
 
+  a11y:
+    name: Accessibility (axe + keyboard focus, every theme)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Run axe and the keyboard pass
+        run: |
+          (npx next start -p 3000 > server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000 > /dev/null && break; sleep 1; done
+          A11Y_URL=http://127.0.0.1:3000 npm run a11y
+
   visual:
     name: Visual snapshots
     if: github.event_name == 'pull_request'

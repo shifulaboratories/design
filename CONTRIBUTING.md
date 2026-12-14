@@ -69,6 +69,7 @@ npm run build && npm run visual            # compare
 
 ```bash
 npm run lint && npm run typecheck && npm run check:components && npm test && npm run build
+npm start & npm run a11y
 ```
 
-CI runs the same on every pull request. Fill in the PR template's checklist.
+CI runs the same, plus the visual snapshots, on every pull request. Fill in the PR template's checklist.
