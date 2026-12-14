@@ -91,6 +91,17 @@ import WorkflowBuilderDemo from "./workflow-builder";
 import AutomationRunLogDemo from "./automation-run-log";
 import SyncStatusDemo from "./sync-status";
 
+import IssueRowsDemo from "./issue-rows";
+import ShortcutListDemo from "./shortcut-list";
+import BalanceCardDemo from "./balance-card";
+import TransactionTableDemo from "./transaction-table";
+import ChapterHeaderDemo from "./chapter-header";
+import BigQuoteDemo from "./big-quote";
+import FloatingDockDemo from "./floating-dock";
+import ToastStackDemo from "./toast-stack";
+import ServicePickerDemo from "./service-picker";
+import VisitTrackerDemo from "./visit-tracker";
+
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
   avatar: Avatar,
@@ -183,4 +194,14 @@ export const demos: Record<string, ComponentType> = {
   "workflow-builder": WorkflowBuilderDemo,
   "automation-run-log": AutomationRunLogDemo,
   "sync-status": SyncStatusDemo,
+  "issue-rows": IssueRowsDemo,
+  "shortcut-list": ShortcutListDemo,
+  "balance-card": BalanceCardDemo,
+  "transaction-table": TransactionTableDemo,
+  "chapter-header": ChapterHeaderDemo,
+  "big-quote": BigQuoteDemo,
+  "floating-dock": FloatingDockDemo,
+  "toast-stack": ToastStackDemo,
+  "service-picker": ServicePickerDemo,
+  "visit-tracker": VisitTrackerDemo,
 };
