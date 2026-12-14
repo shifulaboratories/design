@@ -6,10 +6,10 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { codeToHtml } from "shiki";
 import { registry } from "../registry/index";
 import { recipes } from "../registry/recipes/index";
 import { portable, themes } from "../lib/themes";
+import { highlight } from "../lib/highlight";
 
 const ROOT = join(__dirname, "..");
 const BASE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
@@ -21,7 +21,6 @@ mkdirSync(GEN, { recursive: true });
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const url = (name: string) => `${BASE}/r/${name}.json`;
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
-const highlight = (code: string) => codeToHtml(code, { lang: "tsx", theme: "vesper" });
 
 const utilityCss = {
   "@utility label": {

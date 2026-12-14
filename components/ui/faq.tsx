@@ -24,7 +24,7 @@ export function Faq({
       <div className="border-t border-border">
         {items.map((item) => (
           <details key={item.q} className="group border-b border-border">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-control py-5 text-base font-medium transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
               {item.q}
               <Plus className="size-4 shrink-0 text-muted transition-transform group-open:rotate-45 group-open:text-accent" />
             </summary>

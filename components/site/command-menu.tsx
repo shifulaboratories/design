@@ -130,12 +130,11 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
           setOpen(true);
         }}
         className="label flex h-8 items-center gap-2 border border-border px-2.5 text-muted transition-colors hover:border-muted hover:text-foreground focus-visible:outline focus-visible:outline-accent"
-        aria-label="Search the library"
         aria-keyshortcuts="Meta+K Control+K"
       >
         <Search className="size-3.5" />
-        <span className="hidden xl:inline">Search</span>
-        <kbd className="hidden whitespace-nowrap font-mono text-[10px] text-muted sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <span className="sr-only xl:not-sr-only">Search</span>
+        <kbd aria-hidden className="hidden whitespace-nowrap font-mono text-[10px] text-muted sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
 
       {open && (

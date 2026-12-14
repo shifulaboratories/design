@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { codeToHtml } from "shiki";
+import { HoverLink as Link } from "@/components/site/hover-link";
+import { highlight } from "@/lib/highlight";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Command } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
@@ -24,7 +24,7 @@ const toc = [
 ];
 
 async function code(source: string, lang: string) {
-  return codeToHtml(source, { lang, theme: "vesper" });
+  return highlight(source, lang);
 }
 
 function Code({ html }: { html: string }) {

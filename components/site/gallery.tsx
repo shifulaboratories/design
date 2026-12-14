@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FavoriteButton, useKit } from "./kit";
+import { LazyMount } from "./lazy-mount";
 import { PreviewScope, usePreviewTheme } from "./preview-theme";
 
 export type GalleryItem = {
@@ -93,6 +94,9 @@ export function Gallery({
     })),
   ];
   const filtered = f.q || f.tag || f.theme !== "all" || f.cat !== "all";
+
+  // The first row is on screen at load, so it renders on the server; the rest mount as they scroll in.
+  const eager = new Set(visible.slice(0, 3).map((i) => i.name));
 
   return (
     <div className="flex flex-col gap-10">
@@ -184,7 +188,7 @@ export function Gallery({
                 {group.map((item) => (
                   <div
                     key={item.name}
-                    className="group relative flex flex-col border border-border transition-colors [contain-intrinsic-size:auto_340px] [content-visibility:auto] focus-within:border-foreground hover:border-foreground"
+                    className="group relative flex flex-col border border-border transition-colors focus-within:border-foreground hover:border-foreground"
                   >
                     <PreviewScope
                       className={cn(
@@ -192,19 +196,24 @@ export function Gallery({
                         item.layout === "center" && "flex items-center justify-center p-6",
                       )}
                     >
-                      <div
-                        className={cn(
-                          item.layout === "full" ? "absolute inset-x-0 top-0 origin-top-left" : "flex w-full justify-center",
-                        )}
-                        style={
-                          item.layout === "full"
-                            ? { width: "200%", transform: "scale(0.5)" }
-                            : { zoom: item.category === "blocks" ? 0.6 : 0.8 }
-                        }
-                        inert
+                      <LazyMount
+                        eager={eager.has(item.name)}
+                        className={cn(item.layout === "center" && "flex items-center justify-center")}
                       >
-                        {thumbs[item.name]}
-                      </div>
+                        <div
+                          className={cn(
+                            item.layout === "full" ? "absolute inset-x-0 top-0 origin-top-left" : "flex w-full justify-center",
+                          )}
+                          style={
+                            item.layout === "full"
+                              ? { width: "200%", transform: "scale(0.5)" }
+                              : { zoom: item.category === "blocks" ? 0.6 : 0.8 }
+                          }
+                          inert
+                        >
+                          {thumbs[item.name]}
+                        </div>
+                      </LazyMount>
                     </PreviewScope>
                     <div className="flex items-start justify-between gap-4 p-4">
                       <div>
