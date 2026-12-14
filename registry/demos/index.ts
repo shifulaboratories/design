@@ -46,6 +46,14 @@ import SplitHeroDemo from "./split-hero";
 import BentoFeaturesDemo from "./bento-features";
 import CompareTableDemo from "./compare-table";
 import TestimonialWallDemo from "./testimonial-wall";
+import PricingTableDemo from "./pricing-table";
+import CaseStudyDemo from "./case-study";
+import LogoWallDemo from "./logo-wall";
+import RoiCalculatorDemo from "./roi-calculator";
+import BookCallDemo from "./book-call";
+import DataChatDemo from "./data-chat";
+import AgentTrackerDemo from "./agent-tracker";
+import DocumentReviewDemo from "./document-review";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -95,4 +103,12 @@ export const demos: Record<string, ComponentType> = {
   "bento-features": BentoFeaturesDemo,
   "compare-table": CompareTableDemo,
   "testimonial-wall": TestimonialWallDemo,
+  "pricing-table": PricingTableDemo,
+  "case-study": CaseStudyDemo,
+  "logo-wall": LogoWallDemo,
+  "roi-calculator": RoiCalculatorDemo,
+  "book-call": BookCallDemo,
+  "data-chat": DataChatDemo,
+  "agent-tracker": AgentTrackerDemo,
+  "document-review": DocumentReviewDemo,
 };
