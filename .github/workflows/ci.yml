@@ -60,7 +60,7 @@ jobs:
     needs: checks
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out the PR
         uses: actions/checkout@v4

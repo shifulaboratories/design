@@ -6,9 +6,8 @@
 /**
  * Shifu's main contact address. Every "get in touch" button on the site is a
  * plain mailto to this address (no booking tool, no form).
- * PLACEHOLDER: confirm the real address with William before launch.
  */
-export const CONTACT_EMAIL = "hello@shifulab.com";
+export const CONTACT_EMAIL = "william@bywilliaml.com";
 
 /** Where every "email Shifu" button goes. */
 export const CONSULT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Project enquiry from design.shifulab.com")}`;

@@ -93,29 +93,42 @@ async function checkFocusRings(page: Page, path: string, theme: string) {
 
 async function main() {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  // tsx keeps function names with a __name() helper that doesn't exist in the page.
-  await page.addInitScript("window.__name = (f) => f");
-  // Make focus() behave like keyboard focus so :focus-visible applies.
-  await page.keyboard.press("Tab").catch(() => {});
+  const newPage = async (theme?: string) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    // tsx keeps function names with a __name() helper that doesn't exist in the page.
+    await context.addInitScript("window.__name = (f) => f");
+    if (theme) await context.addInitScript(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, theme] as const);
+    const page = await context.newPage();
+    // Make focus() behave like keyboard focus so :focus-visible applies.
+    await page.keyboard.press("Tab").catch(() => {});
+    return page;
+  };
 
   const sitePages = ["/", "/components", "/themes", "/docs", "/kit"];
+  const sitePage = await newPage();
   for (const path of sitePages) {
-    await load(page, path);
-    await runAxe(page, path, "site");
+    await load(sitePage, path);
+    await runAxe(sitePage, path, "site");
   }
+  await sitePage.context().close();
 
-  for (const theme of themeSlugs) {
-    await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, theme] as const);
-    for (const entry of registry) {
-      const path = `/components/${entry.name}`;
-      await load(page, path);
-      await page.keyboard.press("Tab");
-      await runAxe(page, path, theme);
-      await checkFocusRings(page, path, theme);
+  // Themes run in parallel, one browser context each (A11Y_CONCURRENCY, default 4).
+  const queue = [...themeSlugs];
+  const workers = Array.from({ length: Math.max(1, Number(process.env.A11Y_CONCURRENCY ?? 4)) }, async () => {
+    for (let theme = queue.shift(); theme; theme = queue.shift()) {
+      const page = await newPage(theme);
+      for (const entry of registry) {
+        const path = `/components/${entry.name}`;
+        await load(page, path);
+        await page.keyboard.press("Tab");
+        await runAxe(page, path, theme);
+        await checkFocusRings(page, path, theme);
+      }
+      await page.context().close();
+      process.stdout.write(`checked ${registry.length} components in ${theme}\n`);
     }
-    process.stdout.write(`checked ${registry.length} components in ${theme}\n`);
-  }
+  });
+  await Promise.all(workers);
   await browser.close();
 
   if (known) console.log(`\n${known} known exceptions (Soft's bright accent used as text).`);
