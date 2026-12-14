@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Inter, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { KitProvider } from "@/components/site/kit";
 import { PreviewThemeProvider } from "@/components/site/preview-theme";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -37,9 +38,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <PreviewThemeProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <KitProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </KitProvider>
         </PreviewThemeProvider>
       </body>
     </html>

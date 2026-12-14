@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FavoriteButton, useKit } from "./kit";
 import { PreviewScope } from "./preview-theme";
 
 export type GalleryItem = {
@@ -26,10 +27,13 @@ export function Gallery({
 }) {
   const [query, setQuery] = React.useState("");
   const [cat, setCat] = React.useState<string>("all");
+  const { kit, ready } = useKit();
   const q = query.trim().toLowerCase();
+  const saved = cat === "saved";
   const visible = items.filter(
     (i) =>
-      (cat === "all" || i.category === cat) &&
+      (cat === "all" || saved || i.category === cat) &&
+      (!saved || kit.favorites.includes(i.name)) &&
       (!q || i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)),
   );
 
@@ -46,7 +50,7 @@ export function Gallery({
           />
         </label>
         <div className="flex flex-wrap gap-1">
-          {[{ slug: "all", title: "All" }, ...categories].map((c) => (
+          {[{ slug: "all", title: "All" }, ...categories, { slug: "saved", title: `Saved${ready && kit.favorites.length ? ` ${kit.favorites.length}` : ""}` }].map((c) => (
             <button
               key={c.slug}
               type="button"
@@ -63,7 +67,7 @@ export function Gallery({
       </div>
 
       {categories
-        .filter((c) => cat === "all" || c.slug === cat)
+        .filter((c) => cat === "all" || saved || c.slug === cat)
         .map((c) => {
           const group = visible.filter((i) => i.category === c.slug);
           if (!group.length) return null;
@@ -104,7 +108,7 @@ export function Gallery({
                         <p className="text-sm font-medium">{item.title}</p>
                         <p className="mt-1 text-xs text-muted">{item.description}</p>
                       </div>
-                      <span className="text-muted transition-colors group-hover:text-accent">→</span>
+                      <FavoriteButton name={item.name} label={item.title} />
                     </div>
                     <Link href={`/components/${item.name}`} className="absolute inset-0" aria-label={item.title} />
                   </div>
@@ -113,7 +117,12 @@ export function Gallery({
             </section>
           );
         })}
-      {!visible.length && <p className="text-sm text-muted">Nothing matches “{query}”.</p>}
+      {!visible.length &&
+        (saved && !kit.favorites.length ? (
+          <p className="text-sm text-muted">Nothing saved yet. Tap the heart on any component to add it to your kit.</p>
+        ) : (
+          <p className="text-sm text-muted">Nothing matches “{query}”.</p>
+        ))}
     </div>
   );
 }

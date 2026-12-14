@@ -109,8 +109,36 @@ async function main() {
       dependencies: entry.dependencies ?? [],
       registryDependencies: [url("utils"), ...(entry.registryDependencies ?? []).map(url)],
       files: [{ path: `components/ui/${entry.name}.tsx`, type: "registry:ui", content: source }],
+      meta: { category: entry.category, tags: entry.tags ?? [], useWhen: entry.useWhen, theme: entry.theme },
     });
   }
+
+  // Agent-facing index: everything an agent needs to choose, without the source.
+  writeFileSync(
+    join(OUT, "manifest.json"),
+    JSON.stringify(
+      {
+        name: "shifu-design",
+        homepage: BASE,
+        mcp: `${BASE}/api/mcp`,
+        themes: themes.map((t) => ({ slug: t.slug, name: t.name, mode: t.mode, tagline: t.tagline, install: url(`theme-${t.slug}`) })),
+        components: registry.map((e) => ({
+          name: e.name,
+          title: e.title,
+          category: e.category,
+          description: e.description,
+          tags: e.tags ?? [],
+          useWhen: e.useWhen,
+          theme: e.theme,
+          registryDependencies: e.registryDependencies ?? [],
+          dependencies: ["clsx", "tailwind-merge", ...(e.dependencies ?? [])],
+          install: url(e.name),
+        })),
+      },
+      null,
+      2,
+    ),
+  );
 
   writeFileSync(
     join(OUT, "registry.json"),

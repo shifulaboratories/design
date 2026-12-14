@@ -1,0 +1,46 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { emptyKit, rankComponents, sanitizeKit } from "../lib/kit";
+
+const kit = (over: Partial<ReturnType<typeof emptyKit>>) => ({ ...emptyKit(), ...over });
+
+test("text relevance finds the obvious component", () => {
+  assert.equal(rankComponents("pricing plans")[0].entry.name, "pricing");
+  assert.equal(rankComponents("kpi metric")[0].entry.name, "stat-card");
+});
+
+test("a favourite wins a close call but not a clear mismatch", () => {
+  const base = rankComponents("social proof").map((r) => r.entry.name);
+  const fav = base.find((n, i) => i > 0)!;
+  const boosted = rankComponents("social proof", kit({ favorites: [fav] }));
+  assert.equal(boosted[0].entry.name, fav);
+  assert.ok(boosted[0].reasons.includes("favourited"));
+  // An unrelated favourite does not show up for a query it does not match.
+  const unrelated = rankComponents("pricing", kit({ favorites: ["switch"] }));
+  assert.ok(!unrelated.some((r) => r.entry.name === "switch"));
+});
+
+test("notes boost and are searchable", () => {
+  const r = rankComponents("floating", kit({ notes: { navbar: "always use the floating variant" } }));
+  assert.equal(r[0].entry.name, "navbar");
+  assert.equal(r[0].note, "always use the floating variant");
+});
+
+test("empty query lists everything in preference order", () => {
+  const r = rankComponents("", kit({ favorites: ["faq", "hero"] }));
+  assert.deepEqual(r.slice(0, 2).map((x) => x.entry.name), ["faq", "hero"]);
+});
+
+test("sanitizeKit drops unknown names and caps notes", () => {
+  const k = sanitizeKit({
+    favorites: ["hero", "nope", "hero", 3],
+    themes: ["soft", "made-up"],
+    notes: { hero: "x".repeat(900), nope: "hi", faq: "  " },
+    updatedAt: "yesterday",
+  });
+  assert.deepEqual(k.favorites, ["hero"]);
+  assert.deepEqual(k.themes, ["soft"]);
+  assert.equal(k.notes.hero.length, 500);
+  assert.ok(!("nope" in k.notes) && !("faq" in k.notes));
+  assert.equal(k.updatedAt, 0);
+});

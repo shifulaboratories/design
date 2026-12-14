@@ -7,8 +7,8 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Shifu (the shifulab.com look), Paper, Ledger and Signal.
-- **Components** (`components/ui/`): 25 single-file React components in three groups: primitives, product blocks and marketing sections.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
+- **Components** (`components/ui/`): 32 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
@@ -34,16 +34,32 @@ npm run build      # builds the registry, then next build
 
 1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
-3. Add one line to `registry/index.ts`.
+3. Add one line to `registry/index.ts`, with `tags` and a one-sentence `useWhen` so agents can find it.
 4. Check it in every theme with the picker in the header.
 
 ## Add a theme
 
 Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry.
 
+## Your kit and the MCP server
+
+People heart components and themes and leave notes as they browse. That kit lives in `localStorage` and needs no account (`components/site/kit.tsx`).
+
+On `/kit` they can create an **agent key**. The key syncs the kit to the server (`/api/kit`) and lets an MCP client read it. The MCP endpoint is `/api/mcp` (Streamable HTTP, stateless, `lib/mcp.ts`). It works without a key; with `Authorization: Bearer <key>` (or `?key=`) results are ranked by the person's favourites and notes (`lib/kit.ts`).
+
+```bash
+claude mcp add --transport http shifu-design https://design.shifulab.com/api/mcp --header "Authorization: Bearer sdk_…"
+```
+
+Tools: `get_my_kit`, `search_components`, `plan_page`, `get_component`, `get_theme`, `favorite_component`. An agent-facing index is also built to `/r/manifest.json`.
+
+Storage: set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis or Vercel KV). Without them kits are kept in memory, which is fine for local dev but lost on restart. Keys are stored only as SHA-256 hashes.
+
+`npm test` covers ranking and the MCP tools.
+
 ## Deploy
 
-Any Node host works; Vercel is the simplest. Import the repo, keep the default build command (`npm run build`), then add `design.shifulab.com` as a domain and point a `CNAME` record for `design` at the target Vercel gives you.
+Any Node host works; Vercel is the simplest. Import the repo, keep the default build command (`npm run build`), then add `design.shifulab.com` as a domain and point a `CNAME` record for `design` at the target Vercel gives you. Add an Upstash Redis store from the Vercel Marketplace so agent keys persist.
 
 ## License
 

@@ -5,6 +5,7 @@ import { Field, Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Command, CopyButton } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
+import { FavoriteButton } from "@/components/site/kit";
 import { ThemeScope } from "@/components/site/preview-theme";
 import { portable, themes, themeToCss } from "@/lib/themes";
 
@@ -43,7 +44,10 @@ export default function ThemesPage() {
                 <p className="label text-muted">
                   <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> · {theme.tagline}
                 </p>
-                <h2 className="display text-5xl">{theme.name}</h2>
+                <div className="flex items-start justify-between gap-4">
+                  <h2 className="display text-5xl">{theme.name}</h2>
+                  <FavoriteButton name={theme.slug} kind="theme" label={`the ${theme.name} theme`} />
+                </div>
                 <p className="text-sm leading-relaxed text-muted">{theme.description}</p>
                 <dl className="grid grid-cols-2 gap-4 text-sm">
                   <div>
