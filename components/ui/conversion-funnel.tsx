@@ -67,7 +67,7 @@ export function ConversionFunnel({ steps, title, meta, hideOverall, barHeight = 
           {title && <h3 className="text-[13px] font-semibold text-foreground">{title}</h3>}
           {meta && <span className="text-xs text-muted">{meta}</span>}
           {!hideOverall && steps.length > 1 && (
-            <span className="ml-auto rounded-pill bg-accent/12 px-2 py-0.5 text-[11px] font-medium text-accent tabular-nums">
+            <span className="ml-auto rounded-pill border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-accent tabular-nums">
               {pctText(overall)} overall
             </span>
           )}
