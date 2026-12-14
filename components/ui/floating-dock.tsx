@@ -71,7 +71,7 @@ export function FloatingDock({
             </span>
             <Tag
               {...(item.href ? { href: item.href } : { type: "button" as const })}
-              aria-label={item.label}
+              aria-label={item.badge ? `${item.label} ${item.badge}` : item.label}
               aria-current={isActive ? "page" : undefined}
               onMouseEnter={() => setHover(i)}
               onFocus={() => setHover(i)}

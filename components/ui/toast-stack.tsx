@@ -95,6 +95,7 @@ export function ToastStack({
           <div
             key={t.id}
             role="status"
+            inert={tucked || hidden}
             className={cn(
               "absolute inset-x-0 top-0 flex min-h-[72px] items-start gap-3 rounded-ui border border-border bg-surface p-3.5 pr-9 shadow-ui",
               "origin-top transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
@@ -120,7 +121,7 @@ export function ToastStack({
                   onDismiss(t.id);
                 }}
                 className={cn(
-                  "label-case shrink-0 self-center rounded-control bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground",
+                  "label-case shrink-0 self-center rounded-control bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   tucked && "invisible",
                 )}
               >
@@ -131,7 +132,7 @@ export function ToastStack({
               type="button"
               aria-label="Dismiss"
               onClick={() => onDismiss(t.id)}
-              className={cn("absolute right-2 top-2 rounded-full p-1 text-muted hover:bg-surface-2 hover:text-foreground", tucked && "invisible")}
+              className={cn("absolute right-2 top-2 rounded-full p-1 text-muted hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent", tucked && "invisible")}
             >
               <X className="size-3.5" />
             </button>

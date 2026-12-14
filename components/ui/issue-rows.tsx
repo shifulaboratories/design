@@ -80,6 +80,7 @@ export function PriorityIcon({ priority = 0, className }: { priority?: Issue["pr
     return (
       <span
         className={cn("inline-flex size-3.5 shrink-0 items-center justify-center rounded-[3px] bg-danger text-[9px] font-bold leading-none text-background", className)}
+        role="img"
         aria-label="Urgent"
       >
         !
@@ -88,7 +89,7 @@ export function PriorityIcon({ priority = 0, className }: { priority?: Issue["pr
   }
   if (priority === 0) {
     return (
-      <span className={cn("inline-flex size-3.5 shrink-0 items-center justify-center gap-px text-muted", className)} aria-label="No priority">
+      <span className={cn("inline-flex size-3.5 shrink-0 items-center justify-center gap-px text-muted", className)} role="img" aria-label="No priority">
         {[0, 1, 2].map((i) => (
           <span key={i} className="h-px w-0.5 bg-current" />
         ))}
@@ -96,7 +97,7 @@ export function PriorityIcon({ priority = 0, className }: { priority?: Issue["pr
     );
   }
   return (
-    <span className={cn("inline-flex size-3.5 shrink-0 items-end justify-center gap-px", className)} aria-label={["", "Low", "Medium", "High"][priority]}>
+    <span className={cn("inline-flex size-3.5 shrink-0 items-end justify-center gap-px", className)} role="img" aria-label={["", "Low", "Medium", "High"][priority]}>
       {[1, 2, 3].map((bar) => (
         <span
           key={bar}
@@ -143,14 +144,14 @@ export function IssueRows({
   const offsets = groups.map((_, g) => groups.slice(0, g).reduce((n, x) => n + x.issues.length, 0));
   return (
     <div
-      role="grid"
+      role="listbox"
       aria-label="Issues"
       onKeyDown={onKeyDown}
       className={cn("overflow-hidden rounded-ui border border-border bg-surface text-sm shadow-ui", className)}
     >
       {groups.map((group, g) => (
-        <div key={group.status} role="rowgroup">
-          <div className="flex items-center gap-2 border-b border-border bg-surface-2 px-3 py-1.5">
+        <div key={group.status} role="group" aria-label={group.title ?? statusMeta[group.status].title}>
+          <div role="presentation" className="flex items-center gap-2 border-b border-border bg-surface-2 px-3 py-1.5">
             <StatusIcon status={group.status} />
             <span className="text-[13px] font-medium">{group.title ?? statusMeta[group.status].title}</span>
             <span className="font-mono text-xs text-muted">{group.issues.length}</span>
@@ -164,7 +165,7 @@ export function IssueRows({
                 ref={(el) => {
                   rows.current[i] = el;
                 }}
-                role="row"
+                role="option"
                 tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
                 onClick={() => {
@@ -198,6 +199,7 @@ export function IssueRows({
                     "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[9px] font-medium",
                     issue.assignee ? "bg-surface-2 text-foreground ring-1 ring-border" : "border border-dashed border-muted/50",
                   )}
+                  role="img"
                   aria-label={issue.assignee ? `Assigned to ${issue.assignee}` : "Unassigned"}
                 >
                   {issue.assignee}
