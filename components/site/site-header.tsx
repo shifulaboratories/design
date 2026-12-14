@@ -11,7 +11,6 @@ export const GITHUB_URL = "https://github.com/shifulaboratories/design";
 const nav = [
   { label: "Components", href: "/components" },
   { label: "Templates", href: "/templates" },
-  { label: "Recipes", href: "/recipes" },
   { label: "Themes", href: "/themes" },
   { label: "Showcase", href: "/showcase" },
   { label: "Docs", href: "/docs" },

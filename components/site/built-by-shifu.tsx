@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { buttonVariants } from "@/components/ui/button";
 import { caseStudies, services, showcase, WORK_WITH_US_URL } from "@/lib/showcase";
@@ -23,7 +23,7 @@ export function BuiltByShifu({ index }: { index?: string }) {
             Everything here is what we build with. If you would rather have it built for you, we do that too.
           </p>
           <a href={WORK_WITH_US_URL} className={buttonVariants({ variant: "outline" })}>
-            Work with Shifu <ArrowUpRight className="size-4" />
+            <Mail className="size-4" /> Email Shifu
           </a>
         </div>
       </div>

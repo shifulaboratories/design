@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, Mail } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ShowcaseFrame } from "@/components/site/showcase-frame";
 import { examples } from "@/components/showcase";
@@ -54,6 +54,11 @@ export default async function ShowcaseExamplePage(props: PageProps<"/showcase/[s
               </li>
             ))}
           </ul>
+          {ex.kit && (
+            <Link href={`/templates/${ex.kit}`} className="label mt-1 flex items-center gap-2 text-foreground hover:text-accent">
+              <Download className="size-3" /> Install the matching starter kit
+            </Link>
+          )}
         </div>
       </div>
 
@@ -69,7 +74,7 @@ export default async function ShowcaseExamplePage(props: PageProps<"/showcase/[s
             your data and your tools.
           </p>
           <a href={WORK_WITH_US_URL} className="label mt-2 flex items-center gap-2 text-foreground hover:text-accent">
-            Work with Shifu <ArrowUpRight className="size-3" />
+            <Mail className="size-3" /> Email Shifu
           </a>
         </div>
         <Link href={`/showcase/${next.slug}`} className="group flex flex-col justify-between gap-6 bg-background p-6 md:p-8">

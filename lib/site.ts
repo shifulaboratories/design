@@ -3,8 +3,15 @@
  * who want help building to Shifu Labs.
  */
 
-/** Where "book a call" and "talk to Shifu" buttons go. Swap for a booking link when there is one. */
-export const CONSULT_URL = "https://shifulab.com";
+/**
+ * Shifu's main contact address. Every "get in touch" button on the site is a
+ * plain mailto to this address (no booking tool, no form).
+ * PLACEHOLDER: confirm the real address with William before launch.
+ */
+export const CONTACT_EMAIL = "hello@shifulab.com";
+
+/** Where every "email Shifu" button goes. */
+export const CONSULT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Project enquiry from design.shifulab.com")}`;
 
 /** Shifu's three consulting lines. Case studies, the quiz and the calculator map onto these. */
 export const SERVICES = {

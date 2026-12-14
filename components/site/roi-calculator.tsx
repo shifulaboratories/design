@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Plus, X } from "lucide-react";
+import { Mail, Plus, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { CopyButton } from "@/components/site/copy-button";
@@ -187,11 +187,11 @@ export function RoiCalculator() {
 
         <div className="flex flex-col gap-3 border-t border-border pt-6">
           <p className="text-sm text-muted">
-            Want to know what it would take to win this back? Bring these numbers to a call and we&apos;ll tell you what we&apos;d automate first.
+            Want to know what it would take to win this back? Email us these numbers and we&apos;ll tell you what we&apos;d automate first.
           </p>
           <div className="flex flex-wrap gap-2">
             <a href={CONSULT_URL} className={buttonVariants({})}>
-              Talk it through with Shifu <ArrowUpRight className="size-4" />
+              <Mail className="size-4" /> Email Shifu
             </a>
             <CopyButton value={roiSummary(input, r, money)} label="Copy summary" className="h-10" />
           </div>

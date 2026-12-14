@@ -14,10 +14,10 @@ export function SiteFooter() {
           </p>
         </div>
         {[
-          { title: "Library", links: [["Components", "/components"], ["Themes", "/themes"], ["Showcase", "/showcase"], ["Docs", "/docs"]] },
+          { title: "Library", links: [["Components", "/components"], ["Templates", "/templates"], ["Recipes", "/recipes"], ["Themes", "/themes"], ["Showcase", "/showcase"], ["Docs", "/docs"]] },
           { title: "Resources", links: [["Playbooks", "/playbooks"], ["Guides", "/guides"], ["Free tools", "/tools"], ["Changelog", "/changelog"]] },
           { title: "Source", links: [["GitHub", GITHUB_URL], ["Registry index", "/r/registry.json"], ["License", `${GITHUB_URL}/blob/main/LICENSE`]] },
-          { title: "Shifu Labs", links: [["shifulab.com", "https://shifulab.com"], ["Built by Shifu", "/showcase#built-by-shifu"], ["Work with us", WORK_WITH_US_URL]] },
+          { title: "Shifu Labs", links: [["shifulab.com", "https://shifulab.com"], ["Built by Shifu", "/showcase#built-by-shifu"], ["Email us", WORK_WITH_US_URL]] },
         ].map((g) => (
           <div key={g.title} className="flex flex-col gap-3">
             <p className="label text-muted">{g.title}</p>

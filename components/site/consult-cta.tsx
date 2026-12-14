@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CONSULT_URL } from "@/lib/site";
@@ -31,7 +31,7 @@ export function ConsultCta({
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <a href={CONSULT_URL} className={buttonVariants({ size: "lg" })}>
-              Book a call <ArrowUpRight className="size-4" />
+              <Mail className="size-4" /> Email Shifu
             </a>
             <Link href="/showcase#built-by-shifu" className={buttonVariants({ size: "lg", variant: "outline" })}>
               See our work <ArrowRight className="size-4" />

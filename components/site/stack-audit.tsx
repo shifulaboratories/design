@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, RotateCcw } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CopyButton } from "@/components/site/copy-button";
 import { AUDIT_AREAS, AUDIT_QUESTIONS, scoreAudit, type AuditAnswers } from "@/lib/stack-audit";
@@ -145,10 +145,10 @@ function Results({ answers, playbooks, onRestart }: { answers: AuditAnswers; pla
 
         <div className="flex flex-col gap-3 border border-border p-5">
           <p className="label text-accent">{SERVICES[r.weakest].title}</p>
-          <p className="text-sm text-muted">{SERVICES[r.weakest].blurb} That&apos;s the work Shifu Labs does. A 30-minute call is enough to tell you what we&apos;d do first, whether or not you hire us.</p>
+          <p className="text-sm text-muted">{SERVICES[r.weakest].blurb} That&apos;s the work Shifu Labs does. Send us a short email and we&apos;ll tell you what we&apos;d do first, whether or not you hire us.</p>
           <div className="flex flex-wrap gap-2">
             <a href={CONSULT_URL} className={buttonVariants({})}>
-              Book a stack review <ArrowUpRight className="size-4" />
+              <Mail className="size-4" /> Email Shifu about it
             </a>
             <Link href="/tools/roi-calculator" className={buttonVariants({ variant: "outline" })}>
               Size the time savings

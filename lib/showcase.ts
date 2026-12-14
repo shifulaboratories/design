@@ -18,6 +18,8 @@ export type ShowcaseExample = {
   theme: string;
   /** The Shifu service this example stands in for. */
   service: Service;
+  /** Slug of the installable starter kit (/templates/<slug>) this example matches, if any. */
+  kit?: string;
   components: string[];
 };
 
@@ -46,6 +48,7 @@ export const showcase: ShowcaseExample[] = [
       "A deal pipeline with stage totals, a contact list, the day's follow-ups and an activity log. The view a sales lead opens first thing on Monday.",
     theme: "cobalt",
     service: "crm",
+    kit: "crm",
     components: ["navbar", "metric-tile", "pipeline-board", "entity-list", "task-queue", "activity-feed", "badge"],
   },
   {
@@ -57,6 +60,7 @@ export const showcase: ShowcaseExample[] = [
       "Automation runs, a review queue for the steps that need a person, a week of results and a log of every job. Built for the team that keeps the back office moving.",
     theme: "porcelain",
     service: "ops",
+    kit: "ops-dashboard",
     components: ["navbar", "stat-card", "task-rows", "approval-card", "week-timeline", "data-table", "badge", "activity-feed"],
   },
   {
@@ -125,5 +129,5 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-/** Where "Work with Shifu" links go. */
-export const WORK_WITH_US_URL = "https://shifulab.com";
+/** Where "Work with Shifu" links go: the same mailto as every other contact button. */
+export { CONSULT_URL as WORK_WITH_US_URL } from "@/lib/site";

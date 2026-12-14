@@ -85,7 +85,7 @@ for (const entry of registry) {
     const purpose = lines.find(Boolean) ?? "";
     if (!purpose || /^(Use when|Usage):/.test(purpose)) fail(name, "JSDoc header should open with a purpose line saying what it is");
     if (!/Use when:/.test(body)) fail(name, 'JSDoc header needs a "Use when:" line');
-    const usage = body.split("Usage:")[1];
+    const usage = body.split(/(?<![A-Za-z])Usage:/)[1];
     if (!usage || !new RegExp(`<${pascal(name)}\\b|${pascal(name).replace(/^./, (c) => c.toLowerCase())}`).test(usage))
       fail(name, `JSDoc header needs a "Usage:" example that renders <${pascal(name)} …>`);
   }
