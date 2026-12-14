@@ -7,8 +7,8 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
-- **Components** (`components/ui/`): 32 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Brief (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
+- **Components** (`components/ui/`): 47 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
@@ -31,6 +31,8 @@ npm run build      # builds the registry, then next build
 `npm run registry` runs `scripts/build-registry.ts`, which writes `public/r/` and `registry/__generated__/` (both git-ignored).
 
 ## Add a component
+
+Every component is written so an agent (or a person) can paste one file and go: one file, imports limited to React, `lucide-react` and `cn`, a JSDoc header with a purpose line, a "Use when" line and a minimal usage example, data-driven props with defaults, and only theme token utilities for colour, shape and type. Give its registry entry `tags`, a one-sentence `useWhen`, and `theme` if it was designed in a particular theme; the agent manifest and MCP server read those.
 
 1. Write it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 2. Add a demo at `registry/demos/<name>.tsx` and register it in `registry/demos/index.ts`.
