@@ -24,9 +24,9 @@ export function ReasoningTrace({
 }) {
   return (
     <details open={defaultOpen} className={cn("group w-full max-w-md text-[13px]", className)}>
-      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-control px-1 py-0.5 font-medium text-muted transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-control px-1 py-0.5 font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
         {summary}
-        <ChevronDown className="size-3.5 transition-transform duration-200 group-open:rotate-180" aria-hidden />
+        <ChevronDown className="size-3.5 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
       </summary>
       <ol className="relative mt-2 ml-[9px] flex flex-col gap-3 border-l border-border pl-5">
         {steps.map((s, i) => {

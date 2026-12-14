@@ -19,7 +19,7 @@ export function CtaBanner({
       <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-ui bg-accent p-8 text-accent-foreground md:flex-row md:items-end md:justify-between md:p-12">
         <div className="relative z-10 flex max-w-2xl flex-col gap-3">
           <h2 className="display text-3xl md:text-5xl">{title}</h2>
-          {description && <p className="text-base opacity-80">{description}</p>}
+          {description && <p className="text-base opacity-95">{description}</p>}
         </div>
         <a
           href={action.href}
