@@ -14,7 +14,7 @@ import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { themes } from "@/lib/themes";
 
-const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", agent: "task-rows", sections: "pricing" };
+const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", sections: "pricing" };
 
 export default function Home() {
   return (
@@ -133,9 +133,9 @@ export default function Home() {
           <Eyebrow index="02">The library</Eyebrow>
           <h2 className="display max-w-2xl text-4xl md:text-5xl">From a single button to a whole page.</h2>
         </div>
-        <div className="grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
           {categories.map((c) => {
-            const Demo = demos[featured[c.slug]];
+            const Demo = demos[featured[c.slug] ?? registry.find((r) => r.category === c.slug)?.name ?? ""] ?? (() => null);
             const count = registry.filter((r) => r.category === c.slug).length;
             return (
               <div key={c.slug} className="group relative flex flex-col bg-background">

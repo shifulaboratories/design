@@ -69,6 +69,16 @@ import BookCallDemo from "./book-call";
 import DataChatDemo from "./data-chat";
 import AgentTrackerDemo from "./agent-tracker";
 import DocumentReviewDemo from "./document-review";
+import AutomationRuleDemo from "./automation-rule";
+import RunHealthDemo from "./run-health";
+import HoursSavedDemo from "./hours-saved";
+import IntegrationRecipesDemo from "./integration-recipes";
+import ApprovalQueueDemo from "./approval-queue";
+import SopChecklistDemo from "./sop-checklist";
+import BookingCalendarDemo from "./booking-calendar";
+import InvoiceTableDemo from "./invoice-table";
+import TeamCapacityDemo from "./team-capacity";
+import ClientPortalDemo from "./client-portal";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -141,4 +151,14 @@ export const demos: Record<string, ComponentType> = {
   "data-chat": DataChatDemo,
   "agent-tracker": AgentTrackerDemo,
   "document-review": DocumentReviewDemo,
+  "automation-rule": AutomationRuleDemo,
+  "run-health": RunHealthDemo,
+  "hours-saved": HoursSavedDemo,
+  "integration-recipes": IntegrationRecipesDemo,
+  "approval-queue": ApprovalQueueDemo,
+  "sop-checklist": SopChecklistDemo,
+  "booking-calendar": BookingCalendarDemo,
+  "invoice-table": InvoiceTableDemo,
+  "team-capacity": TeamCapacityDemo,
+  "client-portal": ClientPortalDemo,
 };
