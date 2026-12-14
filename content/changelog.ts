@@ -18,6 +18,13 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Starter kits, five new themes and 54 more components",
+    body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",
+    tags: ["Components", "Themes", "Site"],
+    href: "/templates",
+  },
+  {
+    date: "2026-12-14",
     title: "Playbooks, guides and two free tools",
     body: "Five \"how we'd build it\" playbooks for real kinds of businesses, four step-by-step guides, a workflow ROI calculator and a ten-question stack audit.",
     tags: ["Guides", "Tools", "Site"],

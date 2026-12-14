@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { codeToHtml } from "shiki";
+import { highlight } from "@/lib/highlight";
 import { ArrowLeft, ArrowRight, Clock, Lightbulb } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CopyButton } from "@/components/site/copy-button";
@@ -47,7 +47,7 @@ async function Block({ b }: { b: GuideBlock }) {
     case "media":
       return <MediaSlot type={b.type} caption={b.caption} src={b.src} />;
     case "code": {
-      const html = await codeToHtml(b.code, { lang: b.lang === "text" ? "txt" : b.lang, theme: "vesper" });
+      const html = await highlight(b.code, b.lang);
       return (
         <figure className="flex flex-col border border-border bg-[#101010]">
           <div className="flex items-center justify-between border-b border-white/10 py-1.5 pr-1.5 pl-4">

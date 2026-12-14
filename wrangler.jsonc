@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // design.shifulab.com on Cloudflare Workers (free plan), built with OpenNext.
+  "name": "shifu-design",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Synced kits and agent keys for /api/kit and /api/mcp (see lib/kit-server.ts).
+  "kv_namespaces": [{ "binding": "KIT", "id": "af246331110549969a3cf1a59153dfea" }],
+  "routes": [{ "pattern": "design.shifulab.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

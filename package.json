@@ -7,6 +7,8 @@
     "dev": "npm run registry && next dev",
     "build": "npm run registry && next build",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "npm run registry && tsx --test tests/*.test.ts",
@@ -25,6 +27,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
@@ -37,7 +40,8 @@
     "shiki": "^4.6.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   },
   "license": "MIT"
 }

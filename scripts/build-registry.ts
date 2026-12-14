@@ -2,7 +2,8 @@
  * Builds the registry:
  *  - public/r/<name>.json   shadcn-compatible items (npx shadcn add <url>)
  *  - public/r/registry.json index of every item
- *  - registry/__generated__/sources.json  source + highlighted HTML for the site
+ *  - registry/__generated__/sources.json  source + highlighted HTML for the site (read from disk at build time)
+ *  - registry/__generated__/sources-raw.json  source only, bundled into the server for the MCP endpoint
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -216,6 +217,10 @@ async function main() {
     ),
   );
   writeFileSync(join(GEN, "sources.json"), JSON.stringify(sources));
+  writeFileSync(
+    join(GEN, "sources-raw.json"),
+    JSON.stringify(Object.fromEntries(Object.entries(sources).map(([k, v]) => [k, { source: v.source, demo: v.demo }]))),
+  );
   console.log(`registry: ${index.length} items → public/r`);
 }
 

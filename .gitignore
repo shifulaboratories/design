@@ -46,3 +46,8 @@ next-env.d.ts
 
 # visual snapshot tests
 /.visual
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars

@@ -10,9 +10,16 @@ import { hasPlayground } from "@/registry/playground-names";
 import { KitPanel } from "@/components/site/kit-panel";
 import { categories, getEntry, registry } from "@/registry";
 import { demos } from "@/registry/demos";
-import sources from "@/registry/__generated__/sources.json";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 type Sources = Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }>;
+
+// Read from disk rather than imported: every page here is prerendered, and
+// importing 5 MB of highlighted HTML would bloat the server bundle.
+let sources: Sources | undefined;
+const loadSources = () =>
+  (sources ??= JSON.parse(readFileSync(join(process.cwd(), "registry/__generated__/sources.json"), "utf8")) as Sources);
 
 export const dynamicParams = false;
 
@@ -31,7 +38,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
   const entry = getEntry(name);
   if (!entry) notFound();
   const Demo = demos[name];
-  const src = (sources as Sources)[name];
+  const src = loadSources()[name];
   const i = registry.indexOf(entry);
   const prev = registry[i - 1];
   const next = registry[i + 1];

@@ -6,7 +6,7 @@
  * JSON-RPC message and gets one JSON response. See app/api/mcp/route.ts.
  */
 import { registry, categories, getEntry } from "@/registry";
-import sourcesJson from "@/registry/__generated__/sources.json";
+import sourcesJson from "@/registry/__generated__/sources-raw.json";
 import templateSourcesJson from "@/registry/__generated__/templates.json";
 import { getTemplate, templateTarget, templates } from "@/registry/templates";
 import { getTheme, themes, themeToCss } from "@/lib/themes";
