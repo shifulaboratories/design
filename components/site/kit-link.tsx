@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { useKit } from "./kit";
 
 /** Header link to the kit page, with a count once something is saved. */

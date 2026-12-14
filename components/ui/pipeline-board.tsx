@@ -44,6 +44,8 @@ export type PipelineBoardProps = {
   lateAfter?: number;
   /** Highlights one column title (e.g. the stage in focus). */
   activeColumn?: number;
+  /** Shown in a dashed slot when a stage has no items. */
+  emptyText?: string;
   className?: string;
 };
 
@@ -118,7 +120,7 @@ function ItemCard({ item, lateAfter, tone }: { item: PipelineItem; lateAfter: nu
   );
 }
 
-export function PipelineBoard({ columns, lateAfter = 30, activeColumn, className }: PipelineBoardProps) {
+export function PipelineBoard({ columns, lateAfter = 30, activeColumn, emptyText = "Nothing in this stage", className }: PipelineBoardProps) {
   return (
     <div className={cn("w-full overflow-x-auto rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}>
       <div className="flex min-w-max gap-1.5 rounded-ui border border-border bg-surface p-1.5 shadow-ui lg:grid lg:min-w-0" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
@@ -136,6 +138,9 @@ export function PipelineBoard({ columns, lateAfter = 30, activeColumn, className
               )}
             </header>
             <ul className="flex flex-col gap-1.5">
+              {col.items.length === 0 && (
+                <li className="rounded-ui border border-dashed border-border px-2 py-4 text-center text-[11px] text-muted">{emptyText}</li>
+              )}
               {col.items.map((item, j) => (
                 <li key={j}>
                   <ItemCard item={item} lateAfter={lateAfter} tone={col.tone} />

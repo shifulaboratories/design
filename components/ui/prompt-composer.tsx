@@ -37,7 +37,7 @@ export function PromptComposer({
   }
 
   const iconButton =
-    "flex size-8 items-center justify-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-foreground";
+    "flex size-8 items-center justify-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <form
@@ -60,7 +60,7 @@ export function PromptComposer({
                 type="button"
                 aria-label={`Remove ${s}`}
                 onClick={() => setSources((prev) => prev.filter((x) => x !== s))}
-                className="flex size-4 items-center justify-center rounded-full text-muted hover:bg-background hover:text-foreground"
+                className="flex size-4 items-center justify-center rounded-full text-muted transition-colors hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <X className="size-2.5" />
               </button>
@@ -90,7 +90,7 @@ export function PromptComposer({
         <button type="button" aria-label="Add a source" className={iconButton}>
           <AtSign className="size-4" />
         </button>
-        <label className="relative ml-1 inline-flex h-8 items-center gap-1 rounded-control px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground">
+        <label className="relative ml-1 inline-flex h-8 items-center gap-1 rounded-control px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
           <span className="sr-only">Model</span>
           {model}
           <ChevronDown className="size-3" aria-hidden />

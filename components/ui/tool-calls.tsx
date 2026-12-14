@@ -61,7 +61,7 @@ export function ToolCalls({
         const target = call.kind === "edit" || call.kind === "read" ? call.file : call.kind === "run" ? call.command : call.query;
         return (
           <details key={i} className="group rounded-[calc(var(--radius)-4px)] bg-surface shadow-ui">
-            <summary className="flex cursor-pointer list-none items-center gap-2.5 px-2.5 py-2 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-[inherit] px-2.5 py-2 transition-colors hover:bg-surface-2/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-[8px] bg-surface-2 text-muted">
                 <Icon className="size-3.5" aria-hidden />
               </span>

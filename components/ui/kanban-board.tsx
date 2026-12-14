@@ -19,7 +19,16 @@ export type KanbanColumn = {
   items: KanbanItem[];
 };
 
-export function KanbanBoard({ columns, className }: { columns: KanbanColumn[]; className?: string }) {
+/** Pipeline columns with compact item rows. An empty column shows `emptyText` in a dashed slot. */
+export function KanbanBoard({
+  columns,
+  emptyText = "Nothing here",
+  className,
+}: {
+  columns: KanbanColumn[];
+  emptyText?: string;
+  className?: string;
+}) {
   return (
     <div
       className={cn("grid gap-px overflow-hidden rounded-ui border border-border bg-border", className)}
@@ -33,6 +42,9 @@ export function KanbanBoard({ columns, className }: { columns: KanbanColumn[]; c
           </div>
           {col.total && <p className="px-1 font-mono text-[11px] text-muted">{col.total}</p>}
           <div className="flex flex-col gap-1.5">
+            {col.items.length === 0 && (
+              <p className="rounded-ui border border-dashed border-border px-2 py-3 text-center text-[11px] text-muted">{emptyText}</p>
+            )}
             {col.items.map((item) => (
               <div
                 key={item.id}

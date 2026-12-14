@@ -12,6 +12,8 @@
  *   rows={[{ name: "Maya Fischer", secondary: "Unit 4B · Elm Court", value: "$2,150", status: "Paid", tone: "success" }]}
  * />
  * ```
+ *
+ * States: pass `loading` for skeleton rows, `error` for a message in place of the rows; `emptyText` shows when nothing matches.
  */
 import * as React from "react";
 import { MoreHorizontal } from "lucide-react";
@@ -49,6 +51,10 @@ export type EntityListProps = {
   /** Show the trailing menu button even without a handler (e.g. in a server-rendered mockup). */
   showRowActions?: boolean;
   emptyText?: string;
+  /** Show skeleton rows while data loads. */
+  loading?: boolean;
+  /** Shown instead of the rows when loading failed. */
+  error?: React.ReactNode;
   className?: string;
 };
 
@@ -93,6 +99,8 @@ export function EntityList({
   onRowAction,
   showRowActions = false,
   emptyText = "Nothing here yet.",
+  loading = false,
+  error,
   className,
 }: EntityListProps) {
   const [filter, setFilter] = React.useState(defaultFilter ?? filters?.[0]?.value ?? "all");
@@ -129,7 +137,21 @@ export function EntityList({
           )}
         </div>
       )}
-      {shown.length === 0 ? (
+      {loading ? (
+        <ul className="divide-y divide-border" aria-busy="true" aria-label="Loading">
+          {Array.from({ length: 3 }, (_, i) => (
+            <li key={i} className="flex items-center gap-3 px-4 py-2.5">
+              <span className="size-8 shrink-0 animate-pulse rounded-full bg-surface-2 motion-reduce:animate-none" />
+              <span className="flex flex-1 flex-col gap-1.5">
+                <span className="h-3 w-1/3 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+                <span className="h-2.5 w-1/2 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : error ? (
+        <p role="alert" className="px-4 py-8 text-center text-xs text-danger">{error}</p>
+      ) : shown.length === 0 ? (
         <p className="px-4 py-8 text-center text-xs text-muted">{emptyText}</p>
       ) : (
         <ul className="divide-y divide-border">

@@ -10,6 +10,8 @@
  *     me="Ana Ruiz"
  *     tasks={[{ id: "1", title: "Send lease renewal", record: "Unit 4B, Elm Court", assignee: "Ana Ruiz", due: "Today", dueTone: "today", priority: "high" }]}
  *   />
+ *
+ * States: `loading` draws skeleton rows, `error` shows a message in place of the list, `emptyText` shows when a filter is empty.
  */
 import * as React from "react";
 import { Check } from "lucide-react";
@@ -42,6 +44,12 @@ export type TaskQueueProps = {
   tasks: TaskQueueItem[];
   defaultFilter?: TaskQueueFilter;
   onToggle?: (id: string, done: boolean) => void;
+  /** Shown when the filter has no tasks. */
+  emptyText?: string;
+  /** Show skeleton rows while tasks load. */
+  loading?: boolean;
+  /** Shown instead of the list when loading failed. */
+  error?: React.ReactNode;
   className?: string;
 };
 
@@ -60,10 +68,10 @@ const priorityDot: Record<TaskPriority, string> = {
 const tints = [
   "bg-[#fde4e4] text-[#b42318]",
   "bg-[#dde8fd] text-[#1d4ed8]",
-  "bg-[#dcf3e4] text-[#15803d]",
+  "bg-[#dcf3e4] text-[#166534]",
   "bg-[#ede4fd] text-[#6d28d9]",
-  "bg-[#fdebd8] text-[#c2410c]",
-  "bg-[#d8f1f4] text-[#0e7490]",
+  "bg-[#fdebd8] text-[#9a3412]",
+  "bg-[#d8f1f4] text-[#155e75]",
 ];
 
 function initials(name: string) {
@@ -87,7 +95,18 @@ const filters: { value: TaskQueueFilter; label: string }[] = [
   { value: "all", label: "All" },
 ];
 
-export function TaskQueue({ title = "Next up", me, team, tasks, defaultFilter = "all", onToggle, className }: TaskQueueProps) {
+export function TaskQueue({
+  title = "Next up",
+  me,
+  team,
+  tasks,
+  defaultFilter = "all",
+  onToggle,
+  emptyText = "Nothing queued. Nice.",
+  loading = false,
+  error,
+  className,
+}: TaskQueueProps) {
   const [filter, setFilter] = React.useState<TaskQueueFilter>(defaultFilter);
   const [done, setDone] = React.useState<Record<string, boolean>>(() =>
     Object.fromEntries(tasks.map((t) => [t.id, !!t.done])),
@@ -130,9 +149,25 @@ export function TaskQueue({ title = "Next up", me, team, tasks, defaultFilter = 
           ))}
         </div>
       </header>
-      <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-ui border border-border bg-surface shadow-ui">
-        {visible.length === 0 && <li className="px-4 py-8 text-center text-[13px] text-muted">Nothing queued. Nice.</li>}
-        {visible.map((t) => {
+      <ul
+        aria-busy={loading || undefined}
+        className="flex flex-col divide-y divide-border overflow-hidden rounded-ui border border-border bg-surface shadow-ui"
+      >
+        {loading &&
+          Array.from({ length: 3 }, (_, i) => (
+            <li key={i} className="flex items-center gap-3 px-4 py-3">
+              <span className="size-[18px] shrink-0 rounded-full border border-border" />
+              <span className="h-3 flex-1 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+              <span className="h-4 w-12 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+            </li>
+          ))}
+        {!loading && error && (
+          <li role="alert" className="px-4 py-8 text-center text-[13px] text-danger">
+            {error}
+          </li>
+        )}
+        {!loading && !error && visible.length === 0 && <li className="px-4 py-8 text-center text-[13px] text-muted">{emptyText}</li>}
+        {!loading && !error && visible.map((t) => {
           const isDone = !!done[t.id];
           return (
             <li key={t.id} className="flex items-center gap-3 px-3 py-2.5">

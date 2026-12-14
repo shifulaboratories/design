@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink as Link } from "@/components/site/hover-link";
 import { Mark } from "./logo";
 import { GITHUB_URL } from "./site-header";
 
