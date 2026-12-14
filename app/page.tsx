@@ -14,7 +14,7 @@ import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { themes } from "@/lib/themes";
 
-const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", sections: "pricing" };
+const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", crm: "deal-pipeline", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", sections: "pricing" };
 
 export default function Home() {
   return (

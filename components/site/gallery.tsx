@@ -104,7 +104,7 @@ export function Gallery({
                           style={
                             item.layout === "full"
                               ? { width: "200%", transform: "scale(0.5)" }
-                              : { zoom: item.category === "blocks" || item.category === "dashboard" ? 0.6 : 0.8 }
+                              : { zoom: ["blocks", "dashboard", "crm"].includes(item.category) ? 0.6 : 0.8 }
                           }
                           inert
                         >
