@@ -15,6 +15,7 @@ import { KitProvider } from "@/components/site/kit";
 import { PreviewThemeProvider } from "@/components/site/preview-theme";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { SiteChrome } from "@/components/site/site-chrome";
 import { getTheme, themeStyle } from "@/lib/themes";
 import "./globals.css";
 
@@ -58,9 +59,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <PreviewThemeProvider>
           <KitProvider>
-            <SiteHeader />
+            <SiteChrome>
+              <SiteHeader />
+            </SiteChrome>
             <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <SiteChrome>
+              <SiteFooter />
+            </SiteChrome>
           </KitProvider>
         </PreviewThemeProvider>
       </body>

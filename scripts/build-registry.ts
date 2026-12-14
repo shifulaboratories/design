@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { registry } from "../registry/index";
 import { portable, themes, themeTokens } from "../lib/themes";
+import { recipes } from "../registry/recipes/index";
 import { highlight } from "../lib/highlight";
 
 const ROOT = join(__dirname, "..");
@@ -122,6 +123,23 @@ async function main() {
     });
   }
 
+  // Compose recipes: one item installs the screen and every part it uses.
+  const recipeSources: Record<string, { source: string; sourceHtml: string }> = {};
+  for (const recipe of recipes) {
+    const source = read(`registry/recipes/${recipe.slug}.tsx`);
+    recipeSources[recipe.slug] = { source, sourceHtml: await highlight(source) };
+    write(`recipe-${recipe.slug}`, {
+      type: "registry:block",
+      title: `${recipe.title} recipe`,
+      description: recipe.description,
+      dependencies: [],
+      registryDependencies: [url("utils"), ...recipe.components.map(url)],
+      files: [{ path: `components/recipes/${recipe.slug}.tsx`, type: "registry:component", content: source }],
+      meta: { recipe: true, tags: recipe.tags, theme: recipe.theme },
+    });
+  }
+  writeFileSync(join(GEN, "recipes.json"), JSON.stringify(recipeSources));
+
   // Agent-facing index: everything an agent needs to choose, without the source.
   writeFileSync(
     join(OUT, "manifest.json"),
@@ -142,6 +160,15 @@ async function main() {
           registryDependencies: e.registryDependencies ?? [],
           dependencies: ["clsx", "tailwind-merge", ...(e.dependencies ?? [])],
           install: url(e.name),
+        })),
+        recipes: recipes.map((r) => ({
+          slug: r.slug,
+          title: r.title,
+          description: r.description,
+          components: r.components,
+          theme: r.theme,
+          tags: r.tags,
+          install: url(`recipe-${r.slug}`),
         })),
       },
       null,

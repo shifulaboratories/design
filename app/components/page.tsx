@@ -3,6 +3,7 @@ import { Gallery } from "@/components/site/gallery";
 import { PageHeader } from "@/components/site/page-header";
 import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
+import { themes } from "@/lib/themes";
 
 export const metadata: Metadata = {
   title: "Components",
@@ -21,7 +22,7 @@ export default function ComponentsPage() {
       <PageHeader
         eyebrow={`${registry.length} components`}
         title="Every part, live in your theme."
-        description="Primitives, product blocks, agent UI and full marketing sections. Switch the preview theme at the top right to see each one restyle. Click through for the source."
+        description="Primitives, product blocks, agent UI and full marketing sections. Switch the preview theme at the top right to see each one restyle, or press ⌘K to jump anywhere. Click through for the source, a playground and one-click copy."
       />
       <div className="mx-auto max-w-7xl px-5 py-12">
         <Gallery
@@ -31,7 +32,10 @@ export default function ComponentsPage() {
             description: e.description,
             category: e.category,
             layout: e.layout ?? "center",
+            tags: e.tags ?? [],
+            theme: e.theme,
           }))}
+          themes={themes.map((t) => ({ slug: t.slug, name: t.name }))}
           categories={categories}
           thumbs={thumbs}
         />

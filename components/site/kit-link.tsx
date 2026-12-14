@@ -8,7 +8,7 @@ export function KitLink() {
   const { kit, ready } = useKit();
   const n = ready ? kit.favorites.length : 0;
   return (
-    <Link href="/kit" className="label flex items-center gap-1.5 text-muted transition-colors hover:text-foreground">
+    <Link href="/kit" className="label flex items-center gap-1.5 whitespace-nowrap text-muted transition-colors hover:text-foreground">
       Your kit
       {n > 0 && <span className="text-accent">{n}</span>}
     </Link>
