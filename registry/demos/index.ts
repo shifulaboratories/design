@@ -61,6 +61,14 @@ import BillingHistoryDemo from "./billing-history";
 import TeamMembersDemo from "./team-members";
 import IntegrationGridDemo from "./integration-grid";
 import OnboardingChecklistDemo from "./onboarding-checklist";
+import PricingTableDemo from "./pricing-table";
+import CaseStudyDemo from "./case-study";
+import LogoWallDemo from "./logo-wall";
+import RoiCalculatorDemo from "./roi-calculator";
+import BookCallDemo from "./book-call";
+import DataChatDemo from "./data-chat";
+import AgentTrackerDemo from "./agent-tracker";
+import DocumentReviewDemo from "./document-review";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -125,4 +133,12 @@ export const demos: Record<string, ComponentType> = {
   "team-members": TeamMembersDemo,
   "integration-grid": IntegrationGridDemo,
   "onboarding-checklist": OnboardingChecklistDemo,
+  "pricing-table": PricingTableDemo,
+  "case-study": CaseStudyDemo,
+  "logo-wall": LogoWallDemo,
+  "roi-calculator": RoiCalculatorDemo,
+  "book-call": BookCallDemo,
+  "data-chat": DataChatDemo,
+  "agent-tracker": AgentTrackerDemo,
+  "document-review": DocumentReviewDemo,
 };
