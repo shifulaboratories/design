@@ -6,7 +6,7 @@ const kit = (over: Partial<ReturnType<typeof emptyKit>>) => ({ ...emptyKit(), ..
 
 test("text relevance finds the obvious component", () => {
   assert.equal(rankComponents("pricing plans")[0].entry.name, "pricing");
-  assert.equal(rankComponents("kpi metric")[0].entry.name, "stat-card");
+  assert.ok(["stat-card", "metric-tile"].includes(rankComponents("kpi metric")[0].entry.name));
 });
 
 test("a favourite wins a close call but not a clear mismatch", () => {
@@ -21,9 +21,9 @@ test("a favourite wins a close call but not a clear mismatch", () => {
 });
 
 test("notes boost and are searchable", () => {
-  const r = rankComponents("floating", kit({ notes: { navbar: "always use the floating variant" } }));
+  const r = rankComponents("zebra", kit({ notes: { navbar: "always use the zebra-striped variant" } }));
   assert.equal(r[0].entry.name, "navbar");
-  assert.equal(r[0].note, "always use the floating variant");
+  assert.equal(r[0].note, "always use the zebra-striped variant");
 });
 
 test("empty query lists everything in preference order", () => {

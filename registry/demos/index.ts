@@ -31,6 +31,21 @@ import Steps from "./steps";
 import Switch from "./switch";
 import Testimonial from "./testimonial";
 import TrustChips from "./trust-chips";
+import TileButtonDemo from "./tile-button";
+import AppFrameDemo from "./app-frame";
+import MetricTileDemo from "./metric-tile";
+import PipelineBoardDemo from "./pipeline-board";
+import EntityListDemo from "./entity-list";
+import TaskQueueDemo from "./task-queue";
+import CitedAnswerDemo from "./cited-answer";
+import CommandSearchDemo from "./command-search";
+import AssuranceChipsDemo from "./assurance-chips";
+import WeekTimelineDemo from "./week-timeline";
+import FloatingNavDemo from "./floating-nav";
+import SplitHeroDemo from "./split-hero";
+import BentoFeaturesDemo from "./bento-features";
+import CompareTableDemo from "./compare-table";
+import TestimonialWallDemo from "./testimonial-wall";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -65,4 +80,19 @@ export const demos: Record<string, ComponentType> = {
   "approval-card": ApprovalCard,
   "prompt-composer": PromptComposer,
   "recommendation-card": RecommendationCard,
+  "tile-button": TileButtonDemo,
+  "app-frame": AppFrameDemo,
+  "metric-tile": MetricTileDemo,
+  "pipeline-board": PipelineBoardDemo,
+  "entity-list": EntityListDemo,
+  "task-queue": TaskQueueDemo,
+  "cited-answer": CitedAnswerDemo,
+  "command-search": CommandSearchDemo,
+  "assurance-chips": AssuranceChipsDemo,
+  "week-timeline": WeekTimelineDemo,
+  "floating-nav": FloatingNavDemo,
+  "split-hero": SplitHeroDemo,
+  "bento-features": BentoFeaturesDemo,
+  "compare-table": CompareTableDemo,
+  "testimonial-wall": TestimonialWallDemo,
 };
