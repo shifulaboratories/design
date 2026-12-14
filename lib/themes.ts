@@ -215,11 +215,11 @@ export const themes: Theme[] = [
     },
   },
   {
-    slug: "brief",
-    name: "Brief",
+    slug: "cobalt",
+    name: "Cobalt",
     tagline: "Calm, dense product UI",
     description:
-      "White cards nested in soft grey trays, one confident cobalt, tight Inter headlines and tabular numbers. For dashboards, deal and case pipelines, and the landing pages that sell them.",
+      "White cards nested in soft grey trays, one confident cobalt, tight Inter headlines and tabular numbers. For SaaS dashboards, pipelines and the landing pages that sell them.",
     mode: "light",
     fonts: [
       { name: "Inter", role: "Display and body" },
