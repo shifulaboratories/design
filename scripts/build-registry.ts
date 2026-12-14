@@ -1,0 +1,130 @@
+/**
+ * Builds the registry:
+ *  - public/r/<name>.json   shadcn-compatible items (npx shadcn add <url>)
+ *  - public/r/registry.json index of every item
+ *  - registry/__generated__/sources.json  source + highlighted HTML for the site
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { codeToHtml } from "shiki";
+import { registry } from "../registry/index";
+import { portable, themes } from "../lib/themes";
+
+const ROOT = join(__dirname, "..");
+const BASE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
+const OUT = join(ROOT, "public/r");
+const GEN = join(ROOT, "registry/__generated__");
+mkdirSync(OUT, { recursive: true });
+mkdirSync(GEN, { recursive: true });
+
+const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
+const url = (name: string) => `${BASE}/r/${name}.json`;
+const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+const highlight = (code: string) => codeToHtml(code, { lang: "tsx", theme: "vesper" });
+
+const utilityCss = {
+  "@utility label": {
+    "font-family": "var(--label-font)",
+    "text-transform": "var(--label-transform)",
+    "letter-spacing": "var(--label-tracking)",
+    "font-size": "var(--label-size)",
+    "line-height": "1rem",
+  },
+  "@utility label-case": {
+    "font-family": "var(--label-font)",
+    "text-transform": "var(--label-transform)",
+    "letter-spacing": "var(--label-tracking)",
+  },
+  "@utility display": {
+    "font-family": "var(--display-font)",
+    "letter-spacing": "var(--display-tracking)",
+    "font-weight": "var(--display-weight)",
+    "line-height": "1.02",
+  },
+};
+
+const themeMap = {
+  "color-background": "var(--background)",
+  "color-surface": "var(--surface)",
+  "color-surface-2": "var(--surface-2)",
+  "color-foreground": "var(--foreground)",
+  "color-muted": "var(--muted)",
+  "color-border": "var(--border)",
+  "color-primary": "var(--primary)",
+  "color-primary-foreground": "var(--primary-foreground)",
+  "color-accent": "var(--accent)",
+  "color-accent-foreground": "var(--accent-foreground)",
+  "color-success": "var(--success)",
+  "color-warning": "var(--warning)",
+  "color-danger": "var(--danger)",
+  "radius-ui": "var(--radius)",
+  "radius-pill": "var(--pill-radius)",
+  "radius-control": "var(--control-radius)",
+  "shadow-ui": "var(--shadow)",
+  "font-display": "var(--display-font)",
+  "font-sans": "var(--body-font)",
+  "font-mono": "var(--mono-font)",
+};
+
+async function main() {
+  const index: { name: string; type: string; title: string; description: string }[] = [];
+  const write = (name: string, item: Record<string, unknown>) => {
+    writeFileSync(join(OUT, `${name}.json`), JSON.stringify({ $schema: SCHEMA, name, ...item }, null, 2));
+    index.push({ name, type: item.type as string, title: item.title as string, description: item.description as string });
+  };
+
+  // Shared helper
+  write("utils", {
+    type: "registry:lib",
+    title: "cn() helper",
+    description: "Merges Tailwind classes. Every component imports it.",
+    dependencies: ["clsx", "tailwind-merge"],
+    files: [{ path: "lib/utils.ts", type: "registry:lib", content: read("lib/utils.ts") }],
+  });
+
+  // Themes
+  for (const theme of themes) {
+    const light: Record<string, string> = {};
+    for (const [k, v] of Object.entries(theme.tokens)) light[k] = portable(v);
+    write(`theme-${theme.slug}`, {
+      type: "registry:theme",
+      title: `${theme.name} theme`,
+      description: theme.description,
+      cssVars: { theme: themeMap, light },
+      css: utilityCss,
+    });
+  }
+
+  // Components
+  const sources: Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }> = {};
+  for (const entry of registry) {
+    const source = read(`components/ui/${entry.name}.tsx`);
+    const demo = read(`registry/demos/${entry.name}.tsx`);
+    sources[entry.name] = { source, sourceHtml: await highlight(source), demo, demoHtml: await highlight(demo) };
+    const type = entry.category === "primitives" ? "registry:ui" : "registry:block";
+    write(entry.name, {
+      type,
+      title: entry.title,
+      description: entry.description,
+      dependencies: entry.dependencies ?? [],
+      registryDependencies: [url("utils"), ...(entry.registryDependencies ?? []).map(url)],
+      files: [{ path: `components/ui/${entry.name}.tsx`, type: "registry:ui", content: source }],
+    });
+  }
+
+  writeFileSync(
+    join(OUT, "registry.json"),
+    JSON.stringify(
+      { $schema: "https://ui.shadcn.com/schema/registry.json", name: "shifu", homepage: BASE, items: index },
+      null,
+      2,
+    ),
+  );
+  writeFileSync(join(GEN, "sources.json"), JSON.stringify(sources));
+  console.log(`registry: ${index.length} items → public/r`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

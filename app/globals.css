@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens are set as CSS variables by <ThemeScope> (see lib/themes.ts).
+ * This block maps them to Tailwind utilities. Keep it in sync with
+ * THEME_INLINE_CSS in lib/themes.ts, which is what users copy.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --radius-ui: var(--radius);
+  --radius-pill: var(--pill-radius);
+  --radius-control: var(--control-radius);
+  --shadow-ui: var(--shadow);
+  --font-display: var(--display-font);
+  --font-sans: var(--body-font);
+  --font-mono: var(--mono-font);
+}
+
+@utility label {
+  font-family: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  font-size: var(--label-size);
+  line-height: 1rem;
+}
+
+@utility label-case {
+  font-family: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+@utility display {
+  font-family: var(--display-font);
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+  line-height: 1.02;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  body {
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+/* Site-only helpers */
+.shiki {
+  background: transparent !important;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.shiki code {
+  counter-reset: line;
+}
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
