@@ -260,7 +260,7 @@ export function AutomationRunLog({
                         </ol>
                       )}
                       {run.error && (
-                        <pre className="overflow-x-auto rounded-control border border-danger/25 bg-danger/5 px-3 py-2 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-danger">
+                        <pre className="overflow-x-auto rounded-[calc(var(--radius)*0.7)] border border-danger/25 bg-danger/5 px-3 py-2 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-danger">
                           {run.error}
                         </pre>
                       )}

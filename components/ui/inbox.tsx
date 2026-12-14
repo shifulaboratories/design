@@ -436,7 +436,7 @@ export function Inbox({
                       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e);
                     }}
                     placeholder={mode === "reply" ? `Reply by ${channelMeta[current.channel].label.toLowerCase()}…` : "Only your team sees this…"}
-                    className="min-h-10 flex-1 resize-none rounded-control border border-border bg-surface px-3 py-2 text-[13px] text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+                    className="min-h-10 flex-1 resize-none rounded-[calc(var(--radius)*0.7)] border border-border bg-surface px-3 py-2 text-[13px] text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
                   />
                   <button
                     type="submit"

@@ -85,7 +85,7 @@ export function CompanyProfile({
       <div className={cn(card, "flex flex-col gap-4 p-5")} aria-busy>
         <span className="sr-only">Loading company</span>
         <div className="flex items-center gap-3">
-          <Bone className="size-11 rounded-control" />
+          <Bone className="size-11 rounded-[calc(var(--radius)*0.7)]" />
           <div className="flex flex-1 flex-col gap-2">
             <Bone className="h-4 w-36" />
             <Bone className="h-3 w-24" />
@@ -137,9 +137,9 @@ export function CompanyProfile({
       <header className="flex items-start gap-3">
         {company.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={company.logoUrl} alt="" className="size-11 shrink-0 rounded-control border border-border object-contain p-1" />
+          <img src={company.logoUrl} alt="" className="size-11 shrink-0 rounded-[calc(var(--radius)*0.7)] border border-border object-contain p-1" />
         ) : (
-          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-control bg-foreground text-sm font-semibold text-background">
+          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.7)] bg-foreground text-sm font-semibold text-background">
             {initials(company.name)}
           </span>
         )}
@@ -182,9 +182,9 @@ export function CompanyProfile({
       )}
 
       {stats.length > 0 && (
-        <dl className="grid gap-1.5 rounded-control bg-surface-2 p-1.5" style={{ gridTemplateColumns: `repeat(${Math.min(stats.length, 4)}, minmax(0, 1fr))` }}>
+        <dl className="grid gap-1.5 rounded-[calc(var(--radius)*0.7)] bg-surface-2 p-1.5" style={{ gridTemplateColumns: `repeat(${Math.min(stats.length, 4)}, minmax(0, 1fr))` }}>
           {stats.map((s) => (
-            <div key={s.label} className="rounded-[calc(var(--control-radius)-2px)] bg-surface px-3 py-2">
+            <div key={s.label} className="rounded-[calc(var(--radius)*0.5)] bg-surface px-3 py-2">
               <dt className="truncate text-[11px] text-muted">{s.label}</dt>
               <dd className="text-[15px] font-semibold tabular-nums text-foreground">{s.value}</dd>
               {s.hint && <dd className="truncate text-[11px] text-muted">{s.hint}</dd>}
@@ -207,7 +207,7 @@ export function CompanyProfile({
                   {p.role && <span className="shrink-0 text-xs text-muted">{p.role}</span>}
                 </>
               );
-              const cls = "flex items-center gap-2.5 rounded-control px-1.5 py-1";
+              const cls = "flex items-center gap-2.5 rounded-[calc(var(--radius)*0.7)] px-1.5 py-1";
               return (
                 <li key={p.name}>
                   {p.href ? (

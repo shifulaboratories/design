@@ -56,7 +56,7 @@ const personal = /@(gmail|yahoo|hotmail|outlook|icloud|aol|proton(mail)?)\./i;
 const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const field =
-  "w-full rounded-control border bg-surface px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-[calc(var(--radius)*0.7)] border bg-surface px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 
 const empty: LeadValues = { name: "", email: "", company: "", size: "", interests: [], budget: "", message: "", consent: false };
 
@@ -160,7 +160,7 @@ export function LeadCaptureForm({
         </div>
 
         {status === "error" && (
-          <div role="alert" className="flex items-start gap-2 rounded-control border border-danger/25 bg-danger/5 px-3 py-2 text-[13px] text-danger">
+          <div role="alert" className="flex items-start gap-2 rounded-[calc(var(--radius)*0.7)] border border-danger/25 bg-danger/5 px-3 py-2 text-[13px] text-danger">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />
             <span>{failMsg} Your answers are still here. Try again.</span>
           </div>
@@ -279,12 +279,12 @@ export function LeadCaptureForm({
           <legend className="mb-1.5 text-[13px] font-medium text-foreground">
             Budget <span className="font-normal text-muted">(optional)</span>
           </legend>
-          <div className="grid grid-cols-2 gap-1 rounded-control bg-surface-2 p-1 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-1 rounded-[calc(var(--radius)*0.7)] bg-surface-2 p-1 sm:grid-cols-4">
             {budgets.map((b) => (
               <label
                 key={b}
                 className={cn(
-                  "cursor-pointer rounded-[calc(var(--control-radius)-3px)] px-2 py-1.5 text-center text-xs font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+                  "cursor-pointer rounded-[calc(var(--radius)*0.5)] px-2 py-1.5 text-center text-xs font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
                   values.budget === b ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
                 )}
               >

@@ -150,7 +150,7 @@ function Connector({ onInsert, disabled }: { onInsert: (k: WorkflowStepKind) => 
                   onInsert(k);
                   setOpen(false);
                 }}
-                className={cn("flex items-center gap-2 rounded-control px-2 py-1.5 text-left text-xs font-medium text-foreground hover:bg-surface-2", focus)}
+                className={cn("flex items-center gap-2 rounded-[calc(var(--radius)*0.7)] px-2 py-1.5 text-left text-xs font-medium text-foreground hover:bg-surface-2", focus)}
               >
                 <span className={cn("flex size-5 items-center justify-center rounded-md", tint)}>
                   <Icon className="size-3" strokeWidth={2.25} />
@@ -222,7 +222,7 @@ export function WorkflowBuilder({
           {Array.from({ length: 4 }).map((_, i) => (
             <React.Fragment key={i}>
               {i > 0 && <span className="h-8 w-px bg-border" />}
-              <Bone className="h-14 w-full max-w-sm rounded-control" />
+              <Bone className="h-14 w-full max-w-sm rounded-[calc(var(--radius)*0.7)]" />
             </React.Fragment>
           ))}
         </div>
@@ -264,7 +264,7 @@ export function WorkflowBuilder({
       <div className={card}>
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-control bg-accent/12 text-accent">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.7)] bg-accent/12 text-accent">
               <Workflow className="size-4" />
             </span>
             <div className="min-w-0">
@@ -337,7 +337,7 @@ export function WorkflowBuilder({
                     setSelected(step.id);
                   }}
                   className={cn(
-                    "flex items-start gap-2.5 rounded-control border border-border bg-surface p-3 text-left transition-colors hover:border-accent/50 hover:bg-accent/5",
+                    "flex items-start gap-2.5 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface p-3 text-left transition-colors hover:border-accent/50 hover:bg-accent/5",
                     focus,
                   )}
                 >
@@ -370,7 +370,7 @@ export function WorkflowBuilder({
                       aria-pressed={isSel}
                       onClick={() => setSelected(isSel ? null : s.id)}
                       className={cn(
-                        "flex items-center gap-3 rounded-control border bg-surface p-3 text-left shadow-ui transition-[border-color,box-shadow] duration-150 hover:shadow-md motion-reduce:transition-none",
+                        "flex items-center gap-3 rounded-[calc(var(--radius)*0.7)] border bg-surface p-3 text-left shadow-ui transition-[border-color,box-shadow] duration-150 hover:shadow-md motion-reduce:transition-none",
                         isSel ? "border-accent ring-2 ring-accent/20" : "border-border",
                         status === "running" && "border-accent",
                         focus,
@@ -423,7 +423,7 @@ export function WorkflowBuilder({
                         id={`${formId}-${field}`}
                         value={sel[field] ?? ""}
                         onChange={(e) => commit(steps.map((s) => (s.id === sel.id ? { ...s, [field]: e.target.value } : s)))}
-                        className="rounded-control border border-border bg-surface px-2.5 py-1.5 text-[13px] text-foreground transition-colors focus:border-accent focus:outline-none"
+                        className="rounded-[calc(var(--radius)*0.7)] border border-border bg-surface px-2.5 py-1.5 text-[13px] text-foreground transition-colors focus:border-accent focus:outline-none"
                       />
                     </div>
                   ))}

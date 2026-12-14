@@ -74,7 +74,7 @@ function tintFor(name: string) {
 
 function AppBadge({ name }: { name: string }) {
   return (
-    <span title={name} className={cn("flex size-8 shrink-0 items-center justify-center rounded-control text-[11px] font-semibold", tintFor(name))}>
+    <span title={name} className={cn("flex size-8 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.7)] text-[11px] font-semibold", tintFor(name))}>
       {name.slice(0, 2)}
     </span>
   );
@@ -114,9 +114,9 @@ export function SyncStatus({
           </div>
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0">
-              <Bone className="size-8 rounded-control" />
+              <Bone className="size-8 rounded-[calc(var(--radius)*0.7)]" />
               <Bone className="size-3" />
-              <Bone className="size-8 rounded-control" />
+              <Bone className="size-8 rounded-[calc(var(--radius)*0.7)]" />
               <div className="flex flex-1 flex-col gap-1.5">
                 <Bone className="h-3.5 w-1/2" />
                 <Bone className="h-3 w-1/3" />
@@ -220,7 +220,7 @@ export function SyncStatus({
                   )}
                 </div>
                 {s.status === "error" && s.error && !pending.has(s.id) && (
-                  <p className="mt-2 flex items-center gap-2 rounded-control bg-danger/5 px-3 py-1.5 text-xs text-danger sm:ml-[5.5rem]">
+                  <p className="mt-2 flex items-center gap-2 rounded-[calc(var(--radius)*0.7)] bg-danger/5 px-3 py-1.5 text-xs text-danger sm:ml-[5.5rem]">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span className="min-w-0 flex-1">{s.error}</span>
                     {s.fixHref && (

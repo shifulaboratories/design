@@ -210,7 +210,7 @@ export function CrmActivityFeed({
                 {g.items.map((a) => {
                   const { Icon, tint } = typeMeta[a.type];
                   return (
-                    <li key={a.id} className="flex gap-3 rounded-control px-1 py-2 transition-colors hover:bg-surface-2/50">
+                    <li key={a.id} className="flex gap-3 rounded-[calc(var(--radius)*0.7)] px-1 py-2 transition-colors hover:bg-surface-2/50">
                       <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-full", tint)}>
                         <Icon className="size-3.5" strokeWidth={2.25} />
                       </span>
@@ -250,7 +250,7 @@ export function CrmActivityFeed({
             onClick={loadMore}
             disabled={loadingMore}
             className={cn(
-              "flex w-full items-center justify-center gap-1.5 rounded-control py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground disabled:opacity-60",
+              "flex w-full items-center justify-center gap-1.5 rounded-[calc(var(--radius)*0.7)] py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground disabled:opacity-60",
               focus,
             )}
           >

@@ -132,7 +132,7 @@ function Shell({ children, className, busy }: { children: React.ReactNode; class
 
 function QuickAction({ icon: Icon, label, onClick, href }: { icon: typeof Mail; label: string; onClick?: () => void; href?: string }) {
   const cls = cn(
-    "flex flex-1 flex-col items-center gap-1 rounded-control border border-border bg-surface px-2 py-2 text-[11px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground",
+    "flex flex-1 flex-col items-center gap-1 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface px-2 py-2 text-[11px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground",
     focus,
   );
   const body = (
@@ -345,7 +345,7 @@ export function ContactRecord({
           <section aria-label="Deals" className="flex flex-col gap-1.5">
             <h4 className="text-xs font-medium text-muted">Deals · {deals.length}</h4>
             {deals.length === 0 ? (
-              <p className="rounded-control border border-dashed border-border px-3 py-2.5 text-xs text-muted">No open deals.</p>
+              <p className="rounded-[calc(var(--radius)*0.7)] border border-dashed border-border px-3 py-2.5 text-xs text-muted">No open deals.</p>
             ) : (
               deals.map((d) => {
                 const body = (
@@ -357,7 +357,7 @@ export function ContactRecord({
                     <span className={cn("shrink-0 text-[13px] font-semibold tabular-nums", dealTone[d.tone ?? "default"])}>{d.amount}</span>
                   </>
                 );
-                const cls = "flex items-center justify-between gap-3 rounded-control border border-border px-3 py-2";
+                const cls = "flex items-center justify-between gap-3 rounded-[calc(var(--radius)*0.7)] border border-border px-3 py-2";
                 return d.href ? (
                   <a key={d.name} href={d.href} className={cn(cls, "transition-colors hover:bg-surface-2", focus)}>
                     {body}
@@ -397,7 +397,7 @@ export function ContactRecord({
           </div>
 
           <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-${tab}`} className="flex flex-col gap-4 p-4 sm:p-5">
-            <form onSubmit={addNote} className="rounded-control border border-border bg-surface focus-within:border-accent/60">
+            <form onSubmit={addNote} className="rounded-[calc(var(--radius)*0.7)] border border-border bg-surface focus-within:border-accent/60">
               <label htmlFor={`${tabsId}-note`} className="sr-only">
                 Add a note
               </label>

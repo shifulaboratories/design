@@ -164,7 +164,7 @@ export function DealPipeline({
               <Bone className="h-3.5 w-20" />
               <Bone className="mb-1 h-4 w-14" />
               {Array.from({ length: 3 - (i % 2) }).map((_, j) => (
-                <Bone key={j} className="h-[68px] w-full rounded-control" />
+                <Bone key={j} className="h-[68px] w-full rounded-[calc(var(--radius)*0.7)]" />
               ))}
             </div>
           ))}
@@ -256,7 +256,7 @@ export function DealPipeline({
                   setDragging(null);
                 }}
                 className={cn(
-                  "flex w-52 shrink-0 flex-col gap-1.5 rounded-control p-1 transition-colors lg:w-auto",
+                  "flex w-52 shrink-0 flex-col gap-1.5 rounded-[calc(var(--radius)*0.7)] p-1 transition-colors lg:w-auto",
                   isOver && "bg-accent/8 ring-1 ring-accent/40",
                 )}
               >
@@ -296,7 +296,7 @@ export function DealPipeline({
                           onKeyDown={(e) => onKey(e, d)}
                           onClick={() => onOpen?.(d)}
                           className={cn(
-                            "group flex cursor-grab flex-col gap-2 rounded-control border border-border bg-surface p-2.5 shadow-ui transition-[box-shadow,opacity,transform] duration-150 hover:-translate-y-px hover:shadow-md active:cursor-grabbing motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                            "group flex cursor-grab flex-col gap-2 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface p-2.5 shadow-ui transition-[box-shadow,opacity,transform] duration-150 hover:-translate-y-px hover:shadow-md active:cursor-grabbing motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                             dragging === d.id && "opacity-40",
                             focus,
                           )}
@@ -334,7 +334,7 @@ export function DealPipeline({
                     );
                   })}
                   {items.length === 0 && (
-                    <li className="rounded-control border border-dashed border-border px-2 py-4 text-center text-[11px] text-muted">Drop a deal here</li>
+                    <li className="rounded-[calc(var(--radius)*0.7)] border border-dashed border-border px-2 py-4 text-center text-[11px] text-muted">Drop a deal here</li>
                   )}
                 </ul>
               </section>
