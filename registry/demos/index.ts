@@ -46,6 +46,21 @@ import SplitHeroDemo from "./split-hero";
 import BentoFeaturesDemo from "./bento-features";
 import CompareTableDemo from "./compare-table";
 import TestimonialWallDemo from "./testimonial-wall";
+import AppSidebarDemo from "./app-sidebar";
+import PageHeaderDemo from "./page-header";
+import SettingsPanelDemo from "./settings-panel";
+import EmptyStateDemo from "./empty-state";
+import NotificationListDemo from "./notification-list";
+import AreaChartDemo from "./area-chart";
+import BarChartDemo from "./bar-chart";
+import DonutBreakdownDemo from "./donut-breakdown";
+import ConversionFunnelDemo from "./conversion-funnel";
+import ActivityHeatmapDemo from "./activity-heatmap";
+import PlanUsageDemo from "./plan-usage";
+import BillingHistoryDemo from "./billing-history";
+import TeamMembersDemo from "./team-members";
+import IntegrationGridDemo from "./integration-grid";
+import OnboardingChecklistDemo from "./onboarding-checklist";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -95,4 +110,19 @@ export const demos: Record<string, ComponentType> = {
   "bento-features": BentoFeaturesDemo,
   "compare-table": CompareTableDemo,
   "testimonial-wall": TestimonialWallDemo,
+  "app-sidebar": AppSidebarDemo,
+  "page-header": PageHeaderDemo,
+  "settings-panel": SettingsPanelDemo,
+  "empty-state": EmptyStateDemo,
+  "notification-list": NotificationListDemo,
+  "area-chart": AreaChartDemo,
+  "bar-chart": BarChartDemo,
+  "donut-breakdown": DonutBreakdownDemo,
+  "conversion-funnel": ConversionFunnelDemo,
+  "activity-heatmap": ActivityHeatmapDemo,
+  "plan-usage": PlanUsageDemo,
+  "billing-history": BillingHistoryDemo,
+  "team-members": TeamMembersDemo,
+  "integration-grid": IntegrationGridDemo,
+  "onboarding-checklist": OnboardingChecklistDemo,
 };

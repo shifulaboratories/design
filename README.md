@@ -8,7 +8,7 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 ## What's in it
 
 - **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
-- **Components** (`components/ui/`): 47 single-file React components in four groups: primitives, product blocks, agent UI and marketing sections.
+- **Components** (`components/ui/`): 62 single-file React components in five groups: primitives, product blocks, dashboard & SaaS, agent UI and marketing sections.
 - **Registry** (`public/r/*.json`, generated): every theme and component is a [shadcn registry](https://ui.shadcn.com/docs/registry) item, so you can install by URL.
 
 ```bash
