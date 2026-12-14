@@ -52,7 +52,7 @@ export function ApprovalCard({
             <Check className="size-3" strokeWidth={3} />
           </span>
           <span className="font-medium">Thanks, carrying on with your answers.</span>
-          <button type="button" onClick={() => setStep(0)} className="ml-auto text-xs text-muted hover:text-foreground">
+          <button type="button" onClick={() => setStep(0)} className="ml-auto rounded-control text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             Edit
           </button>
         </div>
@@ -95,7 +95,7 @@ export function ApprovalCard({
               <button
                 type="button"
                 onClick={() => advance(true)}
-                className="h-8 rounded-control px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+                className="h-8 rounded-control px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Skip
               </button>
@@ -103,7 +103,7 @@ export function ApprovalCard({
                 type="button"
                 disabled={!picked.length}
                 onClick={() => advance(false)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-control bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-[0.97] disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1.5 rounded-control bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
               >
                 {step + 1 === questions.length ? "Done" : "Continue"}
                 <CornerDownLeft className="size-3 opacity-60" aria-hidden />

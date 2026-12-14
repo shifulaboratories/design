@@ -59,7 +59,7 @@ const tints = [
   "bg-[#dde8fd] text-[#1d4ed8]",
   "bg-[#dcf3e4] text-[#15803d]",
   "bg-[#ede4fd] text-[#6d28d9]",
-  "bg-[#fdebd8] text-[#c2410c]",
+  "bg-[#fdebd8] text-[#9a3412]",
   "bg-[#d8f1f4] text-[#0e7490]",
   "bg-[#fde4e4] text-[#b42318]",
 ];
@@ -102,7 +102,7 @@ function NavItem({ item }: { item: AppSidebarItem }) {
         <span
           className={cn(
             "shrink-0 rounded-md px-1.5 py-px text-[11px] font-medium tabular-nums",
-            item.active ? "bg-accent/12 text-accent" : "bg-foreground/[0.06] text-muted",
+            item.active ? "bg-accent/12 text-accent" : "bg-foreground/[0.06] text-foreground/75",
           )}
         >
           {item.count}
@@ -168,7 +168,6 @@ export function AppSidebar({
       <button
         type="button"
         onClick={onWorkspaceClick}
-        aria-label={`Switch workspace, current: ${workspace.name}`}
         className={cn(
           "flex items-center gap-2.5 rounded-ui border border-border bg-surface p-2 text-left shadow-ui transition-colors hover:bg-surface/80",
           focus,
@@ -185,6 +184,7 @@ export function AppSidebar({
           {workspace.plan && <span className="block truncate text-xs leading-tight text-muted">{workspace.plan}</span>}
         </span>
         <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" />
+        <span className="sr-only">Switch workspace</span>
       </button>
 
       {searchLabel !== null && (

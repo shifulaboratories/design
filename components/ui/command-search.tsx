@@ -88,7 +88,7 @@ export function CommandSearch({
   const offsets = filtered.map((_, gi) => filtered.slice(0, gi).reduce((sum, g) => sum + g.items.length, 0));
   return (
     <div className={cn("w-full max-w-xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)}>
-      <div className="overflow-hidden rounded-ui border border-border bg-surface shadow-ui">
+      <div className="overflow-hidden rounded-ui border border-border bg-surface shadow-ui transition-shadow focus-within:ring-2 focus-within:ring-accent/25">
         <div className="flex items-center gap-2.5 border-b border-border px-3.5">
           <Search className="size-4 shrink-0 text-muted" aria-hidden />
           <input

@@ -54,7 +54,7 @@ const statusChip: Record<InvoiceStatus, { label: string; className: string }> = 
   paid: { label: "Paid", className: "bg-success/12 text-success" },
   due: { label: "Due", className: "bg-warning/12 text-warning" },
   failed: { label: "Failed", className: "bg-danger/10 text-danger" },
-  refunded: { label: "Refunded", className: "bg-foreground/8 text-muted" },
+  refunded: { label: "Refunded", className: "bg-foreground/8 text-foreground/75" },
 };
 
 const brandTint: Record<string, string> = {

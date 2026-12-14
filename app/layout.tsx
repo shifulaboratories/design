@@ -8,10 +8,11 @@ import { getTheme, themeStyle } from "@/lib/themes";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400" });
+// Fonts only some preview themes use are not preloaded, so they never compete with the site's own.
+const instrumentSerif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", preload: false });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://design.shifulab.com"),

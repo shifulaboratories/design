@@ -252,14 +252,19 @@ export function TeamMembers({
                   <p className="truncate text-xs text-muted">{m.email}</p>
                 </div>
                 {m.lastActive && <span className="hidden w-20 shrink-0 text-right text-xs text-muted tabular-nums sm:block">{m.lastActive}</span>}
-                <RoleSelect
-                  value={m.role}
-                  roles={roles}
-                  disabled={m.role === OWNER}
-                  label={`Role for ${name}`}
-                  onChange={(r) => changeRole(m, r)}
-                  className="ml-11 w-28 sm:ml-0"
-                />
+                {m.role === OWNER ? (
+                  <span className="ml-11 flex h-8 w-28 items-center rounded-control bg-surface-2 px-2.5 text-xs font-medium text-foreground sm:ml-0">
+                    {OWNER}
+                  </span>
+                ) : (
+                  <RoleSelect
+                    value={m.role}
+                    roles={roles}
+                    label={`Role for ${name}`}
+                    onChange={(r) => changeRole(m, r)}
+                    className="ml-11 w-28 sm:ml-0"
+                  />
+                )}
               </li>
             );
           })}
