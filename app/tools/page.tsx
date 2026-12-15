@@ -4,16 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { tools } from "@/content/tools";
 import { PageHeader } from "@/components/site/page-header";
 import { ConsultCta } from "@/components/site/consult-cta";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Free tools",
-  description: "A workflow ROI calculator and a stack audit, free from Shifu Labs.",
-};
+export const metadata: Metadata = pageMetadata("/tools");
 
 
 export default function ToolsPage() {
   return (
     <>
+      <PageSchema path="/tools" />
       <PageHeader
         eyebrow="Free tools"
         title="Figure out what to fix, and what it's worth."
