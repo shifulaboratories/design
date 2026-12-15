@@ -45,7 +45,7 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
       <div className="mt-8 mb-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div className="flex flex-col gap-4">
           <Eyebrow>Starter kit · {theme.name} theme</Eyebrow>
-          <h1 className="display text-5xl md:text-6xl">{t.title}</h1>
+          <h1 className="display text-4xl wrap-break-word sm:text-5xl md:text-6xl">{t.title}</h1>
           <p className="max-w-xl text-muted">{t.description}</p>
         </div>
         <div className="flex min-w-0 flex-col gap-3">
@@ -68,8 +68,8 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
         <Page />
       </TemplatePreview>
 
-      <dl className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
-        <div className="bg-background p-5">
+      <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
+        <dl className="bg-background p-5">
           <dt className="label text-muted">On the page</dt>
           <dd className="mt-2">
             <ol className="flex flex-col gap-1 text-sm">
@@ -81,8 +81,8 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
               ))}
             </ol>
           </dd>
-        </div>
-        <div className="bg-background p-5">
+        </dl>
+        <dl className="bg-background p-5">
           <dt className="label text-muted">Components</dt>
           <dd className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
             {t.components.map((c) => (
@@ -91,8 +91,8 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
               </Link>
             ))}
           </dd>
-        </div>
-        <div className="flex flex-col gap-4 bg-background p-5">
+        </dl>
+        <dl className="flex flex-col gap-4 bg-background p-5">
           <div>
             <dt className="label text-muted">Theme</dt>
             <dd className="mt-2 text-sm">
@@ -114,8 +114,8 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
               </a>
             </dd>
           </div>
-        </div>
-      </dl>
+        </dl>
+      </div>
     </div>
   );
 }
