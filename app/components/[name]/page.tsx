@@ -10,6 +10,8 @@ import { hasPlayground } from "@/registry/playground-names";
 import { KitPanel } from "@/components/site/kit-panel";
 import { categories, getEntry, registry } from "@/registry";
 import { demos } from "@/registry/demos";
+import { ComponentDocsView } from "@/components/site/component-docs";
+import type { ComponentDocs } from "@/lib/component-docs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,6 +22,10 @@ type Sources = Record<string, { source: string; sourceHtml: string; demo: string
 let sources: Sources | undefined;
 const loadSources = () =>
   (sources ??= JSON.parse(readFileSync(join(process.cwd(), "registry/__generated__/sources.json"), "utf8")) as Sources);
+
+let docs: Record<string, ComponentDocs> | undefined;
+const loadDocs = () =>
+  (docs ??= JSON.parse(readFileSync(join(process.cwd(), "registry/__generated__/docs.json"), "utf8")) as Record<string, ComponentDocs>);
 
 export const dynamicParams = false;
 
@@ -91,7 +97,9 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
 
       <KitPanel name={entry.name} title={entry.title} />
 
-      <dl className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
+      <ComponentDocsView docs={loadDocs()[name]} />
+
+      <dl className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-3">
         <div className="bg-background p-5">
           <dt className="label text-muted">Uses</dt>
           <dd className="mt-2 flex flex-wrap gap-2 text-sm">
