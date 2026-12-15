@@ -88,6 +88,9 @@ test("machine-readable endpoints respond", async ({ request }) => {
   const rss = await request.get("/changelog/rss.xml");
   expect(rss.status()).toBe(200);
   expect(await rss.text()).toContain("<rss");
+  for (const path of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
 });
 
 test("unknown routes return the 404 page", async ({ page }) => {

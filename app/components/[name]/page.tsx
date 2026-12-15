@@ -12,6 +12,8 @@ import { categories, getEntry, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 type Sources = Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }>;
 
@@ -30,7 +32,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/components/[name]">): Promise<Metadata> {
   const { name } = await props.params;
   const entry = getEntry(name);
-  return entry ? { title: entry.title, description: entry.description } : {};
+  return entry ? pageMetadata(`/components/${entry.name}`) : {};
 }
 
 export default async function ComponentPage(props: PageProps<"/components/[name]">) {
@@ -46,6 +48,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <PageSchema path={`/components/${name}`} />
       <Link href="/components" className="label flex items-center gap-2 text-muted hover:text-foreground">
         <ArrowLeft className="size-3" /> All components
       </Link>

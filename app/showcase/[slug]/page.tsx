@@ -7,6 +7,8 @@ import { ShowcaseFrame } from "@/components/site/showcase-frame";
 import { examples } from "@/components/showcase";
 import { getEntry } from "@/registry";
 import { getExample, services, showcase, WORK_WITH_US_URL } from "@/lib/showcase";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 export const dynamicParams = false;
 
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/showcase/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const ex = getExample(slug);
-  return ex ? { title: `${ex.title} example`, description: ex.description } : {};
+  return ex ? pageMetadata(`/showcase/${ex.slug}`) : {};
 }
 
 export default async function ShowcaseExamplePage(props: PageProps<"/showcase/[slug]">) {
@@ -31,6 +33,7 @@ export default async function ShowcaseExamplePage(props: PageProps<"/showcase/[s
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <PageSchema path={`/showcase/${slug}`} />
       <Link href="/showcase" className="label flex items-center gap-2 text-muted hover:text-foreground">
         <ArrowLeft className="size-3" /> All examples
       </Link>

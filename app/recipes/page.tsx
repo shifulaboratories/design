@@ -6,15 +6,15 @@ import { ThemeScope } from "@/components/site/preview-theme";
 import { getTheme } from "@/lib/themes";
 import { recipes } from "@/registry/recipes";
 import { recipeScreens } from "@/registry/recipes/screens";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Recipes",
-  description: "Whole screens composed only from library parts. One command installs the screen and every component in it.",
-};
+export const metadata: Metadata = pageMetadata("/recipes");
 
 export default function RecipesPage() {
   return (
     <>
+      <PageSchema path="/recipes" />
       <PageHeader
         eyebrow={`${recipes.length} recipes`}
         title="Whole screens, one command."

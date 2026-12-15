@@ -10,6 +10,8 @@ import { getEntry } from "@/registry";
 import { getTemplate, templateTarget, templates } from "@/registry/templates";
 import { templatePages } from "@/registry/templates/index";
 import sources from "@/registry/__generated__/templates.json";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 type Sources = Record<string, { source: string; sourceHtml: string }>;
 
@@ -22,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/templates/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const t = getTemplate(slug);
-  return t ? { title: `${t.title} starter kit`, description: t.description } : {};
+  return t ? pageMetadata(`/templates/${t.slug}`) : {};
 }
 
 export default async function TemplatePage(props: PageProps<"/templates/[slug]">) {
@@ -36,6 +38,7 @@ export default async function TemplatePage(props: PageProps<"/templates/[slug]">
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <PageSchema path={`/templates/${slug}`} />
       <Link href="/templates" className="label flex items-center gap-2 text-muted hover:text-foreground">
         <ArrowLeft className="size-3" /> All starter kits
       </Link>
