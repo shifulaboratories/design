@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
 import { RoiCalculator } from "@/components/site/roi-calculator";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Workflow ROI calculator",
-  description: "Work out how many hours and how much money automating your team's repeat tasks would save, and how fast a build would pay back.",
-};
+export const metadata: Metadata = pageMetadata("/tools/roi-calculator");
 
 export default function RoiCalculatorPage() {
   return (
     <>
+      <PageSchema path="/tools/roi-calculator" />
       <PageHeader
         eyebrow="Free tool · Workflow ROI"
         title="What is the busywork costing you?"

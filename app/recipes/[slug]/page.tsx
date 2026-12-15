@@ -10,6 +10,8 @@ import { getEntry } from "@/registry";
 import { getRecipe, recipes } from "@/registry/recipes";
 import { recipeScreens } from "@/registry/recipes/screens";
 import sources from "@/registry/__generated__/recipes.json";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 export const dynamicParams = false;
 
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/recipes/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const recipe = getRecipe(slug);
-  return recipe ? { title: `${recipe.title} recipe`, description: recipe.description } : {};
+  return recipe ? pageMetadata(`/recipes/${recipe.slug}`) : {};
 }
 
 export default async function RecipePage(props: PageProps<"/recipes/[slug]">) {
@@ -32,6 +34,7 @@ export default async function RecipePage(props: PageProps<"/recipes/[slug]">) {
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <PageSchema path={`/recipes/${slug}`} />
       <Link href="/recipes" className="label flex items-center gap-2 text-muted hover:text-foreground">
         <ArrowLeft className="size-3" /> All recipes
       </Link>

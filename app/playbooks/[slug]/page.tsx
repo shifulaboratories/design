@@ -9,6 +9,8 @@ import { getPlaybook, playbooks } from "@/content/playbooks";
 import { getEntry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { SERVICES } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 export const dynamicParams = false;
 
@@ -18,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/playbooks/[slug]">): Promise<Metadata> {
   const p = getPlaybook((await props.params).slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  return p ? pageMetadata(`/playbooks/${p.slug}`) : {};
 }
 
 function Section({ n, label, title, children }: { n: string; label: string; title: string; children: React.ReactNode }) {
@@ -43,6 +45,7 @@ export default async function PlaybookPage(props: PageProps<"/playbooks/[slug]">
 
   return (
     <>
+      <PageSchema path={`/playbooks/${slug}`} />
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-14 md:py-20">
           <Link href="/playbooks" className="label flex items-center gap-2 text-muted hover:text-foreground">

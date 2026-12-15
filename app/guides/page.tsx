@@ -4,15 +4,15 @@ import { ArrowRight, Clock } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { ConsultCta } from "@/components/site/consult-cta";
 import { guides } from "@/content/guides";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Guides",
-  description: "Step-by-step guides to building with the Shifu Design Library and your AI agent.",
-};
+export const metadata: Metadata = pageMetadata("/guides");
 
 export default function GuidesPage() {
   return (
     <>
+      <PageSchema path="/guides" />
       <PageHeader
         eyebrow="Guides"
         title="Build it yourself, with your agent."

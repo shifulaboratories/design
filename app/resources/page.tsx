@@ -8,11 +8,10 @@ import { playbooks } from "@/content/playbooks";
 import { guides } from "@/content/guides";
 import { tools } from "@/content/tools";
 import { changelog } from "@/content/changelog";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Resources",
-  description: "Playbooks, guides, free tools and the changelog from Shifu Labs.",
-};
+export const metadata: Metadata = pageMetadata("/resources");
 
 function Group({ n, label, title, href, children }: { n: string; label: string; title: string; href: string; children: React.ReactNode }) {
   return (
@@ -45,6 +44,7 @@ function Row({ href, title, meta }: { href: string; title: string; meta: string 
 export default function ResourcesPage() {
   return (
     <>
+      <PageSchema path="/resources" />
       <PageHeader
         eyebrow="Resources"
         title="Learn the trade. Use the tools."

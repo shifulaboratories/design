@@ -42,6 +42,7 @@ next-env.d.ts
 
 # generated
 /public/r
+/public/og
 /registry/__generated__
 
 # visual snapshot tests

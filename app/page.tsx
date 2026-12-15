@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { ArrowRight, Lock, Server, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,12 +15,17 @@ import { PreviewScope, ThemePicker } from "@/components/site/preview-theme";
 import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { themes } from "@/lib/themes";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", crm: "deal-pipeline", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", forms: "combobox", sections: "pricing" };
+
+export const metadata: Metadata = pageMetadata("/");
 
 export default function Home() {
   return (
     <>
+      <PageSchema path="/" />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)] opacity-60" />
