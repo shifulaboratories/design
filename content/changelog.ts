@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "14 marketing sections",
+    body: "Announcement bar, mega nav, mega footer, product and centred heroes, feature rows and tabs, FAQ grid, stats band, centred CTA, team grid, article cards, newsletter signup and a contact section with form states.",
+    tags: ["Components"],
+    href: "/components?category=sections",
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",

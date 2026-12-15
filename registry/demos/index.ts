@@ -101,6 +101,20 @@ import FloatingDockDemo from "./floating-dock";
 import ToastStackDemo from "./toast-stack";
 import ServicePickerDemo from "./service-picker";
 import VisitTrackerDemo from "./visit-tracker";
+import AnnouncementBarDemo from "./announcement-bar";
+import MegaNavDemo from "./mega-nav";
+import MegaFooterDemo from "./mega-footer";
+import HeroProductDemo from "./hero-product";
+import HeroCenteredDemo from "./hero-centered";
+import FeatureRowsDemo from "./feature-rows";
+import FeatureTabsDemo from "./feature-tabs";
+import FaqGridDemo from "./faq-grid";
+import StatsBandDemo from "./stats-band";
+import CtaCenteredDemo from "./cta-centered";
+import TeamGridDemo from "./team-grid";
+import ArticleCardsDemo from "./article-cards";
+import NewsletterSignupDemo from "./newsletter-signup";
+import ContactSectionDemo from "./contact-section";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -204,4 +218,18 @@ export const demos: Record<string, ComponentType> = {
   "toast-stack": ToastStackDemo,
   "service-picker": ServicePickerDemo,
   "visit-tracker": VisitTrackerDemo,
+  "announcement-bar": AnnouncementBarDemo,
+  "mega-nav": MegaNavDemo,
+  "mega-footer": MegaFooterDemo,
+  "hero-product": HeroProductDemo,
+  "hero-centered": HeroCenteredDemo,
+  "feature-rows": FeatureRowsDemo,
+  "feature-tabs": FeatureTabsDemo,
+  "faq-grid": FaqGridDemo,
+  "stats-band": StatsBandDemo,
+  "cta-centered": CtaCenteredDemo,
+  "team-grid": TeamGridDemo,
+  "article-cards": ArticleCardsDemo,
+  "newsletter-signup": NewsletterSignupDemo,
+  "contact-section": ContactSectionDemo,
 };
