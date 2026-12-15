@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "Forms: ten new components",
+    body: "A new Forms category: form field with validation states, text field and text area, select, choice cards, a searchable combobox, a date picker, file upload with progress, an error summary, a multi-step form, and a four-step lead intake form built from all of them.",
+    tags: ["Components"],
+    href: "/components?category=forms",
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",

@@ -68,7 +68,7 @@ async function checkFocusRings(page: Page, path: string, theme: string) {
   const missing = await page.evaluate(() => {
     const scope = document.querySelector("main [data-theme]");
     if (!scope) return [];
-    const focusables = [...scope.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled]), textarea, select, summary, [tabindex='0']")]
+    const focusables = [...scope.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), summary, [tabindex='0']")]
       .filter((el) => el.offsetParent !== null && !el.closest("[inert]"));
     const look = (el: HTMLElement) => {
       const s = getComputedStyle(el);
@@ -92,7 +92,7 @@ async function checkFocusRings(page: Page, path: string, theme: string) {
 }
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : undefined);
   const newPage = async (theme?: string) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     // tsx keeps function names with a __name() helper that doesn't exist in the page.

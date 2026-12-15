@@ -101,6 +101,16 @@ import FloatingDockDemo from "./floating-dock";
 import ToastStackDemo from "./toast-stack";
 import ServicePickerDemo from "./service-picker";
 import VisitTrackerDemo from "./visit-tracker";
+import FormFieldDemo from "./form-field";
+import TextFieldDemo from "./text-field";
+import SelectDemo from "./select";
+import ChoiceGroupDemo from "./choice-group";
+import ComboboxDemo from "./combobox";
+import DatePickerDemo from "./date-picker";
+import FileUploadDemo from "./file-upload";
+import ValidationSummaryDemo from "./validation-summary";
+import MultiStepFormDemo from "./multi-step-form";
+import LeadIntakeFormDemo from "./lead-intake-form";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -204,4 +214,14 @@ export const demos: Record<string, ComponentType> = {
   "toast-stack": ToastStackDemo,
   "service-picker": ServicePickerDemo,
   "visit-tracker": VisitTrackerDemo,
+  "form-field": FormFieldDemo,
+  "text-field": TextFieldDemo,
+  "select": SelectDemo,
+  "choice-group": ChoiceGroupDemo,
+  "combobox": ComboboxDemo,
+  "date-picker": DatePickerDemo,
+  "file-upload": FileUploadDemo,
+  "validation-summary": ValidationSummaryDemo,
+  "multi-step-form": MultiStepFormDemo,
+  "lead-intake-form": LeadIntakeFormDemo,
 };
