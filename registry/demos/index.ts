@@ -115,6 +115,16 @@ import TeamGridDemo from "./team-grid";
 import ArticleCardsDemo from "./article-cards";
 import NewsletterSignupDemo from "./newsletter-signup";
 import ContactSectionDemo from "./contact-section";
+import FormFieldDemo from "./form-field";
+import TextFieldDemo from "./text-field";
+import SelectDemo from "./select";
+import ChoiceGroupDemo from "./choice-group";
+import ComboboxDemo from "./combobox";
+import DatePickerDemo from "./date-picker";
+import FileUploadDemo from "./file-upload";
+import ValidationSummaryDemo from "./validation-summary";
+import MultiStepFormDemo from "./multi-step-form";
+import LeadIntakeFormDemo from "./lead-intake-form";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -232,4 +242,14 @@ export const demos: Record<string, ComponentType> = {
   "article-cards": ArticleCardsDemo,
   "newsletter-signup": NewsletterSignupDemo,
   "contact-section": ContactSectionDemo,
+  "form-field": FormFieldDemo,
+  "text-field": TextFieldDemo,
+  "select": SelectDemo,
+  "choice-group": ChoiceGroupDemo,
+  "combobox": ComboboxDemo,
+  "date-picker": DatePickerDemo,
+  "file-upload": FileUploadDemo,
+  "validation-summary": ValidationSummaryDemo,
+  "multi-step-form": MultiStepFormDemo,
+  "lead-intake-form": LeadIntakeFormDemo,
 };
