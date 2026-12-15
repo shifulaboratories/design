@@ -33,7 +33,9 @@ export function buttonVariants({
 }
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** @default "primary" */
   variant?: Variant;
+  /** @default "md" */
   size?: Size;
 }
 
