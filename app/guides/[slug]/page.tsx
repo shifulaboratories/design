@@ -8,6 +8,8 @@ import { CopyButton } from "@/components/site/copy-button";
 import { ConsultCta } from "@/components/site/consult-cta";
 import { MediaSlot } from "@/components/site/media-slot";
 import { getGuide, guides, type GuideBlock } from "@/content/guides";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
 export const dynamicParams = false;
 
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const g = getGuide((await props.params).slug);
-  return g ? { title: g.title, description: g.summary } : {};
+  return g ? pageMetadata(`/guides/${g.slug}`) : {};
 }
 
 const anchor = (s: string) => s.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -70,6 +72,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
 
   return (
     <>
+      <PageSchema path={`/guides/${slug}`} />
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-14 md:py-20">
           <Link href="/guides" className="label flex items-center gap-2 text-muted hover:text-foreground">

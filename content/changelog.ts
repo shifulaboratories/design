@@ -24,6 +24,12 @@ export const changelog: ChangelogEntry[] = [
     href: "/components/data-grid",
   },
   {
+    date: "2026-12-15",
+    title: "Social cards, sitemap and structured data",
+    body: "Every component, theme, starter kit, guide and playbook now has its own social card, canonical URL and schema.org data, so links look right when shared and search engines can find each part. There's a sitemap, a robots.txt and an llms.txt for agents too.",
+    tags: ["Site"],
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",

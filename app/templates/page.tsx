@@ -6,15 +6,15 @@ import { TemplateThumb } from "@/components/site/template-preview";
 import { getTheme } from "@/lib/themes";
 import { templates } from "@/registry/templates";
 import { templatePages } from "@/registry/templates/index";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Starter kits",
-  description: "Whole pages built only from library components, each in one theme. Install one with a single command and swap in your data.",
-};
+export const metadata: Metadata = pageMetadata("/templates");
 
 export default function TemplatesPage() {
   return (
     <>
+      <PageSchema path="/templates" />
       <PageHeader
         eyebrow={`${templates.length} starter kits`}
         title="Start from a whole page."
