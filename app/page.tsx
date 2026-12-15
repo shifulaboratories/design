@@ -18,7 +18,7 @@ import { themes } from "@/lib/themes";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/site/page-schema";
 
-const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", crm: "deal-pipeline", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", forms: "combobox", sections: "pricing" };
+const featured: Record<string, string> = { primitives: "button", blocks: "stat-card", dashboard: "donut-breakdown", crm: "deal-pipeline", agent: "task-rows", automation: "automation-rule", ops: "approval-queue", forms: "combobox", app: "tabs", sections: "pricing" };
 
 export const metadata: Metadata = pageMetadata("/");
 

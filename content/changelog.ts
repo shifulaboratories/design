@@ -25,6 +25,13 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-15",
+    title: "App shell, overlays and sign-in screens",
+    body: "Twelve new components in an App shell category: a responsive app shell with a collapsible sidebar, a top bar, breadcrumbs, tabs, a dropdown menu, tooltips, a dialog with a confirm variant, a drawer, a ⌘K command dialog, a settings layout and sign in, sign up and reset screens. All keyboard and screen reader ready.",
+    tags: ["Components"],
+    href: "/components?category=app",
+  },
+  {
+    date: "2026-12-15",
     title: "Fixes across the site after the big merge",
     body: "Five component pages no longer scroll sideways on phones, component previews keep a proper heading order, pipeline board initials are readable in every theme, and starter kit details use valid list markup. Key routes now have smoke tests.",
     tags: ["Site", "Components"],
