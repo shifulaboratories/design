@@ -25,6 +25,7 @@ export function GET() {
     `- Registry index (shadcn): ${SITE_URL}/r/registry.json`,
     `- Agent manifest with tags and use-when hints: ${SITE_URL}/r/manifest.json`,
     `- Install one item: npx shadcn@latest add ${SITE_URL}/r/<name>.json`,
+    `- Full component docs in one file (props, usage, accessibility, related): ${SITE_URL}/llms-full.txt`,
     "",
     ...sections.flatMap(({ kind, title }) => [
       `## ${title}`,

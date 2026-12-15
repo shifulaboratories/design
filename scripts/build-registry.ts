@@ -4,14 +4,18 @@
  *  - public/r/registry.json index of every item
  *  - registry/__generated__/sources.json  source + highlighted HTML for the site (read from disk at build time)
  *  - registry/__generated__/sources-raw.json  source only, bundled into the server for the MCP endpoint
+ *  - registry/__generated__/docs.json  props, usage, accessibility facts per component (see scripts/extract-docs.ts)
+ *  - public/llms-full.txt  every component's docs in Markdown for agents (llms.txt itself is app/llms.txt)
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { registry } from "../registry/index";
+import { categories, registry } from "../registry/index";
 import { portable, themes, themeTokens } from "../lib/themes";
 import { templateTarget, templates } from "../registry/templates";
 import { recipes } from "../registry/recipes/index";
 import { highlight } from "../lib/highlight";
+import { extractDocs } from "./extract-docs";
+import { componentMarkdown, importLine, usageExample } from "../lib/component-docs";
 
 const ROOT = join(__dirname, "..");
 const BASE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
@@ -217,11 +221,50 @@ async function main() {
     ),
   );
   writeFileSync(join(GEN, "sources.json"), JSON.stringify(sources));
+
+  // Docs: props tables, usage, accessibility. Usage is highlighted here so pages don't ship shiki.
+  const docs = extractDocs(registry.map((e) => e.name));
+  for (const d of Object.values(docs)) {
+    d.usageCode = `${importLine(d)}\n\n${usageExample(d, sources[d.name].demo)}`;
+    d.usageHtml = await highlight(d.usageCode);
+  }
+  writeFileSync(join(GEN, "docs.json"), JSON.stringify(docs));
+  // Without the highlighted HTML: this one is bundled into the server for the MCP endpoint.
+  writeFileSync(
+    join(GEN, "docs-raw.json"),
+    JSON.stringify(Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, { ...d, usageHtml: undefined }]))),
+  );
+  writeLlms(docs, sources);
   writeFileSync(
     join(GEN, "sources-raw.json"),
     JSON.stringify(Object.fromEntries(Object.entries(sources).map(([k, v]) => [k, { source: v.source, demo: v.demo }]))),
   );
   console.log(`registry: ${index.length} items → public/r`);
+}
+
+/**
+ * llms-full.txt: every component's docs inline, for agents that want the whole API in one read.
+ * The site map, /llms.txt, is a route (app/llms.txt/route.ts) and links here.
+ */
+function writeLlms(docs: ReturnType<typeof extractDocs>, sources: Record<string, { demo: string }>) {
+  const intro = [
+    "# Shifu Design Library: component docs",
+    "",
+    "> Free, open-source (MIT) copy-paste React + Tailwind v4 components with swappable themes. Props, usage, accessibility and related components for every component. Site map: " + `${BASE}/llms.txt`,
+    "",
+    `- Every component is one file in components/ui/<name>.tsx, styled only with theme tokens (bg-surface, text-muted, border-border, text-accent…), so it follows whichever theme is loaded.`,
+    `- Install: \`npx shadcn@latest add ${BASE}/r/<name>.json\`. Set up a theme first: \`npx shadcn@latest add ${BASE}/r/theme-soft.json\`.`,
+    `- MCP server (Streamable HTTP): ${BASE}/api/mcp. Machine-readable index: ${BASE}/r/manifest.json.`,
+    `- Themes: ${themes.map((t) => t.slug).join(", ")}.`,
+  ];
+  const full = [...intro, ""];
+  for (const c of categories) {
+    const items = registry.filter((e) => e.category === c.slug);
+    if (!items.length) continue;
+    full.push(`# ${c.title}`, "", c.description, "");
+    for (const e of items) full.push(componentMarkdown(docs[e.name], { site: BASE, demo: sources[e.name].demo }), "");
+  }
+  writeFileSync(join(ROOT, "public/llms-full.txt"), full.join("\n"));
 }
 
 main().catch((err) => {

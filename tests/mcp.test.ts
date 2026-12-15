@@ -26,7 +26,7 @@ test("notifications get no response, unknown methods an error", async () => {
 test("tools/list exposes every tool with a schema", async () => {
   const r = await call("tools/list");
   const names = r.result.tools.map((t: { name: string }) => t.name);
-  for (const n of ["get_my_kit", "search_components", "get_component", "plan_page", "get_theme", "favorite_component"])
+  for (const n of ["get_my_kit", "search_components", "get_component", "get_component_docs", "plan_page", "get_theme", "favorite_component"])
     assert.ok(names.includes(n), n);
   for (const t of r.result.tools) assert.equal(t.inputSchema.type, "object");
 });
@@ -80,4 +80,20 @@ test("starter kits list and return install steps with the page source", async ()
   assert.match(crm, /template-crm\.json/);
   assert.match(crm, /app\/crm\/page\.tsx/);
   assert.match(crm, /export default function CrmPage/);
+});
+
+test("get_component_docs returns props, usage and accessibility without the source", async () => {
+  const t = text(await call("tools/call", { name: "get_component_docs", arguments: { name: "stat-card" } }));
+  assert.match(t, /# StatCard props/);
+  assert.match(t, /\| `label` \(required\) \| `string`/);
+  assert.match(t, /\| `tone` \| `'primary' \\\| 'accent' .*\| `"accent"` \|/);
+  assert.match(t, /import \{ StatCard \} from "@\/components\/ui\/stat-card";/);
+  assert.match(t, /# Related/);
+  assert.doesNotMatch(t, /export function StatCard/);
+});
+
+test("get_component includes a props summary", async () => {
+  const t = text(await call("tools/call", { name: "get_component", arguments: { name: "button", include_example: false } }));
+  assert.match(t, /## Props\n- <Button> variant\?: 'primary' \| 'accent' \| 'outline' \| 'ghost'/);
+  assert.match(t, /React\.ButtonHTMLAttributes<HTMLButtonElement>/);
 });

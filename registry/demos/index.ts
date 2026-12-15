@@ -113,6 +113,16 @@ import CommandDialogDemo from "./command-dialog";
 import SettingsLayoutDemo from "./settings-layout";
 import AuthFormDemo from "./auth-form";
 import AuthSplitDemo from "./auth-split";
+import FormFieldDemo from "./form-field";
+import TextFieldDemo from "./text-field";
+import SelectDemo from "./select";
+import ChoiceGroupDemo from "./choice-group";
+import ComboboxDemo from "./combobox";
+import DatePickerDemo from "./date-picker";
+import FileUploadDemo from "./file-upload";
+import ValidationSummaryDemo from "./validation-summary";
+import MultiStepFormDemo from "./multi-step-form";
+import LeadIntakeFormDemo from "./lead-intake-form";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -228,4 +238,14 @@ export const demos: Record<string, ComponentType> = {
   "settings-layout": SettingsLayoutDemo,
   "auth-form": AuthFormDemo,
   "auth-split": AuthSplitDemo,
+  "form-field": FormFieldDemo,
+  "text-field": TextFieldDemo,
+  "select": SelectDemo,
+  "choice-group": ChoiceGroupDemo,
+  "combobox": ComboboxDemo,
+  "date-picker": DatePickerDemo,
+  "file-upload": FileUploadDemo,
+  "validation-summary": ValidationSummaryDemo,
+  "multi-step-form": MultiStepFormDemo,
+  "lead-intake-form": LeadIntakeFormDemo,
 };
