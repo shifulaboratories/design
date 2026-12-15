@@ -7,6 +7,8 @@ import { themes } from "@/lib/themes";
 export const metadata: Metadata = {
   title: "Your kit",
   description: "Your favourite components, themes and notes, and the MCP connection that lets an agent build with them.",
+  // Personal, stored in the visitor's browser: nothing for search engines here.
+  robots: { index: false, follow: true },
 };
 
 export default function KitPage() {

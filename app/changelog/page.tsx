@@ -3,12 +3,10 @@ import Link from "next/link";
 import { ArrowRight, Rss } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { changelog } from "@/content/changelog";
+import { changelogId, pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Changelog",
-  description: "Everything new in the Shifu Design Library, week by week.",
-  alternates: { types: { "application/rss+xml": "/changelog/rss.xml" } },
-};
+export const metadata: Metadata = pageMetadata("/changelog", { alternates: { types: { "application/rss+xml": "/changelog/rss.xml" } } });
 
 /** Monday of the week a date falls in, as YYYY-MM-DD. */
 function weekOf(iso: string) {
@@ -26,6 +24,7 @@ export default function ChangelogPage() {
 
   return (
     <>
+      <PageSchema path="/changelog" />
       <PageHeader
         eyebrow="Changelog"
         title="New this week."
@@ -45,7 +44,7 @@ export default function ChangelogPage() {
             </div>
             <ol className="flex flex-col border border-border">
               {entries.map((e) => (
-                <li key={e.title} className="group relative flex flex-col gap-3 border-b border-border p-6 last:border-0">
+                <li key={e.title} id={changelogId(e)} className="group relative scroll-mt-24 flex flex-col gap-3 border-b border-border p-6 last:border-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <time dateTime={e.date} className="label text-muted">{fmt(e.date, { weekday: "short", day: "numeric", month: "short" })}</time>
                     {e.tags.map((t) => (

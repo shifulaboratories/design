@@ -5,15 +5,15 @@ import { PageHeader } from "@/components/site/page-header";
 import { ConsultCta } from "@/components/site/consult-cta";
 import { playbooks } from "@/content/playbooks";
 import { SERVICES } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Playbooks",
-  description: "How Shifu Labs would build a CRM, intake, booking or ops system for a real kind of business, step by step.",
-};
+export const metadata: Metadata = pageMetadata("/playbooks");
 
 export default function PlaybooksPage() {
   return (
     <>
+      <PageSchema path="/playbooks" />
       <PageHeader
         eyebrow="Playbooks · How we'd build it"
         title="How we'd build it, before you hire anyone."
