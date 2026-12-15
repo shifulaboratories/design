@@ -7,11 +7,10 @@ import { PageHeader } from "@/components/site/page-header";
 import { defaultTheme, themeToCss } from "@/lib/themes";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Docs",
-  description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project.",
-};
+export const metadata: Metadata = pageMetadata("/docs");
 
 const toc = [
   ["requirements", "Requirements"],
@@ -77,6 +76,7 @@ export default function Page() {
 
   return (
     <>
+      <PageSchema path="/docs" />
       <PageHeader
         eyebrow="Docs"
         title="Set it up once. Copy forever."

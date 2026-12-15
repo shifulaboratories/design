@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Figtree,
   Fraunces,
@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { getTheme, themeStyle } from "@/lib/themes";
+import { OG_SIZE, ORG, SITE_NAME, SITE_URL, ogImagePath } from "@/lib/seo";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
@@ -34,20 +35,31 @@ const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], preloa
 const themeFonts = [fraunces, plexSans, plexMono, jakarta, figtree].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://design.shifulab.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Shifu Design Library",
-    template: "%s · Shifu Design Library",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
   description:
     "Open-source themes and copy-paste React components from Shifu Labs. Pick a theme, copy a part, ship the site.",
+  applicationName: SITE_NAME,
+  authors: [{ name: ORG.name, url: ORG.url }],
+  creator: ORG.name,
+  publisher: ORG.name,
+  // Pages set their own Open Graph and Twitter cards through pageMetadata(); this is the fallback.
   openGraph: {
-    title: "Shifu Design Library",
+    title: SITE_NAME,
     description: "Open-source themes and copy-paste React components from Shifu Labs.",
-    url: "https://design.shifulab.com",
-    siteName: "Shifu Design Library",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    type: "website",
+    images: [{ url: ogImagePath("/"), ...OG_SIZE, alt: SITE_NAME }],
   },
+  twitter: { card: "summary_large_image", images: [ogImagePath("/")] },
 };
+
+export const viewport: Viewport = { themeColor: "#101010" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

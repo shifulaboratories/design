@@ -22,6 +22,14 @@ npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json
 npx shadcn@latest add https://design.shifulab.com/r/hero.json
 ```
 
+- **CLI** (`packages/cli`, npm package `shifu-design`): the same registry without shadcn. `init` sets a theme, `add` pulls components, recipes and starter kits with their dependencies, `theme` swaps themes, `mcp` connects the MCP server to Claude Code, Cursor or VS Code. See [packages/cli/README.md](packages/cli/README.md).
+
+```bash
+npx shifu-design init --theme soft
+npx shifu-design add pricing template-crm
+npx shifu-design mcp
+```
+
 ## Stack
 
 Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript, Shiki for code highlighting. Components themselves only need React, Tailwind v4, `clsx` and `tailwind-merge` (some use `lucide-react`).
