@@ -53,6 +53,9 @@ import EmptyStateDemo from "./empty-state";
 import NotificationListDemo from "./notification-list";
 import AreaChartDemo from "./area-chart";
 import BarChartDemo from "./bar-chart";
+import LineChartDemo from "./line-chart";
+import SparklineDemo from "./sparkline";
+import DataGridDemo from "./data-grid";
 import DonutBreakdownDemo from "./donut-breakdown";
 import ConversionFunnelDemo from "./conversion-funnel";
 import ActivityHeatmapDemo from "./activity-heatmap";
@@ -157,6 +160,9 @@ export const demos: Record<string, ComponentType> = {
   "notification-list": NotificationListDemo,
   "area-chart": AreaChartDemo,
   "bar-chart": BarChartDemo,
+  "line-chart": LineChartDemo,
+  sparkline: SparklineDemo,
+  "data-grid": DataGridDemo,
   "donut-breakdown": DonutBreakdownDemo,
   "conversion-funnel": ConversionFunnelDemo,
   "activity-heatmap": ActivityHeatmapDemo,

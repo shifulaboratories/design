@@ -14,9 +14,11 @@
  *     { label: "Referral", value: 940, tone: "success" },
  *   ]}
  * />
+ * <DonutBreakdown title="Plan mix" segments={[]} state="error" onRetry={refetch} />
  * ```
  */
 import * as React from "react";
+import { AlertTriangle, PieChart, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type DonutTone = "accent" | "success" | "warning" | "danger" | "muted";
@@ -46,6 +48,13 @@ export type DonutBreakdownProps = {
   gap?: number;
   /** Ring thickness relative to a 120-unit box. Defaults to 14. */
   thickness?: number;
+  /** ready (default), loading, empty or error. Empty data shows the empty state too. */
+  state?: "ready" | "loading" | "empty" | "error";
+  /** Error message for state="error". */
+  error?: string;
+  /** Message for state="empty" or when there is no data. */
+  empty?: string;
+  onRetry?: () => void;
   className?: string;
 };
 
@@ -67,6 +76,58 @@ const dot: Record<DonutTone, string> = {
 
 const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
+/** Loading skeleton, empty note or error with retry, sized like the chart it replaces. */
+function ChartStatus({
+  state,
+  height,
+  error,
+  empty,
+  onRetry,
+  icon,
+  skeleton,
+}: {
+  state: "loading" | "empty" | "error";
+  height: number;
+  error: string;
+  empty: string;
+  onRetry?: () => void;
+  icon: React.ReactNode;
+  skeleton: React.ReactNode;
+}) {
+  if (state === "loading")
+    return (
+      <div aria-busy className="relative" style={{ minHeight: height }}>
+        <span className="sr-only">Loading chart</span>
+        {skeleton}
+      </div>
+    );
+  const failed = state === "error";
+  return (
+    <div
+      role={failed ? "alert" : undefined}
+      className="flex flex-col items-center justify-center gap-2 rounded-[calc(var(--radius)*0.7)] border border-dashed border-border bg-surface px-6 text-center"
+      style={{ minHeight: height }}
+    >
+      <span
+        aria-hidden
+        className={cn("flex size-9 items-center justify-center rounded-full [&>svg]:size-4", failed ? "bg-danger/10 text-danger" : "bg-surface-2 text-muted")}
+      >
+        {failed ? <AlertTriangle /> : icon}
+      </span>
+      <p className={cn("max-w-xs text-[13px]", failed ? "text-foreground" : "text-muted")}>{failed ? error : empty}</p>
+      {failed && onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <RotateCw aria-hidden className="size-3.5" /> Try again
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function DonutBreakdown({
   segments,
   title,
@@ -77,6 +138,10 @@ export function DonutBreakdown({
   suffix = "",
   gap = 1.2,
   thickness = 14,
+  state = "ready",
+  error = "The data didn't load. Check your connection and try again.",
+  empty = "No data for this period yet.",
+  onRetry,
   className,
 }: DonutBreakdownProps) {
   const sum = segments.reduce((s, x) => s + Math.max(0, x.value), 0);
@@ -99,6 +164,43 @@ export function DonutBreakdown({
     len: pct(s.value),
     start: shown.slice(0, i).reduce((acc, x) => acc + pct(x.value), 0),
   }));
+
+  const status = state === "ready" && sum <= 0 ? "empty" : state;
+  if (status !== "ready") {
+    return (
+      <section
+        aria-label={title ?? "Breakdown"}
+        className={cn("flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+      >
+        {(title || meta) && (
+          <header className="flex items-baseline justify-between gap-3">
+            {title && <h3 className="truncate text-[13px] font-semibold text-foreground">{title}</h3>}
+            {meta && <span className="shrink-0 text-xs text-muted">{meta}</span>}
+          </header>
+        )}
+        <ChartStatus
+          state={status}
+          height={176}
+          error={error}
+          empty={empty}
+          onRetry={onRetry}
+          icon={<PieChart />}
+          skeleton={
+            <div aria-hidden className="flex flex-col items-center gap-5 sm:flex-row">
+              <span
+                className="aspect-square w-full max-w-44 shrink-0 animate-pulse rounded-full border-[14px] border-surface-2 motion-reduce:animate-none sm:w-40"
+              />
+              <div className="flex w-full flex-1 flex-col gap-3">
+                {[80, 64, 72, 50].map((w) => (
+                  <span key={w} className="block h-3 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" style={{ width: `${w}%` }} />
+                ))}
+              </div>
+            </div>
+          }
+        />
+      </section>
+    );
+  }
 
   return (
     <section

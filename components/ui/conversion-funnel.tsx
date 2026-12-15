@@ -14,10 +14,11 @@
  *     { label: "Paid", count: 611 },
  *   ]}
  * />
+ * <ConversionFunnel title="Trial funnel" steps={[]} state="empty" empty="No trials started yet." />
  * ```
  */
 import * as React from "react";
-import { ArrowDownRight } from "lucide-react";
+import { AlertTriangle, ArrowDownRight, Filter, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type FunnelStep = {
@@ -38,6 +39,13 @@ export type ConversionFunnelProps = {
   hideOverall?: boolean;
   /** Height of the bar area on wide screens, in px. Defaults to 140. */
   barHeight?: number;
+  /** ready (default), loading, empty or error. Empty data shows the empty state too. */
+  state?: "ready" | "loading" | "empty" | "error";
+  /** Error message for state="error". */
+  error?: string;
+  /** Message for state="empty" or when there is no data. */
+  empty?: string;
+  onRetry?: () => void;
   className?: string;
 };
 
@@ -48,7 +56,70 @@ function pctText(p: number) {
   return `${p.toFixed(1)}%`;
 }
 
-export function ConversionFunnel({ steps, title, meta, hideOverall, barHeight = 140, className }: ConversionFunnelProps) {
+/** Loading skeleton, empty note or error with retry, sized like the chart it replaces. */
+function ChartStatus({
+  state,
+  height,
+  error,
+  empty,
+  onRetry,
+  icon,
+  skeleton,
+}: {
+  state: "loading" | "empty" | "error";
+  height: number;
+  error: string;
+  empty: string;
+  onRetry?: () => void;
+  icon: React.ReactNode;
+  skeleton: React.ReactNode;
+}) {
+  if (state === "loading")
+    return (
+      <div aria-busy className="relative" style={{ minHeight: height }}>
+        <span className="sr-only">Loading chart</span>
+        {skeleton}
+      </div>
+    );
+  const failed = state === "error";
+  return (
+    <div
+      role={failed ? "alert" : undefined}
+      className="flex flex-col items-center justify-center gap-2 rounded-[calc(var(--radius)*0.7)] border border-dashed border-border bg-surface px-6 text-center"
+      style={{ minHeight: height }}
+    >
+      <span
+        aria-hidden
+        className={cn("flex size-9 items-center justify-center rounded-full [&>svg]:size-4", failed ? "bg-danger/10 text-danger" : "bg-surface-2 text-muted")}
+      >
+        {failed ? <AlertTriangle /> : icon}
+      </span>
+      <p className={cn("max-w-xs text-[13px]", failed ? "text-foreground" : "text-muted")}>{failed ? error : empty}</p>
+      {failed && onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <RotateCw aria-hidden className="size-3.5" /> Try again
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function ConversionFunnel({
+  steps,
+  title,
+  meta,
+  hideOverall,
+  barHeight = 140,
+  state = "ready",
+  error = "The data didn't load. Check your connection and try again.",
+  empty = "No data for this period yet.",
+  onRetry,
+  className,
+}: ConversionFunnelProps) {
   const first = Math.max(0, steps[0]?.count ?? 0);
   const share = (c: number) => (first > 0 ? (Math.max(0, c) / first) * 100 : 0);
   const last = steps[steps.length - 1];
@@ -56,6 +127,44 @@ export function ConversionFunnel({ steps, title, meta, hideOverall, barHeight = 
   const summary = `${title ?? "Conversion funnel"}: ${steps
     .map((s) => `${s.label} ${s.display ?? fmt.format(s.count)} (${pctText(share(s.count))})`)
     .join(", ")}.`;
+
+  const status = state === "ready" && (steps.length === 0 || first === 0) ? "empty" : state;
+  if (status !== "ready") {
+    return (
+      <section
+        aria-label={title ?? "Conversion funnel"}
+        className={cn("w-full min-w-0 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}
+      >
+        {(title || meta) && (
+          <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-2.5 pt-1.5 pb-2.5">
+            {title && <h3 className="text-[13px] font-semibold text-foreground">{title}</h3>}
+            {meta && <span className="text-xs text-muted">{meta}</span>}
+          </header>
+        )}
+        <ChartStatus
+          state={status}
+          height={barHeight + 90}
+          error={error}
+          empty={empty}
+          onRetry={onRetry}
+          icon={<Filter />}
+          skeleton={
+            <div aria-hidden className="grid grid-cols-1 gap-1.5 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none">
+              {[100, 62, 38, 18].map((h) => (
+                <div key={h} className="flex flex-col gap-3 rounded-ui border border-border bg-surface p-3.5 shadow-ui">
+                  <span className="block h-3 w-16 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
+                  <span className="block h-6 w-20 animate-pulse rounded-[6px] bg-surface-2 motion-reduce:animate-none" />
+                  <div className="relative hidden rounded-[8px] bg-foreground/5 sm:block" style={{ height: barHeight }}>
+                    <span className="absolute inset-x-0 bottom-0 animate-pulse rounded-[8px] bg-surface-2 motion-reduce:animate-none" style={{ height: `${h}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          }
+        />
+      </section>
+    );
+  }
 
   return (
     <section

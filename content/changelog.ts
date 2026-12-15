@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "Data grid, line chart and sparkline",
+    body: "A data grid with search, column filters, sorting, pagination, row selection and bulk actions; a multi-series line chart; inline sparklines. Bar, donut and funnel charts now have loading, empty and error states too.",
+    tags: ["Components"],
+    href: "/components/data-grid",
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",
