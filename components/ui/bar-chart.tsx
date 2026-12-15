@@ -13,9 +13,11 @@
  *   bars={[{ label: "W1", values: [40, 120] }, { label: "W2", values: [52, 131] }]}
  * />
  * <BarChart layout="horizontal" title="Top pages" bars={[{ label: "/pricing", value: 4210 }, { label: "/docs", value: 3120 }]} />
+ * <BarChart title="Orders" bars={[]} state="loading" />
  * ```
  */
 import * as React from "react";
+import { AlertTriangle, BarChart3, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type BarTone = "accent" | "success" | "warning" | "danger" | "muted";
@@ -59,6 +61,13 @@ export type BarChartProps = {
   valueHeader?: string;
   /** Column header for the label in horizontal layout. */
   labelHeader?: string;
+  /** ready (default), loading, empty or error. Empty data shows the empty state too. */
+  state?: "ready" | "loading" | "empty" | "error";
+  /** Error message for state="error". */
+  error?: string;
+  /** Message for state="empty" or when there is no data. */
+  empty?: string;
+  onRetry?: () => void;
   className?: string;
 };
 
@@ -85,6 +94,58 @@ function niceTop(max: number) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag * 4;
 }
 
+/** Loading skeleton, empty note or error with retry, sized like the chart it replaces. */
+function ChartStatus({
+  state,
+  height,
+  error,
+  empty,
+  onRetry,
+  icon,
+  skeleton,
+}: {
+  state: "loading" | "empty" | "error";
+  height: number;
+  error: string;
+  empty: string;
+  onRetry?: () => void;
+  icon: React.ReactNode;
+  skeleton: React.ReactNode;
+}) {
+  if (state === "loading")
+    return (
+      <div aria-busy className="relative" style={{ minHeight: height }}>
+        <span className="sr-only">Loading chart</span>
+        {skeleton}
+      </div>
+    );
+  const failed = state === "error";
+  return (
+    <div
+      role={failed ? "alert" : undefined}
+      className="flex flex-col items-center justify-center gap-2 rounded-[calc(var(--radius)*0.7)] border border-dashed border-border bg-surface px-6 text-center"
+      style={{ minHeight: height }}
+    >
+      <span
+        aria-hidden
+        className={cn("flex size-9 items-center justify-center rounded-full [&>svg]:size-4", failed ? "bg-danger/10 text-danger" : "bg-surface-2 text-muted")}
+      >
+        {failed ? <AlertTriangle /> : icon}
+      </span>
+      <p className={cn("max-w-xs text-[13px]", failed ? "text-foreground" : "text-muted")}>{failed ? error : empty}</p>
+      {failed && onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <RotateCw aria-hidden className="size-3.5" /> Try again
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function BarChart({
   bars,
   title,
@@ -98,6 +159,10 @@ export function BarChart({
   height = 160,
   valueHeader = "Visitors",
   labelHeader = "Page",
+  state = "ready",
+  error = "The data didn't load. Check your connection and try again.",
+  empty = "No data for this period yet.",
+  onRetry,
   className,
 }: BarChartProps) {
   const [hover, setHover] = React.useState<number | null>(null);
@@ -131,6 +196,45 @@ export function BarChart({
       )}
     </header>
   );
+
+  const status = state === "ready" && (bars.length === 0 || max === 0) ? "empty" : state;
+  if (status !== "ready") {
+    return (
+      <section
+        aria-label={title ?? "Bar chart"}
+        className={cn("flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+      >
+        {status === "loading" ? (
+          title && <h3 className="truncate text-xs text-muted">{title}</h3>
+        ) : (
+          header
+        )}
+        <ChartStatus
+          state={status}
+          height={layout === "horizontal" ? 200 : height + 24}
+          error={error}
+          empty={empty}
+          onRetry={onRetry}
+          icon={<BarChart3 />}
+          skeleton={
+            layout === "horizontal" ? (
+              <div aria-hidden className="flex flex-col gap-2">
+                {[92, 74, 60, 44, 30, 22].map((w) => (
+                  <span key={w} className="block h-8 animate-pulse rounded-[6px] bg-surface-2 motion-reduce:animate-none" style={{ width: `${w}%` }} />
+                ))}
+              </div>
+            ) : (
+              <div aria-hidden className="absolute inset-0 flex items-end gap-[3%] px-[1.5%] pb-6">
+                {[40, 55, 48, 70, 62, 80, 74, 90].map((h, i) => (
+                  <span key={i} className="flex-1 animate-pulse rounded-t-[6px] bg-surface-2 motion-reduce:animate-none" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            )
+          }
+        />
+      </section>
+    );
+  }
 
   if (layout === "horizontal") {
     const top = max || 1;

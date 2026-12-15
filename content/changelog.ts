@@ -18,6 +18,13 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-15",
+    title: "Data grid, line chart and sparkline",
+    body: "A data grid with search, column filters, sorting, pagination, row selection and bulk actions; a multi-series line chart; inline sparklines. Bar, donut and funnel charts now have loading, empty and error states too.",
+    tags: ["Components"],
+    href: "/components/data-grid",
+  },
+  {
+    date: "2026-12-15",
     title: "App shell, overlays and sign-in screens",
     body: "Twelve new components in an App shell category: a responsive app shell with a collapsible sidebar, a top bar, breadcrumbs, tabs, a dropdown menu, tooltips, a dialog with a confirm variant, a drawer, a ⌘K command dialog, a settings layout and sign in, sign up and reset screens. All keyboard and screen reader ready.",
     tags: ["Components"],
