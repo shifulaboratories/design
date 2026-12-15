@@ -101,6 +101,18 @@ import FloatingDockDemo from "./floating-dock";
 import ToastStackDemo from "./toast-stack";
 import ServicePickerDemo from "./service-picker";
 import VisitTrackerDemo from "./visit-tracker";
+import AppShellDemo from "./app-shell";
+import AppTopbarDemo from "./app-topbar";
+import BreadcrumbsDemo from "./breadcrumbs";
+import TabsDemo from "./tabs";
+import DropdownMenuDemo from "./dropdown-menu";
+import TooltipDemo from "./tooltip";
+import DialogDemo from "./dialog";
+import DrawerDemo from "./drawer";
+import CommandDialogDemo from "./command-dialog";
+import SettingsLayoutDemo from "./settings-layout";
+import AuthFormDemo from "./auth-form";
+import AuthSplitDemo from "./auth-split";
 
 export const demos: Record<string, ComponentType> = {
   "activity-feed": ActivityFeed,
@@ -204,4 +216,16 @@ export const demos: Record<string, ComponentType> = {
   "toast-stack": ToastStackDemo,
   "service-picker": ServicePickerDemo,
   "visit-tracker": VisitTrackerDemo,
+  "app-shell": AppShellDemo,
+  "app-topbar": AppTopbarDemo,
+  "breadcrumbs": BreadcrumbsDemo,
+  "tabs": TabsDemo,
+  "dropdown-menu": DropdownMenuDemo,
+  "tooltip": TooltipDemo,
+  "dialog": DialogDemo,
+  "drawer": DrawerDemo,
+  "command-dialog": CommandDialogDemo,
+  "settings-layout": SettingsLayoutDemo,
+  "auth-form": AuthFormDemo,
+  "auth-split": AuthSplitDemo,
 };

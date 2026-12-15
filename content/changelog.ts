@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "App shell, overlays and sign-in screens",
+    body: "Twelve new components in an App shell category: a responsive app shell with a collapsible sidebar, a top bar, breadcrumbs, tabs, a dropdown menu, tooltips, a dialog with a confirm variant, a drawer, a ⌘K command dialog, a settings layout and sign in, sign up and reset screens. All keyboard and screen reader ready.",
+    tags: ["Components"],
+    href: "/components?category=app",
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",
