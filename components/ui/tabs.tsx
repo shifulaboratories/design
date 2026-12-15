@@ -1,0 +1,169 @@
+"use client";
+/**
+ * Tabs: a tab list with linked panels in three looks (underline, pill, enclosed), with optional
+ * icons and counts. Follows the ARIA tabs pattern: arrow keys move between tabs, Home and End
+ * jump, only the selected tab is in the tab order, and each panel is labelled by its tab.
+ *
+ * Use when: one page holds several views of the same thing, like a record's Overview / Activity /
+ * Files, or a settings page's sections, and only one should show at a time.
+ *
+ * Usage:
+ * ```tsx
+ * <Tabs
+ *   tabs={[
+ *     { value: "overview", label: "Overview", content: <Overview /> },
+ *     { value: "activity", label: "Activity", count: 12, content: <Activity /> },
+ *   ]}
+ * />
+ * ```
+ */
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export type TabItem = {
+  value: string;
+  label: string;
+  icon?: React.ReactNode;
+  count?: number | string;
+  content: React.ReactNode;
+  disabled?: boolean;
+};
+
+export type TabsProps = {
+  tabs: TabItem[];
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  variant?: "underline" | "pill" | "enclosed";
+  /** "auto" selects as focus moves (fast views); "manual" waits for Enter or Space (slow views). */
+  activation?: "auto" | "manual";
+  /** Accessible name for the tab list, e.g. "Project sections". */
+  label?: string;
+  className?: string;
+  listClassName?: string;
+  panelClassName?: string;
+};
+
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+const listStyles = {
+  underline: "gap-5 border-b border-border",
+  pill: "gap-1 rounded-control bg-surface-2 p-1",
+  enclosed: "gap-1 border-b border-border",
+};
+
+function tabStyle(variant: NonNullable<TabsProps["variant"]>, selected: boolean) {
+  switch (variant) {
+    case "underline":
+      return cn(
+        "-mb-px border-b-2 px-0.5 pb-2.5 pt-1",
+        selected ? "border-foreground text-foreground" : "border-transparent text-muted hover:border-border hover:text-foreground",
+      );
+    case "pill":
+      return cn(
+        "rounded-control px-3 py-1.5",
+        selected ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
+      );
+    case "enclosed":
+      return cn(
+        "-mb-px rounded-t-[calc(var(--radius)*0.7)] border px-3.5 py-2",
+        selected ? "border-border border-b-surface bg-surface text-foreground" : "border-transparent text-muted hover:bg-surface-2 hover:text-foreground",
+      );
+  }
+}
+
+export function Tabs({
+  tabs,
+  value,
+  defaultValue,
+  onValueChange,
+  variant = "underline",
+  activation = "auto",
+  label,
+  className,
+  listClassName,
+  panelClassName,
+}: TabsProps) {
+  const [inner, setInner] = React.useState(defaultValue ?? tabs.find((t) => !t.disabled)?.value);
+  const current = value ?? inner;
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const id = React.useId();
+
+  const select = (v: string) => {
+    setInner(v);
+    onValueChange?.(v);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const enabled = tabs.map((t, i) => (t.disabled ? -1 : i)).filter((i) => i >= 0);
+    const pos = enabled.indexOf(index);
+    const to = { ArrowRight: pos + 1, ArrowLeft: pos - 1, Home: 0, End: enabled.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = enabled[(to + enabled.length) % enabled.length];
+    listRef.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
+    if (activation === "auto") select(tabs[next].value);
+  };
+
+  return (
+    <div className={className}>
+      <div
+        ref={listRef}
+        role="tablist"
+        aria-label={label}
+        aria-orientation="horizontal"
+        className={cn("flex items-end overflow-x-auto", variant === "pill" && "inline-flex items-center", listStyles[variant], listClassName)}
+      >
+        {tabs.map((t, i) => {
+          const selected = t.value === current;
+          return (
+            <button
+              key={t.value}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${i}`}
+              aria-selected={selected}
+              aria-controls={`${id}-panel-${i}`}
+              tabIndex={selected ? 0 : -1}
+              disabled={t.disabled}
+              onClick={() => select(t.value)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={cn(
+                "inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-40",
+                focusRing,
+                tabStyle(variant, selected),
+              )}
+            >
+              {t.icon && <span aria-hidden className="[&>svg]:size-4">{t.icon}</span>}
+              {t.label}
+              {t.count !== undefined && (
+                <span
+                  className={cn(
+                    "rounded-pill px-1.5 py-px text-[11px] font-semibold tabular-nums",
+                    selected ? "bg-accent/12 text-accent" : "bg-surface-2 text-muted",
+                    variant === "pill" && !selected && "bg-background",
+                  )}
+                >
+                  {t.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {tabs.map((t, i) => (
+        <div
+          key={t.value}
+          role="tabpanel"
+          id={`${id}-panel-${i}`}
+          aria-labelledby={`${id}-tab-${i}`}
+          hidden={t.value !== current}
+          tabIndex={0}
+          className={cn("pt-4 text-sm text-foreground", focusRing, "focus-visible:outline-offset-4 rounded-[2px]", panelClassName)}
+        >
+          {t.content}
+        </div>
+      ))}
+    </div>
+  );
+}
