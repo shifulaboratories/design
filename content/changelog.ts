@@ -25,6 +25,13 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-15",
+    title: "Fixes across the site after the big merge",
+    body: "Five component pages no longer scroll sideways on phones, component previews keep a proper heading order, pipeline board initials are readable in every theme, and starter kit details use valid list markup. Key routes now have smoke tests.",
+    tags: ["Site", "Components"],
+    href: "/components",
+  },
+  {
+    date: "2026-12-15",
     title: "14 marketing sections",
     body: "Announcement bar, mega nav, mega footer, product and centred heroes, feature rows and tabs, FAQ grid, stats band, centred CTA, team grid, article cards, newsletter signup and a contact section with form states.",
     tags: ["Components"],

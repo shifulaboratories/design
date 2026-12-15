@@ -41,7 +41,7 @@ export default async function RecipePage(props: PageProps<"/recipes/[slug]">) {
       <div className="mt-8 mb-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div className="flex flex-col gap-4">
           <Eyebrow>Recipe</Eyebrow>
-          <h1 className="display text-5xl md:text-6xl">{recipe.title}</h1>
+          <h1 className="display text-4xl wrap-break-word sm:text-5xl md:text-6xl">{recipe.title}</h1>
           <p className="max-w-xl text-muted">{recipe.description}</p>
           <ul className="flex flex-wrap gap-1.5" aria-label="Parts used">
             {recipe.components.map((name) => (

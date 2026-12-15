@@ -85,7 +85,7 @@ export function LeadScoreChip({ score, trend, factors, thresholds = { hot: 70, w
         <span
           id={tipId}
           role="tooltip"
-          className="pointer-events-none invisible absolute top-full left-0 z-20 mt-1.5 w-56 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface p-2.5 text-xs text-foreground opacity-0 shadow-lg transition-opacity duration-150 group-hover/score:visible group-hover/score:opacity-100 group-focus-within/score:visible group-focus-within/score:opacity-100 motion-reduce:transition-none"
+          className="pointer-events-none absolute top-full left-0 z-20 mt-1.5 hidden w-56 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface p-2.5 text-xs text-foreground shadow-lg group-hover/score:block group-focus-within/score:block"
         >
           <span className="mb-1 block font-medium text-muted">Why {s}</span>
           {factors.map((f) => (
