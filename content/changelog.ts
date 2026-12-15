@@ -25,6 +25,13 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-15",
+    title: "Forms: ten new components",
+    body: "A new Forms category: form field with validation states, text field and text area, select, choice cards, a searchable combobox, a date picker, file upload with progress, an error summary, a multi-step form, and a four-step lead intake form built from all of them.",
+    tags: ["Components"],
+    href: "/components?category=forms",
+  },
+  {
+    date: "2026-12-15",
     title: "Social cards, sitemap and structured data",
     body: "Every component, theme, starter kit, guide and playbook now has its own social card, canonical URL and schema.org data, so links look right when shared and search engines can find each part. There's a sitemap, a robots.txt and an llms.txt for agents too.",
     tags: ["Site"],
