@@ -18,6 +18,13 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-15",
+    title: "14 marketing sections",
+    body: "Announcement bar, mega nav, mega footer, product and centred heroes, feature rows and tabs, FAQ grid, stats band, centred CTA, team grid, article cards, newsletter signup and a contact section with form states.",
+    tags: ["Components"],
+    href: "/components?category=sections",
+  },
+  {
+    date: "2026-12-15",
     title: "Forms: ten new components",
     body: "A new Forms category: form field with validation states, text field and text area, select, choice cards, a searchable combobox, a date picker, file upload with progress, an error summary, a multi-step form, and a four-step lead intake form built from all of them.",
     tags: ["Components"],
