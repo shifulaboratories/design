@@ -130,7 +130,7 @@ export function BillingHistory({
         {invoices.length === 0 ? (
           <p className="px-4 py-8 text-center text-[13px] text-muted">{emptyText}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[20rem] text-left text-[13px]">
               <caption className="sr-only">{title}</caption>
               <thead>

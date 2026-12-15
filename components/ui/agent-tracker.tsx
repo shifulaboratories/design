@@ -79,7 +79,7 @@ export function AgentTracker({ title = "Agent work", subtitle, tasks, className 
           <span className="text-[15px] font-semibold tracking-tight">{title}</span>
           {subtitle && <span className="text-xs text-muted">{subtitle}</span>}
         </div>
-        <div className="ml-auto flex gap-1 rounded-pill bg-surface-2 p-0.5" role="tablist" aria-label="Filter tasks">
+        <div className="ml-auto flex max-w-full gap-1 overflow-x-auto rounded-pill bg-surface-2 p-0.5" role="tablist" aria-label="Filter tasks">
           {filters.map((f) => {
             const n = f.id === "all" ? tasks.length : count(f.id);
             return (

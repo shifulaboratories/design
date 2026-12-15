@@ -14,12 +14,14 @@ import { defineConfig, devices } from "@playwright/test";
  *
  * VISUAL_THEMES=all (or a comma list of slugs) widens the theme set.
  * VISUAL_BASE_URL points at an already running server instead of starting `next start`.
+ *
+ * The "smoke" project (tests/smoke) checks key routes load cleanly and fit a phone: `npm run smoke`.
  */
 const port = Number(process.env.VISUAL_PORT ?? 3100);
 const baseURL = process.env.VISUAL_BASE_URL ?? `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-  testDir: "tests/visual",
+  testDir: "tests",
   snapshotPathTemplate: `${process.env.VISUAL_SNAPSHOT_DIR ?? ".visual/baseline"}/{arg}{ext}`,
   outputDir: ".visual/results",
   fullyParallel: true,
@@ -39,6 +41,12 @@ export default defineConfig({
     colorScheme: "light",
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
+  projects: [
+    // Screenshot comparison against the base branch (see above).
+    { name: "visual", testDir: "tests/visual" },
+    // Route smoke tests: status, errors, phone overflow. `npm run smoke`.
+    { name: "smoke", testDir: "tests/smoke", retries: 0 },
+  ],
   webServer: process.env.VISUAL_BASE_URL
     ? undefined
     : { command: `npx next start -p ${port}`, url: baseURL, reuseExistingServer: !process.env.CI, timeout: 120_000 },

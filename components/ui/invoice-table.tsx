@@ -111,7 +111,7 @@ export function InvoiceTable({ invoices, currency = "USD", title = "Invoices", o
           ))}
         </div>
       </div>
-      <div className="overflow-x-auto rounded-ui border border-border bg-surface shadow-ui">
+      <div className="relative overflow-x-auto rounded-ui border border-border bg-surface shadow-ui">
         <table className="w-full min-w-[560px] text-left text-[13px]">
           <thead className="border-b border-border text-xs text-muted">
             <tr>

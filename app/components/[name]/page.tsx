@@ -61,7 +61,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
       <div className="mt-8 mb-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div className="flex flex-col gap-4">
           <Eyebrow>{category.title}</Eyebrow>
-          <h1 className="display text-5xl md:text-6xl">{entry.title}</h1>
+          <h1 className="display text-4xl wrap-break-word sm:text-5xl md:text-6xl">{entry.title}</h1>
           <p className="max-w-xl text-muted">{entry.description}</p>
           {entry.tags?.length ? (
             <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
@@ -86,6 +86,8 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
         />
       </div>
 
+      {/* Components title their own panels with h3, so give the preview an h2 to keep the heading order. */}
+      <h2 className="sr-only">Preview</h2>
       <ComponentPreview
         name={entry.name}
         hasPlayground={hasPlayground(entry.name)}
@@ -129,7 +131,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
         </div>
       </dl>
 
-      <nav className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
+      <nav aria-label="More components" className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
         {prev ? (
           <Link href={`/components/${prev.name}`} className="flex flex-col gap-1 bg-background p-5 hover:bg-surface">
             <span className="label text-muted">← Previous</span>

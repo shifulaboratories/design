@@ -121,7 +121,7 @@ function Sidebar() {
         <span className="grid size-7 place-items-center rounded-control bg-accent text-xs font-bold text-accent-foreground">B</span>
         <span className="font-semibold tracking-tight">{company}</span>
       </div>
-      <nav className="flex flex-col gap-0.5">
+      <nav aria-label="Workspace" className="flex flex-col gap-0.5">
         {nav.map((n) => (
           <a
             key={n.label}

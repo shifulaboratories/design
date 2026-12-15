@@ -63,7 +63,7 @@ function Header() {
         <span className="text-sm font-semibold">{studio}</span>
         <span className="text-sm text-muted">/</span>
         <span className="truncate text-sm text-muted">{client}</span>
-        <nav className="ml-auto hidden items-center gap-1 text-sm md:flex">
+        <nav aria-label="Portal" className="ml-auto hidden items-center gap-1 text-sm md:flex">
           {["Overview", "Files", "Invoices", "Messages"].map((l, i) => (
             <a key={l} href="#" className={i === 0 ? "rounded-pill bg-surface-2 px-3 py-1.5 font-medium" : "rounded-pill px-3 py-1.5 text-muted hover:text-foreground"}>
               {l}

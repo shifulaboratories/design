@@ -16,8 +16,9 @@
     "a11y": "tsx scripts/a11y.ts",
     "check:components": "tsx scripts/check-components.ts",
     "new:component": "tsx scripts/new-component.ts",
-    "visual": "playwright test",
-    "visual:baseline": "playwright test --update-snapshots=all"
+    "visual": "playwright test --project=visual",
+    "visual:baseline": "playwright test --project=visual --update-snapshots=all",
+    "smoke": "playwright test --project=smoke"
   },
   "dependencies": {
     "clsx": "^2.1.1",
