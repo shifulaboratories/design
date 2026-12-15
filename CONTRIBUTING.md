@@ -65,6 +65,10 @@ npm run build && npm run visual            # compare
 
 `VISUAL_THEMES=all` covers every theme; `VISUAL_THEMES=paper,ledger` picks some. Screenshots land in `.visual/` (git-ignored).
 
+### Smoke tests
+
+`npm run build && npm run smoke` loads the key routes (tests/smoke/routes.spec.ts) and fails on a non-200 status, a console or page error, a failed same-origin request, or a page that scrolls sideways on a 375px phone. It also checks the header and footer links, the registry and RSS endpoints, and the 404 page. CI runs it in the heavy job. Add a route to `PAGES` when you add a page type.
+
 ## Before you open a PR
 
 ```bash

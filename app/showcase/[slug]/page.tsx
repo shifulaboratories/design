@@ -37,7 +37,7 @@ export default async function ShowcaseExamplePage(props: PageProps<"/showcase/[s
       <div className="mt-8 mb-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div className="flex flex-col gap-4">
           <Eyebrow>{ex.kind} · Example site</Eyebrow>
-          <h1 className="display text-5xl md:text-6xl">{ex.brand}</h1>
+          <h1 className="display text-4xl wrap-break-word sm:text-5xl md:text-6xl">{ex.brand}</h1>
           <p className="max-w-xl text-muted">{ex.description}</p>
         </div>
         <div className="flex min-w-0 flex-col gap-3">

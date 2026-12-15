@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    title: "Fixes across the site after the big merge",
+    body: "Five component pages no longer scroll sideways on phones, component previews keep a proper heading order, pipeline board initials are readable in every theme, and starter kit details use valid list markup. Key routes now have smoke tests.",
+    tags: ["Site", "Components"],
+    href: "/components",
+  },
+  {
     date: "2026-12-14",
     title: "Starter kits, five new themes and 54 more components",
     body: "Whole-page starter kits (CRM, client portal, ops dashboard, agency site), the Console, Ledger Pro, Editorial, Glass and Field themes, new CRM, automation, biz ops, dashboard and AI components, ⌘K search, a preview toolbar and a showcase of example sites.",

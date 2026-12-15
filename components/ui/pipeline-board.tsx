@@ -50,11 +50,12 @@ export type PipelineBoardProps = {
 };
 
 const tints = [
-  "bg-accent/12 text-accent",
-  "bg-success/12 text-success",
-  "bg-warning/12 text-warning",
-  "bg-danger/10 text-danger",
-  "bg-foreground/8 text-foreground",
+  // Initials stay text-foreground: tone-coloured 10px text on its own tint fails AA in bright themes.
+  "bg-accent/15",
+  "bg-success/15",
+  "bg-warning/15",
+  "bg-danger/12",
+  "bg-foreground/8",
 ];
 
 function initials(name: string) {
@@ -81,7 +82,7 @@ function ItemCard({ item, lateAfter, tone }: { item: PipelineItem; lateAfter: nu
     <>
       <span
         aria-hidden
-        className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold", tintFor(item.name))}
+        className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-foreground", tintFor(item.name))}
       >
         {initials(item.name)}
       </span>
@@ -128,9 +129,9 @@ export function PipelineBoard({ columns, lateAfter = 30, activeColumn, emptyText
           <section key={col.title} aria-label={col.title} className="flex w-44 shrink-0 flex-col gap-1.5 lg:w-auto">
             <header className="px-2 pt-1.5 pb-1">
               <div className="flex items-baseline justify-between gap-2">
-                <h4 className={cn("truncate text-xs", i === activeColumn ? "font-semibold text-foreground" : "font-medium text-muted")}>
+                <h3 className={cn("truncate text-xs", i === activeColumn ? "font-semibold text-foreground" : "font-medium text-muted")}>
                   {col.title}
-                </h4>
+                </h3>
                 {col.count !== undefined && <span className="text-xs text-muted tabular-nums">{col.count}</span>}
               </div>
               {col.total && (

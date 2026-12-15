@@ -24,7 +24,7 @@ export function SiteHeader() {
         <Link href="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-5 whitespace-nowrap md:flex">
+        <nav aria-label="Site" className="hidden items-center gap-5 whitespace-nowrap md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="label whitespace-nowrap text-muted transition-colors hover:text-foreground">
               {n.label}
@@ -41,7 +41,7 @@ export function SiteHeader() {
           <ThemePicker />
         </div>
       </div>
-      <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 whitespace-nowrap [scrollbar-width:none] md:hidden">
+      <nav aria-label="Site" className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 whitespace-nowrap [scrollbar-width:none] md:hidden">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="label text-muted">
             {n.label}

@@ -55,7 +55,7 @@ jobs:
       - run: npm run build
 
   heavy:
-    name: Visual snapshots and accessibility
+    name: Visual snapshots, smoke tests and accessibility
     # Only after the quick checks pass, so a lint error never pays for a 6-minute run.
     needs: checks
     if: github.event_name == 'pull_request'
@@ -107,7 +107,7 @@ jobs:
         run: |
           (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3200 > /dev/null && break; sleep 1; done
-          VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --update-snapshots=all --reporter=dot
+          VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --project=visual --update-snapshots=all --reporter=dot
           pkill -f "next start -p 3200" || true
 
       - name: Build the PR
@@ -124,7 +124,11 @@ jobs:
         id: compare
         working-directory: head
         continue-on-error: true
-        run: VISUAL_BASE_URL=http://127.0.0.1:3100 npx playwright test
+        run: VISUAL_BASE_URL=http://127.0.0.1:3100 npx playwright test --project=visual
+
+      - name: Smoke tests (key routes load cleanly and fit a phone)
+        working-directory: head
+        run: VISUAL_BASE_URL=http://127.0.0.1:3100 npm run smoke
 
       - name: Accessibility (axe + keyboard focus, every theme)
         working-directory: head
