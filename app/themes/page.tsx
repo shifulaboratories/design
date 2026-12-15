@@ -8,11 +8,10 @@ import { PageHeader } from "@/components/site/page-header";
 import { FavoriteButton } from "@/components/site/kit";
 import { ThemeScope } from "@/components/site/preview-theme";
 import { portable, themes, themeToCss } from "@/lib/themes";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Themes",
-  description: "Four token sets that restyle every component. Copy the CSS or install with one command.",
-};
+export const metadata: Metadata = pageMetadata("/themes");
 
 const colorKeys = [
   "background",
@@ -31,6 +30,7 @@ const colorKeys = [
 export default function ThemesPage() {
   return (
     <>
+      <PageSchema path="/themes" />
       <PageHeader
         eyebrow={`${themes.length} themes`}
         title="Tokens first. Components follow."

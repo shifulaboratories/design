@@ -7,15 +7,15 @@ import { ThemeScope } from "@/components/site/preview-theme";
 import { examples } from "@/components/showcase";
 import { getTheme } from "@/lib/themes";
 import { showcase } from "@/lib/showcase";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Showcase",
-  description: "Full example sites, a CRM, an ops dashboard and a landing page, made only from library components. Switch themes on each one.",
-};
+export const metadata: Metadata = pageMetadata("/showcase");
 
 export default function ShowcasePage() {
   return (
     <>
+      <PageSchema path="/showcase" />
       <PageHeader
         eyebrow={`${showcase.length} example sites`}
         title="Whole sites, made only from library parts."
