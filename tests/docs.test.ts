@@ -53,12 +53,8 @@ test("related components never include the component itself", () => {
   assert.ok(relatedComponents("progress").usedBy.some((e) => e.name === "stat-card"));
 });
 
-test("llms.txt lists every component and llms-full.txt documents each", () => {
-  const index = readFileSync(join(ROOT, "public/llms.txt"), "utf8");
+test("llms-full.txt documents every component", () => {
   const full = readFileSync(join(ROOT, "public/llms-full.txt"), "utf8");
-  assert.match(index, /^# Shifu Design Library\n\n> /);
-  for (const e of registry) {
-    assert.ok(index.includes(`/components/${e.name})`), `llms.txt misses ${e.name}`);
-    assert.ok(full.includes(`(\`${e.name}\`)`), `llms-full.txt misses ${e.name}`);
-  }
+  assert.match(full, /^# Shifu Design Library: component docs\n\n> /);
+  for (const e of registry) assert.ok(full.includes(`(\`${e.name}\`)`), `llms-full.txt misses ${e.name}`);
 });

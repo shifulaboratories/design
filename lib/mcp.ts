@@ -30,7 +30,7 @@ Workflow for building a page or site:
 3. Call plan_page for each page, or search_components for a specific need. Results are already ranked with the person's favourites and notes weighted in; prefer the top result unless it clearly doesn't fit.
 4. Call get_component for each pick and write its source to components/ui/<name>.tsx (or run its install command). Also fetch everything listed under "Needs".
 5. Use the demo in get_component as the usage reference, replacing its copy with real content. Call get_component_docs for the full props table, accessibility notes and related components (it is lighter than get_component when you only need the API).
-Docs for every component are also at ${SITE}/llms.txt (index) and ${SITE}/llms-full.txt (everything in one file).
+Docs for every component are also at ${SITE}/llms-full.txt (everything in one file); ${SITE}/llms.txt maps the whole site.
 If the person tells you they like or dislike a component, call favorite_component to remember it.`;
 
 /* ---------- Tool definitions ---------- */

@@ -1,0 +1,36 @@
+{
+  "name": "shifu-design",
+  "version": "0.1.0",
+  "description": "Add components, themes and starter kits from the Shifu Design Library to any React + Tailwind v4 project, and connect its MCP server to your coding agent.",
+  "type": "module",
+  "bin": {
+    "shifu-design": "bin/shifu-design.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "shifu",
+    "components",
+    "tailwind",
+    "react",
+    "shadcn",
+    "registry",
+    "cli",
+    "mcp",
+    "design-system"
+  ],
+  "homepage": "https://design.shifulab.com/docs#cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shifulaboratories/design.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/shifulaboratories/design/issues",
+  "license": "MIT"
+}

@@ -65,6 +65,16 @@ npm run build && npm run visual            # compare
 
 `VISUAL_THEMES=all` covers every theme; `VISUAL_THEMES=paper,ledger` picks some. Screenshots land in `.visual/` (git-ignored).
 
+## Pages, SEO and social cards
+
+Every indexable page has one entry in `lib/seo.ts` (title, description, card text). Components, starter kits, recipes, showcase examples, guides and playbooks get theirs from their data files automatically. A new page needs:
+
+- an entry in `staticPages` in `lib/seo.ts`
+- `export const metadata = pageMetadata("/your-path")` (or `generateMetadata` returning it)
+- `<PageSchema path="/your-path" />` in the page, for JSON-LD
+
+`npm test` fails if a route has no entry. The sitemap, `llms.txt` and the 1200×630 social cards (`npm run og`, drawn at build time into `public/og/`, so nothing image-related ships in the Worker) all read the same list.
+
 ## Before you open a PR
 
 ```bash

@@ -5,7 +5,7 @@
  *  - registry/__generated__/sources.json  source + highlighted HTML for the site (read from disk at build time)
  *  - registry/__generated__/sources-raw.json  source only, bundled into the server for the MCP endpoint
  *  - registry/__generated__/docs.json  props, usage, accessibility facts per component (see scripts/extract-docs.ts)
- *  - public/llms.txt, public/llms-full.txt  the library for agents, in Markdown (llmstxt.org)
+ *  - public/llms-full.txt  every component's docs in Markdown for agents (llms.txt itself is app/llms.txt)
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -242,36 +242,21 @@ async function main() {
   console.log(`registry: ${index.length} items → public/r`);
 }
 
-/** llms.txt (an index with links) and llms-full.txt (every component's docs inline). */
+/**
+ * llms-full.txt: every component's docs inline, for agents that want the whole API in one read.
+ * The site map, /llms.txt, is a route (app/llms.txt/route.ts) and links here.
+ */
 function writeLlms(docs: ReturnType<typeof extractDocs>, sources: Record<string, { demo: string }>) {
   const intro = [
-    "# Shifu Design Library",
+    "# Shifu Design Library: component docs",
     "",
-    "> Free, open-source (MIT) copy-paste React + Tailwind v4 components with swappable themes. Install any component with the shadcn CLI, or connect an agent to the MCP server.",
+    "> Free, open-source (MIT) copy-paste React + Tailwind v4 components with swappable themes. Props, usage, accessibility and related components for every component. Site map: " + `${BASE}/llms.txt`,
     "",
     `- Every component is one file in components/ui/<name>.tsx, styled only with theme tokens (bg-surface, text-muted, border-border, text-accent…), so it follows whichever theme is loaded.`,
     `- Install: \`npx shadcn@latest add ${BASE}/r/<name>.json\`. Set up a theme first: \`npx shadcn@latest add ${BASE}/r/theme-soft.json\`.`,
     `- MCP server (Streamable HTTP): ${BASE}/api/mcp. Machine-readable index: ${BASE}/r/manifest.json.`,
     `- Themes: ${themes.map((t) => t.slug).join(", ")}.`,
   ];
-  const index = [...intro, ""];
-  for (const c of categories) {
-    const items = registry.filter((e) => e.category === c.slug);
-    if (!items.length) continue;
-    index.push(`## ${c.title}`, "", c.description, "");
-    for (const e of items) index.push(`- [${e.title}](${BASE}/components/${e.name}): ${e.description}`);
-    index.push("");
-  }
-  index.push(
-    "## Optional",
-    "",
-    `- [Full component docs](${BASE}/llms-full.txt): props, usage and accessibility for every component in one file`,
-    `- [Starter kits](${BASE}/templates): whole pages installed with one command`,
-    `- [Themes](${BASE}/themes)`,
-    "",
-  );
-  writeFileSync(join(ROOT, "public/llms.txt"), index.join("\n"));
-
   const full = [...intro, ""];
   for (const c of categories) {
     const items = registry.filter((e) => e.category === c.slug);

@@ -42,7 +42,7 @@ next-env.d.ts
 
 # generated
 /public/r
-/public/llms.txt
+/public/og
 /public/llms-full.txt
 /registry/__generated__
 

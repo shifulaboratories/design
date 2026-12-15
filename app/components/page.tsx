@@ -4,11 +4,10 @@ import { PageHeader } from "@/components/site/page-header";
 import { categories, registry } from "@/registry";
 import { demos } from "@/registry/demos";
 import { themes } from "@/lib/themes";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = {
-  title: "Components",
-  description: "Every component in the Shifu Design Library, live in your chosen theme.",
-};
+export const metadata: Metadata = pageMetadata("/components");
 
 export default function ComponentsPage() {
   const thumbs = Object.fromEntries(
@@ -19,6 +18,7 @@ export default function ComponentsPage() {
   );
   return (
     <>
+      <PageSchema path="/components" />
       <PageHeader
         eyebrow={`${registry.length} components`}
         title="Every part, live in your theme."
