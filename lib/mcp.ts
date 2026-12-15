@@ -8,6 +8,8 @@
 import { registry, categories, getEntry } from "@/registry";
 import sourcesJson from "@/registry/__generated__/sources-raw.json";
 import templateSourcesJson from "@/registry/__generated__/templates.json";
+import docsJson from "@/registry/__generated__/docs-raw.json";
+import { a11yGuidance, componentMarkdown, type ComponentDocs } from "@/lib/component-docs";
 import { getTemplate, templateTarget, templates } from "@/registry/templates";
 import { getTheme, themes, themeToCss } from "@/lib/themes";
 import { emptyKit, NOTE_MAX, rankComponents, type Kit } from "@/lib/kit";
@@ -15,6 +17,7 @@ import { emptyKit, NOTE_MAX, rankComponents, type Kit } from "@/lib/kit";
 export const SITE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
 const sources = sourcesJson as Record<string, { source: string; demo: string }>;
 const templateSources = templateSourcesJson as Record<string, { source: string }>;
+const docs = docsJson as Record<string, ComponentDocs>;
 
 export const SERVER_INFO = { name: "shifu-design", title: "Shifu Design Library", version: "0.1.0" };
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -26,7 +29,8 @@ Workflow for building a page or site:
 2. Call get_theme for the theme to use (their first favourite theme, else "soft") and add its CSS and the cn() helper to the project once.
 3. Call plan_page for each page, or search_components for a specific need. Results are already ranked with the person's favourites and notes weighted in; prefer the top result unless it clearly doesn't fit.
 4. Call get_component for each pick and write its source to components/ui/<name>.tsx (or run its install command). Also fetch everything listed under "Needs".
-5. Use the demo in get_component as the usage reference, replacing its copy with real content.
+5. Use the demo in get_component as the usage reference, replacing its copy with real content. Call get_component_docs for the full props table, accessibility notes and related components (it is lighter than get_component when you only need the API).
+Docs for every component are also at ${SITE}/llms-full.txt (everything in one file); ${SITE}/llms.txt maps the whole site.
 If the person tells you they like or dislike a component, call favorite_component to remember it.`;
 
 /* ---------- Tool definitions ---------- */
@@ -63,6 +67,19 @@ function line(r: ReturnType<typeof rankComponents>[number]) {
   const why = r.reasons.length ? ` [${r.reasons.join(", ")}]` : "";
   const note = r.note ? `\n  Their note: ${r.note}` : "";
   return `- ${e.name} (${e.category}): ${e.description}${e.useWhen ? ` Use when: ${e.useWhen}` : ""}${why}${note}`;
+}
+
+/** One line per exported component listing its props, for get_component. */
+function propsSummary(name: string) {
+  const d = docs[name];
+  if (!d?.exports.length) return "";
+  const rows = d.exports.map((x) => {
+    const props = x.props.map((p) => `${p.name}${p.required ? "" : "?"}: ${p.type}${p.default ? ` = ${p.default}` : ""}`);
+    const rest = x.inherits?.length ? ` (+ ${x.inherits.join(", ")})` : "";
+    return `- <${x.name}> ${props.length ? props.join("; ") : "no props"}${rest}`;
+  });
+  const a11y = a11yGuidance[name] ?? [];
+  return `\n## Props\n${rows.join("\n")}${a11y.length ? `\n\n## Accessibility\n${a11y.map((a) => `- ${a}`).join("\n")}` : ""}`;
 }
 
 const str = (v: unknown, max = 200) => (typeof v === "string" ? v.slice(0, max) : undefined);
@@ -182,10 +199,32 @@ const tools: Tool[] = [
         `\nInstall: \`${installCmd(name)}\``,
         `Needs: lib/utils.ts (cn helper)${deps.length ? `, ${deps.map((d) => `components/ui/${d}.tsx`).join(", ")}` : ""}`,
         `npm: clsx tailwind-merge${(e.dependencies ?? []).map((d) => ` ${d}`).join("")}`,
+        propsSummary(name),
         `\n## components/ui/${name}.tsx\n\`\`\`tsx\n${src.source.trim()}\n\`\`\``,
       ];
       if (args.include_example !== false) parts.push(`\n## Example usage\n\`\`\`tsx\n${src.demo.trim()}\n\`\`\``);
       return parts.filter(Boolean).join("\n");
+    },
+  },
+  {
+    name: "get_component_docs",
+    title: "Get component docs",
+    description:
+      "Returns a component's documentation without its source: usage example, a props table for every exported component (type, default, required, description), accessibility notes and related components. Use it to learn a component's API or compare options before calling get_component.",
+    inputSchema: {
+      type: "object",
+      properties: { name: { type: "string", enum: componentNames } },
+      required: ["name"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+    run: (args, { kit }) => {
+      const name = str(args.name) ?? "";
+      const d = docs[name];
+      if (!d) return `Unknown component "${name}". Known: ${componentNames.join(", ")}`;
+      const note = kit?.notes[name];
+      const md = componentMarkdown(d, { site: SITE, demo: sources[name].demo, headingLevel: 1 });
+      return note ? `${md}\n\n**The person's note:** ${note}` : md;
     },
   },
   {
