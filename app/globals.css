@@ -113,6 +113,9 @@ body,
 }
 
 /* Site-only helpers */
+:not(pre) > code {
+  overflow-wrap: break-word;
+}
 .shiki {
   background: transparent !important;
   font-size: 0.875rem;
