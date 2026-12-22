@@ -1,23 +1,24 @@
+"use client";
 /**
  * Ops dashboard starter kit · Signal theme
  *
  * The internal screen an operations team keeps open all day: queue health,
- * automation runs, a work board, a command bar, a location table and a change log.
+ * a work board, automation runs, a location table, a command palette and a change log.
  *
  * Use when: building an internal operations or back-office dashboard that staff keep open all day.
  *
  * Install: npx shadcn@latest add https://design.shifulab.com/r/template-ops-dashboard.json
  * Swap the sample data below for your own and wire the arrays to your database.
  */
-import { Activity, CalendarPlus, FileText, MapPin, RefreshCw, Send, UserRound } from "lucide-react";
+import { Activity, CalendarPlus, FileText, MapPin, Search, Send, UserRound } from "lucide-react";
 import { ActivityFeed } from "@/components/ui/activity-feed";
+import { AutomationRunLog } from "@/components/ui/automation-run-log";
 import { Badge } from "@/components/ui/badge";
-import { CommandSearch } from "@/components/ui/command-search";
+import { CommandDialog } from "@/components/ui/command-dialog";
 import { DataTable } from "@/components/ui/data-grid";
-import { KanbanBoard } from "@/components/ui/deal-pipeline";
-import { SegmentedControl } from "@/components/ui/tabs";
+import { PipelineBoard } from "@/components/ui/deal-pipeline";
 import { StatCard } from "@/components/ui/stat-card";
-import { TaskRows } from "@/components/ui/task-rows";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 type Location = { site: string; waiting: string; booked: string; noShow: string; status: "Healthy" | "Busy" | "Short-staffed" };
 
@@ -37,7 +38,39 @@ export default function OpsDashboardPage() {
         <Activity className="size-4 text-accent" />
         <span className="text-sm font-semibold">Clinic ops</span>
         <span className="label hidden text-muted sm:inline">4 locations · live</span>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <CommandDialog
+            hotkey="k"
+            placeholder="Jump to a patient, referral or action…"
+            trigger={
+              <button
+                type="button"
+                aria-label="Search"
+                className="flex h-8 items-center gap-2 rounded-control border border-border bg-surface px-2.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Search aria-hidden className="size-3.5" />
+                <span className="hidden sm:inline">Search</span>
+                <kbd className="hidden font-mono text-[10px] sm:inline">⌘K</kbd>
+              </button>
+            }
+            groups={[
+              {
+                label: "Referrals",
+                items: [
+                  { id: "r1", label: "Lucia Romano", hint: "Physio · waiting 12d", icon: <FileText /> },
+                  { id: "r2", label: "Hannah Lindgren", hint: "Dermatology · records requested", icon: <FileText /> },
+                ],
+              },
+              { label: "Patients", items: [{ id: "p1", label: "Omar Haddad", hint: "Riverside", icon: <UserRound /> }] },
+              {
+                label: "Actions",
+                items: [
+                  { id: "a1", label: "Schedule appointment", icon: <CalendarPlus />, keywords: ["book"] },
+                  { id: "a2", label: "Send records request", icon: <Send />, keywords: ["fax", "email"] },
+                ],
+              },
+            ]}
+          />
           <SegmentedControl
             defaultValue="today"
             options={[
@@ -55,61 +88,56 @@ export default function OpsDashboardPage() {
             <StatCard label="Referrals waiting" value="76" progress={58} segments={10} footer="22 over 5 days" />
             <StatCard label="Oldest referral" value="12" unit="days" tone="warning" progress={80} footer="Riverside · Cardiology" />
             <StatCard label="Booked today" value="412" tone="success" progress={91} footer="91% of chairs filled" />
-            <StatCard label="Failed automations" value="2" tone="danger" progress={8} footer="Last 24 hours" />
+            <StatCard label="Failed automations" value="1" tone="danger" progress={8} footer="Last 24 hours" />
           </div>
-
-          <section className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <h2 className="label text-muted">Automation runs</h2>
-              <button type="button" className="label flex items-center gap-1 text-muted hover:text-foreground">
-                <RefreshCw className="size-3" /> Retry failed
-              </button>
-            </div>
-            <TaskRows
-              className="max-w-none"
-              tasks={[
-                {
-                  title: "Send appointment reminders",
-                  meta: "1,204 texts",
-                  status: "done",
-                  steps: [
-                    { title: "Pulled tomorrow's schedule", meta: "4 sites" },
-                    { title: "Texts delivered", meta: "1,187 of 1,204" },
-                  ],
-                },
-                { title: "Request records for new referrals", meta: "18 of 31", status: "running", progress: 58 },
-                { title: "Sync insurance eligibility", status: "failed", steps: [{ title: "Payer portal timed out after 3 tries", meta: "504" }] },
-                { title: "Nightly no-show follow-ups", meta: "at 7:00 pm", status: "queued" },
-              ]}
-            />
-          </section>
 
           <section className="flex flex-col gap-2">
             <h2 className="label text-muted">Referrals by stage</h2>
             <div className="overflow-x-auto">
-              <KanbanBoard
+              <PipelineBoard
                 className="min-w-[720px]"
+                lateAfter={5}
                 columns={[
-                  { id: "new", title: "New", total: "31", items: [
-                    { id: "1", title: "Rosa Delgado", meta: "Cardiology", age: "1d" },
-                    { id: "2", title: "Kwame Asante", meta: "Orthopedics", age: "2d" },
-                  ] },
-                  { id: "records", title: "Waiting on records", total: "22", items: [
-                    { id: "3", title: "Hannah Lindgren", meta: "Dermatology", age: "6d", flag: "late" },
-                    { id: "4", title: "Omar Haddad", meta: "Cardiology", age: "3d" },
-                  ] },
-                  { id: "book", title: "Ready to book", total: "15", items: [
-                    { id: "5", title: "Lucia Romano", meta: "Physio", age: "12d", flag: "late" },
-                    { id: "6", title: "Ben Okafor", meta: "Orthopedics", age: "1d" },
-                  ] },
-                  { id: "booked", title: "Booked", total: "8", items: [
-                    { id: "7", title: "Mia Shah", meta: "Jan 8 · Eastside", flag: "done" },
-                    { id: "8", title: "Jun Kim", meta: "Jan 9 · Downtown", flag: "done" },
-                  ] },
+                  { title: "New", count: 31, items: [{ name: "Rosa Delgado", amount: "Cardiology", age: 1 }, { name: "Kwame Asante", amount: "Orthopedics", age: 2 }] },
+                  { title: "Needs records", count: 22, items: [{ name: "Hannah Lindgren", amount: "Dermatology", age: 6 }, { name: "Omar Haddad", amount: "Cardiology", age: 3 }] },
+                  { title: "Ready to book", count: 15, items: [{ name: "Lucia Romano", amount: "Physio", age: 12 }, { name: "Ben Okafor", amount: "Orthopedics", age: 1 }] },
+                  { title: "Booked", count: 8, tone: "success", items: [{ name: "Mia Shah", amount: "Jan 8", done: true }, { name: "Jun Kim", amount: "Jan 9", done: true }] },
                 ]}
               />
             </div>
           </section>
+
+          <AutomationRunLog
+            title="Automation runs"
+            runs={[
+              {
+                id: "r1",
+                workflow: "Sync insurance eligibility",
+                trigger: "Every hour",
+                status: "failed",
+                startedAt: "10:30",
+                duration: "31s",
+                error: "Payer portal timed out after 3 tries.",
+                steps: [
+                  { name: "Load today's patients", status: "success", duration: "240ms" },
+                  { name: "Check payer portal", status: "failed", duration: "30s", detail: "504 timeout" },
+                ],
+              },
+              { id: "r2", workflow: "Request records for new referrals", trigger: "New referral", status: "running", startedAt: "10:12" },
+              {
+                id: "r3",
+                workflow: "Send appointment reminders",
+                trigger: "Every day 9:30",
+                status: "success",
+                startedAt: "09:30",
+                duration: "10m",
+                steps: [
+                  { name: "Pull tomorrow's schedule", status: "success", detail: "4 sites" },
+                  { name: "Send texts", status: "success", detail: "1,187 of 1,204 delivered" },
+                ],
+              },
+            ]}
+          />
 
           <DataTable<Location>
             caption="Locations · today"
@@ -125,29 +153,6 @@ export default function OpsDashboardPage() {
         </div>
 
         <aside className="flex flex-col gap-4">
-          <CommandSearch
-            placeholder="Jump to a patient, referral or action…"
-            groups={[
-              {
-                label: "Referrals",
-                items: [
-                  { id: "r1", title: "Lucia Romano", meta: "Physio · waiting 12d", icon: <FileText /> },
-                  { id: "r2", title: "Hannah Lindgren", meta: "Dermatology · records requested", icon: <FileText /> },
-                ],
-              },
-              {
-                label: "Patients",
-                items: [{ id: "p1", title: "Omar Haddad", meta: "DOB 1984 · Riverside", icon: <UserRound /> }],
-              },
-              {
-                label: "Actions",
-                items: [
-                  { id: "a1", title: "Schedule appointment", icon: <CalendarPlus />, shortcut: ["⌘", "B"], keywords: "book" },
-                  { id: "a2", title: "Send records request", icon: <Send />, keywords: "fax email" },
-                ],
-              },
-            ]}
-          />
           <section className="rounded-ui border border-border bg-surface p-4">
             <h2 className="label mb-3 text-muted">Change log</h2>
             <ActivityFeed

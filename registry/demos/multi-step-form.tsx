@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ChoiceGroup } from "@/components/ui/choice-group";
 import { FormField, TextField } from "@/components/ui/input";
 import { MultiStepForm } from "@/components/ui/multi-step-form";
 import { Select } from "@/components/ui/select";
@@ -54,7 +53,9 @@ export default function MultiStepFormDemo() {
               <FormField id={`${id}-ws`} label="Workspace name" required error={tried.workspace && workspace.trim().length < 3 ? "Needs 3 or more characters" : undefined}>
                 <TextField value={workspace} onChange={(e) => setWorkspace(e.target.value)} placeholder="Northwind Ops" />
               </FormField>
-              <ChoiceGroup type="radio" label="Who can join?" defaultValue="invite" options={[{ value: "invite", label: "Only people I invite" }, { value: "domain", label: "Anyone with my email domain" }]} />
+              <FormField label="Who can join?">
+                <Select defaultValue="invite" options={[{ value: "invite", label: "Only people I invite" }, { value: "domain", label: "Anyone with my email domain" }]} />
+              </FormField>
             </>
           ),
         },

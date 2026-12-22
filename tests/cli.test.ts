@@ -48,13 +48,13 @@ test("init writes config, theme block and cn() helper", async () => {
 
 test("add resolves registry dependencies and is idempotent", async () => {
   const dir = project({ "app/globals.css": '@import "tailwindcss";\n' });
-  const first = await cli(dir, "add", "pricing");
+  const first = await cli(dir, "add", "auth-form");
   assert.equal(first.code, 0, first.out);
-  for (const f of ["components/ui/pricing.tsx", "components/ui/button.tsx", "components/ui/badge.tsx", "lib/utils.ts"]) {
+  for (const f of ["components/ui/auth-form.tsx", "components/ui/button.tsx", "components/ui/input.tsx", "lib/utils.ts"]) {
     assert.ok(existsSync(join(dir, f)), `${f} should exist`);
   }
   assert.match(first.out, /npm install .*lucide-react/);
-  const again = await cli(dir, "add", "pricing");
+  const again = await cli(dir, "add", "auth-form");
   assert.doesNotMatch(again.out, /created/);
 });
 

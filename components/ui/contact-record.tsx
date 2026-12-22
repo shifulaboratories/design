@@ -2,7 +2,8 @@
 /**
  * ContactRecord: a CRM contact page in one card. Header with avatar, role and quick actions,
  * a properties list, tags and linked deals on the left; an Activity / Notes timeline with a
- * note composer on the right. Has loading, empty and error states.
+ * note composer on the right. Has loading, empty and error states. LeadScoreChip shows a 0-100
+ * lead score as a ring, for a field here or a table row.
  *
  * Use when: you need the detail view for one person or account in a CRM, client portal or
  * back-office tool, with their key fields and everything that has happened with them.
@@ -21,7 +22,6 @@
 import * as React from "react";
 import { AlertTriangle, CalendarDays, CircleDollarSign, Mail, MessageSquare, Phone, RotateCw, StickyNote, UserRound, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type ContactRecordState = "ready" | "loading" | "empty" | "error";
 export type ContactActivityKind = "email" | "call" | "meeting" | "note" | "deal" | "automation";
@@ -455,15 +455,6 @@ export function ContactRecord({
 /*
  * LeadScoreChip: a compact 0–100 score with a ring gauge, a Hot / Warm / Cold label and an
  * optional trend. Hover or focus shows the factors behind the score.
- *
- * Use when: a contact list, record header or deal card needs to show how promising a lead is
- * (fit and engagement) in the space of a badge.
- *
- * Usage:
- * ```tsx
- * <LeadScoreChip score={82} trend={6} factors={["Opened 3 emails", "Visited pricing", "50–200 staff"]} />
- * <LeadScoreChip score={34} size="sm" />
- * ```
  */
 export type LeadScoreChipProps = {
   /** 0 to 100. */

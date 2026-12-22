@@ -3,6 +3,7 @@
  * Tabs: a tab list with linked panels in three looks (underline, pill, enclosed), with optional
  * icons and counts. Follows the ARIA tabs pattern: arrow keys move between tabs, Home and End
  * jump, only the selected tab is in the tab order, and each panel is labelled by its tab.
+ * SegmentedControl is the compact pill switch for filters and views, with no panels.
  *
  * Use when: one page holds several views of the same thing, like a record's Overview / Activity /
  * Files, or a settings page's sections, and only one should show at a time.
@@ -15,11 +16,11 @@
  *     { value: "activity", label: "Activity", count: 12, content: <Activity /> },
  *   ]}
  * />
+ * <SegmentedControl options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} onValueChange={setView} />
  * ```
  */
 import * as React from "react";
 import { cn } from "@/lib/utils";
-
 
 export type TabItem = {
   value: string;
@@ -169,7 +170,7 @@ export function Tabs({
   );
 }
 
-/* SegmentedControl */
+/** Pill switch for two to five views or filters, with no panels of its own. */
 export function SegmentedControl<T extends string>({
   options,
   value,

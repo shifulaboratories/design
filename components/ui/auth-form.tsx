@@ -3,7 +3,7 @@
  * AuthForm: sign in, sign up and reset password in one card. Optional single sign-on buttons,
  * a show/hide password toggle, inline validation (each error tied to its field, focus moved to
  * the first one), a busy state while your handler runs, a form-level error, and a "check your
- * email" screen after a reset. Uses the right autocomplete hints so password managers work.
+ * email" screen after a reset. AuthSplit frames it as a two-column page with a customer quote. Uses the right autocomplete hints so password managers work.
  *
  * Use when: a product needs its sign-in, sign-up or forgot-password screen. Put it in AuthSplit
  * for a two-column page, or centre it on its own.
@@ -26,7 +26,6 @@ import { Check, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
 
 export type AuthMode = "sign-in" | "sign-up" | "reset";
 
@@ -331,20 +330,6 @@ export function AuthForm({
  * AuthSplit: a two-column sign-in page. The form side has your brand at the top, the form in
  * the middle and a small footer; the other side is a tinted panel with a customer quote and a
  * few proof points. The panel drops away when the layout is narrower than 768px.
- *
- * Use when: you want sign in, sign up or reset to feel like part of the product's marketing,
- * not a bare form. Put an AuthForm in `children`.
- *
- * Usage:
- * ```tsx
- * <AuthSplit
- *   brand={{ name: "Northwind", logo: <Zap /> }}
- *   quote={{ text: "We closed the books in two days, not ten.", name: "Ana Ruiz", role: "Controller, Lumen" }}
- *   points={["SOC 2 Type II", "99.99% uptime"]}
- * >
- *   <AuthForm />
- * </AuthSplit>
- * ```
  */
 export type AuthSplitProps = {
   brand: { name: string; logo?: React.ReactNode; href?: string };

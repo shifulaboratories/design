@@ -3,10 +3,10 @@
  * DealPipeline: an interactive sales pipeline. Drag deal cards between stages (or focus a card
  * and press ← / →), and every column's count, total and probability-weighted forecast updates.
  * A summary strip shows open pipeline, weighted forecast and won this period. Has loading,
- * empty and error states.
+ * empty and error states. PipelineBoard is the read-only board with late-aware age chips.
  *
  * Use when: a CRM needs a board people actually work in to move deals forward, as opposed to a
- * read-only picture of a pipeline (use pipeline-board for that).
+ * read-only picture of a pipeline (use PipelineBoard for that).
  *
  * Usage:
  * ```tsx
@@ -25,7 +25,6 @@
 import * as React from "react";
 import { AlertTriangle, Check, GripVertical, Inbox, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type DealPipelineState = "ready" | "loading" | "empty" | "error";
 
@@ -353,19 +352,6 @@ export function DealPipeline({
 
 /*
  * PipelineBoard: stage columns with counts and money totals, holding compact record cards with age chips or a done check.
- *
- * Use when: you need to show deals, jobs, cases or orders moving through stages, with how long each has been waiting.
- *
- * Usage:
- * ```tsx
- * <PipelineBoard
- *   lateAfter={30}
- *   columns={[
- *     { title: "Site survey", count: 41, total: "$612K", items: [{ name: "Okafor", amount: "$18,400", age: 4 }] },
- *     { title: "Installed", count: 12, total: "$240K", tone: "success", items: [{ name: "Lindqvist", amount: "$22,100", done: true }] },
- *   ]}
- * />
- * ```
  */
 export type PipelineItem = {
   name: string;

@@ -1,3 +1,16 @@
+/**
+ * LogoCloud: client or partner names on an edge-faded strip that drifts and pauses on hover.
+ * LogoWall shows the same logos standing still in a grid, with captions, links and a headline stat.
+ *
+ * Use when: showing who you work with. Use the strip under a hero, and LogoWall when people
+ * should be able to read every name at once.
+ *
+ * Usage:
+ * ```tsx
+ * <LogoCloud label="Trusted by" items={["Northside", "Brightpath", "Kitefield"]} />
+ * <LogoWall title="Clients" logos={[{ name: "Northside", caption: "Trades", href: "/work/northside" }]} />
+ * ```
+ */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +47,79 @@ export function LogoCloud({
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+export type WallLogo = {
+  name: string;
+  /** An <img> or <svg>. Without one, the name is set in the display font. */
+  logo?: React.ReactNode;
+  href?: string;
+  /** Small caption under the logo, like an industry. */
+  caption?: string;
+};
+
+export type LogoWallProps = {
+  eyebrow?: string;
+  title?: string;
+  stat?: { value: string; label: string };
+  logos: WallLogo[];
+  /** Columns on large screens. */
+  columns?: 3 | 4 | 5 | 6;
+  className?: string;
+};
+
+const colClass = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5", 6: "lg:grid-cols-6" } as const;
+
+export function LogoWall({ eyebrow, title, stat, logos, columns = 4, className }: LogoWallProps) {
+  return (
+    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
+      {(eyebrow || title || stat) && (
+        <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex max-w-xl flex-col gap-3">
+            {eyebrow && <p className="label text-muted">{eyebrow}</p>}
+            {title && <h2 className="display text-2xl leading-[1.1] text-balance md:text-4xl">{title}</h2>}
+          </div>
+          {stat && (
+            <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0">
+              <span className="display text-4xl tabular-nums md:text-5xl">{stat.value}</span>
+              <span className="text-sm text-muted">{stat.label}</span>
+            </p>
+          )}
+        </div>
+      )}
+      <ul
+        className={cn(
+          "grid grid-cols-2 gap-px overflow-hidden rounded-ui border border-border bg-border sm:grid-cols-3",
+          colClass[columns],
+        )}
+      >
+        {logos.map((l) => {
+          const body = (
+            <>
+              <span className="flex h-10 items-center justify-center text-muted grayscale transition-[color,filter] duration-200 group-hover:text-foreground group-hover:grayscale-0 [&_img]:max-h-8 [&_svg]:max-h-8">
+                {l.logo ?? <span className="display text-xl">{l.name}</span>}
+              </span>
+              {l.caption && <span className="text-[11px] text-muted">{l.caption}</span>}
+            </>
+          );
+          const cell = "group flex h-28 flex-col items-center justify-center gap-1.5 bg-surface px-4 transition-colors hover:bg-surface-2/60";
+          return (
+            <li key={l.name}>
+              {l.href ? (
+                <a href={l.href} aria-label={l.logo ? [l.name, l.caption].filter(Boolean).join(" ") : undefined} className={cn(cell, "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent")}>
+                  {body}
+                </a>
+              ) : (
+                <div className={cell} title={l.name}>
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

@@ -1,11 +1,11 @@
-import { ApprovalCard } from "@/components/ui/approval-card";
+import { ApprovalQueue } from "@/components/ui/approval-queue";
 import { PromptComposer } from "@/components/ui/prompt-composer";
 import { ReasoningTrace, ThinkingIndicator, ToolCalls } from "@/components/ui/tool-calls";
 
 /**
  * Agent workspace: one chat turn where an agent thinks, shows its tool calls,
  * asks before acting, and waits for the next prompt.
- * Built from thinking-indicator, reasoning-trace, tool-calls, approval-card and prompt-composer.
+ * Built from tool-calls, approval-queue and prompt-composer.
  */
 
 export default function AgentWorkspace() {
@@ -34,10 +34,11 @@ export default function AgentWorkspace() {
         ]}
       />
 
-      <ApprovalCard
-        questions={[
-          { question: "What should happen to the 32 deals with no reply?", options: ["Close as lost", "Move to nurture", "Leave them"] },
-          { question: "Send the 9 follow-ups now?", options: ["Send now", "Schedule for 9 AM", "Let me review"] },
+      <ApprovalQueue
+        className="max-w-none"
+        items={[
+          { id: "1", type: "Email", title: "Send 9 follow-ups at 9 AM", requester: "Pipeline agent", amount: "9 drafts", age: "now" },
+          { id: "2", type: "Deals", title: "Close 32 deals with no reply as lost", requester: "Pipeline agent", amount: "32 deals", age: "now" },
         ]}
       />
 

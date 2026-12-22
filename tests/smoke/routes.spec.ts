@@ -8,7 +8,7 @@ const PAGES = [
   "/",
   "/components",
   "/components/button",
-  "/components/pipeline-board",
+  "/components/deal-pipeline",
   "/components/invoice-table",
   "/examples",
   "/examples/crm",

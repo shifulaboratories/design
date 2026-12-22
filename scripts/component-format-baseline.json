@@ -1,24 +1,11 @@
 {
   "_note": "Components written before the JSDoc header rule. Add the header to one, then delete its name here. Never add names.",
   "missingHeader": [
-    "activity-feed",
     "avatar",
     "badge",
-    "button",
     "card",
-    "cta-banner",
-    "faq",
-    "feature-grid",
-    "hero",
-    "input",
-    "logo-cloud",
-    "navbar",
-    "pricing",
     "progress",
     "prompt-composer",
-    "site-footer",
-    "stat-card",
-    "switch",
-    "tool-calls"
+    "switch"
   ]
 }

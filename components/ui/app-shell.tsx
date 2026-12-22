@@ -4,9 +4,11 @@
  * the current page marked) and a footer; a top bar slot; and the main content. The sidebar
  * collapses to an icon rail with tooltips, and below 768px of its own width it becomes a menu
  * button that opens the nav in a drawer. Includes a "Skip to content" link.
+ * Also has the parts that go in it: AppTopbar, Breadcrumbs and PageHeader.
  *
  * Use when: you are starting a dashboard, admin or internal tool and need the frame every page
- * sits in. Put AppTopbar in `topbar` and the page in `children`.
+ * sits in. Put AppTopbar in `topbar`, a usage meter or user row in `sidebarFooter`, and PageHeader
+ * at the top of `children`.
  *
  * Usage:
  * ```tsx
@@ -16,7 +18,7 @@
  *   nav={[{ items: [{ label: "Home", icon: <Home />, href: "/", active: true }] }]}
  *   topbar={<AppTopbar title="Home" />}
  * >
- *   <Dashboard />
+ *   <PageHeader title="Home" primaryAction={{ label: "New report", href: "/new" }} />
  * </AppShell>
  * ```
  */
@@ -26,7 +28,6 @@ import { cn } from "@/lib/utils";
 import { Drawer } from "@/components/ui/dialog";
 import { DropdownMenu, type DropdownMenuEntry } from "@/components/ui/dropdown-menu";
 import { Tooltip } from "@/components/ui/tooltip";
-
 
 export type AppShellNavItem = {
   label: string;
@@ -257,14 +258,6 @@ export function AppShell({
  * Breadcrumbs: the trail from the top of an app or site to the current page, in a labelled nav
  * with aria-current on the last item. Long trails fold their middle into a "…" button that
  * expands in place. Chevron or slash separators, optional icons.
- *
- * Use when: pages nest more than two levels deep, like Workspace / Projects / Atlas / Settings,
- * and people need to see where they are and step back up.
- *
- * Usage:
- * ```tsx
- * <Breadcrumbs items={[{ label: "Projects", href: "/projects" }, { label: "Atlas", href: "/projects/atlas" }, { label: "Settings" }]} />
- * ```
  */
 export type BreadcrumbItem = {
   label: string;
@@ -367,20 +360,6 @@ export function Breadcrumbs({ items, maxItems = 4, separator = "chevron", classN
  * AppTopbar: the bar across the top of an app page. Breadcrumbs or a title on the left; a search
  * button with its shortcut, your own actions, a notifications bell with an unread count and a
  * user menu on the right. Every control is a real button with a name screen readers can say.
- *
- * Use when: a dashboard or admin page needs a header that shows where you are and holds global
- * search, notifications and the account menu. Pairs with AppShell.
- *
- * Usage:
- * ```tsx
- * <AppTopbar
- *   breadcrumbs={[{ label: "Projects", href: "/projects" }, { label: "Atlas" }]}
- *   search={{ onClick: openPalette }}
- *   notifications={{ count: 3, onClick: openInbox }}
- *   user={{ name: "Ana Ruiz", email: "ana@northwind.io" }}
- *   userMenu={[{ label: "Profile", href: "/me" }, { type: "separator" }, { label: "Sign out", onSelect: signOut }]}
- * />
- * ```
  */
 export type AppTopbarProps = {
   /** Shown when there are no breadcrumbs. */
@@ -495,22 +474,10 @@ export function AppTopbar({ title, breadcrumbs, search, actions, notifications, 
 /*
  * PageHeader: the top of a dashboard page with a breadcrumb trail, title and status chip, description,
  * right-side secondary and primary actions, and an optional tab row with counts.
- *
- * Use when: a dashboard or admin screen needs its title area: where you are, what this is, the main actions and sub-views.
- *
- * Usage:
- * ```tsx
- * <PageHeader
- *   breadcrumbs={[{ label: "Projects", href: "#" }, { label: "Checkout API" }]}
- *   title="Checkout API"
- *   primaryAction={{ label: "Deploy", href: "#" }}
- *   tabs={[{ label: "Overview", href: "#", active: true }, { label: "Logs", href: "#", count: 12 }]}
- * />
- * ```
  */
 export type PageHeaderTone = "neutral" | "accent" | "success" | "warning" | "danger";
 
-export type PageHeaderCrumb = { label: string; href?: string };
+export type PageHeaderCrumb = BreadcrumbItem;
 
 export type PageHeaderAction = {
   label: string;
@@ -592,29 +559,7 @@ export function PageHeader({
   const tone = status?.tone ?? "neutral";
   return (
     <header className={cn("w-full", className)}>
-      {breadcrumbs && breadcrumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" className="mb-3 overflow-x-auto">
-          <ol className="flex items-center gap-1 whitespace-nowrap text-xs text-muted">
-            {breadcrumbs.map((c, i) => {
-              const last = i === breadcrumbs.length - 1;
-              return (
-                <li key={`${c.label}-${i}`} className="flex items-center gap-1">
-                  {c.href && !last ? (
-                    <a href={c.href} className={cn("rounded-sm transition-colors hover:text-foreground", focus)}>
-                      {c.label}
-                    </a>
-                  ) : (
-                    <span aria-current={last ? "page" : undefined} className={cn(last && "font-medium text-foreground")}>
-                      {c.label}
-                    </span>
-                  )}
-                  {!last && <ChevronRight aria-hidden className="size-3.5 text-muted/70" />}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
+      {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-3" />}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">

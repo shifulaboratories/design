@@ -3,6 +3,7 @@
  * AutomationRunLog: the run history for workflows and automations. A success-rate header,
  * status filter tabs with counts, and rows that expand into a step-by-step trace with timings,
  * the failing step's error and a retry button. Has loading, empty and error states.
+ * RunHealth is the overview: one bar per day for each workflow.
  *
  * Use when: an ops tool, integration or automation platform needs to show what ran, what
  * failed and why, so someone can fix and re-run it without opening logs.
@@ -24,7 +25,6 @@
 import * as React from "react";
 import { AlertTriangle, Check, ChevronRight, CircleSlash, History, LoaderCircle, RotateCw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type RunStatus = "success" | "failed" | "running" | "skipped";
 export type AutomationRunLogState = "ready" | "loading" | "empty" | "error";
@@ -299,19 +299,6 @@ export function AutomationRunLog({
 /*
  * RunHealth: a status-page style strip for each automation: one bar per day coloured by how its runs went,
  * with the success rate and run count on the right and a legend underneath.
- *
- * Use when: an ops or automation dashboard needs to show at a glance which workflows are healthy and which
- * have been failing lately. For a row-by-row list of individual runs, use a run log table instead.
- *
- * Usage:
- * ```tsx
- * <RunHealth
- *   days={30}
- *   workflows={[
- *     { name: "Invoice reminders", runs: 912, history: ["ok", "ok", "partial", "ok", "failed", "idle"] },
- *   ]}
- * />
- * ```
  */
 export type RunDay = "ok" | "partial" | "failed" | "idle";
 

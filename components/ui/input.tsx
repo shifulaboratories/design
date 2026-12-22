@@ -1,15 +1,37 @@
 "use client";
+/**
+ * Input: everything for text entry in one file. A plain Input; FormField for the label, hint and
+ * error or success message; TextField with icons, prefix, suffix, clear, password reveal and a
+ * character count; and TextArea, which can grow with its content.
+ *
+ * Use when: a form asks for text. Wrap any control in FormField, or in Field for just a label and hint.
+ *
+ * Usage:
+ * ```tsx
+ * <Field label="Name"><Input name="name" /></Field>
+ * <FormField label="Website" error={error} required>
+ *   <TextField prefix="https://" value={url} onChange={(e) => setUrl(e.target.value)} />
+ * </FormField>
+ * ```
+ */
 import * as React from "react";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-
+/** A bare text input. Inside a Field or FormField it picks up the label, hint and error by itself. */
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+  const field = useFormField();
   return (
     <input
+      id={field?.id}
+      aria-describedby={field?.["aria-describedby"]}
+      aria-invalid={field?.["aria-invalid"]}
+      aria-required={field?.["aria-required"]}
+      disabled={field?.disabled}
       className={cn(
         "h-[var(--control-height,2.5rem)] w-full rounded-ui border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted",
         "outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20",
+        field?.status === "invalid" && "border-danger",
         className,
       )}
       {...props}
@@ -17,6 +39,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   );
 }
 
+/** Shorthand for a FormField with just a label and a hint. Put an Input, TextField, TextArea or Select inside. */
 export function Field({
   label,
   hint,
@@ -29,11 +52,9 @@ export function Field({
   className?: string;
 }) {
   return (
-    <label className={cn("flex flex-col gap-2", className)}>
-      <span className="label text-muted">{label}</span>
+    <FormField label={label} description={hint} className={className}>
       {children}
-      {hint && <span className="text-xs text-muted">{hint}</span>}
-    </label>
+    </FormField>
   );
 }
 
@@ -41,23 +62,10 @@ export function Field({
  * FormField: the label, hint, required mark and error or success message around any form control,
  * wired up with ids so screen readers read the label, hint and message with the control.
  * Also exports `controlClassName()`, the shared look for text-like controls in every validation state.
- *
- * Use when: any labelled input, select, combobox or date picker in a form, especially one that shows
- * inline validation (invalid, valid, disabled, read-only).
- *
- * Usage:
- * ```tsx
- * <FormField label="Work email" description="We'll send the proposal here." error={errors.email} required>
- *   <TextField type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
- * </FormField>
- *
- * // Any control: take the wiring as a render prop.
- * <FormField label="Notes">{(props) => <textarea {...props} className={controlClassName()} />}</FormField>
- * ```
  */
 export type FieldStatus = "invalid" | "valid";
 
-/** Shared look for text-like controls: input, select, the combobox and date picker triggers. */
+/** Shared look for text-like controls: input, select, and the date picker trigger. */
 export function controlClassName({ status, className }: { status?: FieldStatus; className?: string } = {}) {
   return cn(
     "h-[var(--control-height,2.5rem)] w-full min-w-0 rounded-[calc(var(--radius)*0.7)] border bg-surface px-3 text-sm text-foreground transition-[border-color,box-shadow] placeholder:text-muted",
@@ -156,19 +164,6 @@ export function FormField({ label, description, error, success, required, option
  * TextField: a text input with an optional leading icon, prefix or suffix text, a clear button,
  * a show/hide toggle for passwords and a character count. TextArea is the multi-line version and
  * can grow with its content. Both pick up label, hint and validation state from a FormField.
- *
- * Use when: any single- or multi-line text entry: names, emails, URLs, prices, search, passwords,
- * messages. Wrap it in FormField for the label and error message.
- *
- * Usage:
- * ```tsx
- * <FormField label="Website" error={error}>
- *   <TextField prefix="https://" placeholder="northwind.com" value={url} onChange={(e) => setUrl(e.target.value)} />
- * </FormField>
- * <FormField label="What slows you down?">
- *   <TextArea autoGrow maxLength={500} showCount value={msg} onChange={(e) => setMsg(e.target.value)} />
- * </FormField>
- * ```
  */
 const iconButton =
   "flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";

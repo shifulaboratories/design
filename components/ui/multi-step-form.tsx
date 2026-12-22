@@ -4,6 +4,7 @@
  * buttons, per-step validation with an error summary, a submitting state, a recoverable submit
  * error and a success panel. Focus moves to each step's heading so keyboard and screen-reader
  * users always know where they are. You own the field values; each step validates them.
+ * ValidationSummary, the "things to fix" box, is exported for use in any form.
  *
  * Use when: a long form reads better in three to six short steps: onboarding, a quote or intake
  * request, an application or checkout. Keep single-screen forms on one page.
@@ -22,7 +23,6 @@
 import * as React from "react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type FormStep = {
   id: string;
@@ -286,16 +286,6 @@ export function MultiStepForm({
  * ValidationSummary: a "There's a problem" box listing every error in a form, each a link that
  * jumps to and focuses its field. It takes focus when it appears so keyboard and screen-reader
  * users hear what to fix, then the inline messages guide them field by field.
- *
- * Use when: a form is submitted with errors, especially a long or multi-step form where the
- * invalid fields may be off screen.
- *
- * Usage:
- * ```tsx
- * {errors.length > 0 && (
- *   <ValidationSummary errors={[{ field: "email-input-id", message: "Enter a work email" }]} />
- * )}
- * ```
  */
 export type ValidationError = {
   /** The id of the control to focus. Omit for an error that is not about one field. */

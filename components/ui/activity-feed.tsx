@@ -1,8 +1,19 @@
 "use client";
+/**
+ * ActivityFeed: a timestamped timeline with tone dots. CrmActivityFeed is the fuller version for
+ * sales teams: grouped by day, with who did what to which record, type filters and load more.
+ *
+ * Use when: people need to see recent events in time order.
+ *
+ * Usage:
+ * ```tsx
+ * <ActivityFeed items={[{ id: "1", time: "09:12", title: "Invoice paid", tone: "success" }]} />
+ * <CrmActivityFeed groups={[{ day: "Today", items: [{ id: "1", type: "call", actor: "Ana", action: "called", record: "Maya Chen", time: "10:12" }] }]} />
+ * ```
+ */
 import * as React from "react";
 import { AlertTriangle, ArrowRightLeft, CalendarDays, CheckSquare, History, LoaderCircle, Mail, Phone, RotateCw, StickyNote, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type Activity = {
   id: string;
@@ -79,20 +90,6 @@ export function ActivityFeed({
  * CrmActivityFeed: a team's CRM activity, grouped by day. Each entry shows who did what to which
  * record (email, call, meeting, note, task, stage change or automation), an optional snippet and an
  * outcome chip. Type filters, a Load more button and loading, empty and error states.
- *
- * Use when: a CRM home, account page or manager view needs "what has the team done lately",
- * richer than a plain timeline (use activity-feed for that).
- *
- * Usage:
- * ```tsx
- * <CrmActivityFeed
- *   groups={[
- *     { day: "Today", items: [{ id: "1", type: "call", actor: "Ana Ruiz", action: "called", record: "Maya Chen", time: "10:12", outcome: "Booked demo", tone: "success" }] },
- *   ]}
- *   onLoadMore={() => fetchOlder()}
- *   hasMore
- * />
- * ```
  */
 export type CrmActivityType = "email" | "call" | "meeting" | "note" | "task" | "stage" | "automation";
 

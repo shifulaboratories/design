@@ -1,6 +1,6 @@
 "use client";
 /**
- * IntegrationGrid: a searchable, filterable grid of integration cards with an initials tile, category chip, one-line description and Connect / Manage status.
+ * IntegrationGrid: a searchable, filterable grid of integration cards with an initials tile, category chip, one-line description and Connect / Manage status. SyncStatus lists the connected ones: last sync, errors and sync now.
  *
  * Use when: a settings or marketplace page lists the apps a product connects to and lets people find and connect them.
  *
@@ -17,7 +17,6 @@
 import * as React from "react";
 import { AlertTriangle, ArrowLeftRight, ArrowRight, Cable, PauseCircle, RefreshCw, RotateCw, Search, Settings2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type Integration = {
   id: string;
@@ -215,20 +214,6 @@ export function IntegrationGrid({
  * both app badges, the direction arrow, the object synced, record count, last sync and a status
  * chip; failed rows show the error and a fix link, and Sync now spins while it runs. Has loading,
  * empty and error states.
- *
- * Use when: a CRM, integration or ops dashboard needs to show which tools are connected, whether
- * data is flowing between them, and what to fix when it isn't.
- *
- * Usage:
- * ```tsx
- * <SyncStatus
- *   syncs={[
- *     { id: "s1", from: "Webflow", to: "HubSpot", object: "Form fills → Contacts", direction: "one-way", records: 1284, lastSync: "2 min ago", status: "healthy" },
- *     { id: "s2", from: "Stripe", to: "QuickBooks", object: "Invoices", direction: "two-way", records: 312, lastSync: "1 h ago", status: "error", error: "Token expired", fixHref: "/settings/stripe" },
- *   ]}
- *   onSync={(id) => api.sync(id)}
- * />
- * ```
  */
 export type SyncHealth = "healthy" | "syncing" | "error" | "paused";
 export type SyncStatusState = "ready" | "loading" | "empty" | "error";

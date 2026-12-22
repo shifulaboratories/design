@@ -1,8 +1,20 @@
 "use client";
+/**
+ * ToolCalls: what an AI agent is doing. Expandable chips for each edit, command, read and search,
+ * plus ChangedFiles, a ThinkingIndicator with elapsed time and a collapsible ReasoningTrace of steps.
+ *
+ * Use when: a chat or agent product should show its work while it runs and after.
+ *
+ * Usage:
+ * ```tsx
+ * <ThinkingIndicator label="Reading your repo" />
+ * <ReasoningTrace summary="Thought for 9 seconds" steps={[{ title: "Read the pricing page" }]} />
+ * <ToolCalls calls={[{ kind: "run", title: "Run", command: "npm test", output: ["✓ 48 tests passed"] }]} />
+ * ```
+ */
 import * as React from "react";
 import { Check, ChevronDown, FileCode, ImageIcon, LoaderCircle, Search, SquareTerminal } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type ToolCall =
   | { kind: "edit"; title: string; file: string; added?: number; removed?: number; lines?: string[] }
@@ -105,7 +117,7 @@ export function ChangedFiles({
   );
 }
 
-/* ThinkingIndicator */
+/* ThinkingIndicator: a pixel-grid or dot loader with a shimmering label. */
 const CSS = `
 @keyframes sd-shimmer { from { background-position: 150% 0 } to { background-position: -50% 0 } }
 @keyframes sd-cell { 0%, 100% { opacity: .18 } 50% { opacity: 1 } }
@@ -180,7 +192,7 @@ export function ThinkingIndicator({
   );
 }
 
-/* ReasoningTrace */
+/* ReasoningTrace: a collapsible list of the steps an agent took. */
 export type TraceStep = {
   title: string;
   /** Short result shown as a chip, like "6 sources". */

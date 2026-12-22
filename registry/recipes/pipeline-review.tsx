@@ -1,12 +1,22 @@
-import { EntityList } from "@/components/ui/entity-list";
-import { MetricRow, MetricTile } from "@/components/ui/stat-card";
+"use client";
+
+import { Badge } from "@/components/ui/badge";
+import { DataTable } from "@/components/ui/data-grid";
 import { PipelineBoard } from "@/components/ui/deal-pipeline";
-import { TaskQueue } from "@/components/ui/task-queue";
+import { MetricRow, MetricTile } from "@/components/ui/stat-card";
 
 /**
- * Pipeline review: stage totals, deals per stage, the task queue and accounts.
- * Built from metric-tile, pipeline-board, task-queue and entity-list.
+ * Pipeline review: stage totals, deals per stage and the next step on each deal.
+ * Built from stat-card, deal-pipeline, data-grid and badge.
  */
+
+type NextStep = { deal: string; step: string; owner: string; value: string; due: string; tone: "danger" | "warning" | "neutral" };
+
+const nextSteps: NextStep[] = [
+  { deal: "Okafor Builders", step: "Send revised proposal", owner: "Rosa Romero", value: "$42,000", due: "2d late", tone: "danger" },
+  { deal: "Northwind Studio", step: "Book pricing call", owner: "Jonah Patel", value: "$31,500", due: "Today", tone: "warning" },
+  { deal: "Harbor Coffee Co.", step: "Intro to ops lead", owner: "Rosa Romero", value: "$18,000", due: "Thu", tone: "neutral" },
+];
 
 export default function PipelineReview() {
   return (
@@ -53,27 +63,17 @@ export default function PipelineReview() {
         ]}
       />
 
-      <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-        <TaskQueue
-          title="Next up"
-          me="Rosa Romero"
-          team={["Rosa Romero", "Jonah Patel"]}
-          tasks={[
-            { id: "1", title: "Send revised proposal", record: "Okafor Builders", assignee: "Rosa Romero", due: "2d late", dueTone: "overdue", priority: "high" },
-            { id: "2", title: "Book pricing call", record: "Northwind Studio", assignee: "Jonah Patel", due: "Today", dueTone: "today", priority: "high" },
-            { id: "3", title: "Intro to ops lead", record: "Harbor Coffee Co.", assignee: "Rosa Romero", due: "Thu", priority: "medium" },
-          ]}
-        />
-        <EntityList
-          title="Accounts"
-          count={148}
-          rows={[
-            { name: "Okafor Builders", secondary: "Construction · Lagos", value: "$42,000", status: "Late", tone: "warning" },
-            { name: "Northwind Studio", secondary: "Design · Seattle", value: "$31,500", status: "Negotiating", tone: "accent" },
-            { name: "Brightline Solar", secondary: "Energy · Denver", value: "$64,000", status: "Won", tone: "success" },
-          ]}
-        />
-      </div>
+      <DataTable<NextStep>
+        caption="Next steps"
+        rows={nextSteps}
+        columns={[
+          { key: "deal", header: "Deal", render: (r) => <span className="whitespace-nowrap font-medium">{r.deal}</span> },
+          { key: "step", header: "Next step", render: (r) => <span className="whitespace-nowrap">{r.step}</span> },
+          { key: "owner", header: "Owner", render: (r) => <span className="whitespace-nowrap text-muted">{r.owner}</span> },
+          { key: "due", header: "Due", render: (r) => <Badge tone={r.tone}>{r.due}</Badge> },
+          { key: "value", header: "Value", align: "right" },
+        ]}
+      />
     </div>
   );
 }

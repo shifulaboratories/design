@@ -5,7 +5,7 @@
  * Picks up label, hint and validation state from a FormField.
  *
  * Use when: choosing one value from a short, known list (under ~15 options) like company size,
- * role or country. For long lists, search or multi-select use Combobox.
+ * role or country. For long, searchable lists use CommandDialog.
  *
  * Usage:
  * ```tsx

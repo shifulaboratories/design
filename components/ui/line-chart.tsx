@@ -1,8 +1,8 @@
 "use client";
 /**
- * LineChart: a card with a title, headline value and one or more lines over time, with a legend, hover/keyboard crosshair and a tooltip listing every series.
+ * LineChart: a card with a title, headline value and one or more lines over time, with a legend, hover/keyboard crosshair and a tooltip listing every series. AreaChart is the single-metric version, with a delta chip and period pills.
  *
- * Use when: you need to compare a few metrics over the same time axis (signups vs activations, plan revenue, response times by region). Use area-chart for one headline KPI.
+ * Use when: you need to compare a few metrics over the same time axis (signups vs activations, plan revenue, response times by region). Use AreaChart for one headline KPI.
  *
  * Usage:
  * ```tsx
@@ -22,7 +22,6 @@
 import * as React from "react";
 import { AlertTriangle, ArrowDownRight, ArrowUpRight, LineChart as LineIcon, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type LineTone = "accent" | "success" | "warning" | "danger" | "muted";
 
@@ -458,20 +457,6 @@ export function LineChart({
 
 /*
  * AreaChart: a KPI card with a big value, a delta chip, period pills and a smooth area + line chart with a hover crosshair and tooltip.
- *
- * Use when: a dashboard needs one headline metric over time (revenue, signups, requests), optionally against a previous period.
- *
- * Usage:
- * ```tsx
- * <AreaChart
- *   label="Monthly recurring revenue"
- *   value="$84,210"
- *   delta={{ value: "12.4%", direction: "up" }}
- *   periods={["7d", "30d", "90d"]}
- *   points={[{ label: "Mon", value: 1200, compare: 980 }, { label: "Tue", value: 1640, compare: 1100 }]}
- *   prefix="$"
- * />
- * ```
  */
 export type AreaPoint = {
   /** X-axis label, also shown in the tooltip. */

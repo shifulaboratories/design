@@ -1,7 +1,19 @@
+/**
+ * Button: four variants and three sizes, plus TileButton, a louder call to action with an arrow
+ * in a light tile. buttonVariants() and tileButtonClassName() give links the same look.
+ *
+ * Use when: someone can click to do something. Save TileButton for the one main action on a page.
+ *
+ * Usage:
+ * ```tsx
+ * <Button variant="outline" size="sm">Edit</Button>
+ * <a href="/pricing" className={buttonVariants({ variant: "ghost" })}>Pricing</a>
+ * <TileButton size="lg">Book a demo</TileButton>
+ * ```
+ */
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 type Variant = "primary" | "accent" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
@@ -45,19 +57,7 @@ export function Button({ variant, size, className, ...props }: ButtonProps) {
   return <button className={buttonVariants({ variant, size, className })} {...props} />;
 }
 
-/*
- * A primary call-to-action with a small light icon tile holding an arrow, a soft glow ring and an inner highlight.
- *
- * Use when: a page needs one confident main action ("Book a demo", "Start free") in a hero, nav or CTA band.
- *
- * Usage:
- * ```tsx
- * <TileButton>Book a demo</TileButton>
- * <a href="/start" className={tileButtonClassName({ size: "lg" })}>
- *   Start free <TileButtonIcon size="lg" />
- * </a>
- * ```
- */
+/* TileButton: a primary call to action with a small light icon tile holding an arrow, and a soft glow ring. */
 export type TileButtonSize = "sm" | "md" | "lg";
 
 const tileButtonSizes: Record<TileButtonSize, string> = {

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { AutomationRunLog, type AutomationRun, type AutomationRunLogState } from "@/components/ui/automation-run-log";
+import { AutomationRunLog, RunHealth, type AutomationRun, type AutomationRunLogState, type RunDay } from "@/components/ui/automation-run-log";
 import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: AutomationRunLogState; label: string }[] = [
@@ -45,6 +45,8 @@ const initial: AutomationRun[] = [
   { id: "r6", workflow: "Paid invoice → mark deal won", trigger: "Stripe · invoice.paid", status: "success", startedAt: "Yesterday", duration: "1.6s" },
 ];
 
+const days = (s: string): RunDay[] => s.split("").map((c) => (c === "o" ? "ok" : c === "p" ? "partial" : c === "f" ? "failed" : "idle"));
+
 export default function AutomationRunLogDemo() {
   const [state, setState] = React.useState<AutomationRunLogState>("ready");
   const [runs, setRuns] = React.useState(initial);
@@ -61,6 +63,14 @@ export default function AutomationRunLogDemo() {
             1200,
           )
         }
+      />
+      <RunHealth
+        className="mt-3"
+        workflows={[
+          { name: "Lead routing", meta: "Webflow → HubSpot", runs: 1284, history: days("oooooooooooooooooooooooooooooo") },
+          { name: "Invoice reminders", meta: "QuickBooks → Gmail", runs: 912, history: days("ooooo.ooooo.ooooo.oooop.ooooo.") },
+          { name: "Job closeout sync", meta: "Jobber → QuickBooks", runs: 406, history: days("oooooooooooooooooopffpoooooooo") },
+        ]}
       />
     </div>
   );

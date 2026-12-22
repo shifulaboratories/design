@@ -1,8 +1,10 @@
 "use client";
 /**
- * DataGrid: a full data table with search, column filters, click-to-sort headers, pagination, row selection and a bulk-action bar. Handles loading, empty, no-match and error states.
+ * DataGrid: a full data table with search, column filters, click-to-sort headers, pagination, row
+ * selection and a bulk-action bar. Handles loading, empty, no-match and error states.
+ * DataTable is the plain read-only version.
  *
- * Use when: people need to find, sort and act on many records at once (contacts, orders, invoices, tickets). Use data-table for a small read-only list.
+ * Use when: people need to find, sort and act on many records at once (contacts, orders, invoices, tickets). Use DataTable for a small read-only list.
  *
  * Usage:
  * ```tsx
@@ -24,7 +26,6 @@
 import * as React from "react";
 import { AlertTriangle, ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Inbox, RotateCw, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 
 export type DataGridColumn<T> = {
   key: keyof T & string;
@@ -617,7 +618,7 @@ export function DataGrid<T>({
   );
 }
 
-/* DataTable */
+/* DataTable: the simple read-only table, for short lists. */
 export type Column<T> = {
   key: keyof T & string;
   header: string;

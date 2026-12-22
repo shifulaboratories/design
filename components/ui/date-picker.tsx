@@ -6,7 +6,7 @@
  * button, and the invalid state from a FormField. Also exports the inline Calendar on its own.
  *
  * Use when: picking one calendar date: a start date, deadline, appointment day or launch date.
- * For a time slot use booking-calendar; for typed dates people know by heart (birthdays) use a text field.
+ * For a time slot use BookingCalendar; for typed dates people know by heart (birthdays) use a text field.
  *
  * Usage:
  * ```tsx

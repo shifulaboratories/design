@@ -1,11 +1,11 @@
 "use client";
 /**
  * Dialog: a modal window with a title, description, body and footer, plus ConfirmDialog for
- * "are you sure?" prompts. Traps Tab, closes on Escape or backdrop click, locks page scroll
- * and returns focus to whatever opened it. Also exports the hooks Drawer and CommandDialog use.
+ * "are you sure?" prompts and Drawer, the same thing sliding in from an edge. Traps Tab, closes on Escape or backdrop click, locks page scroll
+ * and returns focus to whatever opened it. Also exports the hooks CommandDialog uses.
  *
  * Use when: a task needs the person's full attention before they go on, like editing a record,
- * inviting a teammate or confirming a delete.
+ * inviting a teammate or confirming a delete. Use Drawer when the page should stay in view behind it.
  *
  * Usage:
  * ```tsx
@@ -25,7 +25,6 @@ import * as React from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-
 
 const FOCUSABLE =
   'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
@@ -358,21 +357,6 @@ export function ConfirmDialog({
  * Drawer: a panel that slides in from the left, right or bottom edge over a dimmed page, with a
  * header, scrolling body and sticky footer. Modal: traps Tab, closes on Escape or backdrop click
  * and returns focus to its trigger.
- *
- * Use when: a side task should keep the page in view behind it, like a record's details, filters,
- * a mobile nav menu or a create form that is too long for a dialog.
- *
- * Usage:
- * ```tsx
- * <Drawer
- *   trigger={<Button variant="outline">Filters</Button>}
- *   side="right"
- *   title="Filters"
- *   footer={(close) => <Button onClick={close}>Apply</Button>}
- * >
- *   …form fields…
- * </Drawer>
- * ```
  */
 export type DrawerProps = {
   open?: boolean;

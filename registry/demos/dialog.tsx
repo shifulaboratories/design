@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Trash2, UserPlus } from "lucide-react";
+import { PanelRight, Trash2, UserPlus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
+import { ConfirmDialog, Dialog, Drawer } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
 export default function DialogDemo() {
@@ -71,6 +71,25 @@ export default function DialogDemo() {
           confirmLabel="Delete project"
           onConfirm={() => new Promise((r) => setTimeout(r, 700))}
         />
+        <Drawer
+          contained
+          width="20rem"
+          title="Northwind renewal"
+          description="Proposal · $48,000 · closes Jan 30"
+          trigger={
+            <button type="button" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <PanelRight aria-hidden className="size-4" />
+              Open drawer
+            </button>
+          }
+          footer={(close) => (
+            <button type="button" onClick={close} className={buttonVariants({ size: "sm" })}>
+              Move to negotiation
+            </button>
+          )}
+        >
+          <p className="text-muted">Next step: pricing call, Thursday at 2pm.</p>
+        </Drawer>
       </div>
       <div aria-hidden className="mt-6 grid grid-cols-3 gap-3">
         <div className="h-24 rounded-ui bg-surface-2" />

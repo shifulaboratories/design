@@ -1,7 +1,21 @@
+/**
+ * StatCard: a headline number with a label, progress bar and footnote. Also has MetricTile, whose
+ * bar splits into weighted segments (MetricRow lays out two to four), and Sparkline, a tiny inline trend.
+ *
+ * Use when: a dashboard or marketing page needs one or a few headline numbers.
+ *
+ * Usage:
+ * ```tsx
+ * <StatCard label="Collected" value="$84,200" progress={64} footer="$130k goal" />
+ * <MetricRow>
+ *   <MetricTile label="Pipeline" value="418,000" prefix="$" segments={[{ value: 3 }, { value: 2, opacity: 0.5 }]} footnote="212 open deals" />
+ * </MetricRow>
+ * <Sparkline values={[4, 6, 5, 8, 9]} label="Signups, last 5 weeks" area />
+ * ```
+ */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
-
 
 type Tone = "accent" | "primary" | "success" | "warning" | "danger";
 
@@ -47,16 +61,6 @@ export function StatCard({
 
 /*
  * MetricTile: a big headline number with a label, a weighted segmented bar (optional marker tick) and a footnote.
- *
- * Use when: a dashboard or product shot needs a few headline KPIs with a sense of composition or progress toward a goal.
- *
- * Usage:
- * ```tsx
- * <MetricRow>
- *   <MetricTile label="Pipeline value" value="2,418,000" prefix="$" segments={[{ value: 3 }, { value: 2, opacity: 0.5 }]} footnote="212 open deals" />
- *   <MetricTile label="Oldest quote" value="38" unit="days" tone="warning" segments={[{ value: 70 }, { value: 30, tone: "muted" }]} marker={55} />
- * </MetricRow>
- * ```
  */
 export type MetricTone = "foreground" | "accent" | "success" | "warning" | "danger";
 export type SegmentTone = MetricTone | "muted";
@@ -181,15 +185,6 @@ export function MetricRow({ children, className }: { children: React.ReactNode; 
 
 /*
  * Sparkline: a tiny inline trend line (or bars) with an optional soft area, end dot and min/max markers. Sized by its container or the width/height props.
- *
- * Use when: a table row, stat tile or list item needs a trend at a glance next to a number, with no axes or tooltip.
- *
- * Usage:
- * ```tsx
- * <Sparkline values={[4, 6, 5, 8, 7, 11]} label="Signups, last 6 weeks" />
- * <Sparkline values={[12, 9, 10, 7, 6]} tone="danger" area />
- * <Sparkline values={[3, 5, 2, 6, 4]} variant="bars" width={64} />
- * ```
  */
 export type SparklineTone = "accent" | "success" | "warning" | "danger" | "muted" | "auto";
 

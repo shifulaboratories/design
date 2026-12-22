@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 
 /**
  * Settings page: profile, notifications and plan, stacked in cards.
- * Built from card, input, switch, segmented-control, avatar, button and badge.
+ * Built from card, input, switch, tabs, avatar, button and badge.
  */
 
 const notifications = [

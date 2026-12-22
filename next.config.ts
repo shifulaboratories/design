@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { movedTo, removed } from "./registry/moved";
 
 // Registry JSON is rebuilt on every deploy. Let browsers and the CDN keep it
 // for an hour and serve the old copy for a day while they fetch the new one.
@@ -26,6 +27,11 @@ const moved: [string, string][] = [
   ["/themes", "/components"],
   ["/kit", "/components?category=saved"],
   ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
+  ...Object.entries(movedTo).flatMap(([from, to]): [string, string][] => [
+    [`/components/${from}`, `/components/${to}`],
+    [`/r/${from}.json`, `/r/${to}.json`],
+  ]),
+  [`/components/:name(${removed.join("|")})`, "/components"],
 ];
 
 const nextConfig: NextConfig = {

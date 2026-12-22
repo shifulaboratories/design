@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { ArrowRight, Lock, Server, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/site/eyebrow";
-import { KanbanBoard } from "@/components/ui/deal-pipeline";
+import { PipelineBoard } from "@/components/ui/deal-pipeline";
 import { Navbar } from "@/components/ui/navbar";
 import { StatCard } from "@/components/ui/stat-card";
-import { TrustChips } from "@/components/ui/trust-chips";
 import { Badge } from "@/components/ui/badge";
 import { BuiltByShifu } from "@/components/site/built-by-shifu";
 import { Command } from "@/components/site/copy-button";
@@ -112,24 +111,17 @@ export default function Home() {
               <StatCard label="Closed this month" value="$1.15M" tone="success" progress={64} footer="64 closed · $1.5M goal" />
             </div>
             <div className="overflow-x-auto">
-              <KanbanBoard
+              <PipelineBoard
                 className="min-w-[640px]"
+                lateAfter={30}
                 columns={[
-                  { id: "a", title: "Intake", items: [{ id: "1", title: "Ada Park", meta: "$8,300", age: "2d" }, { id: "2", title: "Sam Dhillon", meta: "$15,000", age: "4d" }] },
-                  { id: "b", title: "In progress", items: [{ id: "3", title: "Lee Okafor", meta: "$41,600", age: "12d" }, { id: "4", title: "Kenji Tran", meta: "$9,900", age: "31d", flag: "late" }] },
-                  { id: "c", title: "Review", items: [{ id: "5", title: "Marta Alvarez", meta: "$33,200", age: "41d", flag: "late" }] },
-                  { id: "d", title: "Done", items: [{ id: "6", title: "Mia Shah", meta: "$24,900", flag: "done" }, { id: "7", title: "Ola Morales", meta: "$41,600", flag: "done" }] },
+                  { title: "Intake", items: [{ name: "Ada Park", amount: "$8,300", age: 2 }, { name: "Sam Dhillon", amount: "$15,000", age: 4 }] },
+                  { title: "In progress", items: [{ name: "Lee Okafor", amount: "$41,600", age: 12 }, { name: "Kenji Tran", amount: "$9,900", age: 31 }] },
+                  { title: "Review", items: [{ name: "Marta Alvarez", amount: "$33,200", age: 41 }] },
+                  { title: "Done", tone: "success", items: [{ name: "Mia Shah", amount: "$24,900", done: true }] },
                 ]}
               />
             </div>
-            <TrustChips
-              className="self-center"
-              items={[
-                { icon: <Server />, strong: "Hosted in the US" },
-                { icon: <ShieldCheck />, strong: "No AI training", rest: "on your data" },
-                { icon: <Lock />, strong: "Open source" },
-              ]}
-            />
           </div>
         </PreviewScope>
       </section>

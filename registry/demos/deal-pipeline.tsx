@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { DealPipeline, type DealPipelineState } from "@/components/ui/deal-pipeline";
+import { DealPipeline, PipelineBoard, type DealPipelineState } from "@/components/ui/deal-pipeline";
 import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: DealPipelineState; label: string }[] = [
@@ -34,6 +34,15 @@ export default function DealPipelineDemo() {
     <div className="flex w-full max-w-5xl flex-col gap-3">
       <SegmentedControl value={state} onValueChange={setState} options={states} className="self-start" />
       <DealPipeline state={state} onRetry={() => setState("ready")} stages={stages} deals={deals} />
+      <p className="mt-6 text-sm text-muted">Read-only board, with chips that warn when a job has waited too long</p>
+      <PipelineBoard
+        lateAfter={30}
+        columns={[
+          { title: "Lead", count: 74, total: "$1.18M", items: [{ name: "Ines Okafor", amount: "$14,200", age: 2 }, { name: "Theo Brandt", amount: "$9,800", age: 6 }] },
+          { title: "Site survey", count: 52, total: "$964K", items: [{ name: "Priya Raman", amount: "$21,400", age: 11 }, { name: "Jonah Weller", amount: "$17,600", age: 34 }] },
+          { title: "Installed", count: 63, total: "$1.31M", tone: "success", items: [{ name: "Ruth Calloway", amount: "$18,600", done: true }, { name: "Kenji Mori", amount: "$15,250", done: true }] },
+        ]}
+      />
     </div>
   );
 }

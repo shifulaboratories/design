@@ -1,8 +1,16 @@
-import { ChangedFiles, ToolCalls } from "@/components/ui/tool-calls";
+import { ChangedFiles, ReasoningTrace, ThinkingIndicator, ToolCalls } from "@/components/ui/tool-calls";
 
 export default function ToolCallsDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
+      <ReasoningTrace
+        summary="Thought for 9 seconds"
+        steps={[
+          { title: "Read the pricing page", meta: "3 files" },
+          { title: "Compared plans with last quarter", detail: "Team sign-ups are up 18%, mostly from the annual toggle." },
+          { title: "Planned the change" },
+        ]}
+      />
       <ToolCalls
         summary="4 tool calls"
         calls={[
@@ -28,6 +36,7 @@ export default function ToolCallsDemo() {
           { file: "README.md", added: 6 },
         ]}
       />
+      <ThinkingIndicator label="Writing the summary" />
     </div>
   );
 }

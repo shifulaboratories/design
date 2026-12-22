@@ -1,5 +1,6 @@
 /**
  * TestimonialWall: a masonry wall of customer quote cards, with an optional metric chip on each.
+ * Testimonial is one large quote on its own.
  *
  * Use when: a landing page needs social proof from many customers at once, with a measurable result per quote.
  *
@@ -14,7 +15,6 @@ import * as React from "react";
 import { TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
-
 
 export type TestimonialWallItem = {
   quote: string;
@@ -114,7 +114,7 @@ export function TestimonialWall({ eyebrow, title, titleMuted, description, headi
   );
 }
 
-/* Testimonial */
+/** One large quote with attribution, for between two sections. */
 export function Testimonial({
   quote,
   name,
