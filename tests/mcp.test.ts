@@ -32,9 +32,9 @@ test("tools/list exposes every tool with a schema", async () => {
 });
 
 test("search is personalised by the kit", async () => {
-  const kit: Kit = { ...emptyKit(), favorites: ["testimonial"], notes: { testimonial: "keep quotes short" } };
+  const kit: Kit = { ...emptyKit(), favorites: ["testimonial-wall"], notes: { "testimonial-wall": "keep quotes short" } };
   const t = text(await call("tools/call", { name: "search_components", arguments: { query: "social proof" } }, kit));
-  assert.match(t.split("\n")[1], /^- testimonial/);
+  assert.match(t.split("\n")[1], /^- testimonial-wall/);
   assert.match(t, /keep quotes short/);
 });
 
@@ -87,7 +87,7 @@ test("get_component_docs returns props, usage and accessibility without the sour
   assert.match(t, /# StatCard props/);
   assert.match(t, /\| `label` \(required\) \| `string`/);
   assert.match(t, /\| `tone` \| `'primary' \\\| 'accent' .*\| `"accent"` \|/);
-  assert.match(t, /import \{ StatCard \} from "@\/components\/ui\/stat-card";/);
+  assert.match(t, /import \{ StatCard, .*\} from "@\/components\/ui\/stat-card";/);
   assert.match(t, /# Related/);
   assert.doesNotMatch(t, /export function StatCard/);
 });

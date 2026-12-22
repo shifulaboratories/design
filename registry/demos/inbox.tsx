@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { Inbox, type InboxConversation, type InboxState } from "@/components/ui/inbox";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: InboxState; label: string }[] = [
   { value: "ready", label: "Ready" },

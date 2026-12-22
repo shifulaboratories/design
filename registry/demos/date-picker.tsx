@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Calendar, DatePicker } from "@/components/ui/date-picker";
-import { FormField } from "@/components/ui/form-field";
+import { FormField } from "@/components/ui/input";
 
 const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 

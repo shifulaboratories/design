@@ -27,7 +27,7 @@ test("props carry types, defaults and JSDoc", () => {
   assert.equal(tone.required, false);
   assert.equal(tone.default, '"accent"');
   assert.match(tone.type, /'warning'/);
-  const marker = docs["metric-tile"].exports.find((x) => x.name === "MetricTile")!.props.find((p) => p.name === "marker")!;
+  const marker = docs["stat-card"].exports.find((x) => x.name === "MetricTile")!.props.find((p) => p.name === "marker")!;
   assert.match(marker.description ?? "", /marker tick/);
   assert.deepEqual(docs.button.exports[0].inherits, ["React.ButtonHTMLAttributes<HTMLButtonElement>"]);
   assert.ok(docs.button.helpers.includes("buttonVariants"));

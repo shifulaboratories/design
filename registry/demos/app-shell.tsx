@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { BarChart3, Briefcase, Home, Inbox, LifeBuoy, LogOut, Settings, Users, Zap } from "lucide-react";
-import { AppShell } from "@/components/ui/app-shell";
-import { AppTopbar } from "@/components/ui/app-topbar";
+import { BarChart3, Briefcase, Home, Inbox, LogOut, Settings, Users, Zap } from "lucide-react";
+import { AppShell, AppTopbar, PageHeader } from "@/components/ui/app-shell";
 import { CommandDialog } from "@/components/ui/command-dialog";
+import { Progress } from "@/components/ui/progress";
 
 export default function AppShellDemo() {
   const [palette, setPalette] = React.useState(false);
@@ -32,10 +32,13 @@ export default function AppShellDemo() {
           },
         ]}
         sidebarFooter={
-          <a href="#" className="flex items-center gap-2 rounded-[calc(var(--radius)*0.6)] px-1 py-1 text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <LifeBuoy aria-hidden className="size-4" />
-            Help and docs
-          </a>
+          <div className="flex flex-col gap-2 px-1 text-xs">
+            <p className="flex justify-between">
+              <span className="font-medium">Contacts</span>
+              <span className="text-muted tabular-nums">7,240 / 10,000</span>
+            </p>
+            <Progress value={72} label="Contacts used" />
+          </div>
         }
         topbar={
           <AppTopbar
@@ -48,8 +51,17 @@ export default function AppShellDemo() {
         }
         mainClassName="p-5"
       >
-        <h2 className="display text-xl">Deals</h2>
-        <p className="mt-1 text-sm text-muted">28 open · $412,500 in pipeline</p>
+        <PageHeader
+          title="Deals"
+          status={{ label: "On track", tone: "success" }}
+          description="28 open, $412,500 in pipeline."
+          primaryAction={{ label: "New deal", href: "#" }}
+          tabs={[
+            { label: "Pipeline", href: "#", active: true },
+            { label: "Forecast", href: "#" },
+            { label: "Lost", href: "#", count: 6 },
+          ]}
+        />
         <div aria-hidden className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="h-24 rounded-ui bg-surface-2" />
           <div className="h-24 rounded-ui bg-surface-2" />

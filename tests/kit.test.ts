@@ -1,12 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { registry } from "../registry";
+import { movedTo, removed } from "../registry/moved";
 import { emptyKit, rankComponents, sanitizeKit } from "../lib/kit";
 
 const kit = (over: Partial<ReturnType<typeof emptyKit>>) => ({ ...emptyKit(), ...over });
 
 test("text relevance finds the obvious component", () => {
   assert.equal(rankComponents("pricing plans")[0].entry.name, "pricing");
-  assert.ok(["stat-card", "metric-tile"].includes(rankComponents("kpi metric")[0].entry.name));
+  assert.equal(rankComponents("kpi metric")[0].entry.name, "stat-card");
 });
 
 test("a favourite wins a close call but not a clear mismatch", () => {
@@ -29,6 +31,18 @@ test("notes boost and are searchable", () => {
 test("empty query lists everything in preference order", () => {
   const r = rankComponents("", kit({ favorites: ["faq", "hero"] }));
   assert.deepEqual(r.slice(0, 2).map((x) => x.entry.name), ["faq", "hero"]);
+});
+
+test("saved picks follow components that were folded into another", () => {
+  const k = sanitizeKit({ favorites: ["split-hero", "hero", "steps"], notes: { "metric-tile": "use segments" } });
+  assert.deepEqual(k.favorites, ["hero"]);
+  assert.deepEqual(k.notes, { "stat-card": "use segments" });
+});
+
+test("moved and removed names match the registry", () => {
+  const names = new Set(registry.map((e) => e.name));
+  for (const [from, to] of Object.entries(movedTo)) assert.ok(!names.has(from) && names.has(to), `${from} → ${to}`);
+  for (const n of removed) assert.ok(!names.has(n) && !movedTo[n], n);
 });
 
 test("sanitizeKit drops unknown names and caps notes", () => {

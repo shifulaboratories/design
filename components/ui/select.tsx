@@ -5,7 +5,7 @@
  * Picks up label, hint and validation state from a FormField.
  *
  * Use when: choosing one value from a short, known list (under ~15 options) like company size,
- * role or country. For long lists, search or multi-select use Combobox.
+ * role or country. For long, searchable lists use CommandDialog.
  *
  * Usage:
  * ```tsx
@@ -17,7 +17,7 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { controlClassName, useFormField, type FieldStatus } from "@/components/ui/form-field";
+import { controlClassName, useFormField, type FieldStatus } from "@/components/ui/input";
 
 export type SelectOption = string | { value: string; label?: string; disabled?: boolean };
 export type SelectGroup = { group: string; options: SelectOption[] };

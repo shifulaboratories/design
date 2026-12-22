@@ -13,7 +13,7 @@ const featured = [
   ["data-chat", "Data chat"],
   ["booking-calendar", "Booking calendar"],
   ["data-grid", "Data grid"],
-  ["task-rows", "Task rows"],
+  ["deal-pipeline", "Deal pipeline"],
   ["pricing", "Pricing"],
 ];
 

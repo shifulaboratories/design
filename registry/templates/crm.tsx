@@ -1,3 +1,4 @@
+"use client";
 /**
  * CRM starter kit · Cobalt theme
  *
@@ -25,10 +26,9 @@ import { ActivityFeed } from "@/components/ui/activity-feed";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EntityList } from "@/components/ui/entity-list";
-import { MetricRow, MetricTile } from "@/components/ui/metric-tile";
-import { PipelineBoard } from "@/components/ui/pipeline-board";
-import { TaskQueue } from "@/components/ui/task-queue";
+import { DataTable } from "@/components/ui/data-grid";
+import { PipelineBoard } from "@/components/ui/deal-pipeline";
+import { MetricRow, MetricTile } from "@/components/ui/stat-card";
 
 const company = "Brightwater";
 const me = "Maya Ortiz";
@@ -91,12 +91,13 @@ const pipeline = [
   },
 ];
 
-const tasks = [
-  { id: "1", title: "Call back about water heater quote", record: "Priya Raman · Quote sent", assignee: me, due: "2d late", dueTone: "overdue" as const, priority: "high" as const },
-  { id: "2", title: "Send revised quote with tankless option", record: "Hale St. duplex", assignee: me, due: "Today", dueTone: "today" as const, priority: "high" as const },
-  { id: "3", title: "Confirm crew and parts for Thursday", record: "Lindqvist farmhouse", assignee: "Leo Brandt", due: "Today", dueTone: "today" as const, priority: "medium" as const },
-  { id: "4", title: "Chase invoice 1042", record: "Ruth Calloway · Invoiced", assignee: me, due: "Wed", priority: "medium" as const },
-  { id: "5", title: "Ask for a review", record: "Sam Achebe · Paid", assignee: "Jo Kim", due: "Fri", priority: "low" as const, done: true },
+type FollowUp = { task: string; record: string; owner: string; due: string; tone: "danger" | "warning" | "neutral" };
+
+const followUps: FollowUp[] = [
+  { task: "Call back about water heater quote", record: "Priya Raman", owner: me, due: "2d late", tone: "danger" },
+  { task: "Send revised quote with tankless option", record: "Hale St. duplex", owner: me, due: "Today", tone: "warning" },
+  { task: "Confirm crew and parts for Thursday", record: "Lindqvist farmhouse", owner: "Leo Brandt", due: "Today", tone: "warning" },
+  { task: "Chase invoice 1042", record: "Ruth Calloway", owner: me, due: "Wed", tone: "neutral" },
 ];
 
 const activity = [
@@ -106,12 +107,14 @@ const activity = [
   { id: "4", time: "Mon", title: "Missed call from (512) 555-0148", detail: "Texted back automatically. New lead created." },
 ];
 
-const accounts = [
-  { name: "Oakridge HOA", secondary: "42 units · Property manager", value: "$12,800", valueHint: "open", status: "Site visit", tone: "accent" as const, group: "open" },
-  { name: "Hale St. duplex", secondary: "Landlord · 2 units", value: "$14,250", valueHint: "open", status: "No reply 3d", tone: "warning" as const, group: "open" },
-  { name: "Ruth Calloway", secondary: "Homeowner · Since 2021", value: "$3,150", valueHint: "due", status: "38d overdue", tone: "danger" as const, group: "billing" },
-  { name: "Grace Liang", secondary: "Homeowner · Repeat customer", value: "$9,420", valueHint: "lifetime", status: "Paid", tone: "success" as const, group: "billing" },
-  { name: "Cedar Park Dental", secondary: "Commercial · Service plan", value: "$4,800", valueHint: "/ year", status: "Renews Jan", tone: "neutral" as const, group: "plans" },
+type Account = { name: string; about: string; value: string; status: string; tone: "accent" | "success" | "warning" | "danger" | "neutral" };
+
+const accounts: Account[] = [
+  { name: "Oakridge HOA", about: "Property manager, 42 units", value: "$12,800", status: "Site visit", tone: "accent" },
+  { name: "Hale St. duplex", about: "Landlord, 2 units", value: "$14,250", status: "No reply 3d", tone: "warning" },
+  { name: "Ruth Calloway", about: "Homeowner since 2021", value: "$3,150", status: "38d overdue", tone: "danger" },
+  { name: "Grace Liang", about: "Repeat homeowner", value: "$9,420", status: "Paid", tone: "success" },
+  { name: "Cedar Park Dental", about: "Commercial service plan", value: "$4,800", status: "Renews Jan", tone: "neutral" },
 ];
 
 function Sidebar() {
@@ -175,7 +178,7 @@ export default function CrmPage() {
               <h1 className="display text-2xl md:text-3xl">Good morning, Maya</h1>
             </div>
             <div className="flex items-center gap-2">
-              <Badge tone="warning" dot>3 follow-ups late</Badge>
+              <Badge tone="warning" dot>1 follow-up late</Badge>
               <Badge tone="success" dot>Reply time 11m</Badge>
             </div>
           </div>
@@ -233,24 +236,49 @@ export default function CrmPage() {
           </section>
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.25fr_1fr] [&>*]:min-w-0">
-            <TaskQueue title="Follow-ups" me={me} team={[me, "Leo Brandt", "Jo Kim"]} tasks={tasks} />
+            <DataTable<FollowUp>
+              className="self-start"
+              caption="Follow-ups"
+              rows={followUps}
+              columns={[
+                {
+                  key: "task",
+                  header: "Task",
+                  render: (r) => (
+                    <div className="min-w-52">
+                      <p className="font-medium">{r.task}</p>
+                      <p className="text-xs text-muted">{r.record}</p>
+                    </div>
+                  ),
+                },
+                { key: "owner", header: "Owner", render: (r) => <Avatar name={r.owner} size={24} /> },
+                { key: "due", header: "Due", align: "right", render: (r) => <Badge tone={r.tone}>{r.due}</Badge> },
+              ]}
+            />
             <section className="rounded-ui border border-border bg-surface p-5 shadow-ui">
               <h2 className="mb-4 font-semibold">Activity</h2>
               <ActivityFeed items={activity} />
             </section>
           </div>
 
-          <EntityList
-            title="Accounts"
-            count={312}
-            filters={[
-              { label: "All", value: "all" },
-              { label: "Open jobs", value: "open", count: 2 },
-              { label: "Billing", value: "billing", count: 2 },
-              { label: "Service plans", value: "plans", count: 1 },
-            ]}
-            showRowActions
+          <DataTable<Account>
+            caption="Accounts"
             rows={accounts}
+            columns={[
+              {
+                key: "name",
+                header: "Account",
+                render: (r) => (
+                  <div className="flex items-center gap-2.5">
+                    <Avatar name={r.name} size={28} />
+                    <span className="whitespace-nowrap font-medium">{r.name}</span>
+                  </div>
+                ),
+              },
+              { key: "about", header: "About", render: (r) => <span className="whitespace-nowrap text-muted">{r.about}</span> },
+              { key: "status", header: "Status", render: (r) => <Badge tone={r.tone} dot>{r.status}</Badge> },
+              { key: "value", header: "Value", align: "right" },
+            ]}
           />
         </main>
       </div>

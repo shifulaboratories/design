@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { Archive, Download, Plus, UserPlus } from "lucide-react";
-import { DataGrid, type DataGridColumn, type DataGridState } from "@/components/ui/data-grid";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Sparkline } from "@/components/ui/sparkline";
+import { DataGrid, DataTable, type DataGridColumn, type DataGridState } from "@/components/ui/data-grid";
+import { SegmentedControl } from "@/components/ui/tabs";
+import { Sparkline } from "@/components/ui/stat-card";
 
 type Account = {
   id: string;
@@ -127,6 +127,16 @@ export default function DataGridDemo() {
             },
           },
         ]}
+      />
+      <DataTable
+        className="mt-6"
+        caption="Plans · read-only DataTable"
+        columns={[
+          { key: "plan", header: "Plan" },
+          { key: "accounts", header: "Accounts", align: "right" },
+          { key: "price", header: "From", align: "right" },
+        ]}
+        rows={plans.map((plan) => ({ plan, accounts: rows.filter((r) => r.plan === plan).length, price: money(price[plan]) }))}
       />
     </div>
   );

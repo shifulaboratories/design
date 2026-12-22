@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { LineChart, type LineChartState } from "@/components/ui/line-chart";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { AreaChart, LineChart, type LineChartState } from "@/components/ui/line-chart";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: LineChartState; label: string }[] = [
   { value: "ready", label: "Ready" },
@@ -35,6 +35,14 @@ export default function LineChartDemo() {
           { name: "Paid (pending)", values: paid, tone: "warning" },
           { name: "Target", values: target, tone: "muted", dashed: true },
         ]}
+      />
+      <AreaChart
+        className="mt-3"
+        label="Weekly signups"
+        value="671"
+        delta={{ value: "5.8%", direction: "up", hint: "vs last week" }}
+        points={weeks.map((label, i) => ({ label, value: signups[i], compare: target[i] }))}
+        compareLabel="Target"
       />
     </div>
   );

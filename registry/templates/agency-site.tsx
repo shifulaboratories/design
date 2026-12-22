@@ -2,7 +2,7 @@
  * Agency site starter kit · Ledger theme
  *
  * A one-page marketing site for a studio or consultancy: manifesto hero, client
- * logos, services, process, selected work, a before-and-after, quotes, questions
+ * logos, services, process, a case study, quotes, questions
  * and a contact form.
  *
  * Use when: launching a marketing site for an agency, studio or consultancy that sells services.
@@ -12,17 +12,15 @@
  */
 import { Bot, Database, Globe, LineChart, Workflow, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CompareTable } from "@/components/ui/compare-table";
+import { CaseStudy } from "@/components/ui/case-study";
 import { Faq } from "@/components/ui/faq";
 import { FeatureGrid } from "@/components/ui/feature-grid";
 import { Hero } from "@/components/ui/hero";
-import { IndexList } from "@/components/ui/index-list";
 import { Field, Input } from "@/components/ui/input";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Navbar } from "@/components/ui/navbar";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { StatCard } from "@/components/ui/stat-card";
-import { Steps } from "@/components/ui/steps";
 import { TestimonialWall } from "@/components/ui/testimonial-wall";
 
 const brand = "Northline";
@@ -76,45 +74,31 @@ export default function AgencySitePage() {
       </div>
 
       <div id="process">
-        <Steps
+        <FeatureGrid
           eyebrow="How we work"
           title="Three steps, fixed price, no surprises."
-          description="Every project starts with your real workflow, not a template, and ends with your team trained on what we built."
-          steps={[
-            { title: "Map the work", description: "A half-day session to see how leads, jobs and money move today, and where time leaks." },
-            { title: "Build and connect", description: "Site, CRM and automations built together, tested on real jobs before anyone switches over." },
-            { title: "Hand over and improve", description: "Training, documentation and a 30-day check to tune what the numbers say." },
+          features={[
+            { title: "1. Map the work", description: "A half-day session to see how leads, jobs and money move today, and where time leaks." },
+            { title: "2. Build and connect", description: "Site, CRM and automations built together, tested on real jobs before anyone switches over." },
+            { title: "3. Hand over and improve", description: "Training, documentation and a 30-day check to tune what the numbers say." },
           ]}
         />
       </div>
 
-      <section id="work" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <p className="label mb-3 text-muted">Selected work</p>
-        <h2 className="display mb-10 max-w-2xl text-4xl md:text-5xl">Recent projects</h2>
-        <IndexList
-          entries={[
-            { title: "Brightwater Plumbing", description: "Website, job CRM and missed-call text-back. Reply time went from hours to minutes.", meta: "Trades · CRM", status: { label: "Live", tone: "success" }, href: "#" },
-            { title: "Harbor Family Dental", description: "New site with online booking and a client portal for the practice owners.", meta: "Health · Website", status: { label: "Live", tone: "success" }, href: "#" },
-            { title: "Osei & Lane LLP", description: "Intake form to matter in one step, with conflict checks run automatically.", meta: "Law · Automation", status: { label: "Live", tone: "success" }, href: "#" },
-            { title: "Cedar Park Vets", description: "Reminder and recall automations across three clinics.", meta: "Health · Automation", status: { label: "Building", tone: "accent" } },
+      <div id="work">
+        <CaseStudy
+          client="Brightwater Plumbing"
+          clientMeta="Plumbing and heating"
+          title="A site that books jobs and a CRM that follows up"
+          challenge="New enquiries went to voicemail and got a call back the next day. Quotes were typed up at night and followed up by whoever remembered."
+          solution="Online booking, a missed-call text back, quotes drafted from the job and automatic nudges until the customer says yes or no."
+          metrics={[
+            { label: "Time to first reply", before: "2 hrs", after: "11 min" },
+            { label: "Admin per week", before: "20 hrs", after: "6 hrs" },
           ]}
+          link={{ label: "Read the case study", href: "#" }}
         />
-      </section>
-
-      <CompareTable
-        eyebrow="Before and after"
-        title="Same team."
-        titleMuted="Half the admin."
-        description="What a week at a typical client looks like once the site, CRM and automations work together."
-        beforeLabel="Before"
-        afterLabel="After Northline"
-        rows={[
-          { task: "New enquiry", before: "Voicemail, called back the next day", after: "Booked online or texted back within a minute" },
-          { task: "Quotes", before: "Typed up at night, sent from a personal inbox", after: "Drafted from the job, sent and tracked in the CRM" },
-          { task: "Follow-up", before: "Whoever remembers", after: "Automatic nudges until the customer says yes or no" },
-          { task: "Invoices", before: "Fridays, by hand", after: "Sent when the job closes, chased automatically" },
-        ]}
-      />
+      </div>
 
       <TestimonialWall
         eyebrow="Clients"

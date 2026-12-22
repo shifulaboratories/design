@@ -3,6 +3,7 @@
  * Tabs: a tab list with linked panels in three looks (underline, pill, enclosed), with optional
  * icons and counts. Follows the ARIA tabs pattern: arrow keys move between tabs, Home and End
  * jump, only the selected tab is in the tab order, and each panel is labelled by its tab.
+ * SegmentedControl is the compact pill switch for filters and views, with no panels.
  *
  * Use when: one page holds several views of the same thing, like a record's Overview / Activity /
  * Files, or a settings page's sections, and only one should show at a time.
@@ -15,6 +16,7 @@
  *     { value: "activity", label: "Activity", count: 12, content: <Activity /> },
  *   ]}
  * />
+ * <SegmentedControl options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} onValueChange={setView} />
  * ```
  */
 import * as React from "react";
@@ -163,6 +165,63 @@ export function Tabs({
         >
           {t.content}
         </div>
+      ))}
+    </div>
+  );
+}
+
+/** Pill switch for two to five views or filters, with no panels of its own. */
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+}: {
+  options: { value: T; label: React.ReactNode }[];
+  value?: T;
+  defaultValue?: T;
+  onValueChange?: (value: T) => void;
+  className?: string;
+}) {
+  const [inner, setInner] = React.useState<T>(defaultValue ?? options[0].value);
+  const current = value ?? inner;
+  const select = (v: T) => {
+    setInner(v);
+    onValueChange?.(v);
+  };
+  // Arrow keys move between options, as in any tab list. Only the selected option is in the tab order.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const i = options.findIndex((o) => o.value === current);
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: options.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = options[(to + options.length) % options.length];
+    select(next.value);
+    const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=tab]");
+    buttons?.[options.indexOf(next)]?.focus();
+  };
+  return (
+    <div
+      role="tablist"
+      className={cn("inline-flex items-center gap-0.5 rounded-control border border-border bg-surface-2 p-0.5", className)}
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="tab"
+          aria-selected={current === o.value}
+          tabIndex={current === o.value ? 0 : -1}
+          onClick={() => select(o.value)}
+          onKeyDown={onKeyDown}
+          className={cn(
+            "label-case h-[calc(var(--control-height,2.5rem)*0.7)] rounded-control px-3 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            current === o.value ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
+          )}
+        >
+          {o.label}
+        </button>
       ))}
     </div>
   );

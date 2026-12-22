@@ -1,35 +1,24 @@
+"use client";
 /**
  * Client portal starter kit · Porcelain theme
  *
- * The page a client sees when you share a project: progress this week, decisions
- * waiting on them, answers from the project's documents, invoices and updates.
+ * The page a client sees when you share a project: progress, decisions
+ * waiting on them, answers about the project, invoices, files and updates.
  *
  * Use when: giving clients a self-serve page for project status, approvals, invoices and questions.
  *
  * Install: npx shadcn@latest add https://design.shifulab.com/r/template-client-portal.json
  * Swap the sample data below for your own and wire the arrays to your database.
  */
-import {
-  CalendarCheck,
-  Download,
-  FileText,
-  Flag,
-  LayoutTemplate,
-  MessageSquare,
-  Palette,
-  Rocket,
-  Search,
-} from "lucide-react";
+import { CalendarCheck, Download, FileText, MessageSquare } from "lucide-react";
 import { ActivityFeed } from "@/components/ui/activity-feed";
-import { ApprovalCard } from "@/components/ui/approval-card";
+import { ApprovalQueue } from "@/components/ui/approval-queue";
 import { AvatarStack } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CitedAnswer } from "@/components/ui/cited-answer";
-import { DataTable } from "@/components/ui/data-table";
+import { DataChat } from "@/components/ui/data-chat";
+import { DataTable } from "@/components/ui/data-grid";
 import { Progress } from "@/components/ui/progress";
-import { PromptComposer } from "@/components/ui/prompt-composer";
-import { WeekTimeline } from "@/components/ui/week-timeline";
 
 const studio = "Northline Studio";
 const client = "Harbor Family Dental";
@@ -118,49 +107,31 @@ export default function ClientPortalPage() {
           </div>
         </section>
 
-        <WeekTimeline
-          label="This week on your project"
-          current={2}
-          days={[
-            { day: "Mon", date: "Dec 14", icon: <Palette />, title: "Design signed off", detail: "Homepage and service pages approved." },
-            { day: "Tue", date: "Dec 15", icon: <LayoutTemplate />, title: "Pages built", detail: "6 of 9 pages live on the preview link.", delta: { value: "On track", tone: "success" } },
-            { day: "Wed", date: "Dec 16", icon: <CalendarCheck />, title: "Booking connected", detail: "Testing with your front-desk calendar.", delta: { value: "Needs you", tone: "warning" } },
-            { day: "Thu", date: "Dec 17", icon: <Search />, title: "Speed and SEO pass", detail: "Page titles, local schema, image sizes." },
-            { day: "Fri", date: "Dec 18", icon: <Rocket />, title: "Review call", detail: "30 minutes to walk through the preview." },
-          ]}
-        />
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.15fr] [&>*]:min-w-0">
-          <section className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-semibold">Decisions waiting on you</h2>
-              <Badge tone="warning">3 open</Badge>
-            </div>
-            <ApprovalCard
-              questions={[
-                { question: "Which booking button text should we use?", options: ["Book a visit", "Request an appointment", "Book online"] },
-                { question: "Which services should appear on the homepage?", options: ["Cleanings", "Invisalign", "Implants", "Emergency care"], multiple: true },
-                { question: "When can we switch the domain over?", options: ["As soon as it's ready", "A Monday morning", "After our review call"] },
-              ]}
-            />
-          </section>
-
-          <section className="flex flex-col gap-3">
-            <h2 className="font-semibold">Ask about your project</h2>
-            <CitedAnswer
-              question="What do you still need from us before launch?"
-              answer="Two things. Final photos of the new hygiene room are due by December 18 so they can go on the services page [1], and someone with access to your domain registrar needs to approve the DNS change on launch day [2]. Everything else is covered in the build plan [3]."
-              sources={[
-                { title: "Content checklist.pdf", ref: "item 7", snippet: "Hygiene room photos, landscape, at least 2000px wide." },
-                { title: "Launch plan.pdf", ref: "p. 2 · Domain", snippet: "Client approves DNS change; we handle the rest." },
-                { title: "Statement of work.pdf", ref: "§3 Scope" },
-              ]}
-              reviewer={{ name: "Elena Ruiz", role: "Project lead" }}
-              timestamp="Dec 14, 9:20 am"
-              actions={[{ label: "Flag", icon: <Flag /> }]}
-            />
-            <PromptComposer placeholder="Ask about scope, dates or invoices…" sources={["Project documents"]} />
-          </section>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+          <ApprovalQueue
+            className="max-w-none self-start"
+            title="Decisions waiting on you"
+            items={[
+              { id: "1", type: "Copy", title: "Use “Book a visit” on the booking button", requester: "Elena Ruiz", age: "4h" },
+              { id: "2", type: "Content", title: "Feature Invisalign and implants on the homepage", requester: "Tom Achterberg", age: "1d" },
+              { id: "3", type: "Launch", title: "Switch the domain over on January 12", requester: "Elena Ruiz", age: "2d", note: "Takes about an hour. Email keeps working." },
+            ]}
+          />
+          <DataChat
+            className="max-w-none"
+            title="Ask about your project"
+            sources={["Project documents"]}
+            placeholder="Ask about scope, dates or invoices…"
+            messages={[
+              { role: "user", text: "What do you still need from us before launch?" },
+              {
+                role: "assistant",
+                text: "Two things: photos of the new hygiene room by December 18, and someone with access to your domain to approve the change on launch day.",
+                meta: "From Content checklist.pdf and Launch plan.pdf",
+              },
+            ]}
+            suggestions={["When is the next invoice due?", "What's left to build?"]}
+          />
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
@@ -205,6 +176,7 @@ export default function ClientPortalPage() {
               <ActivityFeed
                 items={[
                   { id: "1", time: "Today", tone: "accent", title: "Preview link updated", detail: "Services, team and contact pages are ready to look at." },
+                  { id: "5", time: "Today", tone: "warning", title: "Online booking connected", detail: "Now testing with your front-desk calendar." },
                   { id: "2", time: "Fri", tone: "success", title: "You approved the homepage design", detail: "Signed off by Dr. Amara Osei." },
                   { id: "3", time: "Dec 9", title: "Homepage design v3 shared", detail: "Changes from your notes on photography and colour." },
                   { id: "4", time: "Dec 2", tone: "success", title: "Invoice INV-0418 paid", detail: "Thank you." },

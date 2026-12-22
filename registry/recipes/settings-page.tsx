@@ -3,12 +3,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/input";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 
 /**
  * Settings page: profile, notifications and plan, stacked in cards.
- * Built from card, input, switch, segmented-control, avatar, button and badge.
+ * Built from card, input, switch, tabs, avatar, button and badge.
  */
 
 const notifications = [
@@ -44,7 +44,7 @@ export default function SettingsPage() {
             <Field label="Full name">
               <Input defaultValue="Rosa Romero" />
             </Field>
-            <Field label="Work email" hint="Used for sign-in and alerts.">
+            <Field label="Work email">
               <Input type="email" defaultValue="rosa@northwind.co" />
             </Field>
           </div>

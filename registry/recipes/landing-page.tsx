@@ -5,11 +5,11 @@ import { Hero } from "@/components/ui/hero";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Navbar } from "@/components/ui/navbar";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { Testimonial } from "@/components/ui/testimonial";
+import { Testimonial } from "@/components/ui/testimonial-wall";
 
 /**
  * Landing page: nav, hero, logos, features, a quote, a CTA and a footer.
- * Built from navbar, hero, logo-cloud, feature-grid, testimonial, cta-banner and site-footer.
+ * Built from navbar, hero, logo-cloud, feature-grid, testimonial-wall, cta-banner and site-footer.
  */
 
 const links = [

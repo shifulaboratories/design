@@ -5,6 +5,7 @@
  * Transport is MCP Streamable HTTP in stateless mode: every POST is one
  * JSON-RPC message and gets one JSON response. See app/api/mcp/route.ts.
  */
+import { movedTo } from "@/registry/moved";
 import { registry, categories, getEntry } from "@/registry";
 import sourcesJson from "@/registry/__generated__/sources-raw.json";
 import templateSourcesJson from "@/registry/__generated__/templates.json";
@@ -186,6 +187,7 @@ const tools: Tool[] = [
     run: (args, { kit }) => {
       const name = str(args.name) ?? "";
       const e = getEntry(name);
+      if (!e && movedTo[name]) return `"${name}" is now part of "${movedTo[name]}". Call get_component with that name.`;
       if (!e) return `Unknown component "${name}". Known: ${componentNames.join(", ")}`;
       const src = sources[name];
       const deps = needs(name);

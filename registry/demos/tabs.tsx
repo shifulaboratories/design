@@ -1,5 +1,5 @@
 import { Activity, FileText, LayoutDashboard, Settings } from "lucide-react";
-import { Tabs } from "@/components/ui/tabs";
+import { SegmentedControl, Tabs } from "@/components/ui/tabs";
 
 const panel = (title: string, body: string) => (
   <div className="rounded-ui border border-border bg-surface p-4">
@@ -30,16 +30,17 @@ export default function TabsDemo() {
           { value: "q", label: "Quarter", content: panel("This quarter", "16,402 sessions · 2.9% conversion") },
         ]}
       />
-      <Tabs
-        variant="enclosed"
-        activation="manual"
-        label="Code sample"
-        tabs={[
-          { value: "npm", label: "npm", content: <code className="font-mono text-xs">npm install @acme/sdk</code> },
-          { value: "pnpm", label: "pnpm", content: <code className="font-mono text-xs">pnpm add @acme/sdk</code> },
-          { value: "bun", label: "bun", content: <code className="font-mono text-xs">bun add @acme/sdk</code> },
-        ]}
-      />
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-sm text-muted">Segmented control, for filters and view switches</p>
+        <SegmentedControl
+          defaultValue="board"
+          options={[
+            { value: "board", label: "Board" },
+            { value: "list", label: "List" },
+            { value: "calendar", label: "Calendar" },
+          ]}
+        />
+      </div>
     </div>
   );
 }

@@ -5,6 +5,7 @@
  * read it and rank components the way that person would.
  */
 import { registry, type RegistryEntry } from "@/registry";
+import { movedTo } from "@/registry/moved";
 import { themes } from "@/lib/themes";
 
 export type Kit = {
@@ -24,6 +25,9 @@ export const NOTE_MAX = 500;
 const names = new Set(registry.map((e) => e.name));
 const themeSlugs = new Set(themes.map((t) => t.slug));
 
+/** Follows components that were folded into another one, so older kits keep their picks. */
+const current = (name: string) => movedTo[name] ?? name;
+
 /** Keeps only known components and themes and caps note length, so stored kits stay small and safe to echo. */
 export function sanitizeKit(input: unknown): Kit {
   const raw = (input && typeof input === "object" ? input : {}) as Partial<Record<keyof Kit, unknown>>;
@@ -31,12 +35,14 @@ export function sanitizeKit(input: unknown): Kit {
     Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && allowed.has(x)))] : [];
   const notes: Record<string, string> = {};
   if (raw.notes && typeof raw.notes === "object") {
-    for (const [k, v] of Object.entries(raw.notes as Record<string, unknown>)) {
+    for (const [key, v] of Object.entries(raw.notes as Record<string, unknown>)) {
+      const k = current(key);
+      if (k !== key && notes[k]) continue;
       if (names.has(k) && typeof v === "string" && v.trim()) notes[k] = v.trim().slice(0, NOTE_MAX);
     }
   }
   return {
-    favorites: list(raw.favorites, names),
+    favorites: list(Array.isArray(raw.favorites) ? raw.favorites.map((n) => (typeof n === "string" ? current(n) : n)) : [], names),
     themes: list(raw.themes, themeSlugs),
     notes,
     updatedAt: typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) ? raw.updatedAt : 0,
