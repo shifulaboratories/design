@@ -35,20 +35,22 @@ export function ComponentCard({ name, title, eager = false }: { name: string; ti
           className="size-full object-cover"
         />
       </div>
-      <Link
-        href={`/components/${name}`}
-        className="mt-3 block text-sm font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
-      >
-        {title}
-      </Link>
-      <FavoriteButton
-        name={name}
-        label={title}
-        className={cn(
-          "absolute top-3 right-3 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-          !saved && "opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100",
-        )}
-      />
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <Link
+          href={`/components/${name}`}
+          className="min-w-0 text-sm font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+        >
+          {title}
+        </Link>
+        <FavoriteButton
+          name={name}
+          label={title}
+          className={cn(
+            "-mr-2 border-transparent bg-transparent hover:border-transparent focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            !saved && "opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100",
+          )}
+        />
+      </div>
     </div>
   );
 }

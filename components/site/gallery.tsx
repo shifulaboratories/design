@@ -92,7 +92,7 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
-          <label className="flex h-11 flex-1 items-center gap-3 border border-border px-4 focus-within:border-foreground">
+          <label className="flex h-11 shrink-0 items-center gap-3 border border-border px-4 focus-within:border-foreground md:flex-1">
             <Search aria-hidden className="size-4 text-muted" />
             <input
               type="search"
@@ -104,8 +104,8 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
             />
           </label>
           <div className="flex items-center gap-3">
-            <ThemePicker value={theme} onChange={setTheme} />
-            <CopyButton label={`Install ${theme.name} theme`} value={installCommand([`theme-${theme.slug}`])} />
+            <ThemePicker value={theme} className="h-11 px-3" />
+            <CopyButton label="Copy theme" value={installCommand([`theme-${theme.slug}`])} className="h-11 whitespace-nowrap" />
           </div>
         </div>
         <div role="group" aria-label="Category" className="flex flex-wrap gap-x-6 gap-y-1">

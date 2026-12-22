@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { getTheme, themes } from "@/lib/themes";
+import { getTheme } from "@/lib/themes";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 import { ThemeScope } from "./preview-theme";
 
 type Tab = "preview" | "code";
 
-/** Live preview of a starter kit in a browser-style frame, with its source and a theme switch. */
+/** Live preview of an example in a browser-style frame, in the theme it was built in, with its source. */
 export function TemplatePreview({
   children,
   theme: defaultTheme,
@@ -25,8 +25,7 @@ export function TemplatePreview({
   sourceHtml: string;
 }) {
   const [tab, setTab] = React.useState<Tab>("preview");
-  const [slug, setSlug] = React.useState(defaultTheme);
-  const theme = getTheme(slug);
+  const theme = getTheme(defaultTheme);
 
   return (
     <div className="border border-border">
@@ -41,29 +40,11 @@ export function TemplatePreview({
               tab === t ? "bg-surface text-foreground" : "text-muted hover:text-foreground",
             )}
           >
-            {t === "preview" ? "Preview" : "Page source"}
+            {t === "preview" ? "Preview" : "Code"}
           </button>
         ))}
         <div className="ml-auto flex items-center gap-2 px-2 py-1.5">
-          {tab === "preview" ? (
-            <label className="label flex items-center gap-2 text-muted">
-              Theme
-              <select
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                className="label h-8 border border-border bg-background px-2 text-foreground"
-              >
-                {themes.map((t) => (
-                  <option key={t.slug} value={t.slug}>
-                    {t.name}
-                    {t.slug === defaultTheme ? " (built in)" : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <CopyButton label="Copy" value={source} />
-          )}
+          {tab === "code" && <CopyButton label="Copy" value={source} />}
         </div>
       </div>
       {tab === "preview" ? (
@@ -87,7 +68,7 @@ export function TemplatePreview({
   );
 }
 
-/** A small, non-interactive live render of a kit for cards, scaled to fit its box. */
+/** A small, non-interactive live render of an example for cards, scaled to fit its box. */
 export function TemplateThumb({ theme, children, className }: { theme: string; children: React.ReactNode; className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = React.useState(0.3);

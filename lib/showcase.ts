@@ -1,27 +1,8 @@
 /**
- * Example sites on /showcase. Each one is a full page made only from
- * components/ui parts, so it doubles as proof that the library composes.
- * `components` lists the registry names used, in reading order.
+ * What Shifu does for clients, for the "Built by Shifu" section.
  */
 
 export type Service = "crm" | "ops" | "web";
-
-export type ShowcaseExample = {
-  slug: string;
-  title: string;
-  /** What kind of site it is, e.g. "CRM". */
-  kind: string;
-  /** The fictional business the example is dressed as. */
-  brand: string;
-  description: string;
-  /** Theme it was designed in. Every example works in every theme. */
-  theme: string;
-  /** The Shifu service this example stands in for. */
-  service: Service;
-  /** Slug of the installable starter kit (/templates/<slug>) this example matches, if any. */
-  kit?: string;
-  components: string[];
-};
 
 export const services: Record<Service, { title: string; summary: string }> = {
   web: {
@@ -38,59 +19,12 @@ export const services: Record<Service, { title: string; summary: string }> = {
   },
 };
 
-export const showcase: ShowcaseExample[] = [
-  {
-    slug: "crm",
-    title: "Sales CRM",
-    kind: "CRM",
-    brand: "Northwind Supply",
-    description:
-      "A deal pipeline with stage totals, a contact list, the day's follow-ups and an activity log. The view a sales lead opens first thing on Monday.",
-    theme: "cobalt",
-    service: "crm",
-    kit: "crm",
-    components: ["navbar", "metric-tile", "pipeline-board", "entity-list", "task-queue", "activity-feed", "badge"],
-  },
-  {
-    slug: "ops-dashboard",
-    title: "Ops dashboard",
-    kind: "Ops dashboard",
-    brand: "Fieldline Services",
-    description:
-      "Automation runs, a review queue for the steps that need a person, a week of results and a log of every job. Built for the team that keeps the back office moving.",
-    theme: "porcelain",
-    service: "ops",
-    kit: "ops-dashboard",
-    components: ["navbar", "stat-card", "task-rows", "approval-card", "week-timeline", "data-table", "badge", "activity-feed"],
-  },
-  {
-    slug: "landing-page",
-    title: "Landing page",
-    kind: "Landing page",
-    brand: "Harbor & Pine",
-    description:
-      "A complete marketing page for a service business: hero with a product preview, proof, features, a before-and-after table, how it works, quotes, questions and a closing call to action.",
-    theme: "soft",
-    service: "web",
-    components: [
-      "floating-nav",
-      "split-hero",
-      "assurance-chips",
-      "logo-cloud",
-      "bento-features",
-      "compare-table",
-      "steps",
-      "testimonial-wall",
-      "faq",
-      "cta-banner",
-      "site-footer",
-    ],
-  },
-];
-
-export function getExample(slug: string) {
-  return showcase.find((e) => e.slug === slug);
-}
+/** The example on /examples that stands in for each service. */
+export const serviceExample: Record<Service, { slug: string; title: string }> = {
+  web: { slug: "agency-site", title: "agency site" },
+  crm: { slug: "crm", title: "CRM" },
+  ops: { slug: "ops-dashboard", title: "ops dashboard" },
+};
 
 /**
  * "Built by Shifu" case studies. These are placeholder slots until real,

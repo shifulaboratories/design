@@ -1,6 +1,6 @@
 import type { SearchItem } from "@/components/site/command-menu";
 import { categories, registry } from "@/registry";
-import { recipes } from "@/registry/recipes";
+import { examples } from "./examples";
 import { featuredThemes } from "./themes";
 
 /** Everything ⌘K can find. Built at render time on the server; no fetch on the client. */
@@ -15,12 +15,12 @@ export function buildSearchIndex(): SearchItem[] {
       href: `/components/${e.name}`,
       keywords: [e.name, e.category, e.description, e.useWhen ?? "", ...(e.tags ?? []), e.theme ?? ""].join(" "),
     })),
-    ...recipes.map((r) => ({
-      kind: "recipe" as const,
-      label: r.title,
-      hint: `${r.components.length} parts`,
-      href: `/recipes/${r.slug}`,
-      keywords: [r.slug, r.description, ...r.tags, ...r.components].join(" "),
+    ...examples.map((x) => ({
+      kind: "example" as const,
+      label: x.title,
+      hint: `${x.components.length} parts`,
+      href: `/examples/${x.slug}`,
+      keywords: [x.slug, x.description, ...x.tags, ...x.components].join(" "),
     })),
     ...featuredThemes.map((t) => ({
       kind: "theme" as const,
@@ -32,7 +32,7 @@ export function buildSearchIndex(): SearchItem[] {
     ...[
       { label: "All components", href: "/components", keywords: "browse gallery grid" },
       { label: "Saved components", href: "/components?category=saved", keywords: "favorites favourites hearts kit mcp agent claude cursor setup key" },
-      { label: "Recipes", href: "/recipes", keywords: "compose pages screens templates" },
+      { label: "Examples", href: "/examples", keywords: "pages screens templates starter kits recipes showcase" },
       { label: "Docs", href: "/docs", keywords: "install setup cli tailwind" },
     ].map((p) => ({ kind: "page" as const, hint: "", ...p })),
   ];

@@ -4,13 +4,8 @@ export const dynamic = "force-static";
 
 const sections: { kind: SeoKind; title: string }[] = [
   { kind: "page", title: "Site" },
-  { kind: "template", title: "Starter kits" },
   { kind: "component", title: "Components" },
-  { kind: "recipe", title: "Recipes" },
-  { kind: "guide", title: "Guides" },
-  { kind: "playbook", title: "Playbooks" },
-  { kind: "tool", title: "Free tools" },
-  { kind: "showcase", title: "Showcase" },
+  { kind: "example", title: "Examples" },
 ];
 
 /** llms.txt (llmstxt.org): a plain map of the site for agents and LLM crawlers. */

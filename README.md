@@ -8,7 +8,7 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 ## What's in it
 
 - **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
-- **Components** (`components/ui/`): 101 single-file React components in eight groups: primitives, product blocks, dashboard & SaaS, CRM & workflows, agent UI, automation, biz ops and marketing sections.
+- **Components** (`components/ui/`): single-file React components in six groups: basics and forms, app screens, data, CRM and automation, AI, and website sections.
 - **Starter kits** (`registry/templates/`, listed in `registry/templates.ts`): whole pages built only from library components, each in one theme: a CRM (Cobalt), a client portal (Porcelain), an internal ops dashboard (Signal) and an agency site (Ledger). One command installs the theme, the components and the page:
 
   ```bash
@@ -53,7 +53,7 @@ Every component is written so an agent (or a person) can paste one file and go: 
 1. Run `npm run new:component -- <name> --category app` to scaffold the component, its demo and its registry entry.
 2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
-4. Check it in every theme with the picker in the header, then run `npm run check:components`.
+4. Check it in the four themes on its page, then run `npm run check:components`. With a build running, `npm run thumbs -- <name>` draws its gallery images; commit them.
 5. Hold the house standard: every interactive element gets a hover state and `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`; animations get `motion-reduce:` fallbacks; components that show data take `loading`, `error` and an empty message. `npm run a11y` must pass.
 
 CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -66,13 +66,13 @@ CI runs lint, types, the component format check, unit tests, the build and visua
 
 ## Add a theme
 
-Add an entry to `themes` in `lib/themes.ts`. It appears in the picker, on `/themes` and in the registry. `tests/contrast.test.ts` checks its colours meet WCAG AA, including tone and accent text on their own tinted chips.
+Add an entry to `themes` in `lib/themes.ts`. It appears in Docs and in the registry. The gallery and component pages offer the four in `featuredThemes`; adding one there needs `npm run thumbs`. `tests/contrast.test.ts` checks its colours meet WCAG AA, including tone and accent text on their own tinted chips.
 
 ## Your kit and the MCP server
 
-People heart components and themes and leave notes as they browse. That kit lives in `localStorage` and needs no account (`components/site/kit.tsx`).
+People heart components in the gallery and find them under the Saved filter. That kit lives in `localStorage` and needs no account (`components/site/kit.tsx`).
 
-On `/kit` they can create an **agent key**. The key syncs the kit to the server (`/api/kit`) and lets an MCP client read it. The MCP endpoint is `/api/mcp` (Streamable HTTP, stateless, `lib/mcp.ts`). It works without a key; with `Authorization: Bearer <key>` (or `?key=`) results are ranked by the person's favourites and notes (`lib/kit.ts`).
+Under Saved they can create an **agent key**. The key syncs the kit to the server (`/api/kit`) and lets an MCP client read it. The MCP endpoint is `/api/mcp` (Streamable HTTP, stateless, `lib/mcp.ts`). It works without a key; with `Authorization: Bearer <key>` (or `?key=`) results are ranked by the person's favourites and notes (`lib/kit.ts`).
 
 ```bash
 claude mcp add --transport http shifu-design https://design.shifulab.com/api/mcp --header "Authorization: Bearer sdk_…"

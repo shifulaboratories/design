@@ -39,7 +39,11 @@ async function frame(page: Page, entry: RegistryEntry) {
     await setWidth(page, width);
     const fits = await page.evaluate(() => {
       const root = document.documentElement;
-      return root.scrollHeight <= window.innerHeight && root.scrollWidth <= window.innerWidth;
+      // Boards and tables scroll inside their own box, so look for those too.
+      const clipped = [...document.querySelectorAll<HTMLElement>("body *")].some(
+        (el) => el.scrollWidth > el.clientWidth + 4 && ["auto", "scroll"].includes(getComputedStyle(el).overflowX),
+      );
+      return !clipped && root.scrollHeight <= window.innerHeight && root.scrollWidth <= window.innerWidth;
     });
     if (fits) return;
   }
@@ -64,6 +68,11 @@ async function main() {
       await page.locator(`[data-theme="${theme}"]`).first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       await page.clock.runFor(2_000);
+      // The Ready / Loading / Empty / Error switch is part of the demo, not the component.
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll<HTMLElement>("[role=tablist]"))
+          if (el.textContent?.startsWith("ReadyLoading")) el.style.display = "none";
+      });
       await frame(page, entry);
       await page.clock.runFor(500);
       const { width, height } = page.viewportSize()!;

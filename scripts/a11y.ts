@@ -104,7 +104,7 @@ async function main() {
     return page;
   };
 
-  const sitePages = ["/", "/components", "/themes", "/docs", "/kit"];
+  const sitePages = ["/", "/components", "/examples", "/examples/crm", "/themes", "/docs", "/kit"];
   const sitePage = await newPage();
   for (const path of sitePages) {
     await load(sitePage, path);

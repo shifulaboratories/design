@@ -10,24 +10,12 @@ const PAGES = [
   "/components/button",
   "/components/pipeline-board",
   "/components/invoice-table",
-  "/templates",
-  "/templates/crm",
-  "/templates/client-portal",
+  "/examples",
+  "/examples/crm",
+  "/examples/client-portal",
+  "/examples/landing-page",
   "/themes",
-  "/showcase",
-  "/showcase/crm",
-  "/recipes",
-  "/recipes/landing-page",
-  "/playbooks",
-  "/playbooks/plumbing-crm",
-  "/guides",
-  "/guides/make-your-own-theme",
-  "/tools",
-  "/tools/roi-calculator",
-  "/tools/stack-audit",
   "/docs",
-  "/resources",
-  "/changelog",
   "/kit",
 ];
 
@@ -72,7 +60,7 @@ test("every header and footer link resolves", async ({ page, request }) => {
   await page.goto("/");
   const hrefs = await page.$$eval("header a[href], footer a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
   const internal = [...new Set(hrefs.filter((h) => h.startsWith("/")).map((h) => h.split("#")[0]))];
-  expect(internal.length).toBeGreaterThan(5);
+  expect(internal.length).toBeGreaterThanOrEqual(3);
   for (const href of internal) {
     const res = await request.get(href);
     expect(res.status(), href).toBeLessThan(400);
@@ -85,9 +73,6 @@ test("machine-readable endpoints respond", async ({ request }) => {
   const body = await manifest.json();
   expect(body.themes.length).toBeGreaterThan(0);
   expect((await request.get("/r/button.json")).status()).toBe(200);
-  const rss = await request.get("/changelog/rss.xml");
-  expect(rss.status()).toBe(200);
-  expect(await rss.text()).toContain("<rss");
   for (const path of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
@@ -97,4 +82,18 @@ test("unknown routes return the 404 page", async ({ page }) => {
   const res = await page.goto("/this-page-does-not-exist");
   expect(res?.status()).toBe(404);
   await expect(page.locator("h1").first()).toBeVisible();
+});
+
+test("old pages redirect to where their content lives now", async ({ request }) => {
+  for (const [from, to] of [
+    ["/templates/crm", "/examples/crm"],
+    ["/recipes/landing-page", "/examples/landing-page"],
+    ["/showcase", "/examples"],
+    ["/resources", "/docs"],
+    ["/guides/make-your-own-theme", "/docs#new-theme"],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers().location, from).toBe(to);
+  }
 });

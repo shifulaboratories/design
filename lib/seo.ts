@@ -9,12 +9,7 @@
  */
 import type { Metadata } from "next";
 import { categories, registry } from "@/registry/index";
-import { templates } from "@/registry/templates";
-import { recipes } from "@/registry/recipes/index";
-import { showcase } from "@/lib/showcase";
-import { playbooks } from "@/content/playbooks";
-import { guides } from "@/content/guides";
-import { changelog } from "@/content/changelog";
+import { examples } from "@/lib/examples";
 import { themes } from "@/lib/themes";
 import { CONTACT_EMAIL, SERVICES } from "@/lib/site";
 
@@ -23,7 +18,7 @@ export const SITE_NAME = "Shifu Design Library";
 export const REPO_URL = "https://github.com/shifulaboratories/design";
 export const ORG = { name: "Shifu Labs", url: "https://shifulab.com" } as const;
 
-export type SeoKind = "page" | "component" | "template" | "recipe" | "showcase" | "playbook" | "guide" | "tool";
+export type SeoKind = "page" | "component" | "example";
 
 export type SeoPage = {
   /** Path on the site, no trailing slash ("/" for home). */
@@ -46,7 +41,6 @@ export type SeoPage = {
 };
 
 const roundDown = (n: number) => `${Math.floor(n / 10) * 10}+`;
-const latestChange = changelog.map((e) => e.date).sort().at(-1);
 const themeName = (slug?: string) => themes.find((t) => t.slug === slug)?.name;
 
 const staticPages: SeoPage[] = [
@@ -58,21 +52,11 @@ const staticPages: SeoPage[] = [
     kind: "page",
     priority: 1,
     card: { title: "Free themes and components for React + Tailwind." },
-    updated: latestChange,
   },
-  { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9, updated: latestChange },
+  { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
   { path: "/themes", title: "Themes", description: `${themes.length} token sets that restyle every component: colours, radius, shadow, fonts and labels. Copy the CSS or install a theme with one command.`, eyebrow: `${themes.length} themes`, kind: "page", priority: 0.9 },
-  { path: "/templates", title: "Starter kits", description: "Whole pages built only from library components, each in one theme. Install a CRM, client portal, ops dashboard or agency site with a single command.", eyebrow: "Starter kits", kind: "page", priority: 0.9 },
-  { path: "/showcase", title: "Showcase", description: "Full example sites, a CRM, an ops dashboard and a landing page, made only from library components. Switch themes on each one.", eyebrow: "Showcase", kind: "page", priority: 0.8 },
-  { path: "/recipes", title: "Recipes", description: "Whole screens composed only from library parts. One command installs the screen and every component in it.", eyebrow: "Recipes", kind: "page", priority: 0.7 },
+  { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },
   { path: "/docs", title: "Docs", description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.", eyebrow: "Docs", kind: "page", priority: 0.8 },
-  { path: "/resources", title: "Resources", description: "Playbooks, step-by-step guides, free tools and the changelog from Shifu Labs, for teams building websites, CRMs and ops tools.", eyebrow: "Resources", kind: "page", priority: 0.6 },
-  { path: "/playbooks", title: "Playbooks", description: "How Shifu Labs would build a CRM, intake, booking or ops system for a real kind of business, step by step.", eyebrow: "Playbooks", kind: "page", priority: 0.7 },
-  { path: "/guides", title: "Guides", description: "Step-by-step guides to building with the Shifu Design Library and your AI agent: MCP setup, dashboards from parts and custom themes.", eyebrow: "Guides", kind: "page", priority: 0.7 },
-  { path: "/tools", title: "Free tools", description: "A workflow ROI calculator and a stack audit, free from Shifu Labs. Find out what to automate and what to fix first.", eyebrow: "Free tools", kind: "page", priority: 0.7 },
-  { path: "/tools/roi-calculator", title: "Workflow ROI calculator", description: "Work out how many hours and how much money automating your team's repeat tasks would save, and how fast a build would pay back.", eyebrow: "Free tool", kind: "tool", priority: 0.7 },
-  { path: "/tools/stack-audit", title: "Stack audit", description: "Ten questions on your website, CRM and operations. Get a score and the three things we'd fix first.", eyebrow: "Free tool", kind: "tool", priority: 0.7 },
-  { path: "/changelog", title: "Changelog", description: "Everything new in the Shifu Design Library, week by week: new components, themes, guides and tools as they ship.", eyebrow: "Changelog", kind: "page", priority: 0.6, updated: latestChange },
 ];
 
 function dynamicPages(): SeoPage[] {
@@ -88,48 +72,14 @@ function dynamicPages(): SeoPage[] {
       card: { title: e.title, text: e.description },
       priority: 0.8,
     })),
-    ...templates.map((t): SeoPage => ({
-      path: `/templates/${t.slug}`,
-      title: `${t.title} starter kit`,
-      description: t.description,
-      eyebrow: `Starter kit · ${themeName(t.theme) ?? t.theme}`,
-      kind: "template",
-      theme: t.theme,
-      priority: 0.8,
-    })),
-    ...recipes.map((r): SeoPage => ({
-      path: `/recipes/${r.slug}`,
-      title: `${r.title} recipe`,
-      description: r.description,
-      eyebrow: `Recipe · ${r.components.length} parts`,
-      kind: "recipe",
-      theme: r.theme,
-      priority: 0.6,
-    })),
-    ...showcase.map((x): SeoPage => ({
-      path: `/showcase/${x.slug}`,
+    ...examples.map((x): SeoPage => ({
+      path: `/examples/${x.slug}`,
       title: `${x.title} example`,
       description: x.description,
-      eyebrow: `Showcase · ${x.kind}`,
-      kind: "showcase",
+      eyebrow: `Example · ${themeName(x.theme) ?? x.theme}`,
+      kind: "example",
       theme: x.theme,
-      priority: 0.6,
-    })),
-    ...playbooks.map((p): SeoPage => ({
-      path: `/playbooks/${p.slug}`,
-      title: p.title,
-      description: p.summary,
-      eyebrow: `Playbook · ${p.business}`,
-      kind: "playbook",
-      priority: 0.6,
-    })),
-    ...guides.map((g): SeoPage => ({
-      path: `/guides/${g.slug}`,
-      title: g.title,
-      description: g.summary,
-      eyebrow: `Guide · ${g.minutes} min · ${g.level}`,
-      kind: "guide",
-      priority: 0.7,
+      priority: 0.8,
     })),
   ];
 }
@@ -164,7 +114,6 @@ export function pageMetadata(path: string, extra: Metadata = {}): Metadata {
   const page = getSeoPage(path);
   const fullTitle = path === "/" ? `${SITE_NAME}: ${page.title}` : `${page.title} · ${SITE_NAME}`;
   const image = { url: ogImagePath(path), ...OG_SIZE, alt: `${page.title}, ${SITE_NAME}` };
-  const article = page.kind === "playbook" || page.kind === "guide";
   return {
     title: path === "/" ? { absolute: fullTitle } : page.title,
     description: page.description,
@@ -176,7 +125,7 @@ export function pageMetadata(path: string, extra: Metadata = {}): Metadata {
       url: path,
       siteName: SITE_NAME,
       locale: "en_GB",
-      type: article ? "article" : "website",
+      type: "website",
       images: [image],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description: page.description, images: [image] },
@@ -254,41 +203,9 @@ function mainEntity(page: SeoPage): Thing {
   };
   switch (page.kind) {
     case "component":
-    case "template":
-    case "recipe":
+    case "example":
       return { ...base, ...code };
-    case "tool":
-      return {
-        ...base,
-        "@type": "WebApplication",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Any (web browser)",
-        isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      };
-    case "guide": {
-      const g = guides.find((x) => `/guides/${x.slug}` === page.path);
-      return { ...base, "@type": "TechArticle", headline: page.title, author: { "@id": `${ORG.url}/#org` }, timeRequired: g ? `PT${g.minutes}M` : undefined, proficiencyLevel: g?.level };
-    }
-    case "playbook":
-      return { ...base, "@type": "Article", headline: page.title, author: { "@id": `${ORG.url}/#org` }, about: page.eyebrow.replace("Playbook · ", "") };
-    case "showcase":
-      return { ...base, "@type": "CreativeWork", creator: { "@id": `${ORG.url}/#org` } };
     default:
-      if (page.path === "/changelog") {
-        return {
-          ...base,
-          "@type": "Blog",
-          blogPost: changelog.slice(0, 20).map((e) => ({
-            "@type": "BlogPosting",
-            headline: e.title,
-            description: e.body,
-            datePublished: e.date,
-            url: `${SITE_URL}/changelog#${changelogId(e)}`,
-            author: { "@id": `${ORG.url}/#org` },
-          })),
-        };
-      }
       if (page.path === "/components") {
         return {
           ...base,
@@ -309,9 +226,4 @@ export function jsonLdFor(path: string): Thing {
   const page = getSeoPage(path);
   const graph = [mainEntity(page), breadcrumbs(path), ...(path === "/" ? [website, organization] : [])].filter(Boolean);
   return { "@context": "https://schema.org", "@graph": graph };
-}
-
-/** Stable anchor id for a changelog entry, used on /changelog and in the RSS feed. */
-export function changelogId(e: { date: string; title: string }) {
-  return `${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`.slice(0, 80);
 }

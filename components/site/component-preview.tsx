@@ -3,7 +3,6 @@
 import * as React from "react";
 import { Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getTheme } from "@/lib/themes";
 import { ThemePicker, ThemeScope, usePreviewTheme } from "./preview-theme";
 
 const ring = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent";
@@ -17,25 +16,15 @@ export function ComponentPreview({
   children,
   sourceHtml,
   layout = "center",
-  embedPath = `/embed/${name}`,
-  initialTheme,
-  minHeight = 360,
 }: {
   name: string;
   children: React.ReactNode;
   sourceHtml: string;
   layout?: "center" | "full";
-  /** Bare page the phone-width iframe loads. */
-  embedPath?: string;
-  /** Theme to open in instead of the site-wide preview theme. */
-  initialTheme?: string;
-  minHeight?: number;
 }) {
   const [tab, setTab] = React.useState<"preview" | "code">("preview");
   const [phone, setPhone] = React.useState(false);
-  const site = usePreviewTheme();
-  const [own, setOwn] = React.useState(initialTheme);
-  const theme = own ? getTheme(own) : site.theme;
+  const { theme } = usePreviewTheme();
   const id = React.useId();
 
   return (
@@ -70,7 +59,7 @@ export function ComponentPreview({
         </div>
         {tab === "preview" && (
           <div className="ml-auto flex items-center gap-2 px-3">
-            <ThemePicker value={theme} onChange={own ? setOwn : site.setTheme} />
+            <ThemePicker />
             <button
               type="button"
               title="Phone width"
@@ -97,7 +86,7 @@ export function ComponentPreview({
             <iframe
               key={theme.slug}
               title={`${name} at phone width`}
-              src={`${embedPath}?theme=${theme.slug}`}
+              src={`/embed/${name}?theme=${theme.slug}`}
               loading="lazy"
               className="h-[720px] w-[390px] max-w-full border border-border bg-background"
             />
@@ -105,7 +94,7 @@ export function ComponentPreview({
         ) : (
           <ThemeScope
             theme={theme}
-            style={{ minHeight }}
+            style={{ minHeight: 360 }}
             className={cn(layout === "center" ? "flex items-center justify-center p-8 md:p-14" : "overflow-x-auto")}
           >
             {children}
