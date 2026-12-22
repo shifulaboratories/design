@@ -34,7 +34,16 @@ async function setWidth(page: Page, width: number) {
 
 /** Picks the smallest viewport the whole demo fits in, or the widest if none does. */
 async function frame(page: Page, entry: RegistryEntry) {
-  if (entry.layout === "full") return setWidth(page, 1280);
+  if (entry.layout === "full") {
+    await setWidth(page, 1280);
+    // Centre short sections, like nav bars, instead of leaving them at the top of an empty frame.
+    await page.evaluate(() => {
+      const scope = document.querySelector<HTMLElement>("[data-theme]")!;
+      const height = [...scope.children].reduce((h, el) => Math.max(h, el.getBoundingClientRect().bottom), 0);
+      if (height < window.innerHeight * 0.6) Object.assign(scope.style, { display: "grid", alignContent: "center" });
+    });
+    return;
+  }
   for (const width of WIDTHS) {
     await setWidth(page, width);
     const fits = await page.evaluate(() => {
