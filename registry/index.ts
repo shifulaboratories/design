@@ -98,6 +98,13 @@ export const registry: RegistryEntry[] = [
   // Motion: 3D scenes
   // Motion: scroll effects
   // Motion: text and numbers
+  { name: "text-scramble", title: "Text scramble", category: "motion", description: "Letters spin through random characters and lock into place, on view, on hover or when the text changes.", tags: ["text", "headline", "decode", "scramble", "glitch", "hover", "animation"], useWhen: "A headline, label or link should decode itself as it appears or on hover." },
+  { name: "split-flap-board", title: "Split-flap board", category: "motion", description: "An airport-style board whose letters flip to each new value, plus SplitFlap for a single word or number.", tags: ["split flap", "departures", "airport", "schedule", "flip", "live", "table", "animation"], useWhen: "Showing a short live list with some theatre, like a schedule, arrivals or orders." },
+  { name: "rolling-counter", title: "Rolling counter", category: "motion", description: "A number on 3D digit drums that spin to each new value like an odometer.", tags: ["number", "counter", "odometer", "digits", "statistic", "count up", "animation"], useWhen: "A headline figure should arrive with weight or change live, like revenue or hours saved." },
+  { name: "particle-text", title: "Particle text", category: "motion", description: "A word made of drifting dots that fly together, scatter from the pointer and re-form when the text changes.", tags: ["particles", "text", "canvas", "3d", "hero", "interactive", "animation"], useWhen: "A hero, launch or empty page needs one short word or number as its centrepiece." },
+  { name: "wave-text", title: "Wave text", category: "motion", description: "Letters ripple in 3D as the text appears and swell under the pointer.", tags: ["text", "headline", "wave", "ripple", "3d", "hover", "animation"], useWhen: "A short headline or closing line should feel alive and reward a hover." },
+  { name: "text-morph", title: "Text morph", category: "motion", description: "One word melts into the next, like ink running together.", tags: ["text", "headline", "morph", "rotating words", "gooey", "animation"], useWhen: "A headline ends in a word that changes, to list who or what something is for." },
+  { name: "perspective-marquee", title: "Perspective marquee", category: "motion", dependencies: ["lucide-react"], layout: "full", description: "Rows of large text that run off into the distance, with a pause button.", tags: ["marquee", "ticker", "text", "perspective", "3d", "band", "animation"], useWhen: "A page needs a bold moving band between sections, to repeat a promise or list services." },
   // Motion: buttons and cursor
   // Motion: backgrounds and transitions
 ];

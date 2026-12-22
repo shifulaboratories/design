@@ -64,6 +64,13 @@ const demos: Record<string, ComponentType> = {
   // Motion: 3D scenes
   // Motion: scroll effects
   // Motion: text and numbers
+  "text-scramble": dynamic(() => import("./text-scramble")),
+  "split-flap-board": dynamic(() => import("./split-flap-board")),
+  "rolling-counter": dynamic(() => import("./rolling-counter")),
+  "particle-text": dynamic(() => import("./particle-text")),
+  "wave-text": dynamic(() => import("./wave-text")),
+  "text-morph": dynamic(() => import("./text-morph")),
+  "perspective-marquee": dynamic(() => import("./perspective-marquee")),
   // Motion: buttons and cursor
   // Motion: backgrounds and transitions
 };
