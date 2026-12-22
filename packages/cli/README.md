@@ -28,7 +28,7 @@ npx shifu-design mcp                   # MCP server for Claude Code (and Cursor/
 - `--overwrite`: replace files that exist with different content. Without it, your edited files are left alone and listed as skipped.
 - `--dry-run`: show what would change without writing.
 - `--no-install`: print the package install command instead of running it.
-- `--key` (for `mcp`): send your [agent key](https://design.shifulab.com/kit) so the MCP server ranks results by your favourites. The config refers to `$SHIFU_DESIGN_KEY`, so the key itself never lands in a committed file.
+- `--key` (for `mcp`): send your [agent key](https://design.shifulab.com/components?category=saved) so the MCP server ranks results by your favourites. The config refers to `$SHIFU_DESIGN_KEY`, so the key itself never lands in a committed file.
 - `--registry <url|dir>`: another registry, for example a local build's `public/r` folder.
 - `--cwd <dir>`: run in another directory.
 

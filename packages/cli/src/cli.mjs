@@ -379,7 +379,7 @@ async function mcp(ctx) {
   }
   if (ctx.opts.key) {
     io.log(`\nThe config reads your agent key from ${bold(KEY_ENV)}, so the key never lands in a committed file:`);
-    io.log(`  export ${KEY_ENV}=sdk_...   ${dim("(make one at https://design.shifulab.com/kit)")}`);
+    io.log(`  export ${KEY_ENV}=sdk_...   ${dim("(make one at https://design.shifulab.com/components?category=saved)")}`);
   }
   io.log(`\nRestart your editor or start a new Claude Code session, then ask: ${dim('"find me a pricing section from shifu-design"')}`);
   if (!clients.includes("cursor") || !clients.includes("vscode")) io.log(dim(`Other editors: npx shifu-design mcp --client cursor|vscode|windsurf|all`));
