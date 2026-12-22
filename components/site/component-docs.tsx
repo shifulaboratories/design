@@ -62,7 +62,7 @@ function PropsTable({ x, multiple }: { x: ExportDoc; multiple: boolean }) {
             <tbody>
               {x.props.map((p) => (
                 <tr key={p.name} className="border-t border-border align-top">
-                  <th scope="row" className="px-4 py-3 font-mono text-[13px] font-normal whitespace-nowrap">
+                  <th scope="row" className="px-4 py-3 font-mono text-sm font-normal whitespace-nowrap">
                     {p.name}
                     {p.required && (
                       <span className="ml-1 text-accent" title="Required">
@@ -117,7 +117,7 @@ export function ComponentDocsView({ docs, packages }: { docs: ComponentDocs; pac
             <CopyButton value={docs.usageCode ?? ""} label="Copy usage example" className="bg-[#101010]" />
           </div>
           <div
-            className="max-h-[480px] overflow-auto bg-[#101010] p-5 pr-28 text-[13px]"
+            className="max-h-[480px] overflow-auto bg-[#101010] p-5 pr-28 text-sm"
             dangerouslySetInnerHTML={{ __html: docs.usageHtml ?? "" }}
           />
         </div>

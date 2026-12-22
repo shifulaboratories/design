@@ -3,7 +3,7 @@ import { categories, registry } from "@/registry";
 import { examples } from "./examples";
 import { featuredThemes } from "./themes";
 
-/** Everything ⌘K can find. Built at render time on the server; no fetch on the client. */
+/** Everything ⌘K can find. Served as /search.json. */
 export function buildSearchIndex(): SearchItem[] {
   const catTitle = (slug: string) => categories.find((c) => c.slug === slug)?.title ?? slug;
 

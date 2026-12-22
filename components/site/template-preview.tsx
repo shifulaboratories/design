@@ -54,7 +54,7 @@ export function TemplatePreview({
               <span className="size-2 rounded-full bg-border" />
               <span className="size-2 rounded-full bg-border" />
               <span className="size-2 rounded-full bg-border" />
-              <span className="mx-auto truncate font-mono text-[11px] text-muted">{url}</span>
+              <span className="mx-auto truncate text-sm text-muted">{url}</span>
             </div>
             <ThemeScope theme={theme} className={cn(kind === "app" && "overflow-x-auto")}>
               {children}
@@ -64,30 +64,6 @@ export function TemplatePreview({
       ) : (
         <div className="max-h-[760px] overflow-auto bg-[#101010] p-5" dangerouslySetInnerHTML={{ __html: sourceHtml }} />
       )}
-    </div>
-  );
-}
-
-/** A small, non-interactive live render of an example for cards, scaled to fit its box. */
-export function TemplateThumb({ theme, children, className }: { theme: string; children: React.ReactNode; className?: string }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [scale, setScale] = React.useState(0.3);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / 1280));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={cn("relative aspect-[16/10] overflow-hidden", className)} aria-hidden inert>
-      <ThemeScope
-        theme={getTheme(theme)}
-        className="pointer-events-none absolute top-0 left-0 w-[1280px] origin-top-left"
-        style={{ transform: `scale(${scale})` }}
-      >
-        {children}
-      </ThemeScope>
     </div>
   );
 }
