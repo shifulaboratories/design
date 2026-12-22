@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { HoverLink as Link } from "@/components/site/hover-link";
 import { highlight } from "@/lib/highlight";
 import { Command } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
-import { defaultTheme, themeToCss } from "@/lib/themes";
+import { defaultTheme, themes, themeToCss } from "@/lib/themes";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pageMetadata } from "@/lib/seo";
+import { MCP_URL, mcpCommand } from "@/lib/links";
 import { PageSchema } from "@/components/site/page-schema";
 
 export const metadata: Metadata = pageMetadata("/docs");
@@ -14,7 +14,9 @@ export const metadata: Metadata = pageMetadata("/docs");
 const toc = [
   ["requirements", "What you need"],
   ["cli", "Install with the shadcn CLI"],
+  ["agent", "Build with your agent"],
   ["manual", "Install by hand"],
+  ["themes", "Themes"],
   ["tokens", "Tokens"],
   ["utilities", "Utilities"],
   ["new-theme", "Make your own theme"],
@@ -39,7 +41,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 export default async function DocsPage() {
   const utils = readFileSync(join(process.cwd(), "lib/utils.ts"), "utf8");
-  const [cssHtml, utilsHtml, usageHtml, newThemeHtml] = await Promise.all([
+  const [cssHtml, utilsHtml, usageHtml, newThemeHtml, cursorHtml, promptHtml] = await Promise.all([
     code(themeToCss(defaultTheme), "css"),
     code(utils, "ts"),
     code(
@@ -69,6 +71,13 @@ export default function Page() {
   --label-transform: none;
 }`,
       "css",
+    ),
+    code(JSON.stringify({ mcpServers: { "shifu-design": { url: MCP_URL } } }, null, 2), "json"),
+    code(
+      `Using the shifu-design MCP server, build a landing page for a plumbing company.
+Use the soft theme. Plan the page first and show me the plan, then install
+each component and put the page together in app/page.tsx.`,
+      "text",
     ),
   ]);
 
@@ -101,10 +110,22 @@ export default function Page() {
           <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json" />
           <Command value="npx shadcn@latest add https://design.shifulab.com/r/pricing.json" />
 
+          <H2 id="agent">Build with your agent</H2>
+          <p>
+            The library has a free MCP server, so your agent can find and install components for you. In Claude Code, run:
+          </p>
+          <Command value={mcpCommand} />
+          <p>
+            In Cursor, add it to <code>.cursor/mcp.json</code> (VS Code uses <code>.vscode/mcp.json</code> with{" "}
+            <code>servers</code> instead of <code>mcpServers</code>):
+          </p>
+          <Code html={cursorHtml} />
+          <p>Then ask for a page by what it&apos;s for:</p>
+          <Code html={promptHtml} />
+
           <H2 id="manual">Install by hand</H2>
           <p>
             Paste a theme into <code>app/globals.css</code> under <code>@import &quot;tailwindcss&quot;;</code>.
-            Every theme has a Copy CSS button on the <Link className="text-foreground underline underline-offset-4" href="/themes">themes page</Link>.
           </p>
           <details>
             <summary className="w-fit cursor-pointer text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
@@ -125,6 +146,19 @@ export default function Page() {
           <p>
             Load the fonts your theme lists with <code>next/font/google</code>. Without them, the tokens fall back to system fonts.
           </p>
+
+          <H2 id="themes">Themes</H2>
+          <p>
+            Each theme is one install, and every component follows it. Swap <code>theme-soft</code> in the command above for
+            any of these:
+          </p>
+          <ul className="flex flex-col gap-2 text-muted [&_code]:font-mono [&_code]:text-sm [&_code]:text-foreground">
+            {themes.map((t) => (
+              <li key={t.slug}>
+                <code>theme-{t.slug}</code> {t.tagline}
+              </li>
+            ))}
+          </ul>
 
           <H2 id="tokens">Tokens</H2>
           <ul className="flex flex-col gap-3 text-muted [&_code]:font-mono [&_code]:text-sm [&_code]:text-foreground">
