@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
   return {
     // Embeds are bare previews for iframes; the API and the personal kit page have nothing to index.
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/embed/", "/kit"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/embed/"] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
