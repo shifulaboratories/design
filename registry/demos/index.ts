@@ -62,6 +62,16 @@ const demos: Record<string, ComponentType> = {
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   // Motion: 3D scenes
+  "interactive-globe": dynamic(() => import("./interactive-globe")),
+  "particle-sphere": dynamic(() => import("./particle-sphere")),
+  "logo-3d": dynamic(() => import("./logo-3d")),
+  "glass-shapes": dynamic(() => import("./glass-shapes")),
+  "liquid-blob": dynamic(() => import("./liquid-blob")),
+  "terrain-grid": dynamic(() => import("./terrain-grid")),
+  "star-tunnel": dynamic(() => import("./star-tunnel")),
+  "orbiting-icons": dynamic(() => import("./orbiting-icons")),
+  "isometric-city": dynamic(() => import("./isometric-city")),
+  "node-network": dynamic(() => import("./node-network")),
   // Motion: scroll effects
   // Motion: text and numbers
   // Motion: buttons and cursor

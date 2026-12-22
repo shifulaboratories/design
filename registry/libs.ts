@@ -12,6 +12,12 @@ export const sharedLibs: SharedLib[] = [
     title: "Motion helpers",
     description: "Hooks for reduced motion, in-view checks, frame loops, pointer, scroll and drag. The animated components import it.",
   },
+  {
+    name: "scene",
+    path: "lib/scene.tsx",
+    title: "Scene frame",
+    description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
+  },
 ];
 
 /** The shared helpers a component's source imports, besides lib/utils.ts, which they all use. */
