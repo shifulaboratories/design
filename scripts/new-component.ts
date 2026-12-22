@@ -46,14 +46,9 @@ const fill = (tmpl: string) =>
 writeFileSync(componentPath, fill("component.tsx.tmpl"));
 writeFileSync(demoPath, fill("demo.tsx.tmpl"));
 
-// registry/demos/index.ts: import after the last import, entry before the closing brace of `demos`.
+// registry/demos/index.ts: entry before the closing brace of `demos`.
 const demoIndexPath = join(ROOT, "registry/demos/index.ts");
-let demoIndex = readFileSync(demoIndexPath, "utf8");
-const imports = [...demoIndex.matchAll(/^import .*;$/gm)];
-const lastImport = imports.at(-1)!;
-const at = lastImport.index! + lastImport[0].length;
-demoIndex = `${demoIndex.slice(0, at)}\nimport ${pascal}Demo from "./${name}";${demoIndex.slice(at)}`;
-demoIndex = demoIndex.replace(/\n};\s*$/, `\n  "${name}": ${pascal}Demo,\n};\n`);
+const demoIndex = readFileSync(demoIndexPath, "utf8").replace(/\n};\n/, `\n  "${name}": dynamic(() => import("./${name}")),\n};\n`);
 writeFileSync(demoIndexPath, demoIndex);
 
 // registry/index.ts: entry before the closing bracket of `registry`.
