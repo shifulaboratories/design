@@ -66,6 +66,12 @@ const demos: Record<string, ComponentType> = {
   // Motion: text and numbers
   // Motion: buttons and cursor
   // Motion: backgrounds and transitions
+  "aurora-background": dynamic(() => import("./aurora-background")),
+  "animated-beams": dynamic(() => import("./animated-beams")),
+  "dot-wave": dynamic(() => import("./dot-wave")),
+  "meteor-field": dynamic(() => import("./meteor-field")),
+  "page-peel": dynamic(() => import("./page-peel")),
+  "expanding-card": dynamic(() => import("./expanding-card")),
 };
 
 /** One component's demo. Still rendered on the server. */
