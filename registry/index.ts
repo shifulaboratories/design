@@ -3,7 +3,7 @@
  * `scripts/build-registry.ts` reads this to emit public/r/*.json for the shadcn CLI.
  */
 
-export type Category = "basics" | "app" | "data" | "crm" | "ai" | "sections";
+export type Category = "basics" | "app" | "data" | "crm" | "ai" | "sections" | "motion";
 
 export type RegistryEntry = {
   name: string;
@@ -33,6 +33,7 @@ export const categories: { slug: Category; title: string; description: string }[
   { slug: "crm", title: "CRM and automation", description: "Contacts, pipelines, approvals, bookings and automated workflows." },
   { slug: "ai", title: "AI", description: "Chat, tool calls, approvals and citations for AI products." },
   { slug: "sections", title: "Website sections", description: "Full-width sections you stack into a page." },
+  { slug: "motion", title: "Motion", description: "Animated and 3D components: cards, scenes, scroll effects, text, buttons and backgrounds." },
 ];
 
 export const registry: RegistryEntry[] = [
@@ -92,6 +93,13 @@ export const registry: RegistryEntry[] = [
   { name: "site-footer", title: "Site footer", category: "sections", dependencies: ["lucide-react"], layout: "full", description: "Brand, link columns and a legal line, with optional social links, signup slot and giant wordmark.", tags: ["footer", "links", "legal", "navigation", "social"], useWhen: "The bottom of every page." },
   { name: "testimonial-wall", title: "Testimonials", category: "sections", registryDependencies: ["avatar"], dependencies: ["lucide-react"], layout: "full", description: "Customer quotes in columns with an optional result on each, plus one large single quote.", tags: ["testimonial", "testimonials", "quotes", "social proof", "reviews", "customers"], useWhen: "Social proof from customers, ideally each with a measurable result.", theme: "cobalt" },
   { name: "case-study", title: "Case study", category: "sections", dependencies: ["lucide-react"], layout: "full", description: "One client's before and after: challenge, what was built, metrics from old to new, a quote and the stack.", tags: ["case study", "before after", "results", "proof", "portfolio", "metrics", "testimonial"], useWhen: "Proving results with one named project and its measurable before/after numbers." },
+  // Motion: 3D cards and objects
+  { name: "tilt-card", title: "Tilt card", category: "motion", description: "A card that leans toward the cursor, with a moving glare and content that floats at different depths.", tags: ["3d", "tilt", "hover", "parallax", "card", "glare", "animation"], useWhen: "One featured card, like a plan, product or event, should feel physical on hover." },
+  // Motion: 3D scenes
+  // Motion: scroll effects
+  // Motion: text and numbers
+  // Motion: buttons and cursor
+  // Motion: backgrounds and transitions
 ];
 
 export function getEntry(name: string) {

@@ -20,7 +20,7 @@ This writes `components/ui/deal-card.tsx` and `registry/demos/deal-card.tsx` fro
 ### The format
 
 1. **One file.** `components/ui/<name>.tsx`, kebab-case, exporting `<PascalName>` (`deal-card` → `DealCard`). Extra exports (types, sub-parts, a `…ClassName()` helper) are fine.
-2. **Imports.** Only `react`, `lucide-react`, `@/lib/utils` (for `cn`) and other `@/components/ui/*` files. List those other files in the entry's `registryDependencies`, and `lucide-react` in `dependencies`.
+2. **Imports.** Only `react`, `lucide-react`, `@/lib/utils` (for `cn`), the shared helpers in `registry/libs.ts` and other `@/components/ui/*` files. List those other files in the entry's `registryDependencies`, and `lucide-react` in `dependencies`.
 3. **JSDoc header** above the imports (after `"use client";` if it needs one):
 
    ~~~tsx
@@ -40,6 +40,23 @@ This writes `components/ui/deal-card.tsx` and `registry/demos/deal-card.tsx` fro
 5. **Data-driven props with defaults.** The demo should be the only place sample data lives.
 6. **Theme tokens only** for colour, shape and type: `bg-background`, `bg-surface`, `bg-surface-2`, `text-foreground`, `text-muted`, `border-border`, `bg-primary`, `text-accent`, `text-success|warning|danger`, `rounded-ui|control|pill`, `shadow-ui`, `label`, `display`. Raw colours (hex, `bg-blue-500`) show up as warnings in the check; keep them for things like avatar palettes.
 7. **Accessible by default.** Real `<button>` and `<a>` elements, visible focus, `aria-label` on icon-only controls.
+
+### Motion components
+
+Animated components go in the `motion` category. Scaffold them under their group's comment, so parallel branches don't conflict:
+
+```bash
+npm run new:component -- text-scramble --category motion --group "text and numbers"
+```
+
+- **Use `lib/motion.ts`** for reduced motion, in-view checks, frame loops, pointer, scroll and drag. Its loops stop off screen, when nothing moves and with reduced motion.
+- **No animation or 3D packages.** CSS 3D transforms, canvas and plain WebGL only.
+- **Design the still version.** With reduced motion everything must be readable and look finished. Thumbnails and visual tests use it too.
+- **Write per-frame values to `style` or a canvas through a ref**, not to React state. Animate `transform` and `opacity`.
+- **Everything works without a mouse.** Hover effects are extra; anything that reveals content needs a real button and keys.
+- **Anything that moves by itself for over five seconds** needs a pause: a button, or stopping on hover and focus.
+- **Keyframes** go in `<style href="sd-<name>" precedence="default">` inside the component, with names starting `sd-`.
+- A parent with `overflow: hidden`, `filter` or `opacity` below 1 flattens `transform-style: preserve-3d`. Clip on an inner layer instead.
 
 Check it with:
 

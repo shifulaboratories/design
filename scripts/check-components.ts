@@ -5,7 +5,7 @@
  *
  * For every entry in registry/index.ts it checks that:
  *  - components/ui/<name>.tsx and registry/demos/<name>.tsx exist, and the demo is in registry/demos/index.ts
- *  - the component only imports react, lucide-react, @/lib/utils and @/components/ui/<dep>
+ *  - the component only imports react, lucide-react, @/lib/utils, the shared helpers in registry/libs.ts and @/components/ui/<dep>
  *    (each <dep> listed in registryDependencies, and lucide-react listed in dependencies)
  *  - it opens with a JSDoc header that has a purpose line, a "Use when:" line and a "Usage:" example using the component
  *  - it exports a PascalCase name that matches the file (stat-card → StatCard)
@@ -22,6 +22,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { categories, registry } from "../registry/index";
+import { sharedLibs } from "../registry/libs";
 import { themes } from "../lib/themes";
 
 const ROOT = join(__dirname, "..");
@@ -94,7 +95,7 @@ for (const entry of registry) {
   const imports = [...src.matchAll(/^import\s+(?:type\s+)?[\s\S]*?from\s+["']([^"']+)["'];?/gm)].map((m) => m[1]);
   const sideEffect = [...src.matchAll(/^import\s+["']([^"']+)["'];?/gm)].map((m) => m[1]);
   for (const spec of [...imports, ...sideEffect]) {
-    if (spec === "react" || spec === "@/lib/utils") continue;
+    if (spec === "react" || spec === "@/lib/utils" || sharedLibs.some((l) => spec === `@/lib/${l.name}`)) continue;
     if (spec === "lucide-react") {
       if (!entry.dependencies?.includes("lucide-react")) fail(name, 'imports lucide-react; add dependencies: ["lucide-react"] to its registry entry');
       continue;
@@ -105,7 +106,7 @@ for (const entry of registry) {
         fail(name, `imports ${spec}; add "${ui[1]}" to its registryDependencies`);
       continue;
     }
-    fail(name, `imports "${spec}"; components may only import react, lucide-react, @/lib/utils and other components/ui files`);
+    fail(name, `imports "${spec}"; components may only import react, lucide-react, @/lib/utils, the helpers in registry/libs.ts and other components/ui files`);
   }
   if (entry.dependencies?.includes("lucide-react") && !imports.includes("lucide-react"))
     warn(name, "lists lucide-react in dependencies but does not import it");

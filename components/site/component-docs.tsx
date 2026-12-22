@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { ComponentCard } from "@/components/site/component-card";
 import { CopyButton } from "@/components/site/copy-button";
-import { a11yGuidance, relatedComponents, type ComponentDocs, type ExportDoc } from "@/lib/component-docs";
+import { a11yGuidance, libsImported, relatedComponents, type ComponentDocs, type ExportDoc } from "@/lib/component-docs";
 
 /** Renders `code` spans in the extracted prose (JSDoc and accessibility notes). */
 function Prose({ text }: { text: string }) {
@@ -124,6 +124,19 @@ export function ComponentDocsView({ docs, packages }: { docs: ComponentDocs; pac
         <p className="mt-3 text-xs text-muted">
           Packages: <code className="font-mono text-foreground">{packages.join(", ")}</code>
         </p>
+        {libsImported(docs).map((lib) => (
+          <p key={lib.name} className="mt-3 text-xs text-muted">
+            Also needs <code className="font-mono text-foreground">{lib.path}</code>. The install command adds it. If you copy the code
+            by hand, get it from{" "}
+            <a
+              href={`/r/${lib.name}.json`}
+              className="text-foreground underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              the registry
+            </a>
+            .
+          </p>
+        ))}
         {docs.helpers.length || docs.types.length ? (
           <p className="mt-3 text-xs text-muted">
             {docs.helpers.length ? (

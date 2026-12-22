@@ -7,6 +7,7 @@
  */
 import { movedTo } from "@/registry/moved";
 import { registry, categories, getEntry } from "@/registry";
+import { libsUsed } from "@/registry/libs";
 import sourcesJson from "@/registry/__generated__/sources-raw.json";
 import templateSourcesJson from "@/registry/__generated__/templates.json";
 import docsJson from "@/registry/__generated__/docs-raw.json";
@@ -199,7 +200,7 @@ const tools: Tool[] = [
         note ? `\n**The person's note:** ${note}` : "",
         kit?.favorites.includes(name) ? "The person has favourited this." : "",
         `\nInstall: \`${installCmd(name)}\``,
-        `Needs: lib/utils.ts (cn helper)${deps.length ? `, ${deps.map((d) => `components/ui/${d}.tsx`).join(", ")}` : ""}`,
+        `Needs: lib/utils.ts (cn helper)${libsUsed(src.source).map((l) => `, ${l.path} (from ${SITE}/r/${l.name}.json)`).join("")}${deps.length ? `, ${deps.map((d) => `components/ui/${d}.tsx`).join(", ")}` : ""}`,
         `npm: clsx tailwind-merge${(e.dependencies ?? []).map((d) => ` ${d}`).join("")}`,
         propsSummary(name),
         `\n## components/ui/${name}.tsx\n\`\`\`tsx\n${src.source.trim()}\n\`\`\``,
