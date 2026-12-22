@@ -14,9 +14,7 @@ const PAGES = [
   "/examples/crm",
   "/examples/client-portal",
   "/examples/landing-page",
-  "/themes",
   "/docs",
-  "/kit",
 ];
 
 /** Collects uncaught errors, console errors and failed same-origin requests while a page loads. */
@@ -91,6 +89,8 @@ test("old pages redirect to where their content lives now", async ({ request }) 
     ["/showcase", "/examples"],
     ["/resources", "/docs"],
     ["/guides/make-your-own-theme", "/docs#new-theme"],
+    ["/themes", "/components"],
+    ["/kit", "/components?category=saved"],
   ]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(308);

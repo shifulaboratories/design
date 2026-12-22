@@ -54,7 +54,6 @@ const staticPages: SeoPage[] = [
     card: { title: "Free themes and components for React + Tailwind." },
   },
   { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
-  { path: "/themes", title: "Themes", description: `${themes.length} token sets that restyle every component: colours, radius, shadow, fonts and labels. Copy the CSS or install a theme with one command.`, eyebrow: `${themes.length} themes`, kind: "page", priority: 0.9 },
   { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },
   { path: "/docs", title: "Docs", description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.", eyebrow: "Docs", kind: "page", priority: 0.8 },
 ];

@@ -23,6 +23,8 @@ const moved: [string, string][] = [
   ["/resources", "/docs"],
   ["/playbooks/:slug*", "/"],
   ["/tools/:slug*", "/"],
+  ["/themes", "/components"],
+  ["/kit", "/components?category=saved"],
   ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
 ];
 

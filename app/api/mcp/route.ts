@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const kit = key ? await readKit(key) : null;
   if (hasKeyAttempt && !kit) {
     return json(
-      { jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unknown or revoked agent key. Create a new one at /kit, or connect without a key." } },
+      { jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unknown or revoked agent key. Create a new one at /components?category=saved, or connect without a key." } },
       401,
     );
   }
