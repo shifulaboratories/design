@@ -166,42 +166,126 @@ export function usePointer(
   }, [ref, on, speed, latest]);
 }
 
+/** The box an element scrolls in: its nearest scrolling ancestor, or null for the page. */
+function scrollParent(el: Element): HTMLElement | null {
+  for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+    if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowY)) return p;
+  }
+  return null;
+}
+
 /**
- * Reports how far an element has scrolled through the window, from 0 to 1.
+ * The stretch of scrolling that counts.
  * - "cover": 0 as its top edge enters at the bottom, 1 as its bottom edge leaves at the top.
- * - "contain": 0 as its top reaches the top of the window, 1 as its bottom reaches the bottom.
+ * - "contain": 0 as its top reaches the top of the screen, 1 as its bottom reaches the bottom.
  *   Use it on a tall wrapper around a sticky child.
+ * - `{ from, to }`: 0 as its top passes `from`, 1 as its bottom passes `to`. Both are shares of
+ *   the screen height, from 0 at the top to 1 at the bottom.
+ */
+export type ScrollRange = "cover" | "contain" | { from: number; to: number };
+
+/**
+ * Reports how far an element has scrolled through the screen, or through the scroll area it sits in, from 0 to 1.
+ * Returns a function that scrolls to a given progress, for bringing focused content into view.
  *
  * It still reports with reduced motion, because scrolling is the person's own movement.
- * Check useReducedMotion() and skip anything that zooms, spins or slides.
+ * Check useReducedMotion() and skip anything that zooms, spins or slides, or pass `rest` to
+ * report that one value instead of following the scroll.
  */
-export function useScrollProgress(ref: ElementRef, onProgress: (progress: number) => void, range: "cover" | "contain" = "cover") {
+export function useScrollProgress(
+  ref: ElementRef,
+  onProgress: (progress: number) => void,
+  range: ScrollRange = "cover",
+  {
+    speed = Infinity,
+    rest,
+  }: {
+    /** Smooths a mouse wheel's steps. 14 feels tight, 6 feels loose. Off by default. */
+    speed?: number;
+    /** The only progress reported with reduced motion. */
+    rest?: number;
+  } = {},
+) {
   const latest = useLatest(onProgress);
+  const reduced = useReducedMotion();
+  const still = reduced ? rest : undefined;
+  const { from, to } = range === "cover" ? { from: 1, to: 0 } : range === "contain" ? { from: 0, to: 1 } : range;
+
+  const measure = React.useCallback(() => {
+    const el = ref.current!;
+    const scroller = scrollParent(el);
+    const box = el.getBoundingClientRect();
+    const top = scroller ? scroller.getBoundingClientRect().top + scroller.clientTop : 0;
+    const view = scroller ? scroller.clientHeight : window.innerHeight;
+    const distance = Math.max(1, box.height + (from - to) * view);
+    return { scroller, distance, progress: clamp((from * view - (box.top - top)) / distance) };
+  }, [ref, from, to]);
+
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (still !== undefined) {
+      latest.current(still);
+      return;
+    }
     let last = -1;
-    const loop = createLoop(() => {
-      const box = el.getBoundingClientRect();
-      const view = window.innerHeight;
-      const progress =
-        range === "cover"
-          ? clamp((view - box.top) / (view + box.height))
-          : clamp(-box.top / Math.max(1, box.height - view));
-      if (progress !== last) latest.current((last = progress));
-      return false;
+    const loop = createLoop((dt) => {
+      const goal = measure().progress;
+      let next = last < 0 ? goal : damp(last, goal, speed, dt);
+      if (Math.abs(goal - next) < 0.0005) next = goal;
+      if (next !== last) latest.current((last = next));
+      return next !== goal;
     });
     loop.start();
     // Capture, so scrolling inside any container counts too.
     window.addEventListener("scroll", loop.start, { capture: true, passive: true });
     window.addEventListener("resize", loop.start);
+    const resize = new ResizeObserver(loop.start);
+    resize.observe(el);
     return () => {
       window.removeEventListener("scroll", loop.start, { capture: true });
       window.removeEventListener("resize", loop.start);
+      resize.disconnect();
       loop.stop();
     };
-  }, [ref, range, latest]);
+  }, [ref, measure, speed, still, latest]);
+
+  return React.useCallback(
+    (progress: number) => {
+      if (!ref.current || still !== undefined) return;
+      const now = measure();
+      (now.scroller ?? window).scrollBy({ top: (progress - now.progress) * now.distance });
+    },
+    [ref, measure, still],
+  );
 }
+
+/**
+ * useScrollProgress for scenes animated in CSS: sets `--p` on the element from 0 to 1, smoothed, so
+ * anything inside can move with calc(var(--p) * …) and nothing re-renders. With reduced motion `--p`
+ * stays at `rest`.
+ */
+export function useScrollScene(
+  ref: React.RefObject<HTMLElement | null>,
+  {
+    range = "contain",
+    rest = 1,
+    onProgress,
+  }: { range?: ScrollRange; rest?: number; onProgress?: (progress: number) => void } = {},
+) {
+  return useScrollProgress(
+    ref,
+    (p) => {
+      ref.current?.style.setProperty("--p", p.toFixed(4));
+      onProgress?.(p);
+    },
+    range,
+    { speed: 14, rest },
+  );
+}
+
+/** CSS for one part of a scroll scene: 0 until `--p` reaches `from`, 1 once it reaches `to`. Use it inside calc(). */
+export const phase = (from: number, to: number) => `clamp(0, (var(--p) - ${from}) / ${to - from}, 1)`;
 
 /** Degrees. `y` turns left and right, `x` tips up and down. */
 export type SpinState = { x: number; y: number };
