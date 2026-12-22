@@ -1,7 +1,6 @@
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { Wordmark } from "./logo";
 import { CommandMenu } from "./command-menu";
-import { buildSearchIndex } from "@/lib/search-index";
 
 export const GITHUB_URL = "https://github.com/shifulaboratories/design";
 
@@ -26,7 +25,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex min-w-0 items-center gap-3">
-          <CommandMenu items={buildSearchIndex()} />
+          <CommandMenu />
         </div>
       </div>
     </header>

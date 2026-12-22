@@ -39,9 +39,26 @@ function score(item: SearchItem, terms: string[]) {
 
 /**
  * ⌘K / Ctrl+K (or "/") search across components, examples and themes.
- * The index is built on the server and passed in, so there is nothing to fetch.
+ * The index (/search.json) is fetched once, on hover, focus or first open.
  */
-export function CommandMenu({ items }: { items: SearchItem[] }) {
+export function CommandMenu() {
+  const [items, setItems] = React.useState<SearchItem[]>([]);
+  const [status, setStatus] = React.useState<"loading" | "ready" | "error">("loading");
+  const requested = React.useRef(false);
+  const load = React.useCallback(async () => {
+    if (requested.current) return;
+    requested.current = true;
+    setStatus("loading");
+    try {
+      const res = await fetch("/search.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setItems(await res.json());
+      setStatus("ready");
+    } catch {
+      requested.current = false; // let the next open try again
+      setStatus("error");
+    }
+  }, []);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
@@ -59,12 +76,13 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         returnFocus.current = document.activeElement as HTMLElement | null;
+        void load();
         setOpen((o) => !o);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [load]);
 
   React.useEffect(() => {
     if (open) {
@@ -124,7 +142,10 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
     <>
       <button
         type="button"
+        onPointerEnter={load}
+        onFocus={load}
         onClick={() => {
+          void load();
           returnFocus.current = document.activeElement as HTMLElement | null;
           setOpen(true);
         }}
@@ -133,7 +154,7 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
       >
         <Search className="size-3.5" />
         <span className="sr-only xl:not-sr-only">Search</span>
-        <kbd aria-hidden className="hidden whitespace-nowrap font-mono text-[10px] text-muted sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <kbd aria-hidden className="hidden whitespace-nowrap text-xs text-muted sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
 
       {open && (
@@ -217,12 +238,15 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
                   </li>
                 );
               })}
-              {!flat.length && <li className="px-3 py-8 text-center text-sm text-muted">No matches for “{query}”.</li>}
+              {!flat.length && (
+                <li className="px-3 py-8 text-center text-sm text-muted">
+                  {status === "loading" ? "Loading…" : status === "error" ? "Search didn’t load. Close it and try again." : `No matches for “${query}”.`}
+                </li>
+              )}
             </ul>
             <div className="label flex gap-4 border-t border-border px-4 py-2 text-muted">
               <span>↑↓ to move</span>
               <span>↵ to open</span>
-              <span className="ml-auto">{items.filter((i) => i.kind === "component").length} components</span>
             </div>
           </div>
         </div>
