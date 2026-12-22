@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { HoverLink as Link } from "@/components/site/hover-link";
 import { highlight } from "@/lib/highlight";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Command } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
-import { defaultTheme, themeToCss } from "@/lib/themes";
+import { defaultTheme, themes, themeToCss } from "@/lib/themes";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pageMetadata } from "@/lib/seo";
+import { installCommand, MCP_URL, mcpCommand } from "@/lib/links";
 import { PageSchema } from "@/components/site/page-schema";
 
 export const metadata: Metadata = pageMetadata("/docs");
@@ -15,7 +15,9 @@ export const metadata: Metadata = pageMetadata("/docs");
 const toc = [
   ["requirements", "Requirements"],
   ["cli", "Install with the shadcn CLI"],
+  ["agent", "Build with your agent"],
   ["manual", "Install by hand"],
+  ["themes", "Themes"],
   ["tokens", "Tokens"],
   ["utilities", "Utilities"],
   ["new-theme", "Make your own theme"],
@@ -41,7 +43,7 @@ function H2({ id, n, children }: { id: string; n: string; children: React.ReactN
 
 export default async function DocsPage() {
   const utils = readFileSync(join(process.cwd(), "lib/utils.ts"), "utf8");
-  const [cssHtml, utilsHtml, usageHtml, newThemeHtml] = await Promise.all([
+  const [cssHtml, utilsHtml, usageHtml, newThemeHtml, cursorHtml, promptHtml] = await Promise.all([
     code(themeToCss(defaultTheme), "css"),
     code(utils, "ts"),
     code(
@@ -71,6 +73,13 @@ export default function Page() {
   --label-transform: none;
 }`,
       "css",
+    ),
+    code(JSON.stringify({ mcpServers: { "shifu-design": { url: MCP_URL } } }, null, 2), "json"),
+    code(
+      `Using the shifu-design MCP server, build a landing page for a plumbing company.
+Use the soft theme. Plan the page first and show me the plan, then install
+each component and put the page together in app/page.tsx.`,
+      "text",
     ),
   ]);
 
@@ -109,10 +118,25 @@ export default function Page() {
           <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json" />
           <Command value="npx shadcn@latest add https://design.shifulab.com/r/pricing.json" />
 
-          <H2 id="manual" n="03">By hand</H2>
+          <H2 id="agent" n="03">Build with your agent</H2>
+          <p>
+            The library has a free MCP server, so Claude Code, Cursor or VS Code can find, install and put components
+            together for you. No account needed. In Claude Code, run this in your project:
+          </p>
+          <Command value={mcpCommand} />
+          <p>
+            In Cursor, add it to <code>.cursor/mcp.json</code> (VS Code uses <code>.vscode/mcp.json</code> with{" "}
+            <code>servers</code> instead of <code>mcpServers</code>):
+          </p>
+          <Code html={cursorHtml} />
+          <p>Then ask for a page by what it&apos;s for. The agent plans the sections, shows you, then installs each part:</p>
+          <Code html={promptHtml} />
+
+          <H2 id="manual" n="04">By hand</H2>
           <p>
             Paste a theme into <code>app/globals.css</code> under <code>@import &quot;tailwindcss&quot;;</code>.
-            This is the Soft theme, the default. Every theme has a Copy CSS button on the <Link className="text-foreground underline underline-offset-4" href="/themes">themes page</Link>.
+            This is the Soft theme, the default. Every other theme is at{" "}
+            <code>/r/theme-&lt;name&gt;.json</code>.
           </p>
           <Code html={cssHtml} />
           <p>
@@ -128,7 +152,22 @@ export default function Page() {
             <code>next/font/google</code> or a stylesheet. The tokens fall back to system fonts if you skip this.
           </p>
 
-          <H2 id="tokens" n="04">Tokens</H2>
+          <H2 id="themes" n="05">Every theme</H2>
+          <p>
+            Each theme is one registry item. Install one and every component follows it. Soft is the default.
+          </p>
+          <ul className="flex flex-col gap-2">
+            {themes.map((t) => (
+              <li key={t.slug} className="flex flex-col gap-1">
+                <span className="text-sm">
+                  {t.name} <span className="text-muted">· {t.tagline}</span>
+                </span>
+                <Command value={installCommand([`theme-${t.slug}`])} />
+              </li>
+            ))}
+          </ul>
+
+          <H2 id="tokens" n="06">Tokens</H2>
           <p>
             Colours: <code>background</code>, <code>surface</code>, <code>surface-2</code>, <code>foreground</code>,{" "}
             <code>muted</code>, <code>border</code>, <code>primary</code>, <code>accent</code>, plus{" "}
@@ -142,7 +181,7 @@ export default function Page() {
             and they default to 2.5rem, normal and none.
           </p>
 
-          <H2 id="utilities" n="05">Utilities you get</H2>
+          <H2 id="utilities" n="07">Utilities you get</H2>
           <p>
             Tokens become normal Tailwind classes: <code>bg-surface</code>, <code>text-muted</code>,{" "}
             <code>border-border</code>, <code>bg-accent</code>, <code>rounded-ui</code>, <code>rounded-pill</code>,{" "}
@@ -151,18 +190,18 @@ export default function Page() {
             for buttons that should follow the label style at any size.
           </p>
 
-          <H2 id="new-theme" n="06">Your own theme</H2>
+          <H2 id="new-theme" n="08">Your own theme</H2>
           <p>
             Start from the closest theme and override a handful of variables. Four or five changes are usually
             enough to make a site feel like its own thing.
           </p>
           <Code html={newThemeHtml} />
           <p>
-            To add a theme to this site, add an entry to <code>lib/themes.ts</code>. It shows up in the theme
-            picker, on the themes page and in the registry automatically.
+            To add a theme to this site, add an entry to <code>lib/themes.ts</code>. It shows up in the registry
+            automatically.
           </p>
 
-          <H2 id="contribute" n="07">Contribute</H2>
+          <H2 id="contribute" n="09">Contribute</H2>
           <p>
             The library is MIT licensed and lives on{" "}
             <a className="text-foreground underline underline-offset-4" href="https://github.com/shifulaboratories/design">GitHub</a>.
