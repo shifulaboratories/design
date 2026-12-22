@@ -1,105 +1,67 @@
-import type { ComponentType } from "react";
-import ToolCalls from "./tool-calls";
-import PromptComposer from "./prompt-composer";
-import ActivityFeed from "./activity-feed";
-import Avatar from "./avatar";
-import Badge from "./badge";
-import Button from "./button";
-import Card from "./card";
-import CtaBanner from "./cta-banner";
-import Faq from "./faq";
-import FeatureGrid from "./feature-grid";
-import Hero from "./hero";
-import Input from "./input";
-import LogoCloud from "./logo-cloud";
-import Navbar from "./navbar";
-import Pricing from "./pricing";
-import Progress from "./progress";
-import SiteFooter from "./site-footer";
-import StatCard from "./stat-card";
-import Switch from "./switch";
-import TestimonialWallDemo from "./testimonial-wall";
-import BarChartDemo from "./bar-chart";
-import LineChartDemo from "./line-chart";
-import DataGridDemo from "./data-grid";
-import ConversionFunnelDemo from "./conversion-funnel";
-import IntegrationGridDemo from "./integration-grid";
-import CaseStudyDemo from "./case-study";
-import DataChatDemo from "./data-chat";
-import ApprovalQueueDemo from "./approval-queue";
-import BookingCalendarDemo from "./booking-calendar";
-import InvoiceTableDemo from "./invoice-table";
-import ClientPortalDemo from "./client-portal";
-import ContactRecordDemo from "./contact-record";
-import DealPipelineDemo from "./deal-pipeline";
-import InboxDemo from "./inbox";
-import LeadCaptureFormDemo from "./lead-capture-form";
-import WorkflowBuilderDemo from "./workflow-builder";
-import AutomationRunLogDemo from "./automation-run-log";
+"use client";
 
-import ToastStackDemo from "./toast-stack";
-import AppShellDemo from "./app-shell";
-import TabsDemo from "./tabs";
-import DropdownMenuDemo from "./dropdown-menu";
-import TooltipDemo from "./tooltip";
-import DialogDemo from "./dialog";
-import CommandDialogDemo from "./command-dialog";
-import SettingsLayoutDemo from "./settings-layout";
-import AuthFormDemo from "./auth-form";
-import SelectDemo from "./select";
-import DatePickerDemo from "./date-picker";
-import FileUploadDemo from "./file-upload";
-import MultiStepFormDemo from "./multi-step-form";
+import { createElement, type ComponentType } from "react";
+import dynamic from "next/dynamic";
 
-export const demos: Record<string, ComponentType> = {
-  "activity-feed": ActivityFeed,
-  avatar: Avatar,
-  badge: Badge,
-  button: Button,
-  card: Card,
-  "cta-banner": CtaBanner,
-  faq: Faq,
-  "feature-grid": FeatureGrid,
-  hero: Hero,
-  input: Input,
-  "logo-cloud": LogoCloud,
-  navbar: Navbar,
-  pricing: Pricing,
-  progress: Progress,
-  "site-footer": SiteFooter,
-  "stat-card": StatCard,
-  switch: Switch,
-  "tool-calls": ToolCalls,
-  "prompt-composer": PromptComposer,
-  "testimonial-wall": TestimonialWallDemo,
-  "bar-chart": BarChartDemo,
-  "line-chart": LineChartDemo,
-  "data-grid": DataGridDemo,
-  "conversion-funnel": ConversionFunnelDemo,
-  "integration-grid": IntegrationGridDemo,
-  "case-study": CaseStudyDemo,
-  "data-chat": DataChatDemo,
-  "approval-queue": ApprovalQueueDemo,
-  "booking-calendar": BookingCalendarDemo,
-  "invoice-table": InvoiceTableDemo,
-  "client-portal": ClientPortalDemo,
-  "contact-record": ContactRecordDemo,
-  "deal-pipeline": DealPipelineDemo,
-  "inbox": InboxDemo,
-  "lead-capture-form": LeadCaptureFormDemo,
-  "workflow-builder": WorkflowBuilderDemo,
-  "automation-run-log": AutomationRunLogDemo,
-  "toast-stack": ToastStackDemo,
-  "app-shell": AppShellDemo,
-  "tabs": TabsDemo,
-  "dropdown-menu": DropdownMenuDemo,
-  "tooltip": TooltipDemo,
-  "dialog": DialogDemo,
-  "command-dialog": CommandDialogDemo,
-  "settings-layout": SettingsLayoutDemo,
-  "auth-form": AuthFormDemo,
-  "select": SelectDemo,
-  "date-picker": DatePickerDemo,
-  "file-upload": FileUploadDemo,
-  "multi-step-form": MultiStepFormDemo,
+/**
+ * Every demo by component name. Each is imported dynamically from this client
+ * module, so a page loads the code for the demo it shows and not for the whole
+ * library. (From a server module, Next.js puts them all in one bundle.)
+ */
+const demos: Record<string, ComponentType> = {
+  "activity-feed": dynamic(() => import("./activity-feed")),
+  avatar: dynamic(() => import("./avatar")),
+  badge: dynamic(() => import("./badge")),
+  button: dynamic(() => import("./button")),
+  card: dynamic(() => import("./card")),
+  "cta-banner": dynamic(() => import("./cta-banner")),
+  faq: dynamic(() => import("./faq")),
+  "feature-grid": dynamic(() => import("./feature-grid")),
+  hero: dynamic(() => import("./hero")),
+  input: dynamic(() => import("./input")),
+  "logo-cloud": dynamic(() => import("./logo-cloud")),
+  navbar: dynamic(() => import("./navbar")),
+  pricing: dynamic(() => import("./pricing")),
+  progress: dynamic(() => import("./progress")),
+  "site-footer": dynamic(() => import("./site-footer")),
+  "stat-card": dynamic(() => import("./stat-card")),
+  switch: dynamic(() => import("./switch")),
+  "tool-calls": dynamic(() => import("./tool-calls")),
+  "prompt-composer": dynamic(() => import("./prompt-composer")),
+  "testimonial-wall": dynamic(() => import("./testimonial-wall")),
+  "bar-chart": dynamic(() => import("./bar-chart")),
+  "line-chart": dynamic(() => import("./line-chart")),
+  "data-grid": dynamic(() => import("./data-grid")),
+  "conversion-funnel": dynamic(() => import("./conversion-funnel")),
+  "integration-grid": dynamic(() => import("./integration-grid")),
+  "case-study": dynamic(() => import("./case-study")),
+  "data-chat": dynamic(() => import("./data-chat")),
+  "approval-queue": dynamic(() => import("./approval-queue")),
+  "booking-calendar": dynamic(() => import("./booking-calendar")),
+  "invoice-table": dynamic(() => import("./invoice-table")),
+  "client-portal": dynamic(() => import("./client-portal")),
+  "contact-record": dynamic(() => import("./contact-record")),
+  "deal-pipeline": dynamic(() => import("./deal-pipeline")),
+  inbox: dynamic(() => import("./inbox")),
+  "lead-capture-form": dynamic(() => import("./lead-capture-form")),
+  "workflow-builder": dynamic(() => import("./workflow-builder")),
+  "automation-run-log": dynamic(() => import("./automation-run-log")),
+  "toast-stack": dynamic(() => import("./toast-stack")),
+  "app-shell": dynamic(() => import("./app-shell")),
+  tabs: dynamic(() => import("./tabs")),
+  "dropdown-menu": dynamic(() => import("./dropdown-menu")),
+  tooltip: dynamic(() => import("./tooltip")),
+  dialog: dynamic(() => import("./dialog")),
+  "command-dialog": dynamic(() => import("./command-dialog")),
+  "settings-layout": dynamic(() => import("./settings-layout")),
+  "auth-form": dynamic(() => import("./auth-form")),
+  select: dynamic(() => import("./select")),
+  "date-picker": dynamic(() => import("./date-picker")),
+  "file-upload": dynamic(() => import("./file-upload")),
+  "multi-step-form": dynamic(() => import("./multi-step-form")),
 };
+
+/** One component's demo. Still rendered on the server. */
+export function Demo({ name }: { name: string }) {
+  return demos[name] ? createElement(demos[name]) : null;
+}

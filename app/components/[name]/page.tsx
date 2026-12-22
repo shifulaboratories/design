@@ -6,7 +6,7 @@ import { ComponentPreview } from "@/components/site/component-preview";
 import { UseActions } from "@/components/site/use-actions";
 import { componentPrompt, installCommand } from "@/lib/links";
 import { getEntry, registry } from "@/registry";
-import { demos } from "@/registry/demos";
+import { Demo } from "@/registry/demos";
 import { ComponentDocsView } from "@/components/site/component-docs";
 import type { ComponentDocs } from "@/lib/component-docs";
 import { readFileSync } from "node:fs";
@@ -42,7 +42,6 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
   const { name } = await props.params;
   const entry = getEntry(name);
   if (!entry) notFound();
-  const Demo = demos[name];
   const src = loadSources()[name];
 
   return (
@@ -62,7 +61,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
       {/* Components title their own panels with h3, so give the preview an h2 to keep the heading order. */}
       <h2 className="sr-only">Preview</h2>
       <ComponentPreview name={entry.name} layout={entry.layout ?? "center"} sourceHtml={src.sourceHtml}>
-        <Demo />
+        <Demo name={name} />
       </ComponentPreview>
 
       <ComponentDocsView docs={loadDocs()[name]} packages={["clsx", "tailwind-merge", ...(entry.dependencies ?? [])]} />
