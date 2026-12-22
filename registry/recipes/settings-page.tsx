@@ -44,7 +44,7 @@ export default function SettingsPage() {
             <Field label="Full name">
               <Input defaultValue="Rosa Romero" />
             </Field>
-            <Field label="Work email" hint="Used for sign-in and alerts.">
+            <Field label="Work email">
               <Input type="email" defaultValue="rosa@northwind.co" />
             </Field>
           </div>

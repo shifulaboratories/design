@@ -5,7 +5,6 @@
  * (Send reminder for overdue, Mark paid for open).
  *
  * Use when: a service business or agency tracks the invoices it has sent to clients and who still owes what.
- * For a customer's own subscription receipts, use billing-history instead.
  *
  * Usage:
  * ```tsx

@@ -3,7 +3,7 @@ import { Navbar } from "@/components/ui/navbar";
 
 export default function NavbarDemo() {
   return (
-    <div className="min-h-[26rem] w-full">
+    <div className="flex min-h-[26rem] w-full flex-col justify-between gap-8 pb-6">
       <Navbar
         brand="Northwind"
         links={[
@@ -45,6 +45,16 @@ export default function NavbarDemo() {
         ]}
         signIn={{ label: "Client login", href: "#" }}
         cta={{ label: "Book a call", href: "#" }}
+      />
+      <Navbar
+        floating
+        brand="Kitefield"
+        links={[
+          { label: "Product", href: "#" },
+          { label: "Customers", href: "#" },
+          { label: "Pricing", href: "#" },
+        ]}
+        cta={{ label: "Get a demo", href: "#" }}
       />
     </div>
   );

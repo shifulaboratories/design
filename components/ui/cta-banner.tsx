@@ -28,7 +28,7 @@ export function CtaBanner({
   className?: string;
 }) {
   return (
-    <section className={cn("mx-auto max-w-6xl px-5 py-16", className)}>
+    <section className={cn("mx-auto w-full max-w-6xl px-5 py-16", className)}>
       <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-ui bg-accent p-8 text-accent-foreground md:flex-row md:items-end md:justify-between md:p-12">
         <div className="relative z-10 flex max-w-2xl flex-col gap-3">
           <h2 className="display text-3xl md:text-5xl">{title}</h2>

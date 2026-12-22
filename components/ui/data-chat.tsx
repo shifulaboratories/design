@@ -4,7 +4,6 @@
  * the query that produced them (folded away), plus follow-up suggestions and an input.
  *
  * Use when: a product lets people ask plain-English questions of their CRM, spreadsheet or database and see the numbers.
- * For answers drawn from documents with citations, use CitedAnswer instead.
  *
  * Usage:
  *   <DataChat
