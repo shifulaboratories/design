@@ -1,6 +1,4 @@
 export function PageHeader({ title, description, children }: {
-  /** No longer shown. Accepted so existing pages keep compiling; leave it out of new ones. */
-  eyebrow?: string;
   title: string;
   description?: string;
   children?: React.ReactNode;
