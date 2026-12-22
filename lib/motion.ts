@@ -218,7 +218,7 @@ export function useScrollProgress(
     const top = scroller ? scroller.getBoundingClientRect().top + scroller.clientTop : 0;
     const view = scroller ? scroller.clientHeight : window.innerHeight;
     const distance = Math.max(1, box.height + (from - to) * view);
-    return { scroller, distance, progress: clamp((from * view - (box.top - top)) / distance) };
+    return { scroller, distance, raw: (from * view - (box.top - top)) / distance };
   }, [ref, from, to]);
 
   React.useEffect(() => {
@@ -230,7 +230,7 @@ export function useScrollProgress(
     }
     let last = -1;
     const loop = createLoop((dt) => {
-      const goal = measure().progress;
+      const goal = clamp(measure().raw);
       let next = last < 0 ? goal : damp(last, goal, speed, dt);
       if (Math.abs(goal - next) < 0.0005) next = goal;
       if (next !== last) latest.current((last = next));
@@ -254,7 +254,7 @@ export function useScrollProgress(
     (progress: number) => {
       if (!ref.current || still !== undefined) return;
       const now = measure();
-      (now.scroller ?? window).scrollBy({ top: (progress - now.progress) * now.distance });
+      (now.scroller ?? window).scrollBy({ top: (progress - now.raw) * now.distance });
     },
     [ref, measure, still],
   );
