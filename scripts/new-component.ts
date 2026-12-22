@@ -1,7 +1,7 @@
 /**
  * Scaffolds a component in the agent-friendly format.
  *
- *   npm run new:component -- <name> [--category blocks] [--theme cobalt] [--title "Deal card"]
+ *   npm run new:component -- <name> [--category app] [--theme cobalt] [--title "Deal card"]
  *
  * Writes components/ui/<name>.tsx and registry/demos/<name>.tsx from templates/component/,
  * registers the demo in registry/demos/index.ts and adds a registry entry with TODO metadata.
@@ -16,7 +16,7 @@ import { themes } from "../lib/themes";
 const ROOT = join(__dirname, "..");
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { category: { type: "string", default: "blocks" }, theme: { type: "string" }, title: { type: "string" } },
+  options: { category: { type: "string", default: "app" }, theme: { type: "string" }, title: { type: "string" } },
 });
 
 const name = positionals[0];
@@ -24,7 +24,7 @@ const die = (msg: string) => {
   console.error(msg);
   process.exit(1);
 };
-if (!name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) die("Usage: npm run new:component -- <kebab-case-name> [--category blocks] [--theme cobalt]");
+if (!name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) die("Usage: npm run new:component -- <kebab-case-name> [--category app] [--theme cobalt]");
 if (!categories.some((c) => c.slug === values.category))
   die(`Unknown category "${values.category}". Pick one of: ${categories.map((c) => c.slug).join(", ")}`);
 if (values.theme && !themes.some((t) => t.slug === values.theme))

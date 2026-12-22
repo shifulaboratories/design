@@ -117,7 +117,7 @@ async function main() {
     const source = read(`components/ui/${entry.name}.tsx`);
     const demo = read(`registry/demos/${entry.name}.tsx`);
     sources[entry.name] = { source, sourceHtml: await highlight(source), demo, demoHtml: await highlight(demo) };
-    const type = entry.category === "primitives" ? "registry:ui" : "registry:block";
+    const type = entry.category === "basics" ? "registry:ui" : "registry:block";
     write(entry.name, {
       type,
       title: entry.title,

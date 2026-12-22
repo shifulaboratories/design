@@ -67,11 +67,9 @@ export default async function RecipePage(props: PageProps<"/recipes/[slug]">) {
       <ComponentPreview
         name={`recipe-${recipe.slug}`}
         layout="full"
-        source={src.source}
         sourceHtml={src.sourceHtml}
         embedPath={`/embed/recipe/${recipe.slug}`}
         initialTheme={recipe.theme}
-        codeLabel="Code"
         minHeight={560}
       >
         <Screen />

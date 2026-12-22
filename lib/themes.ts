@@ -655,6 +655,12 @@ export const themes: Theme[] = [
 
 export const defaultTheme = themes[0];
 
+/**
+ * The four themes the site offers in its pickers and has gallery thumbnails for.
+ * Every other theme still installs from the CLI, the registry and the MCP server.
+ */
+export const featuredThemes: Theme[] = ["soft", "porcelain", "cobalt", "shifu"].map((slug) => themes.find((t) => t.slug === slug)!);
+
 export function getTheme(slug: string | undefined): Theme {
   return themes.find((t) => t.slug === slug) ?? defaultTheme;
 }

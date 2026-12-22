@@ -12,7 +12,7 @@ npm run dev
 ## Add a component
 
 ```bash
-npm run new:component -- deal-card --category blocks --theme cobalt
+npm run new:component -- deal-card --category app --theme cobalt
 ```
 
 This writes `components/ui/deal-card.tsx` and `registry/demos/deal-card.tsx` from `templates/component/`, registers the demo and adds a registry entry full of `TODO`s. CI fails until the TODOs are gone.

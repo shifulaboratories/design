@@ -50,7 +50,7 @@ npm run a11y       # axe + keyboard focus check on every page, every component i
 
 Every component is written so an agent (or a person) can paste one file and go: one file, imports limited to React, `lucide-react` and `cn`, a JSDoc header with a purpose line, a "Use when" line and a minimal usage example, data-driven props with defaults, and only theme token utilities for colour, shape and type. Give its registry entry `tags`, a one-sentence `useWhen`, and `theme` if it was designed in a particular theme; the agent manifest and MCP server read those.
 
-1. Run `npm run new:component -- <name> --category blocks` to scaffold the component, its demo and its registry entry.
+1. Run `npm run new:component -- <name> --category app` to scaffold the component, its demo and its registry entry.
 2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
 4. Check it in every theme with the picker in the header, then run `npm run check:components`.

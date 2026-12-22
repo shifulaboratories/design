@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { defaultTheme, getTheme, themes, themeStyle, type Theme } from "@/lib/themes";
+import { defaultTheme, featuredThemes, getTheme, themeStyle, type Theme } from "@/lib/themes";
 
 const STORAGE_KEY = "sd-preview-theme-v2";
 
@@ -60,11 +60,29 @@ export function PreviewScope(props: Omit<React.ComponentProps<typeof ThemeScope>
   return <ThemeScope theme={theme} {...props} />;
 }
 
-export function ThemePicker({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
-  const { theme, setTheme } = usePreviewTheme();
+/**
+ * Swatches for the featured themes. Follows the site-wide preview theme unless
+ * `value` and `onChange` are given. A current theme outside the featured four
+ * (say, one saved on an earlier visit) is listed too, so something is always selected.
+ */
+export function ThemePicker({
+  size = "sm",
+  className,
+  value,
+  onChange,
+}: {
+  size?: "sm" | "lg";
+  className?: string;
+  value?: Theme;
+  onChange?: (slug: string) => void;
+}) {
+  const site = usePreviewTheme();
+  const theme = value ?? site.theme;
+  const setTheme = onChange ?? site.setTheme;
+  const options = featuredThemes.some((t) => t.slug === theme.slug) ? featuredThemes : [theme, ...featuredThemes];
   return (
     <div role="radiogroup" aria-label="Preview theme" className={cn("flex items-center", size === "lg" ? "flex-wrap gap-2" : "min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none] sm:gap-1", className)}>
-      {themes.map((t) => {
+      {options.map((t) => {
         const active = t.slug === theme.slug;
         return (
           <button
