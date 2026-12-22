@@ -112,6 +112,11 @@ body,
   --text-7xl: 4.5rem;
 }
 
+/* Whole-pixel title lines keep everything below them, previews included, on the pixel grid. */
+.display:where(:not([data-theme] *)) {
+  line-height: round(1.02em, 1px);
+}
+
 /* Site-only helpers */
 :not(pre) > code {
   overflow-wrap: break-word;

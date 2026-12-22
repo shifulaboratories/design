@@ -1,10 +1,7 @@
-import { HoverLink as Link } from "@/components/site/hover-link";
+import { ChevronDown } from "lucide-react";
+import { ComponentCard } from "@/components/site/component-card";
 import { CopyButton } from "@/components/site/copy-button";
 import { a11yGuidance, relatedComponents, type ComponentDocs, type ExportDoc } from "@/lib/component-docs";
-import type { RegistryEntry } from "@/registry";
-import { cn } from "@/lib/utils";
-
-const relCols: Record<number, string> = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3" };
 
 /** Renders `code` spans in the extracted prose (JSDoc and accessibility notes). */
 function Prose({ text }: { text: string }) {
@@ -23,16 +20,16 @@ function Prose({ text }: { text: string }) {
   );
 }
 
+/** A closed-by-default row, so the page stays short until someone wants the detail. */
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="display mb-5 text-2xl">
-        <a href={`#${id}`} className="hover:text-accent">
-          {title}
-        </a>
-      </h2>
-      {children}
-    </section>
+    <details id={id} className="group scroll-mt-24 border-b border-border">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+        <h2 className="text-xl font-medium">{title}</h2>
+        <ChevronDown aria-hidden className="size-4 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+      </summary>
+      <div className="pb-8">{children}</div>
+    </details>
   );
 }
 
@@ -65,7 +62,7 @@ function PropsTable({ x, multiple }: { x: ExportDoc; multiple: boolean }) {
             <tbody>
               {x.props.map((p) => (
                 <tr key={p.name} className="border-t border-border align-top">
-                  <th scope="row" className="px-4 py-3 font-mono text-[13px] font-normal whitespace-nowrap">
+                  <th scope="row" className="px-4 py-3 font-mono text-sm font-normal whitespace-nowrap">
                     {p.name}
                     {p.required && (
                       <span className="ml-1 text-accent" title="Required">
@@ -100,33 +97,15 @@ function PropsTable({ x, multiple }: { x: ExportDoc; multiple: boolean }) {
   );
 }
 
-function RelatedList({ label, items }: { label: string; items: RegistryEntry[] }) {
-  if (!items.length) return null;
-  return (
-    <div className="bg-background p-5">
-      <p className="label text-muted">{label}</p>
-      <ul className="mt-3 flex flex-col gap-3">
-        {items.map((e) => (
-          <li key={e.name}>
-            <Link href={`/components/${e.name}`} className="group block">
-              <span className="text-sm group-hover:text-accent">{e.title}</span>
-              <span className="mt-0.5 block text-xs text-muted">{e.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Usage, props, accessibility and related components for one component page. */
-export function ComponentDocsView({ docs }: { docs: ComponentDocs }) {
+/** Usage, props and accessibility notes, folded away, then a few related components. */
+export function ComponentDocsView({ docs, packages }: { docs: ComponentDocs; packages: string[] }) {
   const a11y = [...(a11yGuidance[docs.name] ?? []), ...docs.a11y];
-  const rel = relatedComponents(docs.name);
+  const { uses, similar, usedBy } = relatedComponents(docs.name);
+  const related = [...new Map([...uses, ...similar, ...usedBy].map((e) => [e.name, e])).values()].slice(0, 4);
   const multiple = docs.exports.length > 1;
 
   return (
-    <div>
+    <div className="mt-10">
       <Section id="usage" title="Usage">
         {docs.useWhen && (
           <p className="mb-4 max-w-2xl text-muted">
@@ -138,10 +117,13 @@ export function ComponentDocsView({ docs }: { docs: ComponentDocs }) {
             <CopyButton value={docs.usageCode ?? ""} label="Copy usage example" className="bg-[#101010]" />
           </div>
           <div
-            className="max-h-[480px] overflow-auto bg-[#101010] p-5 pr-28 text-[13px]"
+            className="max-h-[480px] overflow-auto bg-[#101010] p-5 pr-28 text-sm"
             dangerouslySetInnerHTML={{ __html: docs.usageHtml ?? "" }}
           />
         </div>
+        <p className="mt-3 text-xs text-muted">
+          Packages: <code className="font-mono text-foreground">{packages.join(", ")}</code>
+        </p>
         {docs.helpers.length || docs.types.length ? (
           <p className="mt-3 text-xs text-muted">
             {docs.helpers.length ? (
@@ -209,14 +191,17 @@ export function ComponentDocsView({ docs }: { docs: ComponentDocs }) {
         </Section>
       ) : null}
 
-      {rel.uses.length + rel.usedBy.length + rel.similar.length ? (
-        <Section id="related" title="Related components">
-          <div className={cn("grid gap-px border border-border bg-border", relCols[[rel.uses, rel.usedBy, rel.similar].filter((l) => l.length).length])}>
-            <RelatedList label="Uses" items={rel.uses} />
-            <RelatedList label="Used by" items={rel.usedBy} />
-            <RelatedList label="Similar" items={rel.similar} />
+      {related.length ? (
+        <section aria-labelledby="related" className="mt-14">
+          <h2 id="related" className="mb-5 text-xl font-medium">
+            Related
+          </h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
+            {related.map((e) => (
+              <ComponentCard key={e.name} name={e.name} title={e.title} />
+            ))}
           </div>
-        </Section>
+        </section>
       ) : null}
     </div>
   );

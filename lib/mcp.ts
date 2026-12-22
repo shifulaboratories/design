@@ -134,7 +134,7 @@ const tools: Tool[] = [
     annotations: { readOnlyHint: true },
     run: (_args, { kit }) => {
       if (!kit)
-        return `No kit connected. Results are unpersonalised. The person can favourite components at ${SITE}/components and connect a key from ${SITE}/kit. Default theme: soft.`;
+        return `No kit connected. Results are unpersonalised. The person can favourite components at ${SITE}/components and connect a key from ${SITE}/components?category=saved. Default theme: soft.`;
       const notes = Object.entries(kit.notes);
       return [
         `Default theme: ${kit.themes[0] ?? "soft"}${kit.themes.length > 1 ? ` (also likes: ${kit.themes.slice(1).join(", ")})` : ""}`,
@@ -310,7 +310,7 @@ const tools: Tool[] = [
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
     run: async (args, { kit, save }) => {
-      if (!kit || !save) return `No key connected, so nothing was saved. The person can create one at ${SITE}/kit.`;
+      if (!kit || !save) return `No key connected, so nothing was saved. The person can create one at ${SITE}/components?category=saved.`;
       const name = str(args.name) ?? "";
       if (!getEntry(name)) return `Unknown component "${name}".`;
       const favorites = kit.favorites.filter((n) => n !== name);

@@ -206,8 +206,8 @@ export function FavoriteButton({
     <button
       type="button"
       aria-pressed={on}
-      aria-label={on ? `Remove ${label ?? name} from your kit` : `Add ${label ?? name} to your kit`}
-      title={on ? "In your kit" : "Add to your kit"}
+      aria-label={on ? `Remove ${label ?? name} from saved` : `Save ${label ?? name}`}
+      title={on ? "Saved" : "Save"}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

@@ -67,27 +67,3 @@ export function TemplatePreview({
     </div>
   );
 }
-
-/** A small, non-interactive live render of an example for cards, scaled to fit its box. */
-export function TemplateThumb({ theme, children, className }: { theme: string; children: React.ReactNode; className?: string }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [scale, setScale] = React.useState(0.3);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / 1280));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={cn("relative aspect-[16/10] overflow-hidden", className)} aria-hidden inert>
-      <ThemeScope
-        theme={getTheme(theme)}
-        className="pointer-events-none absolute top-0 left-0 w-[1280px] origin-top-left"
-        style={{ transform: `scale(${scale})` }}
-      >
-        {children}
-      </ThemeScope>
-    </div>
-  );
-}
