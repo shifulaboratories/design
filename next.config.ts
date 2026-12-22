@@ -4,8 +4,33 @@ import type { NextConfig } from "next";
 // for an hour and serve the old copy for a day while they fetch the new one.
 const registryCache = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
 
+// Pages that were merged or removed in the Dec 2026 simplification. Permanent, so
+// search engines move their ranking to the new page. Keep these: old links live on.
+const moved: [string, string][] = [
+  ["/templates", "/examples"],
+  ["/templates/:slug", "/examples/:slug"],
+  ["/recipes", "/examples"],
+  ["/recipes/:slug", "/examples/:slug"],
+  ["/showcase", "/examples"],
+  ["/showcase/crm", "/examples/crm"],
+  ["/showcase/ops-dashboard", "/examples/ops-dashboard"],
+  ["/showcase/landing-page", "/examples/landing-page"],
+  ["/showcase/:slug", "/examples"],
+  ["/embed/recipe/:slug", "/examples/:slug"],
+  ["/guides/build-a-site-with-your-agent", "/docs#agent"],
+  ["/guides/make-your-own-theme", "/docs#new-theme"],
+  ["/guides/:slug*", "/docs"],
+  ["/resources", "/docs"],
+  ["/playbooks/:slug*", "/"],
+  ["/tools/:slug*", "/"],
+  ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       { source: "/r/:path*", headers: [{ key: "Cache-Control", value: registryCache }, { key: "Access-Control-Allow-Origin", value: "*" }] },

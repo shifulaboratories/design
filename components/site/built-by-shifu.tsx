@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { buttonVariants } from "@/components/ui/button";
-import { caseStudies, services, showcase, WORK_WITH_US_URL } from "@/lib/showcase";
+import { caseStudies, serviceExample, services, WORK_WITH_US_URL } from "@/lib/showcase";
 
 /**
  * The "Built by Shifu" section: what Shifu does for clients, one case-study
@@ -30,7 +30,7 @@ export function BuiltByShifu({ index }: { index?: string }) {
       <ul className="grid gap-px border border-border bg-border md:grid-cols-3">
         {caseStudies.map((c) => {
           const service = services[c.service];
-          const example = showcase.find((e) => e.service === c.service);
+          const example = serviceExample[c.service];
           return (
             <li key={c.service} className="flex flex-col gap-6 bg-background p-6 md:p-8">
               <div className="flex items-center justify-between gap-3">
@@ -59,10 +59,10 @@ export function BuiltByShifu({ index }: { index?: string }) {
               </div>
               {example && (
                 <Link
-                  href={`/showcase/${example.slug}`}
+                  href={`/examples/${example.slug}`}
                   className="label mt-auto flex items-center gap-2 text-muted transition-colors hover:text-accent"
                 >
-                  See the {example.title.toLowerCase()} example <ArrowRight className="size-3" />
+                  See the {example.title} example <ArrowRight className="size-3" />
                 </Link>
               )}
             </li>

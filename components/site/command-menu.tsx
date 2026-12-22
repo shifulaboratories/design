@@ -6,7 +6,7 @@ import { Box, CornerDownLeft, FileText, Hash, LayoutTemplate, Palette, Search } 
 import { cn } from "@/lib/utils";
 
 export type SearchItem = {
-  kind: "component" | "recipe" | "theme" | "tag" | "page";
+  kind: "component" | "example" | "theme" | "tag" | "page";
   label: string;
   hint: string;
   href: string;
@@ -16,12 +16,12 @@ export type SearchItem = {
 
 const KIND: Record<SearchItem["kind"], { title: string; icon: React.ComponentType<{ className?: string }> }> = {
   component: { title: "Components", icon: Box },
-  recipe: { title: "Recipes", icon: LayoutTemplate },
+  example: { title: "Examples", icon: LayoutTemplate },
   theme: { title: "Themes", icon: Palette },
   tag: { title: "Tags", icon: Hash },
   page: { title: "Pages", icon: FileText },
 };
-const ORDER: SearchItem["kind"][] = ["component", "recipe", "theme", "tag", "page"];
+const ORDER: SearchItem["kind"][] = ["component", "example", "theme", "tag", "page"];
 
 /** Ranks an item for a query: label prefix > label word > label substring > keywords. 0 = no match. */
 function score(item: SearchItem, terms: string[]) {
@@ -39,7 +39,7 @@ function score(item: SearchItem, terms: string[]) {
 }
 
 /**
- * ⌘K / Ctrl+K (or "/") search across components, recipes, themes and tags.
+ * ⌘K / Ctrl+K (or "/") search across components, examples, themes and tags.
  * The index is built on the server and passed in, so there is nothing to fetch.
  */
 export function CommandMenu({ items }: { items: SearchItem[] }) {
@@ -172,7 +172,7 @@ export function CommandMenu({ items }: { items: SearchItem[] }) {
                   setQuery(e.target.value);
                   setActive(0);
                 }}
-                placeholder="Search components, recipes, themes, tags…"
+                placeholder="Search components and examples…"
                 className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
                 role="combobox"
                 aria-expanded="true"
