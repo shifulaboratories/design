@@ -85,7 +85,7 @@ export default function Home() {
               different site. Your choice follows you across the library.
             </p>
           </div>
-          <ThemePicker size="lg" className="flex-wrap" />
+          <ThemePicker />
         </div>
         <PreviewScope className="overflow-hidden border border-border">
           <Navbar

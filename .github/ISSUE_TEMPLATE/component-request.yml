@@ -13,7 +13,7 @@ body:
     id: category
     attributes:
       label: Category
-      description: One of the categories in registry/index.ts, like primitives, blocks, agent or sections.
+      description: One of the categories in registry/index.ts, like basics, data, ai or sections.
     validations:
       required: true
   - type: textarea
