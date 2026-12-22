@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { AutomationRunLog, type AutomationRun, type AutomationRunLogState } from "@/components/ui/automation-run-log";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: AutomationRunLogState; label: string }[] = [
   { value: "ready", label: "Ready" },

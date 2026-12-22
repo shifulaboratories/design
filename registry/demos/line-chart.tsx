@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { LineChart, type LineChartState } from "@/components/ui/line-chart";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: LineChartState; label: string }[] = [
   { value: "ready", label: "Ready" },

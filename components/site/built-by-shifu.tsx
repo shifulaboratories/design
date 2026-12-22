@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { buttonVariants } from "@/components/ui/button";
 import { caseStudies, serviceExample, services, WORK_WITH_US_URL } from "@/lib/showcase";
 

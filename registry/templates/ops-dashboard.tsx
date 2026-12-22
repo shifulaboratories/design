@@ -13,9 +13,9 @@ import { Activity, CalendarPlus, FileText, MapPin, RefreshCw, Send, UserRound } 
 import { ActivityFeed } from "@/components/ui/activity-feed";
 import { Badge } from "@/components/ui/badge";
 import { CommandSearch } from "@/components/ui/command-search";
-import { DataTable } from "@/components/ui/data-table";
-import { KanbanBoard } from "@/components/ui/kanban-board";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { DataTable } from "@/components/ui/data-grid";
+import { KanbanBoard } from "@/components/ui/deal-pipeline";
+import { SegmentedControl } from "@/components/ui/tabs";
 import { StatCard } from "@/components/ui/stat-card";
 import { TaskRows } from "@/components/ui/task-rows";
 

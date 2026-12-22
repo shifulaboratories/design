@@ -26,8 +26,8 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EntityList } from "@/components/ui/entity-list";
-import { MetricRow, MetricTile } from "@/components/ui/metric-tile";
-import { PipelineBoard } from "@/components/ui/pipeline-board";
+import { MetricRow, MetricTile } from "@/components/ui/stat-card";
+import { PipelineBoard } from "@/components/ui/deal-pipeline";
 import { TaskQueue } from "@/components/ui/task-queue";
 
 const company = "Brightwater";

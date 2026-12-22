@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { WorkflowBuilder, type WorkflowBuilderState } from "@/components/ui/workflow-builder";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: WorkflowBuilderState; label: string }[] = [
   { value: "ready", label: "Ready" },

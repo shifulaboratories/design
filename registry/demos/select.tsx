@@ -1,4 +1,4 @@
-import { FormField } from "@/components/ui/form-field";
+import { FormField } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 
 export default function SelectDemo() {

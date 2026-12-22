@@ -17,7 +17,7 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { controlClassName, useFormField, type FieldStatus } from "@/components/ui/form-field";
+import { controlClassName, useFormField, type FieldStatus } from "@/components/ui/input";
 
 export type SelectOption = string | { value: string; label?: string; disabled?: boolean };
 export type SelectGroup = { group: string; options: SelectOption[] };

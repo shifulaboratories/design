@@ -2,8 +2,8 @@
 import * as React from "react";
 import { Archive, Download, Plus, UserPlus } from "lucide-react";
 import { DataGrid, type DataGridColumn, type DataGridState } from "@/components/ui/data-grid";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Sparkline } from "@/components/ui/sparkline";
+import { SegmentedControl } from "@/components/ui/tabs";
+import { Sparkline } from "@/components/ui/stat-card";
 
 type Account = {
   id: string;

@@ -1,8 +1,6 @@
 import { ApprovalCard } from "@/components/ui/approval-card";
 import { PromptComposer } from "@/components/ui/prompt-composer";
-import { ReasoningTrace } from "@/components/ui/reasoning-trace";
-import { ThinkingIndicator } from "@/components/ui/thinking-indicator";
-import { ToolCalls } from "@/components/ui/tool-calls";
+import { ReasoningTrace, ThinkingIndicator, ToolCalls } from "@/components/ui/tool-calls";
 
 /**
  * Agent workspace: one chat turn where an agent thinks, shows its tool calls,

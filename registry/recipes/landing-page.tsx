@@ -5,7 +5,7 @@ import { Hero } from "@/components/ui/hero";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Navbar } from "@/components/ui/navbar";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { Testimonial } from "@/components/ui/testimonial";
+import { Testimonial } from "@/components/ui/testimonial-wall";
 
 /**
  * Landing page: nav, hero, logos, features, a quote, a CTA and a footer.

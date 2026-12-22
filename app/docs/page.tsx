@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { highlight } from "@/lib/highlight";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { Command } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
 import { defaultTheme, themes, themeToCss } from "@/lib/themes";

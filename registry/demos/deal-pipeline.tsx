@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { DealPipeline, type DealPipelineState } from "@/components/ui/deal-pipeline";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: DealPipelineState; label: string }[] = [
   { value: "ready", label: "Ready" },

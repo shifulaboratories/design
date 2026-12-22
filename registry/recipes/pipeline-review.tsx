@@ -1,6 +1,6 @@
 import { EntityList } from "@/components/ui/entity-list";
-import { MetricRow, MetricTile } from "@/components/ui/metric-tile";
-import { PipelineBoard } from "@/components/ui/pipeline-board";
+import { MetricRow, MetricTile } from "@/components/ui/stat-card";
+import { PipelineBoard } from "@/components/ui/deal-pipeline";
 import { TaskQueue } from "@/components/ui/task-queue";
 
 /**

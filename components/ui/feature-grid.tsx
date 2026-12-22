@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/site/eyebrow";
 
 export type Feature = { icon?: React.ReactNode; title: string; description: string };
 

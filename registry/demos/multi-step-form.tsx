@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import { ChoiceGroup } from "@/components/ui/choice-group";
-import { FormField } from "@/components/ui/form-field";
+import { FormField, TextField } from "@/components/ui/input";
 import { MultiStepForm } from "@/components/ui/multi-step-form";
 import { Select } from "@/components/ui/select";
-import { TextField } from "@/components/ui/text-field";
 
 export default function MultiStepFormDemo() {
   const [name, setName] = React.useState("");

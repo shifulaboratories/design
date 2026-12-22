@@ -1,8 +1,7 @@
 "use client";
 import * as React from "react";
-import { ContactRecord, type ContactRecordState } from "@/components/ui/contact-record";
-import { LeadScoreChip } from "@/components/ui/lead-score-chip";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { ContactRecord, LeadScoreChip, type ContactRecordState } from "@/components/ui/contact-record";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const states: { value: ContactRecordState; label: string }[] = [
   { value: "ready", label: "Ready" },

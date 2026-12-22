@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { BarChart3, Briefcase, Home, Inbox, LifeBuoy, LogOut, Settings, Users, Zap } from "lucide-react";
-import { AppShell } from "@/components/ui/app-shell";
-import { AppTopbar } from "@/components/ui/app-topbar";
+import { AppShell, AppTopbar } from "@/components/ui/app-shell";
 import { CommandDialog } from "@/components/ui/command-dialog";
 
 export default function AppShellDemo() {

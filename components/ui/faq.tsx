@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/site/eyebrow";
 
 /** Accordion built on <details>, so it works with no JavaScript. */
 export function Faq({

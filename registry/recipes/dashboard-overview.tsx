@@ -1,8 +1,8 @@
 import { ActivityFeed } from "@/components/ui/activity-feed";
 import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/data-table";
-import { MetricRow, MetricTile } from "@/components/ui/metric-tile";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { DataTable } from "@/components/ui/data-grid";
+import { MetricRow, MetricTile } from "@/components/ui/stat-card";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 /**
  * Dashboard overview: KPI row, a records table and a live activity feed.

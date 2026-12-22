@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Eyebrow } from "@/components/site/eyebrow";
 
 export function PageHeader({ eyebrow, title, description, children }: {
   eyebrow: string;

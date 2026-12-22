@@ -26,7 +26,7 @@ import { AvatarStack } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CitedAnswer } from "@/components/ui/cited-answer";
-import { DataTable } from "@/components/ui/data-table";
+import { DataTable } from "@/components/ui/data-grid";
 import { Progress } from "@/components/ui/progress";
 import { PromptComposer } from "@/components/ui/prompt-composer";
 import { WeekTimeline } from "@/components/ui/week-timeline";
