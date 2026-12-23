@@ -2,14 +2,19 @@ import type { Metadata } from "next";
 import { highlight } from "@/lib/highlight";
 import { Command } from "@/components/site/copy-button";
 import { PageHeader } from "@/components/site/page-header";
+import { installCommand, MCP_URL, mcpCommand, mcpServer, registryConfig } from "@/lib/links";
+import { isPrivate, settings } from "@/lib/settings";
+import { getEntry, registry } from "@/registry";
 import { defaultTheme, themes, themeToCss } from "@/lib/themes";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pageMetadata } from "@/lib/seo";
-import { MCP_URL, mcpCommand } from "@/lib/links";
 import { PageSchema } from "@/components/site/page-schema";
 
 export const metadata: Metadata = pageMetadata("/docs");
+
+/** A component to show in the install example: pricing, or the first one that is on. */
+const sample = getEntry("pricing")?.name ?? registry[0].name;
 
 const toc = [
   ["requirements", "What you need"],
@@ -41,7 +46,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 export default async function DocsPage() {
   const utils = readFileSync(join(process.cwd(), "lib/utils.ts"), "utf8");
-  const [cssHtml, utilsHtml, usageHtml, newThemeHtml, cursorHtml, promptHtml] = await Promise.all([
+  const [cssHtml, utilsHtml, usageHtml, newThemeHtml, cursorHtml, promptHtml, configHtml] = await Promise.all([
     code(themeToCss(defaultTheme), "css"),
     code(utils, "ts"),
     code(
@@ -72,14 +77,21 @@ export default function Page() {
 }`,
       "css",
     ),
-    code(JSON.stringify({ mcpServers: { "shifu-design": { url: MCP_URL } } }, null, 2), "json"),
+    code(JSON.stringify({ mcpServers: { [settings.slug]: mcpServer(MCP_URL) } }, null, 2), "json"),
     code(
-      `Using the shifu-design MCP server, build a landing page for a plumbing company.
-Use the soft theme. Plan the page first and show me the plan, then install
+      `Using the ${settings.slug} MCP server, build a landing page for a plumbing company.
+Use the ${defaultTheme.slug} theme. Plan the page first and show me the plan, then install
 each component and put the page together in app/page.tsx.`,
       "text",
     ),
+    code(registryConfig, "json"),
   ]);
+
+  const repo = settings.repoUrl && (
+    <a className="text-foreground underline underline-offset-4" href={settings.repoUrl}>
+      {isPrivate ? "the library's repo" : "GitHub"}
+    </a>
+  );
 
   return (
     <>
@@ -105,14 +117,23 @@ each component and put the page together in app/page.tsx.`,
 
           <H2 id="cli">Install with the shadcn CLI</H2>
           <p>
-            Add a theme, then any component, by URL. The CLI brings in the <code>cn()</code> helper and any other files it needs.
+            Add a theme, then any component{isPrivate ? "" : ", by URL"}. The CLI brings in the <code>cn()</code> helper and any other files it needs.
           </p>
-          <Command value="npx shadcn@latest add https://design.shifulab.com/r/theme-soft.json" />
-          <Command value="npx shadcn@latest add https://design.shifulab.com/r/pricing.json" />
+          {isPrivate && (
+            <>
+              <p>
+                This library is private, so first add it to your project&apos;s <code>components.json</code>. Values like{" "}
+                <code>{"${NAME}"}</code> are read from your environment.
+              </p>
+              <Code html={configHtml} />
+            </>
+          )}
+          <Command value={installCommand([`theme-${defaultTheme.slug}`])} />
+          <Command value={installCommand([sample])} />
 
           <H2 id="agent">Build with your agent</H2>
           <p>
-            The library has a free MCP server, so your agent can find and install components for you. In Claude Code, run:
+            The library has {isPrivate ? "an" : "a free"} MCP server, so your agent can find and install components for you. In Claude Code, run:
           </p>
           <Command value={mcpCommand} />
           <p>
@@ -129,7 +150,7 @@ each component and put the page together in app/page.tsx.`,
           </p>
           <details>
             <summary className="w-fit cursor-pointer text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-              Show the Soft theme CSS
+              Show the {defaultTheme.name} theme CSS
             </summary>
             <div className="mt-4">
               <Code html={cssHtml} />
@@ -140,16 +161,16 @@ each component and put the page together in app/page.tsx.`,
           </p>
           <Code html={utilsHtml} />
           <p>
-            Then copy any component file into <code>components/ui/</code> and use it:
+            Then copy any component file into <code>components/ui/</code>{getEntry("hero") ? " and use it:" : "."}
           </p>
-          <Code html={usageHtml} />
+          {getEntry("hero") && <Code html={usageHtml} />}
           <p>
             Load the fonts your theme lists with <code>next/font/google</code>. Without them, the tokens fall back to system fonts.
           </p>
 
           <H2 id="themes">Themes</H2>
           <p>
-            Each theme is one install, and every component follows it. Swap <code>theme-soft</code> in the command above for
+            Each theme is one install, and every component follows it. Swap <code>theme-{defaultTheme.slug}</code> in the command above for
             any of these:
           </p>
           <ul className="flex flex-col gap-2 text-muted [&_code]:font-mono [&_code]:text-sm [&_code]:text-foreground">
@@ -192,17 +213,25 @@ each component and put the page together in app/page.tsx.`,
           </p>
           <Code html={newThemeHtml} />
           <p>
-            To add a theme to this site, add an entry to <code>lib/themes.ts</code>.
+            To add a theme to this site, add an entry to <code>{isPrivate ? "company/themes.ts" : "lib/themes.ts"}</code>.
           </p>
 
           <H2 id="contribute">Contribute</H2>
-          <p>
-            The library is MIT licensed and lives on{" "}
-            <a className="text-foreground underline underline-offset-4" href="https://github.com/shifulaboratories/design">GitHub</a>.
-            A new component is three files: the component in <code>components/ui/</code>, a demo in{" "}
-            <code>registry/demos/</code> and one line in <code>registry/index.ts</code>. Keep it to one file, use
-            only tokens for colour and shape, and check it in every theme.
-          </p>
+          {isPrivate ? (
+            <p>
+              Ask your agent for a new component, or run{" "}
+              <code>npm run new:component -- my-component --company</code> in{" "}
+              {repo ?? "the library's repo"}. Open a pull request, and it goes live when it merges. To turn a component off,
+              list it under <code>components</code> in <code>company/settings.ts</code>.
+            </p>
+          ) : (
+            <p>
+              The library is MIT licensed{repo && <> and lives on {repo}</>}. A new component is three files: the component in{" "}
+              <code>components/ui/</code>, a demo in <code>registry/demos/</code> and one line in{" "}
+              <code>registry/index.ts</code>. Keep it to one file, use only tokens for colour and shape, and check it in every
+              theme.
+            </p>
+          )}
         </article>
       </div>
     </>

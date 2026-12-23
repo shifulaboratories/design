@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { registry } from "../../registry/index";
-import { themes } from "../../lib/themes";
+import { hasTheme, themes } from "../../lib/themes";
 
 /** Light, dark, rounded and square: enough to catch most token regressions without 400 screenshots. */
-const DEFAULT_THEMES = ["soft", "soft-night", "cobalt", "shifu"];
+const DEFAULT_THEMES = ["soft", "soft-night", "cobalt", "shifu"].filter(hasTheme);
 const wanted = process.env.VISUAL_THEMES;
 const themeSlugs =
   wanted === "all" ? themes.map((t) => t.slug) : wanted ? wanted.split(",").map((s) => s.trim()) : DEFAULT_THEMES;

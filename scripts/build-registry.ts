@@ -7,9 +7,11 @@
  *  - registry/__generated__/docs.json  props, usage, accessibility facts per component (see scripts/extract-docs.ts)
  *  - public/llms-full.txt  every component's docs in Markdown for agents (llms.txt itself is app/llms.txt)
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { categories, registry } from "../registry/index";
+import { categories, componentFile, demoFile, registry } from "../registry/index";
+import { installCommand, itemRef } from "../lib/links";
+import { isPrivate, settings } from "../lib/settings";
 import { libsUsed, sharedLibs } from "../registry/libs";
 import { portable, themes, themeTokens } from "../lib/themes";
 import { templateTarget, templates } from "../registry/templates";
@@ -19,15 +21,21 @@ import { extractDocs } from "./extract-docs";
 import { componentMarkdown, importLine, usageExample } from "../lib/component-docs";
 
 const ROOT = join(__dirname, "..");
-const BASE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
+const BASE = process.env.REGISTRY_URL ?? settings.url;
 const OUT = join(ROOT, "public/r");
 const GEN = join(ROOT, "registry/__generated__");
+// Start clean, so a component that was turned off stops being served.
+rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 mkdirSync(GEN, { recursive: true });
 
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
-const url = (name: string) => `${BASE}/r/${name}.json`;
+const url = (name: string) => itemRef(name, BASE);
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+/** A component or demo as people get it: the company's own parts install to components/ui like the rest. */
+const readPart = (p: string) => read(p).replaceAll("@/company/components/", "@/components/ui/");
+/** A page, with the install command in its header pointing at this library. */
+const readPage = (p: string) => read(p).replace(/npx shadcn@latest add \S+\/r\/([\w-]+)\.json/g, (_, name: string) => installCommand([name], BASE));
 
 const utilityCss = {
   "@utility label": {
@@ -126,8 +134,8 @@ async function main() {
   // Components
   const sources: Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }> = {};
   for (const entry of registry) {
-    const source = read(`components/ui/${entry.name}.tsx`);
-    const demo = read(`registry/demos/${entry.name}.tsx`);
+    const source = readPart(componentFile(entry.name));
+    const demo = readPart(demoFile(entry.name));
     sources[entry.name] = { source, sourceHtml: await highlight(source), demo, demoHtml: await highlight(demo) };
     const type = entry.category === "basics" ? "registry:ui" : "registry:block";
     write(entry.name, {
@@ -144,7 +152,7 @@ async function main() {
   // Compose recipes: one item installs the screen and every part it uses.
   const recipeSources: Record<string, { source: string; sourceHtml: string }> = {};
   for (const recipe of recipes) {
-    const source = read(`registry/recipes/${recipe.slug}.tsx`);
+    const source = readPage(`registry/recipes/${recipe.slug}.tsx`);
     recipeSources[recipe.slug] = { source, sourceHtml: await highlight(source) };
     write(`recipe-${recipe.slug}`, {
       type: "registry:block",
@@ -161,7 +169,7 @@ async function main() {
   // Starter kits: a theme, the components a page uses and the page itself.
   const templateSources: Record<string, { source: string; sourceHtml: string }> = {};
   for (const t of templates) {
-    const source = read(`registry/templates/${t.slug}.tsx`);
+    const source = readPage(`registry/templates/${t.slug}.tsx`);
     templateSources[t.slug] = { source, sourceHtml: await highlight(source) };
     const deps = new Set<string>(["lucide-react"]);
     for (const c of t.components) for (const d of registry.find((e) => e.name === c)?.dependencies ?? []) deps.add(d);
@@ -182,7 +190,7 @@ async function main() {
     join(OUT, "manifest.json"),
     JSON.stringify(
       {
-        name: "shifu-design",
+        name: settings.slug,
         homepage: BASE,
         mcp: `${BASE}/api/mcp`,
         themes: themes.map((t) => ({ slug: t.slug, name: t.name, mode: t.mode, tagline: t.tagline, install: url(`theme-${t.slug}`) })),
@@ -227,7 +235,7 @@ async function main() {
   writeFileSync(
     join(OUT, "registry.json"),
     JSON.stringify(
-      { $schema: "https://ui.shadcn.com/schema/registry.json", name: "shifu", homepage: BASE, items: index },
+      { $schema: "https://ui.shadcn.com/schema/registry.json", name: settings.slug, homepage: BASE, items: index },
       null,
       2,
     ),
@@ -260,12 +268,12 @@ async function main() {
  */
 function writeLlms(docs: ReturnType<typeof extractDocs>, sources: Record<string, { demo: string }>) {
   const intro = [
-    "# Shifu Design Library: component docs",
+    `# ${settings.name}: component docs`,
     "",
-    "> Free, open-source (MIT) copy-paste React + Tailwind v4 components with swappable themes. Props, usage, accessibility and related components for every component. Site map: " + `${BASE}/llms.txt`,
+    `> ${isPrivate ? "Private" : "Free, open-source (MIT) copy-paste"} React + Tailwind v4 components with swappable themes. Props, usage, accessibility and related components for every component. Site map: ${BASE}/llms.txt`,
     "",
     `- Every component is one file in components/ui/<name>.tsx, styled only with theme tokens (bg-surface, text-muted, border-border, text-accent…), so it follows whichever theme is loaded.`,
-    `- Install: \`npx shadcn@latest add ${BASE}/r/<name>.json\`. Set up a theme first: \`npx shadcn@latest add ${BASE}/r/theme-soft.json\`.`,
+    `- Install: \`${installCommand(["<name>"], BASE)}\`. Set up a theme first: \`${installCommand([`theme-${settings.themes.default}`], BASE)}\`.`,
     `- MCP server (Streamable HTTP): ${BASE}/api/mcp. Machine-readable index: ${BASE}/r/manifest.json.`,
     `- Themes: ${themes.map((t) => t.slug).join(", ")}.`,
   ];

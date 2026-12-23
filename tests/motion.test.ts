@@ -2,8 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { registry } from "../registry/index";
+import { needs } from "./helpers";
+import { componentFile, demoFile, registry } from "../registry/index";
 import { libsUsed, sharedLibs } from "../registry/libs";
+import { itemRef } from "../lib/links";
 import { clamp, damp, lerp, phase } from "../lib/motion";
 
 // Written by `npm run registry`, which `npm test` runs first.
@@ -15,8 +17,11 @@ test("shared helpers are served, and exactly the components that import them dep
     const { files, registryDependencies } = item(e.name);
     const used = libsUsed(files[0].content);
     for (const lib of sharedLibs)
-      assert.equal(registryDependencies.some((d: string) => d.endsWith(`/r/${lib.name}.json`)), used.includes(lib), `${e.name} and ${lib.name}`);
+      assert.equal(registryDependencies.includes(itemRef(lib.name)), used.includes(lib), `${e.name} and ${lib.name}`);
   }
+});
+
+test("imports are matched to the right helpers", needs("tilt-card", "dot-wave", "silk-gradient"), () => {
   assert.deepEqual(libsUsed(item("tilt-card").files[0].content).map((l) => l.name), ["motion"]);
   assert.deepEqual(libsUsed(item("dot-wave").files[0].content).map((l) => l.name), ["motion", "backdrop"]);
   assert.deepEqual(libsUsed(item("silk-gradient").files[0].content).map((l) => l.name), ["scene", "shader"]);
@@ -51,9 +56,9 @@ test("phase() maps a stretch of a scroll scene to 0 to 1 in CSS", () => {
 
 test("scroll demos carry their own scroll area, since the gallery preview doesn't scroll", () => {
   for (const e of registry) {
-    const component = readFileSync(join(__dirname, `../components/ui/${e.name}.tsx`), "utf8");
+    const component = readFileSync(join(__dirname, "..", componentFile(e.name)), "utf8");
     if (!component.includes("--scroll-view")) continue;
-    const demo = readFileSync(join(__dirname, `../registry/demos/${e.name}.tsx`), "utf8");
+    const demo = readFileSync(join(__dirname, "..", demoFile(e.name)), "utf8");
     assert.ok(demo.includes("[--scroll-view:") && demo.includes("data-thumb-scroll="), e.name);
   }
 });

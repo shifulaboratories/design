@@ -2,6 +2,7 @@
 
 import { createElement, type ComponentType } from "react";
 import dynamic from "next/dynamic";
+import { companyDemos } from "@/company/demos";
 
 /**
  * Every demo by component name. Each is imported dynamically from this client
@@ -163,5 +164,6 @@ const demos: Record<string, ComponentType> = {
 
 /** One component's demo. Still rendered on the server. */
 export function Demo({ name }: { name: string }) {
-  return demos[name] ? createElement(demos[name]) : null;
+  const demo = demos[name] ?? companyDemos[name];
+  return demo ? createElement(demo) : null;
 }

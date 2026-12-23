@@ -4,6 +4,9 @@
  * components/ui. The build emits /r/recipe-<slug>.json, which installs the
  * file and every part it uses in one shadcn command.
  */
+import { getEntry } from "@/registry";
+import { settings } from "@/lib/settings";
+import { hasTheme } from "@/lib/themes";
 
 export type Recipe = {
   slug: string;
@@ -16,7 +19,7 @@ export type Recipe = {
   tags: string[];
 };
 
-export const recipes: Recipe[] = [
+const all: Recipe[] = [
   {
     slug: "settings-page",
     title: "Settings page",
@@ -58,5 +61,10 @@ export const recipes: Recipe[] = [
     tags: ["crm", "pipeline", "deals", "sales", "kanban", "tasks"],
   },
 ];
+
+/** Recipes whose components are all on. One whose theme is off uses the default theme. */
+export const recipes: Recipe[] = all
+  .filter((r) => r.components.every(getEntry))
+  .map((r) => (hasTheme(r.theme) ? r : { ...r, theme: settings.themes.default }));
 
 export const getRecipe = (slug: string) => recipes.find((r) => r.slug === slug);

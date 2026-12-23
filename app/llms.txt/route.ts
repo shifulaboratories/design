@@ -1,4 +1,6 @@
 import { SITE_NAME, SITE_URL, seoPages, type SeoKind } from "@/lib/seo";
+import { installCommand } from "@/lib/links";
+import { isPrivate, settings } from "@/lib/settings";
 
 export const dynamic = "force-static";
 
@@ -14,12 +16,12 @@ export function GET() {
   const body = [
     `# ${SITE_NAME}`,
     "",
-    "> Free, open-source (MIT) themes and copy-paste React + Tailwind v4 components from Shifu Labs. Every component is a shadcn registry item, and agents can search and install them over MCP.",
+    `> ${isPrivate ? "Private themes and" : "Free, open-source (MIT) themes and copy-paste"} React + Tailwind v4 components from ${settings.owner.name}. Every component is a shadcn registry item, and agents can search and install them over MCP.`,
     "",
     `- MCP server (Streamable HTTP): ${SITE_URL}/api/mcp`,
     `- Registry index (shadcn): ${SITE_URL}/r/registry.json`,
     `- Agent manifest with tags and use-when hints: ${SITE_URL}/r/manifest.json`,
-    `- Install one item: npx shadcn@latest add ${SITE_URL}/r/<name>.json`,
+    `- Install one item: ${installCommand(["<name>"])}`,
     `- Full component docs in one file (props, usage, accessibility, related): ${SITE_URL}/llms-full.txt`,
     "",
     ...sections.flatMap(({ kind, title }) => [

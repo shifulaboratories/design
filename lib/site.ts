@@ -1,31 +1,7 @@
-/**
- * Site-wide links for Shifu's consulting. The library is free; these point people
- * who want help building to Shifu Labs.
- */
+/** How to reach whoever runs this library, from company/settings.ts. */
+import { settings } from "@/lib/settings";
 
-/**
- * Shifu's main contact address. Every "get in touch" button on the site is a
- * plain mailto to this address (no booking tool, no form).
- */
-export const CONTACT_EMAIL = "william@bywilliaml.com";
+const host = new URL(settings.url).host;
 
-/** Where every "email Shifu" button goes. */
-export const CONSULT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Project enquiry from design.shifulab.com")}`;
-
-/** Shifu's three consulting lines. Case studies, the quiz and the calculator map onto these. */
-export const SERVICES = {
-  website: {
-    title: "Website implementation",
-    blurb: "A fast, on-brand site that captures leads and is easy for your team to change.",
-  },
-  crm: {
-    title: "CRM buildout",
-    blurb: "One place for every lead, client and deal, set up around how you actually sell.",
-  },
-  ops: {
-    title: "Biz ops automation",
-    blurb: "Tools that take the repeat work out of approvals, scheduling, billing and reporting.",
-  },
-} as const;
-
-export type ServiceKey = keyof typeof SERVICES;
+/** Where every "get in touch" button goes: a plain mailto, no form. Undefined when there is no address. */
+export const CONTACT_URL = settings.contactEmail && `mailto:${settings.contactEmail}?subject=${encodeURIComponent(`Project enquiry from ${host}`)}`;

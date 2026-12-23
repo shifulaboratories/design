@@ -1,12 +1,12 @@
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { Wordmark } from "./logo";
 import { CommandMenu } from "./command-menu";
-
-export const GITHUB_URL = "https://github.com/shifulaboratories/design";
+import { recipes } from "@/registry/recipes/index";
+import { templates } from "@/registry/templates";
 
 const nav = [
   { label: "Components", href: "/components" },
-  { label: "Examples", href: "/examples" },
+  ...(templates.length + recipes.length ? [{ label: "Examples", href: "/examples" }] : []),
   { label: "Docs", href: "/docs" },
 ];
 

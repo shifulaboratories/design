@@ -7,11 +7,12 @@
  * Unchanged cards are skipped using a hash of their inputs.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ImageResponse } from "next/og";
-import { OG_SIZE, SITE_URL, ogImagePath, seoPages, type SeoPage } from "../lib/seo";
-import { getTheme, themes, themeTokens, type Theme } from "../lib/themes";
+import { settings } from "../lib/settings";
+import { ICON_PATH, OG_SIZE, SITE_URL, ogImagePath, seoPages, type SeoPage } from "../lib/seo";
+import { getTheme, ownTheme, themes, themeTokens, type Theme } from "../lib/themes";
 
 const ROOT = join(__dirname, "..");
 const OUT = join(ROOT, "public");
@@ -23,20 +24,17 @@ const fonts = [
   { name: "JetBrains Mono", data: font("jetbrains-mono", "jetbrains-mono-latin-500-normal.woff"), weight: 500 as const, style: "normal" as const },
 ];
 
-// shifulab.com brand.
-const BG = "#101010";
-const INK = "#F1EFEA";
-const MUTED = "#9a978f";
-const LINE = "rgba(241,239,234,0.14)";
-const ORANGE = "#FF4D00";
-const MARK = "M42 0h16v34l24-24 11 11-24 24h31v16H69l24 24-11 11-24-24v32H42V68L18 92 7 81l24-24H0V42h31L7 18 18 7l24 24z";
+// The site's own look: its theme and logo from company/settings.ts.
+const { background: BG, foreground: INK, muted: MUTED, border: LINE, accent: ACCENT } = themeTokens(ownTheme);
+const { logo } = settings;
+const [, , LOGO_W, LOGO_H] = logo.viewBox.split(/[\s,]+/).map(Number);
 
 const mono = { fontFamily: "JetBrains Mono", fontSize: 20, letterSpacing: 2.4, textTransform: "uppercase" as const };
 
-function Mark({ size, color = ORANGE }: { size: number; color?: string }) {
+function Mark({ size, color = ACCENT }: { size: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100">
-      <path d={MARK} fill={color} />
+    <svg width={(size * LOGO_W) / LOGO_H} height={size} viewBox={logo.viewBox}>
+      <path d={logo.path} fill={color} />
     </svg>
   );
 }
@@ -85,10 +83,10 @@ function Card({ page }: { page: SeoPage }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "36px 56px", borderBottom: `1px solid ${LINE}` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <Mark size={34} />
-          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 2 }}>SHIFU</span>
-          <span style={{ ...mono, color: MUTED }}>Design Library</span>
+          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 2 }}>{logo.word}</span>
+          {logo.suffix && <span style={{ ...mono, color: MUTED }}>{logo.suffix}</span>}
         </div>
-        <span style={{ ...mono, color: ORANGE }}>{page.eyebrow}</span>
+        <span style={{ ...mono, color: ACCENT }}>{page.eyebrow}</span>
       </div>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, padding: "0 56px" }}>
         <div style={{ fontSize: size, fontWeight: 500, letterSpacing: -size * 0.035, lineHeight: 1.02, maxWidth: 1040 }}>{title}</div>
@@ -122,14 +120,25 @@ async function main() {
   const next: Record<string, string> = {};
   let drawn = 0;
 
+  // The browser icon: the logo at 64% on the site's background.
+  const [x, y] = logo.viewBox.split(/[\s,]+/).map(Number);
+  const scale = 64 / Math.max(LOGO_W, LOGO_H);
+  const at = [50 - (x + LOGO_W / 2) * scale, 50 - (y + LOGO_H / 2) * scale].map((n) => Number(n.toFixed(3))).join(" ");
+  mkdirSync(join(OUT, "og"), { recursive: true });
+  writeFileSync(
+    join(OUT, ICON_PATH),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${BG}"/><g transform="translate(${at}) scale(${Number(scale.toFixed(4))})"><path d="${logo.path}" fill="${ACCENT}"/></g></svg>`,
+  );
+
+  const brand = [logo, themeTokens(ownTheme)];
   const jobs: { file: string; key: string; el: () => React.ReactElement; size: { width: number; height: number } }[] = [
     ...seoPages().map((page) => ({
       file: ogImagePath(page.path),
-      key: JSON.stringify([page, page.theme ? themeTokens(getTheme(page.theme)) : themes.map((t) => themeTokens(t).accent)]),
+      key: JSON.stringify([brand, SITE_URL, page, page.theme ? themeTokens(getTheme(page.theme)) : themes.map((t) => themeTokens(t).accent)]),
       el: () => <Card page={page} />,
       size: OG_SIZE,
     })),
-    { file: "/og/logo.png", key: "logo", el: () => <Logo />, size: { width: 512, height: 512 } },
+    { file: "/og/logo.png", key: JSON.stringify(brand), el: () => <Logo />, size: { width: 512, height: 512 } },
   ];
 
   for (const job of jobs) {
@@ -141,6 +150,8 @@ async function main() {
     writeFileSync(out, await render(job.el(), job.size));
     drawn++;
   }
+  // Cards for pages that no longer exist.
+  for (const file of Object.keys(cache)) if (!next[file]) rmSync(join(OUT, file), { force: true });
   writeFileSync(CACHE, JSON.stringify(next));
   console.log(`og: ${drawn} drawn, ${jobs.length - drawn} unchanged, ${Date.now() - started} ms`);
 }

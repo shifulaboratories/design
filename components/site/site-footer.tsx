@@ -1,16 +1,20 @@
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { Mark } from "./logo";
-import { GITHUB_URL } from "./site-header";
-import { WORK_WITH_US_URL } from "@/lib/showcase";
+import { settings } from "@/lib/settings";
+import { CONTACT_URL } from "@/lib/site";
+import { recipes } from "@/registry/recipes/index";
+import { templates } from "@/registry/templates";
 
-const links: [string, string][] = [
+const { owner, repoUrl } = settings;
+
+const links = [
   ["Components", "/components"],
-  ["Examples", "/examples"],
+  templates.length + recipes.length > 0 && ["Examples", "/examples"],
   ["Docs", "/docs"],
-  ["GitHub", GITHUB_URL],
-  ["shifulab.com", "https://shifulab.com"],
-  ["Email us", WORK_WITH_US_URL],
-];
+  repoUrl && ["GitHub", repoUrl],
+  owner.url && [new URL(owner.url).host, owner.url],
+  CONTACT_URL && ["Email us", CONTACT_URL],
+].filter((link): link is [string, string] => Array.isArray(link));
 
 export function SiteFooter() {
   return (
@@ -18,7 +22,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Mark className="size-6" />
-          <p className="text-sm text-muted">Free and open source. © 2026 Shifu Labs</p>
+          <p className="text-sm text-muted">{settings.footer}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
           {links.map(([label, href]) => (

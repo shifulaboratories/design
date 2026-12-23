@@ -1,4 +1,4 @@
-import { getTheme, themes, type Theme, type ThemeTokens } from "./themes";
+import { libraryThemes, themes, type Theme, type ThemeTokens } from "./themes";
 
 /**
  * Light and dark versions of a theme, for the preview toolbar.
@@ -34,7 +34,7 @@ export function themeInMode(theme: Theme, mode: "light" | "dark"): ModedTheme {
   if (theme.mode === mode) return theme;
   const partner = PAIRS[theme.slug] && themes.find((t) => t.slug === PAIRS[theme.slug]);
   if (partner) return partner;
-  const base = getTheme(mode === "dark" ? "soft-night" : "soft");
+  const base = libraryThemes.find((t) => t.slug === (mode === "dark" ? "soft-night" : "soft"))!;
   const tokens = { ...theme.tokens };
   for (const key of NEUTRAL_KEYS) tokens[key] = base.tokens[key];
   return {

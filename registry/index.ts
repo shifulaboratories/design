@@ -2,6 +2,9 @@
  * The component registry. One entry per copy-pasteable item.
  * `scripts/build-registry.ts` reads this to emit public/r/*.json for the shadcn CLI.
  */
+import { companyComponents } from "../company/registry";
+import { settings } from "../company/settings";
+import { enabled } from "./enabled";
 
 export type Category = "basics" | "app" | "data" | "crm" | "ai" | "sections" | "motion";
 
@@ -36,7 +39,8 @@ export const categories: { slug: Category; title: string; description: string }[
   { slug: "motion", title: "Motion", description: "Animated and 3D components: cards, scenes, scroll effects, text, buttons and backgrounds." },
 ];
 
-export const registry: RegistryEntry[] = [
+/** Every component that comes with the library, on or off. */
+export const library: RegistryEntry[] = [
   // Basics and forms
   { name: "button", title: "Button", category: "basics", dependencies: ["lucide-react"], description: "Four variants and three sizes, plus TileButton, a louder call to action with an arrow tile.", tags: ["action", "cta", "link", "arrow", "primary", "tile button"], useWhen: "Any clickable action; use buttonVariants() on a link, and TileButton for the one main action on a page." },
   { name: "badge", title: "Badge", category: "basics", description: "Status tags with an optional dot, in five tones.", tags: ["status", "tag", "label", "chip"], useWhen: "Showing a status, category or count next to text." },
@@ -194,6 +198,17 @@ export const registry: RegistryEntry[] = [
   { name: "day-to-night", title: "Day to night", category: "motion", layout: "full", description: "A mountain lake that goes from bright day through sunset to a starry night as you scroll.", tags: ["scroll", "hero", "landscape", "sunset", "night", "webgl", "story", "3d", "animation"], useWhen: "A story has a beginning and an end of day, such as travel, hospitality, sleep or energy." },
   { name: "portal-hero", title: "Portal", category: "motion", layout: "full", description: "A doorway in a plain wall with somewhere bright behind it. Scrolling walks you through into the page.", tags: ["scroll", "hero", "portal", "door", "transition", "webgl", "reveal", "3d", "animation"], useWhen: "The message is a way in, such as a waitlist, a new product world, a venue or an exhibition." },
 ];
+
+/** Every component there is, including ones company/settings.ts turns off. */
+export const allComponents: RegistryEntry[] = [...library, ...companyComponents];
+
+/** The components this library offers. The site, the installs and the agent tools all read this. */
+export const registry: RegistryEntry[] = enabled(library, companyComponents, settings.components);
+
+const companyNames = new Set(companyComponents.map((e) => e.name));
+/** Where a component's file is in this repo. Installed, it always lands in components/ui. */
+export const componentFile = (name: string) => `${companyNames.has(name) ? "company/components" : "components/ui"}/${name}.tsx`;
+export const demoFile = (name: string) => `${companyNames.has(name) ? "company" : "registry"}/demos/${name}.tsx`;
 
 export function getEntry(name: string) {
   return registry.find((e) => e.name === name);

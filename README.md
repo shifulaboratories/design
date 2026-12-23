@@ -7,7 +7,7 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal.
 - **Components** (`components/ui/`): single-file React components in six groups: basics and forms, app screens, data, CRM and automation, AI, and website sections.
 - **Starter kits** (`registry/templates/`, listed in `registry/templates.ts`): whole pages built only from library components, each in one theme: a CRM (Cobalt), a client portal (Porcelain), an internal ops dashboard (Signal) and an agency site (Ledger). One command installs the theme, the components and the page:
 
@@ -58,6 +58,10 @@ Every component is written so an agent (or a person) can paste one file and go: 
 
 CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Run your own
+
+A company can copy this repo, put its own brand on it, choose the components, add its own and keep it private. See [docs/company-library.md](docs/company-library.md).
+
 ## Add a starter kit
 
 1. Write the page in `registry/templates/<slug>.tsx`. Import only from `@/components/ui/*`, `lucide-react` and `@/lib/utils`, with sample data inline and a JSDoc header like the others.
@@ -99,4 +103,4 @@ Any Node host works too (`npm run build && npm start`), with Upstash for kit sto
 
 ## License
 
-MIT. Use it for anything.
+MIT. Use the code for anything. The Shifu name and logo aren't part of that: see [NOTICE.md](NOTICE.md).

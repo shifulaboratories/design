@@ -19,6 +19,7 @@
     "new:component": "tsx scripts/new-component.ts",
     "visual": "playwright test --project=visual",
     "visual:baseline": "playwright test --project=visual --update-snapshots=all",
+    "setup:company": "tsx scripts/setup-company.ts",
     "smoke": "playwright test --project=smoke"
   },
   "dependencies": {

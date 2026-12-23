@@ -32,7 +32,7 @@ export function buildSearchIndex(): SearchItem[] {
     ...[
       { label: "All components", href: "/components", keywords: "browse gallery grid" },
       { label: "Saved components", href: "/components?category=saved", keywords: "favorites favourites hearts kit mcp agent claude cursor setup key" },
-      { label: "Examples", href: "/examples", keywords: "pages screens templates starter kits recipes showcase" },
+      ...(examples.length ? [{ label: "Examples", href: "/examples", keywords: "pages screens templates starter kits recipes showcase" }] : []),
       { label: "Docs", href: "/docs", keywords: "install setup cli tailwind" },
     ].map((p) => ({ kind: "page" as const, hint: "", ...p })),
   ];

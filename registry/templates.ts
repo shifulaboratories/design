@@ -4,6 +4,9 @@
  * turns each into `public/r/template-<slug>.json`, which installs the theme, every
  * component the page uses and the page itself at `app/<route>/page.tsx`.
  */
+import { getEntry } from "@/registry";
+import { settings } from "@/lib/settings";
+import { hasTheme } from "@/lib/themes";
 
 export type Template = {
   slug: string;
@@ -28,7 +31,7 @@ export type Template = {
   kind: "app" | "site";
 };
 
-export const templates: Template[] = [
+const all: Template[] = [
   {
     slug: "crm",
     title: "CRM",
@@ -90,6 +93,11 @@ export const templates: Template[] = [
     kind: "site",
   },
 ];
+
+/** Kits whose components are all on. One whose theme is off uses the default theme. */
+export const templates: Template[] = all
+  .filter((t) => t.components.every(getEntry))
+  .map((t) => (hasTheme(t.theme) ? t : { ...t, theme: settings.themes.default }));
 
 export function getTemplate(slug: string) {
   return templates.find((t) => t.slug === slug);

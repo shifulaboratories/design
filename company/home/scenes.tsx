@@ -6,6 +6,7 @@
  */
 import * as React from "react";
 import dynamic from "next/dynamic";
+import { settings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 const FluidCursor = dynamic(() => import("@/components/ui/fluid-cursor").then((m) => m.FluidCursor));
@@ -53,12 +54,10 @@ export function KeyboardScene() {
   );
 }
 
-const mark = "M42 0h16v34l24-24 11 11-24 24h31v16H69l24 24-11 11-24-24v32H42V68L18 92 7 81l24-24H0V42h31L7 18 18 7l24 24z";
-
 export function MetalScene() {
   return (
     <Stage className="grid aspect-square w-full place-items-center">
-      <LiquidMetal path={mark} viewBox="0 0 100 100" label="Shifu logo in liquid metal" className="max-w-none" />
+      <LiquidMetal path={settings.logo.path} viewBox={settings.logo.viewBox} label="Shifu logo in liquid metal" className="max-w-none" />
     </Stage>
   );
 }

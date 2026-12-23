@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/site/page-header";
 import { examples } from "@/lib/examples";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/site/page-schema";
 
-export const metadata: Metadata = pageMetadata("/examples");
+export const metadata: Metadata = examples.length ? pageMetadata("/examples") : {};
 
 export default function ExamplesPage() {
+  if (!examples.length) notFound();
   return (
     <>
       <PageSchema path="/examples" />

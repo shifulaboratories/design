@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { run } from "../packages/cli/src/cli.mjs";
 import { applyThemeBlock, currentTheme, rewriteImports } from "../packages/cli/src/project.mjs";
 import { mcpUrl } from "../packages/cli/src/mcp.mjs";
+import { templates } from "../registry/templates";
+import { needs } from "./helpers";
 
 /*
  * The CLI (packages/cli) against the registry this repo builds into public/r.
@@ -46,7 +48,7 @@ test("init writes config, theme block and cn() helper", async () => {
   assert.ok(existsSync(join(dir, "lib/utils.ts")));
 });
 
-test("add resolves registry dependencies and is idempotent", async () => {
+test("add resolves registry dependencies and is idempotent", needs("auth-form"), async () => {
   const dir = project({ "app/globals.css": '@import "tailwindcss";\n' });
   const first = await cli(dir, "add", "auth-form");
   assert.equal(first.code, 0, first.out);
@@ -58,7 +60,7 @@ test("add resolves registry dependencies and is idempotent", async () => {
   assert.doesNotMatch(again.out, /created/);
 });
 
-test("add leaves edited files alone unless --overwrite", async () => {
+test("add leaves edited files alone unless --overwrite", needs("button"), async () => {
   const dir = project({ "app/globals.css": '@import "tailwindcss";\n' });
   await cli(dir, "add", "button");
   writeFileSync(join(dir, "components/ui/button.tsx"), "// mine\n");
@@ -69,14 +71,14 @@ test("add leaves edited files alone unless --overwrite", async () => {
   assert.notEqual(read(dir, "components/ui/button.tsx"), "// mine\n");
 });
 
-test("starter kits install the page at its route", async () => {
+test("starter kits install the page at its route", { skip: !templates.some((t) => t.slug === "crm") }, async () => {
   const dir = project({ "app/globals.css": '@import "tailwindcss";\n' });
   const { code } = await cli(dir, "add", "crm");
   assert.equal(code, 0);
   assert.ok(existsSync(join(dir, "app/crm/page.tsx")));
 });
 
-test("src layout and custom alias", async () => {
+test("src layout and custom alias", needs("pricing"), async () => {
   const dir = project({ "src/index.css": '@import "tailwindcss";\n' });
   await cli(dir, "init");
   const cfg = JSON.parse(read(dir, "shifu.json"));
@@ -100,7 +102,7 @@ test("theme switches replace the block instead of stacking", async () => {
   assert.equal(JSON.parse(read(dir, "shifu.json")).theme, "ledger");
 });
 
-test("unknown names fail with a suggestion", async () => {
+test("unknown names fail with a suggestion", needs("button"), async () => {
   const dir = project();
   const { code, out } = await cli(dir, "add", "buton");
   assert.equal(code, 1);

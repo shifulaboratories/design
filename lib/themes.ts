@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
+import { companyThemes } from "../company/themes";
+import { settings } from "../company/settings";
 
 /**
- * Theme tokens for the Shifu Design Library.
+ * The library's themes, as sets of tokens.
  *
  * Every component reads only these CSS variables, so swapping a theme
- * restyles every component at once. Add a theme by adding an entry here.
+ * restyles every component at once. Add a theme by adding an entry here,
+ * or in company/themes.ts if it belongs to the company running this library.
  */
 
 export type ThemeTokens = {
@@ -79,7 +82,8 @@ const PLEX_MONO = "var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, mon
 const JAKARTA = "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', system-ui, sans-serif";
 const FIGTREE = "var(--font-figtree), 'Figtree', system-ui, sans-serif";
 
-export const themes: Theme[] = [
+/** Every theme that comes with the library, on or off. */
+export const libraryThemes: Theme[] = [
   {
     slug: "soft",
     name: "Soft",
@@ -653,13 +657,27 @@ export const themes: Theme[] = [
   },
 ];
 
-export const defaultTheme = themes[0];
+/** The themes this library offers: the ones above that company/settings.ts leaves on, then the company's own. */
+export const themes: Theme[] = [...libraryThemes.filter((t) => !settings.themes.off?.includes(t.slug)), ...companyThemes];
+
+export const hasTheme = (slug: string) => themes.some((t) => t.slug === slug);
+
+function named(slug: string, setting: string): Theme {
+  const theme = themes.find((t) => t.slug === slug);
+  if (!theme) throw new Error(`company/settings.ts: themes.${setting} names "${slug}", which is off or doesn't exist.`);
+  return theme;
+}
+
+export const defaultTheme = named(settings.themes.default, "default");
+
+/** The theme the site itself wears. */
+export const ownTheme = named(settings.themes.site, "site");
 
 /**
- * The four themes the site offers in its pickers and has gallery thumbnails for.
+ * The themes the site offers in its pickers and has gallery thumbnails for.
  * Every other theme still installs from the CLI, the registry and the MCP server.
  */
-export const featuredThemes: Theme[] = ["soft", "porcelain", "cobalt", "shifu"].map((slug) => themes.find((t) => t.slug === slug)!);
+export const featuredThemes: Theme[] = settings.themes.featured.map((slug) => named(slug, "featured"));
 
 export function getTheme(slug: string | undefined): Theme {
   return themes.find((t) => t.slug === slug) ?? defaultTheme;
@@ -685,7 +703,7 @@ export function themeToCss(theme: Theme): string {
   const vars = Object.entries(themeTokens(theme))
     .map(([key, value]) => `  --${key}: ${portable(value)};`)
     .join("\n");
-  return `/* Shifu Design Library — ${theme.name} theme */
+  return `/* ${settings.name} — ${theme.name} theme */
 :root {
 ${vars}
 }

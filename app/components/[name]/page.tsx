@@ -11,6 +11,7 @@ import { ComponentDocsView } from "@/components/site/component-docs";
 import type { ComponentDocs } from "@/lib/component-docs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isPrivate } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/site/page-schema";
 
@@ -55,7 +56,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
           <h1 className="display text-4xl wrap-break-word md:text-5xl">{entry.title}</h1>
           <p className="max-w-xl text-muted">{entry.description}</p>
         </div>
-        <UseActions command={installCommand([entry.name])} code={src.source} prompt={componentPrompt(entry)} v0Name={entry.name} />
+        <UseActions command={installCommand([entry.name])} code={src.source} prompt={componentPrompt(entry)} v0Name={isPrivate ? undefined : entry.name} />
       </div>
 
       {/* Components title their own panels with h3, so give the preview an h2 to keep the heading order. */}

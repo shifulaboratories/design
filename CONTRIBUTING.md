@@ -17,6 +17,8 @@ npm run new:component -- deal-card --category app --theme cobalt
 
 This writes `components/ui/deal-card.tsx` and `registry/demos/deal-card.tsx` from `templates/component/`, registers the demo and adds a registry entry full of `TODO`s. CI fails until the TODOs are gone.
 
+In a company's own copy, add `--company` to put all of it in `company/` instead. See [docs/company-library.md](docs/company-library.md).
+
 ### The format
 
 1. **One file.** `components/ui/<name>.tsx`, kebab-case, exporting `<PascalName>` (`deal-card` → `DealCard`). Extra exports (types, sub-parts, a `…ClassName()` helper) are fine.
