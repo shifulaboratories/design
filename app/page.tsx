@@ -24,9 +24,9 @@ const wall = [
 
 /** Each service, next to an example of it from this library. */
 const work = [
-  { ...services.web, image: "/thumbs/examples/agency-site.webp", href: "/examples/agency-site" },
-  { ...services.crm, image: "/thumbs/examples/crm.webp", href: "/examples/crm" },
-  { ...services.ops, image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
+  { ...services.web, title: "Websites", image: "/thumbs/examples/agency-site.webp", href: "/examples/agency-site" },
+  { ...services.crm, title: "CRMs", image: "/thumbs/examples/crm.webp", href: "/examples/crm" },
+  { ...services.ops, title: "Automations", image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
 ];
 
 export default function Home() {
@@ -35,9 +35,10 @@ export default function Home() {
       <PageSchema path="/" />
 
       <Opening
-        title="Make your site move"
-        description={`${animated.length} free 3D and animated React components to copy and paste.`}
-        line="Type anything"
+        title="Your site shouldn’t sit still"
+        description={`${animated.length} free React components that move, bend, splash and spin.`}
+        line="Copy. Paste. Done."
+        detail="Every one is plain code that you keep. This keyboard too, so type on it."
         action={
           <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
             Get this keyboard
@@ -52,35 +53,37 @@ export default function Home() {
         </a>
       </Opening>
 
-      <Inside title="See what’s inside">
+      <Inside title="Now open it up">
         <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
           Get this chip
         </Link>
       </Inside>
 
-      <Themes title="Change the look, keep the code">
+      <Themes title="Make it look like you">
         <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
           <Command value={installCommand(["recipe-dashboard-overview"])} className="w-full text-left" />
           <p>
-            One command adds it to your project.{" "}
+            One command puts this dashboard in your project.{" "}
             <Link href="/docs" className="text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Claude Code and Cursor can install it too.
+              Claude Code or Cursor can run it for you.
             </Link>
           </p>
         </div>
       </Themes>
 
-      <GlassWall text={"Go on,\nbreak it"} items={wall}>
+      <GlassWall text={"Then break\nsomething"} items={wall}>
         <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
           See all {registry.length} components
         </Link>
       </GlassWall>
 
-      <Studio title="Want it built for you?" description="Shifu Labs is the studio behind the library. We build websites, CRMs and internal tools with these same parts." work={work}>
-        <a href={WORK_WITH_US_URL} className={buttonVariants({ size: "lg", className: "text-sm" })}>
-          Email Shifu
-        </a>
-      </Studio>
+      <Studio
+        title="Or have us build it"
+        description="We’re Shifu Labs, the studio that made all this. Our client work uses the same parts."
+        work={work}
+        action="Tell us what you need"
+        href={WORK_WITH_US_URL}
+      />
     </>
   );
 }

@@ -1,112 +1,183 @@
 "use client";
 
 /**
- * The Shifu mark in eighty solid pieces. They fly together when the page opens, part around the
- * pointer and burst on a click. Scrolling turns them into the keys of the keyboard that comes next, at the
- * exact size and place that keyboard is drawn.
+ * The Shifu mark as liquid. It wobbles, a drop of it follows the pointer and a click splashes it. Scrolling
+ * gathers it into a ball that drops, splats and sets as the keyboard that comes next, at the exact size and
+ * place that keyboard is drawn.
+ *
+ * One shape is ray-marched in a single shader, so every stage flows into the next.
  */
 import * as React from "react";
 import { keyboardKeys } from "@/components/ui/keyboard-3d";
 import { clamp, lerp } from "@/lib/motion";
-import { mix, Scene, seeded, type SceneSetup } from "@/lib/scene";
-import { apply, createSolids, isDark, view, type Solid, type Turn, type Vec3 } from "@/lib/solids";
+import { createProgram, fullScreenVertex, mix, Scene, seeded, type SceneSetup } from "@/lib/scene";
+import { apply, compose, isDark, spin, type Turn, type Vec3 } from "@/lib/solids";
 
-type Quat = [x: number, y: number, z: number, w: number];
-
-const about = ([x, y, z]: Vec3, angle: number): Quat => {
-  const s = Math.sin(angle / 2);
-  return [x * s, y * s, z * s, Math.cos(angle / 2)];
+const ramp = (from: number, to: number, v: number) => {
+  const t = clamp((v - from) / (to - from));
+  return t * t * (3 - 2 * t);
 };
-const times = ([ax, ay, az, aw]: Quat, [bx, by, bz, bw]: Quat): Quat => [
-  aw * bx + ax * bw + ay * bz - az * by,
-  aw * by - ax * bz + ay * bw + az * bx,
-  aw * bz + ax * by - ay * bx + az * bw,
-  aw * bw - ax * bx - ay * by - az * bz,
-];
-/** Part of the way from `a` to upright. */
-const upright = (a: Quat, t: number): Quat => {
-  const side = a[3] < 0 ? -1 : 1;
-  const q = [a[0] * (1 - t), a[1] * (1 - t), a[2] * (1 - t), lerp(a[3], side, t)];
-  const long = Math.hypot(...q);
-  return q.map((v) => v / long) as Quat;
-};
-const toTurn = ([x, y, z, w]: Quat): Turn => [
-  [1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w)],
-  [2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w)],
-  [2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)],
-];
-const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /** The keyboard's camera, from components/ui/keyboard-3d.tsx. */
 const YAW = -0.2;
 const PITCH = 0.92;
 const ZOOM = 3.4;
 const LIFT = 0.06;
+/** The keyboard seen from above: how much of it the texture covers, in key widths. */
+const PLAN = [13.2, 5.2] as const;
+const DROPS = 10;
 
-/** The mark, one unit from the middle to a tip. Its eight arms are 16 wide out of 100, as in the flat logo. */
-const HALF = 0.16;
-const HUB = HALF / Math.tan(Math.PI / 8);
-const LONG = 4;
-const GAP = 0.005;
+const fragment = `
+uniform vec2 uMiddle; uniform float uScale, uDpr, uFar, uUnit, uTime, uBound;
+uniform mat3 uSpin, uWorld;
+uniform float uBall, uHigh, uSplat, uForm, uCool, uWobble, uRing, uCount;
+uniform vec4 uDrops[${DROPS}];
+uniform vec3 uColor, uKey, uMod, uCase;
+uniform sampler2D uKeys;
+out vec4 color;
 
-type Piece = { home: Vec3; size: Vec3; arm: Quat; out: Vec3; far: number; key: number; axis: Vec3; wait: number; from: Vec3; push: Vec3; speed: Vec3 };
-
-function cut(): Piece[] {
-  const random = seeded(8);
-  const pieces: Piece[] = [];
-  const add = (home: Vec3, size: Vec3, angle: number, far: number) => {
-    const axis: Vec3 = [random() - 0.5, random() - 0.5, random() - 0.5];
-    const long = Math.hypot(...axis) || 1;
-    const spread = random() * Math.PI * 2;
-    pieces.push({
-      home, size, far, key: 0,
-      arm: about([0, 0, 1], angle),
-      out: [Math.cos(angle), Math.sin(angle), 0],
-      axis: axis.map((v) => v / long) as Vec3,
-      wait: random(),
-      from: [Math.cos(spread) * (2 + random() * 2), Math.sin(spread) * (2 + random() * 2), random() * 3 - 0.5],
-      push: [0, 0, 0],
-      speed: [0, 0, 0],
-    });
-  };
-  const step = (1.03 - HUB) / LONG;
-  for (let a = 0; a < 8; a++) {
-    const angle = (a * Math.PI) / 4, c = Math.cos(angle), s = Math.sin(angle);
-    for (let i = 0; i < LONG; i++)
-      for (const z of [-0.5, 0.5]) {
-        const x = HUB + (i + 0.5) * step;
-        add([x * c, x * s, z * HALF], [step - GAP, HALF * 2, HALF - GAP], angle, (i + 1) / LONG);
-      }
+float blend(float a, float b, float k) {
+  float h = max(k - abs(a - b), 0.0) / k;
+  return min(a, b) - h * h * k * 0.25;
+}
+/** Eight round arms, folded into one by symmetry and melted together where they meet. */
+float mark(vec3 p) {
+  float slice = 0.7853982, a = atan(p.y, p.x), far = length(p.xy);
+  a = abs(a - slice * floor(a / slice + 0.5));
+  vec2 q = far * vec2(cos(a), sin(a));
+  vec2 next = vec2(q.x + q.y, q.x - q.y) * 0.7071068;
+  float one = length(vec3(q.x - clamp(q.x, 0.0, 0.83), q.y, p.z));
+  float two = length(vec3(next.x - clamp(next.x, 0.0, 0.83), next.y, p.z));
+  return blend(one, two, 0.13) - 0.165;
+}
+float splat(vec3 p) {
+  p.y += 0.5;
+  vec2 e = p.xz / vec2(5.5, 2.5);
+  float a = atan(e.y, e.x);
+  float edge = 1.0 + 0.15 * sin(a * 5.0 + 1.0) + 0.1 * sin(a * 8.0 + 2.4) + 0.05 * sin(a * 13.0);
+  float d = (length(e) - edge) * 2.1;
+  return length(vec2(max(d + 0.45, 0.0), p.y)) - 0.45;
+}
+vec2 plan(vec2 at) { return texture(uKeys, at / vec2(${PLAN.map((v) => v.toFixed(1)).join(", ")}) + 0.5).rg; }
+float board(vec3 p) {
+  vec3 c = abs(p - vec3(0.0, -0.49, 0.0)) - vec3(6.35, 0.49, 2.36) + 0.16;
+  float body = length(max(c, 0.0)) + min(max(c.x, max(c.y, c.z)), 0.0) - 0.16;
+  vec2 inside = clamp(p.xz, vec2(${(-PLAN[0] / 2).toFixed(2)}, ${(-PLAN[1] / 2).toFixed(2)}), vec2(${(PLAN[0] / 2).toFixed(2)}, ${(PLAN[1] / 2).toFixed(2)}));
+  float tall = 0.66 * uForm;
+  vec2 k = vec2(plan(inside).r + length(p.xz - inside) + max(p.y, 0.0) * 0.12, abs(p.y - tall * 0.5) - tall * 0.5) + 0.09;
+  float caps = length(max(k, 0.0)) + min(max(k.x, k.y), 0.0) - 0.09;
+  return blend(body, caps, mix(0.7, 0.03, uForm));
+}
+float map(vec3 c) {
+  vec3 w = c * uWorld;
+  float d = 1e3;
+  if (uBall < 1.0) d = mark(c * uSpin / uUnit) * uUnit;
+  if (uBall != 0.0 && uSplat < 1.0) {
+    vec3 b = w - vec3(0.0, uHigh, 0.0);
+    d = mix(d, length(b) - uUnit * 0.46, uBall);
   }
-  // The middle is the inner end of each arm, front and back. They overlap there, which fills the gaps between them.
-  for (let a = 0; a < 8; a++)
-    for (const z of [-0.5, 0.5]) {
-      const angle = (a * Math.PI) / 4, x = HUB / 2 - 0.02;
-      add([x * Math.cos(angle), x * Math.sin(angle), z * HALF], [HUB + 0.04 - GAP, HALF * 2, HALF - GAP], angle, 0);
+  if (uSplat > 0.0 && uForm < 1.0) d = mix(d, splat(w), uSplat);
+  if (uForm > 0.0) d = mix(d, board(w), uForm);
+  for (int i = 0; i < ${DROPS}; i++) {
+    if (float(i) >= uCount) break;
+    d = blend(d, length(c - uDrops[i].xyz) - uDrops[i].w, 0.16 * uUnit);
+  }
+  vec3 q = c / uUnit;
+  float t = uTime;
+  d += uWobble * uUnit * (sin(q.x * 4.1 + t * 1.3) * sin(q.y * 3.7 - t * 1.6) * 0.03 + sin(q.x * 7.3 - t * 2.1 + q.z * 5.0) * sin(q.y * 6.1 + t * 1.7) * 0.01);
+  if (uRing < 3.0) { float far = length(q), at = far - uRing * 1.5; d += uUnit * 0.06 * sin(at * 15.0) * exp(-at * at * 9.0 - uRing * 1.6); }
+  return d;
+}
+vec3 normalAt(vec3 p) {
+  vec2 e = vec2(1.0, -1.0) * 0.012 * mix(uUnit, 1.0, uForm);
+  return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
+}
+/** The room it reflects: a tall window, a long strip light and a soft ceiling. */
+float room(vec3 r) {
+  float window = smoothstep(0.34, 0.27, abs(r.x + 0.5)) * smoothstep(0.36, 0.29, abs(r.y - 0.42));
+  window *= 1.0 - 0.75 * smoothstep(0.025, 0.012, abs(r.x + 0.5));
+  float strip = smoothstep(0.09, 0.05, abs(r.x - 0.74)) * smoothstep(-0.75, -0.6, r.y) * smoothstep(0.75, 0.6, r.y);
+  float ceiling = smoothstep(0.72, 0.95, r.y);
+  return window * 2.2 + strip * 1.5 + ceiling * 1.1 + 0.16 + 0.2 * smoothstep(-0.3, 0.9, r.y);
+}
+void main() {
+  vec2 at = gl_FragCoord.xy / uDpr - uMiddle;
+  vec3 from = vec3(0.0, 0.0, uFar), dir = normalize(vec3(at / uScale, -1.0));
+  color = vec4(0.0);
+  float b = dot(from, dir), h = b * b - uFar * uFar + uBound * uBound;
+  if (h < 0.0) return;
+  h = sqrt(h);
+  float t = max(-b - h, 0.5), end = -b + h, near = 1e3, best = t, pixel = 1.0 / (uScale * uDpr);
+  for (int i = 0; i < 72 && t < end; i++) {
+    float d = map(from + dir * t);
+    if (d / t < near) { near = d / t; best = t; }
+    if (d < 0.002) break;
+    t += max(d * 0.8, 0.004);
+  }
+  float cover = 1.0 - smoothstep(0.0005, 0.0005 + pixel * 1.5, near);
+  if (cover <= 0.0) return;
+  vec3 p = from + dir * best, n = normalAt(p), r = reflect(dir, n), w = p * uWorld;
+
+  // Each part cools to its own colour, from the middle outwards.
+  vec2 key = plan(w.xz);
+  vec3 cold = key.x < 0.03 && w.y > 0.03 ? (key.y > 0.75 ? uColor : key.y > 0.25 ? uMod : uKey) : uCase;
+  float cool = clamp(uCool * 2.4 - length(w.xz / vec2(6.35, 2.36)), 0.0, 1.0);
+
+  float facing = max(dot(n, -dir), 0.0), fresnel = pow(1.0 - facing, 4.0);
+  float lit = dot(n, normalize(vec3(-0.45, 0.75, 0.6))) * 0.5 + 0.5;
+  float open = clamp(0.35 + map(p + n * 0.22 * uUnit) / (0.22 * uUnit) * 0.65, 0.0, 1.0);
+  // Light passes through where it is thin, so the edges glow a little.
+  vec3 deep = uColor * uColor * vec3(0.62, 0.5, 0.5), liquid = mix(deep, uColor, smoothstep(0.1, 0.85, lit * open)) + uColor * fresnel * 0.35;
+  liquid += room(r) * (0.13 + fresnel * 0.55) * mix(0.5, 1.0, open);
+  vec3 solid = cold * (0.35 + lit * 0.75) + pow(max(dot(r, normalize(vec3(-0.3, 0.8, 0.6))), 0.0), 40.0) * 0.12;
+  vec3 c = mix(liquid, solid, cool);
+  c = c / (1.0 + max(c - 0.85, 0.0) * 0.7);
+  color = vec4(clamp(c, 0.0, 1.0) * cover, cover);
+}`;
+
+/** The keys from above: distance to the nearest one's edge, and which of the three colours it has. */
+function drawPlan() {
+  const w = 396, h = 156;
+  const data = new Float32Array(w * h * 2);
+  for (let j = 0; j < h; j++)
+    for (let i = 0; i < w; i++) {
+      const x = ((i + 0.5) / w - 0.5) * PLAN[0], z = ((j + 0.5) / h - 0.5) * PLAN[1];
+      let near = 9, tone = 0;
+      for (const k of keyboardKeys) {
+        const a = Math.abs(x - k.x) - (k.w / 2 - 0.045) + 0.12, b = Math.abs(z - k.z) - 0.455 + 0.12;
+        const d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - 0.12;
+        if (d < near) [near, tone] = [d, k.tone];
+      }
+      data.set([near, tone / 2], (j * w + i) * 2);
     }
-  // Pieces on the left of the mark become keys on the left.
-  const across = pieces.map((_, i) => i).sort((a, b) => pieces[a].home[0] - pieces[b].home[0]);
-  const order = keyboardKeys.map((_, i) => i).sort((a, b) => keyboardKeys[a].x - keyboardKeys[b].x);
-  across.forEach((piece, i) => (pieces[piece].key = order[Math.floor((i / across.length) * order.length)]));
-  return pieces;
+  return { data, w, h };
 }
 
-/** Where to draw, in the scene's own pixels. */
-type Spot = { x: number; y: number; width: number; height: number };
+/** Drops thrown by a click and by the splat. */
+const thrown = (() => {
+  const random = seeded(5);
+  return Array.from({ length: DROPS }, (_, i) => ({ angle: ((i + random() * 0.6) / DROPS) * Math.PI * 2, far: 0.7 + random() * 0.6, size: 0.045 + random() * 0.05, up: random() }));
+})();
 
 const mark =
   (flight: React.RefObject<number>, logo: React.RefObject<HTMLElement | null>, keyboard: React.RefObject<HTMLElement | null>): SceneSetup =>
   (canvas, root) => {
-    const solids = createSolids(canvas);
-    if (!solids) return null;
-    const pieces = cut();
-    const cameraBack = times(about([0, 1, 0], -YAW), about([1, 0, 0], -PITCH));
-    const back = toTurn(cameraBack);
+    const made = createProgram(canvas, fullScreenVertex, fragment);
+    if (!made) return null;
+    const { gl, set, program, dispose } = made;
+    const { data, w, h } = drawPlan();
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, w, h, 0, gl.RG, gl.FLOAT, data);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
+      gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const turn = (name: string, t: Turn) => gl.uniformMatrix3fv(gl.getUniformLocation(program, name), false, t.flat());
+
+    const world = compose(spin([1, 0, 0], PITCH), spin([0, 1, 0], YAW));
     let clock = 0;
-    let blast = 0;
+    let splash = 9;
     let gone = 0;
 
-    const spot = (el: HTMLElement | null): Spot => {
+    const spot = (el: HTMLElement | null | undefined) => {
       const a = root.getBoundingClientRect(), b = el?.getBoundingClientRect() ?? a;
       return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, width: b.width, height: b.height };
     };
@@ -115,118 +186,89 @@ const mark =
       draw(f) {
         const p = f.still ? 0 : flight.current;
         clock += f.dt;
+        splash += f.dt;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
         // Once the real keyboard has taken over there is nothing left to draw.
         gone = p >= 1 ? gone + f.dt : 0;
-        if (gone > 0.6) {
-          solids.draw(f, view(f, { height: 1 }), []);
-          return;
-        }
+        if (gone > 0.6) return;
+
+        // The camera looks through the middle of the mark, then through the middle of the keyboard.
+        const a = spot(logo.current), b = spot(keyboard.current?.querySelector<HTMLElement>("[role=group]"));
+        const move = ramp(0, 0.5, p);
+        const far = Math.max(15, (24.5 * b.height) / b.width);
+        const middle = [lerp(a.x, b.x, move), lerp(a.y, b.y - (LIFT * b.height) / 2, move)];
+        const scale = (b.height * ZOOM) / 2;
+        const size = Math.min(a.width, a.height) / 2;
+        const unit = (size * far) / scale;
+
+        // It opens as one drop that springs into the mark.
+        const born = f.still ? 1 : clock / 1.5;
+        const spring = born >= 1 ? 0 : Math.exp(-born * 5) * Math.cos(born * 9);
+        const ball = ramp(0.02, 0.34, p);
+        const splat = ramp(0.4, 0.58, p);
+        const form = ramp(0.58, 0.88, p);
+
+        const over = f.still ? 0 : f.pointer.over * (1 - ball);
+        const yaw = f.yaw + Math.sin(f.time * 0.5) * 0.3 + (f.pointer.x / f.width - 0.5) * 0.6 * over;
+        const pitch = f.pitch + Math.sin(f.time * 0.37) * 0.12 + (f.pointer.y / f.height - 0.5) * 0.4 * over;
+        turn("uSpin", compose(compose(spin([1, 0, 0], pitch), spin([0, 1, 0], yaw)), spin([0, 0, 1], Math.sin(f.time * 0.23) * 0.12 + p * 2)));
+        turn("uWorld", world);
+
+        const drops: number[][] = [];
+        // One drop chases the pointer, pulling the liquid along.
+        if (over > 0.02) drops.push([(f.pointer.x - a.x) / size, -(f.pointer.y - a.y) / size, 0.2, 0.13 * over]);
+        // One circles it, close enough for the tips to reach for it.
+        if (!f.still && ball < 1) drops.push([Math.cos(f.time * 0.6) * 1.2, Math.sin(f.time * 0.6) * 1.2, Math.sin(f.time * 0.9) * 0.3, 0.075 * (1 - ball) * clamp(born - 0.6)]);
+        const life = splash / 1.5;
+        thrown.slice(0, DROPS - 2).forEach((d, i) => {
+          if (life < 1) {
+            const out = 0.3 + Math.sin(life * Math.PI) * d.far * 1.3;
+            drops.push([Math.cos(d.angle) * out, Math.sin(d.angle) * out, 0.3 * d.up, d.size * 1.5 * Math.min(1, (1 - life) * 4)]);
+          } else if (splat > 0 && form < 1) {
+            // The splat throws them along the ground, and they sink as the keys rise.
+            const out = ramp(0.4, 0.72, p) * (1 + d.far * 0.45);
+            const y = Math.sin(ramp(0.4, 0.72, p) * Math.PI) * (0.8 + d.up * 1.6) - 0.5;
+            const at = apply(world, [Math.cos(d.angle + i) * out * 5.6, y, Math.sin(d.angle + i) * out * 2.7] as Vec3);
+            drops.push([...at.map((v) => v / unit), d.size * 1.4 * Math.min(1, splat * 3) * (1 - form)]);
+          }
+        });
+        drops.forEach((drop, i) => set(`uDrops[${i}]`, drop.map((v) => v * unit)));
+        set("uCount", drops.length);
+
         const { accent, foreground, surface, background } = f.colors;
         const dark = isDark(f);
         const cap = dark ? mix(surface, foreground, 0.13) : mix(surface, { css: "", rgb: [1, 1, 1] }, 0.6);
-        const tones = [cap.rgb, (dark ? mix(surface, foreground, 0.05) : mix(cap, foreground, 0.16)).rgb, accent.rgb];
-        const shell = dark ? mix(background, foreground, 0.1).rgb : mix(foreground, surface, 0.12).rgb;
-
-        // The camera looks through the middle of the mark, then through the middle of the keyboard.
-        const a = spot(logo.current), b = spot(keyboard.current?.querySelector<HTMLElement>("[role=group]") ?? null);
-        const move = smooth(clamp(p / 0.85));
-        const far = Math.max(15, 24.5 / (b.width / b.height));
-        const middle = { x: lerp(a.x, b.x, move), y: lerp(a.y, b.y - (LIFT * b.height) / 2, move) };
-        const scale = (b.height * ZOOM) / 2;
-        const unit = ((Math.min(a.width, a.height) / 2) * far) / scale;
-        const camera = view({ ...f, width: b.width, height: b.height }, { height: (far * 2) / ZOOM, lens: (Math.atan(1 / ZOOM) * 360) / Math.PI, yaw: YAW, pitch: PITCH });
-        const m = camera.matrix;
-        for (let i = 0; i < 16; i += 4) {
-          m[i] = m[i] * (b.width / f.width) + m[i + 3] * ((middle.x / f.width) * 2 - 1);
-          m[i + 1] = m[i + 1] * (b.height / f.height) + m[i + 3] * (1 - (middle.y / f.height) * 2);
-        }
-
-        // It sways instead of spinning, so it always reads as the logo.
-        const over = f.still ? 0 : f.pointer.over * (1 - move);
-        const yaw = f.yaw + Math.sin(f.time * 0.5) * 0.28 + (f.pointer.x / f.width - 0.5) * 0.7 * over;
-        const pitch = f.pitch + Math.sin(f.time * 0.37) * 0.1 + (f.pointer.y / f.height - 0.5) * 0.5 * over;
-        const pose = times(times(cameraBack, times(about([1, 0, 0], pitch), about([0, 1, 0], yaw))), about([0, 0, 1], Math.sin(f.time * 0.23) * 0.12));
-        const posed = toTurn(pose);
-
-        const boxes: Solid[] = [];
-        const pulse = (f.time % 6) / 1.5;
-        const settled = f.still ? 1 : clamp((clock - 1.5) / 0.6);
-        let apart = 0;
-        const dt = Math.min(f.dt, 1 / 30);
-        for (const piece of pieces) {
-          const arrive = f.still ? 1 : 1 - (1 - clamp((clock - 0.1 - piece.wait * 0.5 - piece.far * 0.35) / 1.1)) ** 4;
-          const leave = clamp((p - piece.wait * 0.22) / 0.78);
-          const t = smooth(leave);
-
-          // Near the pointer, pieces lift off and drift away from it. A spring brings them back.
-          const beat = Math.exp(-(((pulse - piece.far * 0.8) * 4) ** 2)) * 0.05 * settled * (f.still ? 0 : 1);
-          let goal: Vec3 = [piece.out[0] * beat * (piece.far ? 1 : 0), piece.out[1] * beat * (piece.far ? 1 : 0), 0];
-          if (over > 0.01) {
-            const at = apply(posed, piece.home), seen = apply([[back[0][0], back[1][0], back[2][0]], [back[0][1], back[1][1], back[2][1]], [back[0][2], back[1][2], back[2][2]]], at);
-            const size = Math.min(a.width, a.height) / 2;
-            const dx = a.x + seen[0] * size - f.pointer.x, dy = a.y - seen[1] * size - f.pointer.y;
-            const near = Math.exp(-((Math.hypot(dx, dy) / (size * 0.42)) ** 2)) * over * settled;
-            const long = Math.hypot(dx, dy) || 1;
-            const give = piece.far ? 1 : 0.35;
-            goal = [goal[0] + (dx / long) * near * 0.2, goal[1] - (dy / long) * near * 0.2, near * give * (0.25 + piece.wait * 0.45)];
-          }
-          if (blast) piece.speed = piece.speed.map((v, i) => v + (piece.out[i] * (0.6 + piece.far) * (piece.far ? 1 : 0.2) + piece.axis[i] * 0.9 + (i === 2 ? 0.9 : 0)) * 4.2) as Vec3;
-          for (let i = 0; i < 3; i++) {
-            piece.speed[i] += ((goal[i] - piece.push[i]) * 34 - piece.speed[i] * 6.5) * dt;
-            piece.push[i] += piece.speed[i] * dt;
-          }
-          const loose = Math.hypot(...piece.push) + (1 - arrive) * 2;
-          apart = Math.max(apart, loose);
-
-          const local = piece.home.map((v, i) => (lerp(piece.from[i], v, arrive) + piece.push[i]) * unit) as Vec3;
-          const start = apply(posed, local);
-          const key = keyboardKeys[piece.key];
-          const target: Vec3 = [key.x, 0.355, key.z];
-          // On the way they swing out and towards the viewer.
-          const arc = Math.sin(Math.PI * leave);
-          const swing = apply(back, [piece.axis[0] * 3.4 * arc, piece.axis[1] * 2 * arc, (0.6 + piece.wait * 2.4) * arc]);
-          const at = start.map((v, i) => lerp(v, target[i], t) + swing[i]) as Vec3;
-          const tumble = about(piece.axis, loose * 2.2 + arc * 3);
-          const turn = toTurn(times(upright(times(pose, piece.arm), t), tumble));
-          const grow = f.still ? 1 : clamp((clock - 0.1 - piece.wait * 0.4) / 0.3);
-          const full: Vec3 = [key.w - 0.09, 0.61, 0.91];
-          const size = piece.size.map((v, i) => lerp(v * unit * grow, full[i], t)) as Vec3;
-          const tone = tones[key.tone];
-          const paint = clamp((leave - 0.5 - piece.wait * 0.15) / 0.2);
-          boxes.push({
-            at, size, turn,
-            round: lerp(0.012 * unit, 0.09, t),
-            // Deeper towards the middle, so the arms stand out.
-            color: accent.rgb.map((v, i) => lerp(v * lerp(0.8, 1, piece.far), tone[i], paint)) as Vec3,
-            metal: 0.6 * (1 - t),
-            glow: Math.min(0.5, loose * 0.5) * (1 - paint),
-          });
-        }
-        blast = 0;
-
-        // A light inside the mark, seen through the gaps. It flattens into the keyboard's case.
-        const flat = smooth(clamp((p - 0.3) / 0.6));
-        const core = HALF * 1.5 * unit * (f.still ? 0 : clamp(apart * 5));
-        if (core > 0.02 || flat > 0)
-          boxes.push({
-            at: [0, -0.49 * flat, 0],
-            size: [lerp(core, 12.7, flat), lerp(core, 0.98, flat), lerp(core, 4.72, flat)],
-            round: lerp(core / 2, 0.12, flat),
-            color: accent.rgb.map((v, i) => lerp(lerp(v, 1, 0.35), shell[i], flat)) as Vec3,
-            glow: 1 - flat,
-          });
-
-        solids.draw(f, camera, boxes, { reach: lerp(unit * 1.7, 7.5, move), shadow: 0 });
+        set("uColor", accent.rgb);
+        set("uKey", cap.rgb);
+        set("uMod", (dark ? mix(surface, foreground, 0.05) : mix(cap, foreground, 0.16)).rgb);
+        set("uCase", dark ? mix(background, foreground, 0.1).rgb : mix(foreground, surface, 0.12).rgb);
+        set("uMiddle", [middle[0], f.height - middle[1]]);
+        set("uScale", scale);
+        set("uDpr", canvas.width / f.width);
+        set("uFar", far);
+        set("uUnit", unit);
+        set("uTime", f.time);
+        const furthest = drops.reduce((most, [x, y, z, r]) => Math.max(most, Math.hypot(x, y, z) + r), 1.12);
+        set("uBound", Math.max(furthest * unit, splat > 0 ? 7.4 : 0, 0.55 * unit + 2.2 * ball));
+        set("uBall", p > 0 ? Math.max(ball, spring) : spring);
+        set("uHigh", Math.sin(clamp(p / 0.5) * Math.PI) * 1.7);
+        set("uSplat", splat);
+        set("uForm", form);
+        set("uCool", ramp(0.76, 1, p));
+        set("uWobble", (1 + 1.6 * Math.sin(clamp(p / 0.6) * Math.PI)) * (1 - form));
+        set("uRing", splash);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
       press() {
-        blast = 1;
+        splash = 0;
       },
-      dispose: solids.dispose,
+      dispose,
     };
   };
 
 /** `flight` runs from 0, the mark, to 1, the keyboard. `logo` and `keyboard` mark where each one goes. */
 export function MarkScene({ flight, logo, keyboard, className }: { flight: React.RefObject<number>; logo: React.RefObject<HTMLElement | null>; keyboard: React.RefObject<HTMLElement | null>; className?: string }) {
   const setup = React.useMemo(() => mark(flight, logo, keyboard), [flight, logo, keyboard]);
-  return <Scene label="The Shifu logo in 3D. Click to break it apart, drag to turn it." setup={setup} drag yaw={-0.35} pitch={0.12} maxPitch={0.8} className={className} />;
+  return <Scene label="The Shifu logo in liquid. Click to splash it, drag to turn it." setup={setup} drag yaw={-0.3} pitch={0.1} maxPitch={0.8} maxDpr={1.5} className={className} />;
 }
