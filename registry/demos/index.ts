@@ -94,6 +94,13 @@ const demos: Record<string, ComponentType> = {
   "cylinder-carousel": dynamic(() => import("./cylinder-carousel")),
   // Motion: text and numbers
   // Motion: buttons and cursor
+  "magnetic-button": dynamic(() => import("./magnetic-button")),
+  "push-button": dynamic(() => import("./push-button")),
+  "liquid-button": dynamic(() => import("./liquid-button")),
+  "spotlight-border": dynamic(() => import("./spotlight-border")),
+  dock: dynamic(() => import("./dock")),
+  "image-trail": dynamic(() => import("./image-trail")),
+  "confetti-burst": dynamic(() => import("./confetti-burst")),
   // Motion: backgrounds and transitions
   // Motion: product and data
   "orbital-timeline": dynamic(() => import("./orbital-timeline")),
