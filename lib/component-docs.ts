@@ -57,6 +57,44 @@ export const a11yGuidance: Record<string, string[]> = {
     "Use `tileButtonClassName()` on a link when it navigates. The arrow tile is decorative.",
   ],
   input: ["Wrap inputs in `<Field>` so each has a visible label. Put format hints in the hint slot, not the placeholder."],
+  "liquid-glass": [
+    "The middle is tinted so text stays readable over any artwork. Below a `tint` of 0.6, check the contrast yourself.",
+    "With `drag` on, the panel takes focus and moves with the arrow keys. Pass `label` to name it.",
+    "Turns solid for people who ask for less transparency.",
+  ],
+  "glass-slider": [
+    "A real `<input type=\"range\">` with a visible label, so arrow keys, Page Up, Home and End all work.",
+    "`format` is also what screen readers say, so \"$3,500\" is read as money.",
+  ],
+  "jelly-toggle": [
+    "Renders `role=\"switch\"` with `aria-checked`, toggled with Space, Enter, a click or a drag.",
+    "`label` is required, because the text beside it isn't linked to the switch.",
+  ],
+  "morphing-dialog": [
+    "Moves focus into the window, keeps Tab inside, closes on Escape and returns focus to the button.",
+  ],
+  "dynamic-island": [
+    "Each view's `label` is announced when it appears. Hidden views can't be focused or read.",
+  ],
+  "hold-to-confirm": [
+    "Holding Space or Enter works like holding the pointer.",
+    "Screen readers and voice control can't hold, so for them a click asks and a second click confirms.",
+  ],
+  "gooey-menu": [
+    "Every action is a named button or link. Arrow keys move between them and Escape closes the menu.",
+    "Names show on hover and on keyboard focus.",
+  ],
+  "radial-menu": [
+    "Renders `role=\"menu\"`. Opening it from the keyboard moves focus inside; arrow keys, Home and End move around it, and Escape closes it.",
+  ],
+  "scratch-card": [
+    "A button under the card reveals it without scratching, then moves focus to the prize.",
+    "The prize is hidden from screen readers until it is revealed.",
+  ],
+  "tear-ticket": [
+    "The stub is a button: Enter, Space or a click tears it off without dragging.",
+    "`tornLabel` is announced when it comes off.",
+  ],
   switch: [
     "Renders `role=\"switch\"` with `aria-checked`, toggled with Space or Enter.",
     "Give it a visible label or pass `label` so it has an accessible name.",

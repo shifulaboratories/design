@@ -59,6 +59,17 @@ const demos: Record<string, ComponentType> = {
   "date-picker": dynamic(() => import("./date-picker")),
   "file-upload": dynamic(() => import("./file-upload")),
   "multi-step-form": dynamic(() => import("./multi-step-form")),
+  // Motion: glass and interactions
+  "liquid-glass": dynamic(() => import("./liquid-glass")),
+  "glass-slider": dynamic(() => import("./glass-slider")),
+  "jelly-toggle": dynamic(() => import("./jelly-toggle")),
+  "morphing-dialog": dynamic(() => import("./morphing-dialog")),
+  "dynamic-island": dynamic(() => import("./dynamic-island")),
+  "hold-to-confirm": dynamic(() => import("./hold-to-confirm")),
+  "gooey-menu": dynamic(() => import("./gooey-menu")),
+  "radial-menu": dynamic(() => import("./radial-menu")),
+  "scratch-card": dynamic(() => import("./scratch-card")),
+  "tear-ticket": dynamic(() => import("./tear-ticket")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   "flip-card": dynamic(() => import("./flip-card")),
