@@ -32,6 +32,8 @@ export type FluidCursorProps = {
 /** Cells along the short side, for the flow and for the ink. */
 const FLOW = 112;
 const INK = 400;
+/** The ink before anyone sees it. */
+const ROUGH = 160;
 const STEP = 1 / 60;
 
 const inputs = `
@@ -109,6 +111,7 @@ const fluid =
     type Pair = [Target, Target];
     let flow: Pair | null = null;
     let ink: Pair;
+    let pair: (cells: number) => Pair;
     let pressure: Pair;
     let spread: Target;
     let aspect = 1;
@@ -121,9 +124,16 @@ const fluid =
       if (flow) [...flow, ...ink, ...pressure, spread].forEach((t) => freeTarget(gl, t));
       aspect = width / height;
       const at = (n: number) => [Math.round(aspect > 1 ? n * Math.min(aspect, 2.6) : n), Math.round(aspect > 1 ? n : n / Math.max(aspect, 0.4))] as const;
-      const pair = (n: number): Pair => [createTarget(gl, ...at(n)), createTarget(gl, ...at(n))];
-      [flow, ink, pressure, spread] = [pair(FLOW), pair(INK), pair(FLOW), createTarget(gl, ...at(FLOW))];
+      pair = (n) => [createTarget(gl, ...at(n)), createTarget(gl, ...at(n))];
+      [flow, ink, pressure, spread] = [pair(FLOW), pair(ROUGH), pair(FLOW), createTarget(gl, ...at(FLOW))];
       [clock, left] = [0, 0];
+    };
+    /** Swaps the rough ink for the full-size one, keeping what is drawn. */
+    const sharpen = () => {
+      const rough = ink;
+      ink = pair(INK);
+      run("carry", ink[0], flow![0], rough[0], { uStep: 0, uKeep: 1 });
+      rough.forEach((t) => freeTarget(gl, t));
     };
     const cell = (t: Target) => [1 / t.width, 1 / t.height];
     const run = (name: keyof typeof programs, into: Target, a: Target, b: Target, values = {}) => {
@@ -140,20 +150,20 @@ const fluid =
       ink.reverse();
     };
 
-    const step = () => {
+    const step = (dt = STEP, solves = 14) => {
       const [a, b] = flow!;
-      run("curl", b, a, a, { uCurl: curl * 9 });
+      run("curl", b, a, a, { uCurl: curl * 9, uStep: dt });
       run("spread", spread, b, b);
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < solves; i++) {
         run("press", pressure[1], pressure[0], spread);
         pressure.reverse();
       }
       run("settle", a, b, pressure[0]);
-      run("carry", b, a, a, { uKeep: Math.exp(-STEP * 0.55) });
+      run("carry", b, a, a, { uKeep: Math.exp(-dt * 0.55), uStep: dt });
       flow!.reverse();
-      run("carry", ink[1], flow![0], ink[0], { uKeep: Math.exp(-STEP / linger) });
+      run("carry", ink[1], flow![0], ink[0], { uKeep: Math.exp(-dt / linger), uStep: dt });
       ink.reverse();
-      clock += STEP;
+      clock += dt;
     };
 
     /** The hand that draws when nobody else does: two loops that never quite repeat. */
@@ -180,10 +190,15 @@ const fluid =
           [shape, look] = [next, colors];
           palette = [0, -0.55, -1.15, 0.2].map((turn) => rotate(f.colors.accent.rgb, turn));
           build(f.width, f.height);
-          // Open on finished swirls instead of an empty page.
-          for (let i = 0; i < 130; i++) {
-            for (const k of [0, 1, 2]) stroke(wander(clock * 1.6, k), wander((clock + STEP) * 1.6, k), tint(clock * 2.4 + k * 3), 0.085, 0.0032 * size);
-            step();
+          // Open on finished swirls instead of an empty page. Long steps and rough ink until the last few:
+          // without a graphics card, doing it all at full quality freezes the page for seconds.
+          const dt = STEP * 2.5;
+          for (let i = 0; i < 45; i++) {
+            if (i === 40) sharpen();
+            // Three hands take turns, each drawing a stroke three steps long.
+            const k = i % 3;
+            stroke(wander(clock * 1.6, k), wander((clock + dt * 3) * 1.6, k), tint(clock * 2.4 + k * 3), 0.63, 0.0032 * size);
+            step(dt, 4);
           }
           hand = { x: f.pointer.x / f.width, y: 1 - f.pointer.y / f.height };
         }

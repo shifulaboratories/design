@@ -124,11 +124,14 @@ const field =
     let sharp = 1;
     let warm = 0;
 
-    const step = (values: ReturnType<typeof inputs.read>, dt: number) => {
+    /** Moves every particle by `dt`. `faded` is how much time the trails fade by; 0 leaves them alone. */
+    const step = (values: ReturnType<typeof inputs.read>, dt: number, faded = dt) => {
       gl.disable(gl.BLEND);
-      fader.use(trails![1], { uKeep: Math.exp(-dt / trail) }, { uLast: trails![0].texture });
-      fader.fill();
-      trails!.reverse();
+      if (faded) {
+        fader.use(trails![1], { uKeep: Math.exp(-faded / trail) }, { uLast: trails![0].texture });
+        fader.fill();
+        trails!.reverse();
+      }
       mover.use(trails![0], { ...values, uDpr: sharp, uStep: dt, uScale: scale, uSpeed: speed });
       gl.bindBuffer(gl.ARRAY_BUFFER, buffers[0]);
       gl.enableVertexAttribArray(0);
@@ -164,7 +167,8 @@ const field =
             gl.bufferSubData(gl.ARRAY_BUFFER, 0, start);
           }
         }
-        for (; warm > 0; warm--) step({ ...values, uOver: 0, uPress: 100, uTime: Math.max(0, f.time - warm / 60) }, 1 / 60);
+        // Fading covers the whole canvas, so do it once every ten steps here: without a graphics card, more freezes the page.
+        for (; warm > 0; warm--) step({ ...values, uOver: 0, uPress: 100, uTime: Math.max(0, f.time - warm / 60) }, 1 / 60, warm % 10 ? 0 : 10 / 60);
         // Several small steps on a slow frame, so trails stay lines instead of dots.
         const steps = Math.min(3, Math.round(f.dt * 60)) || (f.dt ? 1 : 0);
         for (let i = 0; i < steps; i++) step(values, f.dt / steps);
