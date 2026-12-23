@@ -43,6 +43,10 @@ async function load(page: Page, path: string) {
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(100);
+  // Colours fade when the saved theme loads. On a page busy drawing, that can still be running here.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),
+  );
 }
 
 async function runAxe(page: Page, path: string, theme: string) {

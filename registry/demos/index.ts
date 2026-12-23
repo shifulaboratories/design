@@ -71,6 +71,16 @@ const demos: Record<string, ComponentType> = {
   "device-mockup": dynamic(() => import("./device-mockup")),
   "product-spinner": dynamic(() => import("./product-spinner")),
   // Motion: 3D scenes
+  "interactive-globe": dynamic(() => import("./interactive-globe")),
+  "particle-sphere": dynamic(() => import("./particle-sphere")),
+  "logo-3d": dynamic(() => import("./logo-3d")),
+  "glass-shapes": dynamic(() => import("./glass-shapes")),
+  "liquid-blob": dynamic(() => import("./liquid-blob")),
+  "terrain-grid": dynamic(() => import("./terrain-grid")),
+  "star-tunnel": dynamic(() => import("./star-tunnel")),
+  "orbiting-icons": dynamic(() => import("./orbiting-icons")),
+  "isometric-city": dynamic(() => import("./isometric-city")),
+  "node-network": dynamic(() => import("./node-network")),
   // Motion: scroll effects
   "scroll-zoom-hero": dynamic(() => import("./scroll-zoom-hero")),
   "sticky-card-stack": dynamic(() => import("./sticky-card-stack")),
@@ -85,6 +95,7 @@ const demos: Record<string, ComponentType> = {
   // Motion: text and numbers
   // Motion: buttons and cursor
   // Motion: backgrounds and transitions
+  // Motion: heroes
 };
 
 /** One component's demo. Still rendered on the server. */

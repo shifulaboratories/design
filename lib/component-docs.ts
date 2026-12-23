@@ -82,6 +82,22 @@ export const a11yGuidance: Record<string, string[]> = {
   "curtain-reveal": ["Tabbing to a control behind the curtain scrolls until it is uncovered. With reduced motion the two sections follow each other."],
   "depth-timeline": ["An ordered list, oldest first. With reduced motion it is a plain column of cards."],
   "cylinder-carousel": ["Tabbing to a control inside a card turns that card to the front. With reduced motion the cards form a grid."],
+  "interactive-globe": [
+    "Arrow keys turn the globe once it has focus. Connections are also listed as text for screen readers.",
+    "With reduced motion it is a still picture that people can still turn. A pause button stops it for everyone else.",
+  ],
+  "particle-sphere": ["Focus it and press Enter to scatter the points, or use the arrow keys to turn them. With reduced motion the sphere stays whole and still."],
+  "logo-3d": ["Set `label` to the brand's name when the logo is the only place it appears. With reduced motion the logo holds one angle until someone turns it."],
+  "glass-shapes": ["The headline is real text for screen readers and search; the picture of it is hidden from them. Pick the heading level with `as`."],
+  "liquid-blob": ["It is decoration by default. Set `label` if it means something, like an assistant that is listening, and show that state in text too."],
+  "terrain-grid": ["The hills are decoration, hidden from screen readers. With reduced motion they are a still landscape."],
+  "star-tunnel": ["The stars are decoration, hidden from screen readers. With reduced motion, scrolling moves the page and the stars stay still."],
+  "orbiting-icons": ["Icons are a list with their names as text. They slow down under the cursor, and stay still with reduced motion."],
+  "isometric-city": [
+    "The same numbers are in a table for screen readers. Arrow keys move between buildings and read each one out.",
+    "Colour repeats what height already shows, so nothing depends on telling colours apart.",
+  ],
+  "node-network": ["Arrow keys turn the network, and its connections are listed as text for screen readers. Give small nodes a `label` so hovering names them."],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
