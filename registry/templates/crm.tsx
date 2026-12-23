@@ -177,7 +177,7 @@ export default function CrmPage() {
               <p className="text-sm text-muted">Monday, December 14</p>
               <h1 className="display text-(length:--type-heading)">Good morning, Maya</h1>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge tone="warning" dot>1 follow-up late</Badge>
               <Badge tone="success" dot>Reply time 11m</Badge>
             </div>
