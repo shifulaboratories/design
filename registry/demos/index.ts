@@ -130,6 +130,17 @@ const demos: Record<string, ComponentType> = {
   "flow-field": dynamic(() => import("./flow-field")),
   "water-caustics": dynamic(() => import("./water-caustics")),
   "dither-wave": dynamic(() => import("./dither-wave")),
+  // Motion: product and data
+  "orbital-timeline": dynamic(() => import("./orbital-timeline")),
+  "bar-chart-3d": dynamic(() => import("./bar-chart-3d")),
+  "voice-orb": dynamic(() => import("./voice-orb")),
+  "folding-loader": dynamic(() => import("./folding-loader")),
+  "living-bento": dynamic(() => import("./living-bento")),
+  "agent-workflow": dynamic(() => import("./agent-workflow")),
+  "flywheel": dynamic(() => import("./flywheel")),
+  "exploded-chip": dynamic(() => import("./exploded-chip")),
+  "pricing-3d": dynamic(() => import("./pricing-3d")),
+  "giant-footer": dynamic(() => import("./giant-footer")),
 };
 
 /** One component's demo. Still rendered on the server. */
