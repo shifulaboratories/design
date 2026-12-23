@@ -61,6 +61,15 @@ const demos: Record<string, ComponentType> = {
   "multi-step-form": dynamic(() => import("./multi-step-form")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
+  "flip-card": dynamic(() => import("./flip-card")),
+  "card-stack": dynamic(() => import("./card-stack")),
+  "holographic-card": dynamic(() => import("./holographic-card")),
+  "exploded-layers": dynamic(() => import("./exploded-layers")),
+  "folding-panel": dynamic(() => import("./folding-panel")),
+  "cube-switcher": dynamic(() => import("./cube-switcher")),
+  "credit-card": dynamic(() => import("./credit-card")),
+  "device-mockup": dynamic(() => import("./device-mockup")),
+  "product-spinner": dynamic(() => import("./product-spinner")),
   // Motion: 3D scenes
   // Motion: scroll effects
   "scroll-zoom-hero": dynamic(() => import("./scroll-zoom-hero")),
