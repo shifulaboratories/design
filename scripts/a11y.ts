@@ -47,28 +47,18 @@ async function load(page: Page, path: string) {
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(100);
+  // Scroll scenes glide back to the top. On a slow machine they can still be on their way here, half faded.
+  await page.waitForFunction(() => {
+    const w = window as unknown as { __scenes?: string; __same?: number };
+    const now = [...document.querySelectorAll<HTMLElement>("[style*='--p']")].map((el) => el.style.getPropertyValue("--p")).join();
+    w.__same = now === w.__scenes ? (w.__same ?? 0) + 1 : 0;
+    w.__scenes = now;
+    return w.__same >= 5;
+  });
   // Colours fade when the saved theme loads. On a page busy drawing, that can still be running here.
   await page.evaluate(() =>
     Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),
   );
-}
-
-/**
- * Waits until nothing on the page is fading. The home page eases its scroll-driven fades from script, so they
- * are still catching up after `load` scrolls back to the top, and half-faded text fails contrast.
- * Gives up after three seconds, for a page with a fade that never ends.
- */
-async function waitForFades(page: Page) {
-  await page.evaluate(async () => {
-    const faded = () => [...document.body.querySelectorAll("*")].map((el) => getComputedStyle(el).opacity).join();
-    let last = faded();
-    for (let i = 0, same = 0; i < 30 && same < 3; i++) {
-      await new Promise((r) => setTimeout(r, 100));
-      const now = faded();
-      same = now === last ? same + 1 : 0;
-      last = now;
-    }
-  });
 }
 
 /**
@@ -185,7 +175,6 @@ async function main() {
 
   const checkSitePage = async (page: Page, path: string) => {
     await load(page, path);
-    await waitForFades(page);
     await runAxe(page, path, "site");
   };
   const checkComponent = async (page: Page, name: string) => {
