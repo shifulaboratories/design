@@ -90,7 +90,7 @@ export default function SettingsPage() {
             ]}
           />
         </CardContent>
-        <CardFooter className="justify-between">
+        <CardFooter className="flex-wrap justify-between gap-3">
           <p className="text-xs text-muted">Renews March 1 · $480 / year</p>
           <Button variant="outline" size="sm">Manage seats</Button>
         </CardFooter>

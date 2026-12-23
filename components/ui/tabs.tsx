@@ -216,7 +216,7 @@ export function SegmentedControl<T extends string>({
           onClick={() => select(o.value)}
           onKeyDown={onKeyDown}
           className={cn(
-            "label-case h-[calc(var(--control-height,2.5rem)*0.7)] rounded-control px-3 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "label-case min-h-[calc(var(--control-height,2.5rem)*0.7)] rounded-control px-3 py-1 text-[11px] leading-tight text-balance transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
             current === o.value ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
           )}
         >

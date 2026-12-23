@@ -82,8 +82,8 @@ export function ImageSequence({ frames, alt, captions = [], screens = 4, still =
     const el = canvas.current;
     if (!el) return;
     const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         near.disconnect();
         images.current = frames.map((src) => {
           const image = new Image();

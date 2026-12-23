@@ -173,6 +173,12 @@ function audit(touch: boolean): Finding[] {
       if (over > 2) say("box", el, `is ${Math.round(over)}px wider than its box`);
     }
 
+    // box, the other way: a second line that a fixed height has no room for
+    if (!reachable && s.overflowY === "visible" && s.display !== "inline" && new Set(rects.map((r) => Math.round(r.top / 4))).size > 1) {
+      const over = Math.max(...rects.map((r) => Math.max(r.bottom - box.bottom, box.top - r.top)));
+      if (over > parseFloat(s.fontSize) * 0.25) say("box", el, `is ${Math.round(over)}px taller than its box`);
+    }
+
     // broken: an inline element with its own background that no longer fits on one line
     if (s.display === "inline" && parseFloat(s.paddingLeft) > 2 && el.getClientRects().length > 1 && !/, 0\)$|^transparent$/.test(s.backgroundColor))
       say("broken", el, "is split across two lines");
@@ -296,8 +302,8 @@ async function check(page: Page, name: string): Promise<Failure[]> {
   const look = async (pass: string, touch = false) => {
     await settle(page);
     let found = await page.evaluate(audit, touch);
-    // Canvas scenes place their labels a few frames after a resize, so look again before believing it.
-    for (const wait of [250, 1000]) {
+    // Canvas scenes place their labels a few frames after a resize, which takes seconds on a machine with no graphics card, so look again before believing it.
+    for (const wait of [250, 1000, 3000]) {
       if (!found.length) break;
       await page.waitForTimeout(wait);
       await settle(page);
