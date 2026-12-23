@@ -43,12 +43,7 @@ export const sharedLibs: SharedLib[] = [
     path: "lib/shader.tsx",
     title: "Shader backgrounds",
     description: "Full-bleed WebGL backgrounds on the scene frame: cursor, clicks, theme colours, noise, and text that stays readable on top.",
-  },
-  {
-    name: "scene",
-    path: "lib/scene.tsx",
-    title: "Scene frame",
-    description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
+    needs: ["scene"],
   },
   {
     name: "solids",
