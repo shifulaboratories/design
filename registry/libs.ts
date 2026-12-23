@@ -38,6 +38,12 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "land",
+    path: "lib/land.ts",
+    title: "World land",
+    description: "Tells you whether a latitude and longitude is on land. The globe and the hex map import it.",
+  },
+  {
     name: "textures",
     path: "lib/textures.ts",
     title: "Image textures",
