@@ -1,12 +1,12 @@
 name: CI
 
-# Kept lean on purpose:
+# Built to finish in a few minutes:
 #  - Draft PRs run nothing. Add the `run-ci` label to a draft to run it anyway.
 #  - Docs-only changes run nothing.
 #  - A new push cancels the run it supersedes.
-#  - Pushes to main run only the quick checks (the PR already ran the heavy job).
-#  - The heavy job (visual snapshots + accessibility) runs once per push to a ready PR,
-#    on one runner, sharing one install and one build.
+#  - Pushes to main run only the quick checks (the PR already ran the browser checks).
+#  - Browser checks (visual snapshots, smoke tests, accessibility) open only the components the PR can
+#    affect (scripts/affected.ts), split over up to eight runners, and start alongside the quick checks.
 
 on:
   pull_request:
@@ -17,7 +17,8 @@ on:
     paths-ignore: ["**/*.md", "docs/**", "LICENSE", ".github/ISSUE_TEMPLATE/**", ".github/PULL_REQUEST_TEMPLATE.md"]
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # A label that doesn't start a run gets its own group, so it can't cancel one in progress.
+  group: ci-${{ github.event.pull_request.number || github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'run-ci' && github.event.label.name != 'visual-change' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -54,95 +55,114 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  heavy:
-    name: Visual snapshots, smoke tests and accessibility
-    # Only after the quick checks pass, so a lint error never pays for a 35-minute run.
-    needs: checks
-    if: github.event_name == 'pull_request'
+  plan:
+    name: Pick the components to check
+    if: github.event_name == 'pull_request' && ((github.event.action != 'labeled' || github.event.label.name == 'run-ci' || github.event.label.name == 'visual-change') && (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')))
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.affected.outputs.matrix }}
+    steps:
+      # The PR merged into its base branch; the parent commit is the base branch itself.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: affected
+        run: node --no-warnings scripts/affected.ts
+
+  browser:
+    name: Browser checks (${{ matrix.group }} of ${{ matrix.of }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # Read by the visual tests, the responsiveness check and the accessibility check. Empty when the PR affects no component.
+      COMPONENTS: ${{ matrix.components }}
     steps:
       - name: Check out the PR
         uses: actions/checkout@v4
         with:
           path: head
-      - name: Check out the base branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: base
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            head/package-lock.json
-            base/package-lock.json
+          cache-dependency-path: head/package-lock.json
       - name: Cache Playwright's Chromium
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('head/package-lock.json') }}
-      - name: Cache the Next.js builds
-        uses: actions/cache@v4
-        with:
-          path: |
-            base/.next/cache
-            head/.next/cache
-          key: next-pair-${{ hashFiles('head/package-lock.json') }}-${{ github.sha }}
-          restore-keys: next-pair-${{ hashFiles('head/package-lock.json') }}-
 
+      # The runner image already has the system libraries Chromium needs.
       - name: Install
+        working-directory: head
         run: |
-          (cd base && npm ci --no-audit --no-fund) &
-          (cd head && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium) &
-          wait
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
 
-      - name: Build the base branch
-        working-directory: base
-        run: npm run build
+      - name: Build the PR and the base branch
+        working-directory: head
+        run: |
+          if [ -n "$COMPONENTS" ]; then
+            git worktree add --quiet ../base HEAD^1
+            if cmp -s package-lock.json ../base/package-lock.json; then
+              cp -al node_modules ../base/node_modules
+            else
+              (cd ../base && npm ci --no-audit --no-fund)
+            fi
+            (cd ../base && npm run build) & base=$!
+          fi
+          npm run build
+          if [ -n "$COMPONENTS" ]; then wait "$base"; fi
+
+      - name: Start both builds
+        run: |
+          (cd head && npx next start -p 3100 > ../head-server.log 2>&1 &)
+          if [ -n "$COMPONENTS" ]; then (cd base && npx next start -p 3200 > ../base-server.log 2>&1 &); fi
+          for port in 3100 ${COMPONENTS:+3200}; do
+            timeout 60 sh -c "until curl -sf http://127.0.0.1:$port > /dev/null; do sleep 0.5; done"
+          done
 
       - name: Record the baseline from the base branch
+        if: env.COMPONENTS != ''
         working-directory: head
-        run: |
-          (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &)
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3200 > /dev/null && break; sleep 1; done
-          VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --project=visual --update-snapshots=all --reporter=dot
-          pkill -f "next start -p 3200" || true
+        run: VISUAL_BASE_URL=http://127.0.0.1:3200 npx playwright test --project=visual --update-snapshots=all --reporter=dot
 
-      - name: Build the PR
-        working-directory: head
-        run: npm run build
-
-      - name: Start the PR build
-        working-directory: head
-        run: |
-          (npx next start -p 3100 > ../head-server.log 2>&1 &)
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100 > /dev/null && break; sleep 1; done
-
+      # Doesn't stop the job, so the other checks still report. "Decide on visual changes" fails it below.
       - name: Compare the PR with the baseline
+        if: env.COMPONENTS != ''
         id: compare
         working-directory: head
         continue-on-error: true
         run: VISUAL_BASE_URL=http://127.0.0.1:3100 npx playwright test --project=visual
 
       - name: Smoke tests (key routes load cleanly and fit a phone)
+        if: matrix.pages
         working-directory: head
         run: VISUAL_BASE_URL=http://127.0.0.1:3100 npm run smoke
 
       - name: Responsiveness (every component from 280px to 1440px)
+        if: env.COMPONENTS != '' || matrix.pages
         working-directory: head
-        run: RESPONSIVE_URL=http://127.0.0.1:3100 npm run responsive
+        run: RESPONSIVE_URL=http://127.0.0.1:3100 npm run responsive ${{ matrix.pages && '-- examples' || '' }}
 
       - name: Accessibility (axe + keyboard focus, every theme)
         working-directory: head
-        run: A11Y_URL=http://127.0.0.1:3100 npm run a11y
+        run: A11Y_URL=http://127.0.0.1:3100 npm run a11y ${{ matrix.pages && '-- --pages' || '' }}
 
       - name: Upload the diff report
         if: always() && steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
-          name: visual-diff-report
+          name: visual-diff-report-${{ matrix.group }}
           path: |
             head/.visual/report
             head/.visual/results
@@ -156,12 +176,22 @@ jobs:
           {
             echo "### Visual snapshots changed"
             echo "Some existing components render differently from the base branch."
-            echo "Download the **visual-diff-report** artifact and open report/index.html to see each diff."
+            echo "Download the **visual-diff-report-${{ matrix.group }}** artifact and open report/index.html to see each diff."
             echo "If the change is intended, add the \`visual-change\` label to this PR."
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$INTENDED" = "true" ]; then
             echo "::notice title=Visual snapshots::Changes accepted by the visual-change label."
           else
-            echo "::error title=Visual snapshots::Existing components changed. Review the visual-diff-report artifact, then add the visual-change label if this is intended."
+            echo "::error title=Visual snapshots::Existing components changed. Review the visual-diff-report-${{ matrix.group }} artifact, then add the visual-change label if this is intended."
             exit 1
           fi
+
+  # One result for all the groups, under the name this check has always had.
+  browser-result:
+    name: Visual snapshots, smoke tests and accessibility
+    needs: [plan, browser]
+    if: always() && needs.plan.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.browser.result }}" = success

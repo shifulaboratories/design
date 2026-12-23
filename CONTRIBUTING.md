@@ -88,9 +88,9 @@ Components written before this rule (`scripts/component-format-baseline.json`) a
 
 ## Visual tests
 
-CI screenshots every component preview in four themes (Soft, Soft Night, Cobalt, Shifu) on the PR's base branch and again on the PR, and fails if an existing component changed. New components pass on their first run.
+CI screenshots the previews your PR can affect (see [What CI checks](#what-ci-checks)) in four themes (Soft, Soft Night, Cobalt, Shifu) on the PR's base branch and again on the PR, and fails if an existing component changed. New components pass on their first run.
 
-If the change is intended (you restyled something on purpose), download the `visual-diff-report` artifact from the run, check the diffs in `report/index.html`, and add the **`visual-change`** label to the PR.
+If the change is intended (you restyled something on purpose), download the `visual-diff-report-<group>` artifact from the run, check the diffs in `report/index.html`, and add the **`visual-change`** label to the PR.
 
 Run them locally:
 
@@ -100,11 +100,11 @@ npm run build && npm run visual:baseline   # record, on main
 npm run build && npm run visual            # compare
 ```
 
-`VISUAL_THEMES=all` covers every theme; `VISUAL_THEMES=paper,ledger` picks some. Screenshots land in `.visual/` (git-ignored).
+`VISUAL_THEMES=all` covers every theme; `VISUAL_THEMES=paper,ledger` picks some. `COMPONENTS=button,card` checks only those components. Screenshots land in `.visual/` (git-ignored).
 
 ### Smoke tests
 
-`npm run build && npm run smoke` loads the key routes (tests/smoke/routes.spec.ts) and fails on a non-200 status, a console or page error, a failed same-origin request, or a page that scrolls sideways on a 375px phone. It also checks the header and footer links, the registry and RSS endpoints, and the 404 page. CI runs it in the heavy job. Add a route to `PAGES` when you add a page type.
+`npm run build && npm run smoke` loads the key routes (tests/smoke/routes.spec.ts) and fails on a non-200 status, a console or page error, a failed same-origin request, or a page that scrolls sideways on a 375px phone. It also checks the header and footer links, the registry and RSS endpoints, and the 404 page. CI runs it on every ready PR. Add a route to `PAGES` when you add a page type.
 
 ## Pages, SEO and social cards
 
@@ -121,7 +121,13 @@ Every indexable page has one entry in `lib/seo.ts` (title, description, card tex
 ```bash
 npm run lint && npm run typecheck && npm run check:components && npm test && npm run build
 npm start & npm run a11y
-RESPONSIVE_URL=http://localhost:3000 npm run responsive
+npm run responsive
 ```
 
-CI runs the same, plus the visual snapshots, the accessibility check and the responsiveness check, once you mark the PR ready for review. To keep Actions minutes down, draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.
+`COMPONENTS=button,card` in front of either of the last two checks only those components.
+
+### What CI checks
+
+CI runs the same, plus the visual snapshots, once you mark the PR ready for review. `scripts/affected.ts` follows imports to find the components your change can affect, and only those are opened in a browser, split over up to eight runners. A change to themes, global styles, packages or the checks themselves runs all of them. The site's own pages are always checked. `node scripts/affected.ts origin/main` lists what your branch would run.
+
+Draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.
