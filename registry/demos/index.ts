@@ -70,6 +70,17 @@ const demos: Record<string, ComponentType> = {
   "radial-menu": dynamic(() => import("./radial-menu")),
   "scratch-card": dynamic(() => import("./scratch-card")),
   "tear-ticket": dynamic(() => import("./tear-ticket")),
+  // Motion: menus and navigation
+  "pull-cord-menu": dynamic(() => import("./pull-cord-menu")),
+  "drum-menu": dynamic(() => import("./drum-menu")),
+  "flip-wall-menu": dynamic(() => import("./flip-wall-menu")),
+  "swing-mega-menu": dynamic(() => import("./swing-mega-menu")),
+  "hop-tab-bar": dynamic(() => import("./hop-tab-bar")),
+  "elevator-tabs": dynamic(() => import("./elevator-tabs")),
+  "file-drawer": dynamic(() => import("./file-drawer")),
+  "page-deck": dynamic(() => import("./page-deck")),
+  "metro-map": dynamic(() => import("./metro-map")),
+  "ripple-rail": dynamic(() => import("./ripple-rail")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   "flip-card": dynamic(() => import("./flip-card")),
