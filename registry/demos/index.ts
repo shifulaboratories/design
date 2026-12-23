@@ -92,6 +92,17 @@ const demos: Record<string, ComponentType> = {
   "orbiting-icons": dynamic(() => import("./orbiting-icons")),
   "isometric-city": dynamic(() => import("./isometric-city")),
   "node-network": dynamic(() => import("./node-network")),
+  // Motion: loading and success
+  "thread-status": dynamic(() => import("./thread-status")),
+  "block-progress": dynamic(() => import("./block-progress")),
+  "payment-coin": dynamic(() => import("./payment-coin")),
+  "vault-unlock": dynamic(() => import("./vault-unlock")),
+  "flashlight-404": dynamic(() => import("./flashlight-404")),
+  "unplugged-error": dynamic(() => import("./unplugged-error")),
+  "blueprint-loader": dynamic(() => import("./blueprint-loader")),
+  "tumbleweed-empty": dynamic(() => import("./tumbleweed-empty")),
+  "file-teleport": dynamic(() => import("./file-teleport")),
+  "paper-plane-send": dynamic(() => import("./paper-plane-send")),
   // Motion: galleries
   "shader-slideshow": dynamic(() => import("./shader-slideshow")),
   "cloth-image": dynamic(() => import("./cloth-image")),
