@@ -70,6 +70,17 @@ const demos: Record<string, ComponentType> = {
   "radial-menu": dynamic(() => import("./radial-menu")),
   "scratch-card": dynamic(() => import("./scratch-card")),
   "tear-ticket": dynamic(() => import("./tear-ticket")),
+  // Motion: physics toys
+  "lanyard-badge": dynamic(() => import("./lanyard-badge")),
+  "patch-cables": dynamic(() => import("./patch-cables")),
+  "swinging-lamp": dynamic(() => import("./swinging-lamp")),
+  "jelly-pile": dynamic(() => import("./jelly-pile")),
+  "wrecking-ball": dynamic(() => import("./wrecking-ball")),
+  "domino-run": dynamic(() => import("./domino-run")),
+  "pin-art": dynamic(() => import("./pin-art")),
+  "gravity-sheet": dynamic(() => import("./gravity-sheet")),
+  "balloon-bunch": dynamic(() => import("./balloon-bunch")),
+  "iron-filings": dynamic(() => import("./iron-filings")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   "flip-card": dynamic(() => import("./flip-card")),

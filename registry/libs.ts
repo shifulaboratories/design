@@ -26,6 +26,19 @@ export const sharedLibs: SharedLib[] = [
     description: "A hook that moves values with overshoot and wobble, and stops at rest. The playful controls import it.",
   },
   {
+    name: "rope",
+    path: "lib/rope.ts",
+    title: "Rope helper",
+    description: "Strings, straps, cables and chains that swing, sag and can be pulled about, in 2D or 3D. The hanging and cable components import it.",
+  },
+  {
+    name: "bodies",
+    path: "lib/bodies.ts",
+    title: "Solid bodies",
+    description: "Boxes and balls that fall, stack, topple and collide in 3D, fall asleep at rest and can play time backwards. Made to be drawn with the solid shapes helper.",
+    needs: ["scene", "solids"],
+  },
+  {
     name: "motion",
     path: "lib/motion.ts",
     title: "Motion helpers",
