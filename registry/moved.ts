@@ -30,6 +30,7 @@ const folded: Record<string, string[]> = {
   faq: ["faq-grid"],
   "cta-banner": ["cta-centered"],
   "site-footer": ["mega-footer"],
+  dock: ["floating-dock"],
 };
 
 /** Old name → the component that has it now. */
@@ -44,7 +45,7 @@ export const removed = [
   "billing-history", "book-call", "chapter-header", "choice-group", "cited-answer",
   "combobox", "command-search", "company-profile", "compare-table", "contact-section",
   "deal-stage-timeline", "document-review", "donut-breakdown", "empty-state", "entity-list",
-  "eyebrow", "feature-rows", "feature-tabs", "floating-dock", "hours-saved",
+  "eyebrow", "feature-rows", "feature-tabs", "hours-saved",
   "index-list", "integration-recipes", "issue-rows", "lead-intake-form", "newsletter-signup",
   "notification-list", "onboarding-checklist", "plan-usage", "recommendation-card", "roi-calculator",
   "service-picker", "settings-panel", "shortcut-list", "sop-checklist", "stats-band",
