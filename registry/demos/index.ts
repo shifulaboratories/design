@@ -141,6 +141,17 @@ const demos: Record<string, ComponentType> = {
   "exploded-chip": dynamic(() => import("./exploded-chip")),
   "pricing-3d": dynamic(() => import("./pricing-3d")),
   "giant-footer": dynamic(() => import("./giant-footer")),
+  // Motion: heroes
+  "media-expansion-hero": dynamic(() => import("./media-expansion-hero")),
+  "scroll-morph-hero": dynamic(() => import("./scroll-morph-hero")),
+  "gravity-headline": dynamic(() => import("./gravity-headline")),
+  "text-window": dynamic(() => import("./text-window")),
+  "xray-hero": dynamic(() => import("./xray-hero")),
+  "magnifying-lens": dynamic(() => import("./magnifying-lens")),
+  "keyboard-3d": dynamic(() => import("./keyboard-3d")),
+  "shattered-glass": dynamic(() => import("./shattered-glass")),
+  "day-to-night": dynamic(() => import("./day-to-night")),
+  "portal-hero": dynamic(() => import("./portal-hero")),
 };
 
 /** One component's demo. Still rendered on the server. */

@@ -54,6 +54,13 @@ export type SceneInstance = {
  * Call `redraw` after changing something from outside the scene, so a paused or still one shows it too.
  */
 export type SceneSetup = (canvas: HTMLCanvasElement, root: HTMLElement, redraw: () => void) => SceneInstance | null;
+/** Returns null when the scene can't run here, such as when WebGL 2 is missing; the fallback stays up. */
+export type SceneSetup = (
+  canvas: HTMLCanvasElement,
+  root: HTMLElement,
+  /** Draws again when something outside the scene changed, such as the scroll position. Needed while it is paused or still. */
+  redraw: () => void,
+) => SceneInstance | null;
 
 type EngineOptions = {
   playing: boolean;
