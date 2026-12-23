@@ -1,0 +1,7 @@
+{
+  "seconds": 6,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.3, "click": "button:has-text('Dial it for me')"}
+  ]
+}

@@ -93,6 +93,11 @@ export const sharedLibs: SharedLib[] = [
     title: "Lettering helpers",
     description: "Fits a headline to its box in the theme's display font and turns letters into masks, distances and textures. The canvas text effects import it.",
     needs: ["scene"],
+    name: "machine",
+    path: "lib/machine.tsx",
+    title: "Machine kit",
+    description: "Builds lifelike objects people can operate: moulded shapes, metal, glass and tube screens in WebGL 2, with real buttons over the parts. The retro machines import it.",
+    needs: ["motion"],
   },
 ];
 
