@@ -159,7 +159,6 @@ export function BuiltPage({ first, looks, on, onPick, headline, note, wall, acti
                 type="button"
                 data-key={dayKeys[i]}
                 aria-pressed={day === i}
-                aria-label={`March ${week * 7 + i + 1}`}
                 onClick={() => setDay(i)}
                 className={cn(
                   "flex h-11 cursor-pointer flex-col items-center justify-center rounded-[min(var(--control-radius),12px)] text-xs leading-tight lg:h-16 lg:text-sm",
