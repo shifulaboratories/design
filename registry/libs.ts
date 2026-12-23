@@ -64,6 +64,13 @@ export const sharedLibs: SharedLib[] = [
     description: "Draws hundreds of rounded 3D boxes and balls with real light, reflections and shadows in WebGL 2. The product and data scenes import it.",
     needs: ["scene"],
   },
+  {
+    name: "machine",
+    path: "lib/machine.tsx",
+    title: "Machine kit",
+    description: "Builds lifelike objects people can operate: moulded shapes, metal, glass and tube screens in WebGL 2, with real buttons over the parts. The retro machines import it.",
+    needs: ["motion"],
+  },
 ];
 
 /** The shared helpers a list of imports calls for, with the helpers those need in turn. */

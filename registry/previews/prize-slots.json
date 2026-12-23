@@ -1,0 +1,7 @@
+{
+  "seconds": 5.5,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.3, "click": "[data-spot=lever]"}
+  ]
+}

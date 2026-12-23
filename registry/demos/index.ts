@@ -170,6 +170,17 @@ const demos: Record<string, ComponentType> = {
   "shattered-glass": dynamic(() => import("./shattered-glass")),
   "day-to-night": dynamic(() => import("./day-to-night")),
   "portal-hero": dynamic(() => import("./portal-hero")),
+  // Motion: retro machines
+  "arcade-cabinet": dynamic(() => import("./arcade-cabinet")),
+  "cassette-deck": dynamic(() => import("./cassette-deck")),
+  "groovebox": dynamic(() => import("./groovebox")),
+  "typewriter": dynamic(() => import("./typewriter")),
+  "retro-tv": dynamic(() => import("./retro-tv")),
+  "vending-machine": dynamic(() => import("./vending-machine")),
+  "rotary-phone": dynamic(() => import("./rotary-phone")),
+  "instant-camera": dynamic(() => import("./instant-camera")),
+  "prize-slots": dynamic(() => import("./prize-slots")),
+  "floppy-computer": dynamic(() => import("./floppy-computer")),
 };
 
 /** One component's demo. Still rendered on the server. */

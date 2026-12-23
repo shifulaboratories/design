@@ -208,6 +208,49 @@ export const a11yGuidance: Record<string, string[]> = {
   dock: ["A `<nav>` with a list inside. Each icon is named by `label`, a badge is read as \"Inbox, 3 new\", and the current item has `aria-current`.", "Keyboard focus swells the icon and shows its name, the same as hover."],
   "image-trail": ["The pictures are hidden from screen readers, so say what matters in the content you pass as children.", "With reduced motion the pictures stay in a still fan."],
   "confetti-burst": ["Confetti isn't announced, so also say what happened in text, like a toast or a status message.", "With reduced motion it shows a still burst for four seconds instead of flying pieces."],
+  "arcade-cabinet": [
+    "Plays with the left and right arrow keys and Space once anything on the cabinet has focus. The stick and buttons are real buttons too.",
+    "Nothing moves until someone presses start, and the final score is announced.",
+    "It is a game, so give people who can't play it the same links as everyone else, such as a way home on a 404.",
+  ],
+  "cassette-deck": [
+    "Every key is a real button, the volume is a slider and the position is an `<input type=\"range\">`.",
+    "Nothing plays until someone presses play. Link a transcript next to spoken recordings.",
+  ],
+  groovebox: [
+    "Each pad is a toggle button named after its sound and step, and each knob is a slider that arrow keys turn.",
+    "Silent until someone presses play or a pad.",
+  ],
+  typewriter: [
+    "The paper is a real `<textarea>` with your `label`, so pasting, dictation and spell checkers work.",
+    "The keys on the machine repeat the keyboard, so screen readers skip them.",
+    "The caret stays at the end of the letter, as on a real typewriter. For long text people need to edit, use a plain field.",
+  ],
+  "retro-tv": [
+    "Turning the dial is optional: the dial, the two channel buttons and the power button all work with a click or Enter.",
+    "The title and text sit under the set as normal text and are announced when the channel changes.",
+    "The picture can be paused.",
+  ],
+  "vending-machine": [
+    "Each product is a button that reads out its code, name and price.",
+    "The result is announced, and a normal button under the machine takes the product too.",
+  ],
+  "rotary-phone": [
+    "Each hole is a button that dials its digit, so nobody has to drag the wheel.",
+    "The number is written under the phone, and becomes a `tel:` link once it has been dialled. Offer a plain link elsewhere too.",
+  ],
+  "instant-camera": [
+    "The camera is only asked for after someone chooses it. Without it, the shutter takes one of your `photos`.",
+    "Give each photo a `caption`, since that is what gets announced when it has developed.",
+  ],
+  "prize-slots": [
+    "The lever is a button. Dragging it is optional.",
+    "The prize and its code appear as normal text under the machine and are announced.",
+  ],
+  "floppy-computer": [
+    "Each disk is a button. The whole text is announced at once, so nobody waits for the typing.",
+    "The typing can be paused.",
+  ],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
