@@ -14,6 +14,18 @@ export type SharedLib = {
 
 export const sharedLibs: SharedLib[] = [
   {
+    name: "glass",
+    path: "lib/glass.ts",
+    title: "Liquid glass helper",
+    description: "A hook that bends whatever is behind an element, like the edge of thick glass. The glass components import it.",
+  },
+  {
+    name: "spring",
+    path: "lib/spring.ts",
+    title: "Spring helper",
+    description: "A hook that moves values with overshoot and wobble, and stops at rest. The playful controls import it.",
+  },
+  {
     name: "motion",
     path: "lib/motion.ts",
     title: "Motion helpers",

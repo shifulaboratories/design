@@ -25,9 +25,12 @@ for (const slug of themeSlugs) {
         const preview = page.locator(`[data-theme="${slug}"]`).first();
         await expect(preview).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
-        await page.clock.pauseAt(new Date(FIXED_TIME.getTime() + 2_000));
+        // Well past the real loading time: the clock can't go back, and WebGL scenes draw slowly on a busy runner.
+        await page.clock.pauseAt(new Date(FIXED_TIME.getTime() + 10_000));
 
-        await expect(preview).toHaveScreenshot(`${slug}/${entry.name}.png`);
+        // A running timer counts from hydration, not from navigation, so its last digit differs between runs.
+        const timer = preview.getByRole("status").getByText(/^\d+\.\ds$/);
+        await expect(preview).toHaveScreenshot(`${slug}/${entry.name}.png`, { mask: [timer] });
       });
     }
   });

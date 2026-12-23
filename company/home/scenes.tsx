@@ -1,20 +1,17 @@
 "use client";
 
 /**
- * The live scenes on the home page. Each is a component from the library, loaded only as it nears
- * the screen, so the page opens with one scene's code and the rest arrives as you scroll.
+ * The live scenes on the home page, each one a component from the library. The page opens on the keyboard;
+ * the chip and the wall load as they come near the screen.
  */
 import * as React from "react";
 import dynamic from "next/dynamic";
-import { settings } from "@/lib/settings";
+import { buttonVariants } from "@/components/ui/button";
+import { Keyboard3d } from "@/components/ui/keyboard-3d";
+import { HoverLink as Link } from "@/components/site/hover-link";
+import { phase, useScrollProgress } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const FluidCursor = dynamic(() => import("@/components/ui/fluid-cursor").then((m) => m.FluidCursor));
-const TextWindow = dynamic(() => import("@/components/ui/text-window").then((m) => m.TextWindow));
-const Keyboard3d = dynamic(() => import("@/components/ui/keyboard-3d").then((m) => m.Keyboard3d));
-const LiquidMetal = dynamic(() => import("@/components/ui/liquid-metal").then((m) => m.LiquidMetal));
-const ClothImage = dynamic(() => import("@/components/ui/cloth-image").then((m) => m.ClothImage));
-const ShatteredGlass = dynamic(() => import("@/components/ui/shattered-glass").then((m) => m.ShatteredGlass));
 const ExplodedChip = dynamic(() => import("@/components/ui/exploded-chip").then((m) => m.ExplodedChip));
 const InfiniteCanvas = dynamic(() => import("@/components/ui/infinite-canvas").then((m) => m.InfiniteCanvas));
 
@@ -35,63 +32,62 @@ function Stage({ className, children }: { className: string; children: React.Rea
   );
 }
 
-/** Flies through a letter into a pool of ink you can stir. */
-export function InkScene({ children }: { children: React.ReactNode }) {
+/**
+ * The keyboard, then the chip inside it. Scrolling flies the camera into the keys, and the chip rises
+ * out of the dark as they pass. `--p` is how far that dive has got.
+ */
+export function Opening({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+  const root = React.useRef<HTMLDivElement>(null);
+  const dive = React.useRef<HTMLDivElement>(null);
+  useScrollProgress(dive, (p) => root.current?.style.setProperty("--p", p.toFixed(4)), "contain", { speed: 14, rest: 0 });
   return (
-    <Stage className="min-h-[300svh] motion-reduce:min-h-svh">
-      <TextWindow text="Shifu" screens={3} media={<FluidCursor className="size-full rounded-none" />}>
-        {children}
-      </TextWindow>
-    </Stage>
-  );
-}
-
-export function KeyboardScene() {
-  return (
-    <Stage className="min-h-[21rem] md:min-h-[38rem]">
-      <Keyboard3d text="Go on, type something" />
-    </Stage>
-  );
-}
-
-export function MetalScene() {
-  return (
-    <Stage className="grid aspect-square w-full place-items-center">
-      <LiquidMetal path={settings.logo.path} viewBox={settings.logo.viewBox} label="Shifu logo in liquid metal" className="max-w-none" />
-    </Stage>
-  );
-}
-
-export function ClothScene() {
-  return (
-    <Stage className="grid aspect-square w-full place-items-center">
-      <ClothImage src="/art/arches.webp" alt="Pink arches and steps against a blue sky" ratio={0.85} wind={0.6} />
-    </Stage>
-  );
-}
-
-export function GlassScene() {
-  return (
-    <Stage className="min-h-[clamp(22rem,60vw,38rem)]">
-      <ShatteredGlass text={"Please\ndo touch"} />
-    </Stage>
-  );
-}
-
-export function ChipScene() {
-  return (
-    <Stage className="min-h-[320svh] motion-reduce:min-h-[min(100svh,760px)]">
-      <ExplodedChip
-        title="See what’s inside"
-        layers={[
-          { title: "Your theme", detail: "It picks up your colours" },
-          { title: "The component", detail: "One file, and it’s yours to edit" },
-          { title: "Small helpers", detail: "They come along when you install" },
-          { title: "React and Tailwind", detail: "The stack you already use" },
-          { title: "No 3D packages", detail: "Plain canvas, CSS and WebGL" },
-        ]}
-      />
-    </Stage>
+    <div ref={root} style={{ "--p": 0 } as React.CSSProperties}>
+      {/* Runs up behind the site header, so the first screen is all scene. */}
+      <div ref={dive} className="-mt-14 h-[200svh] motion-reduce:h-auto">
+        <div
+          // Tabbing back up here lands on something that has faded out, so return to where it shows.
+          onFocus={() => Number(root.current?.style.getPropertyValue("--p")) > 0.25 && window.scrollTo(0, 0)}
+          className="sticky top-0 h-svh overflow-clip motion-reduce:static"
+        >
+          <div
+            style={{ opacity: `calc(1 - ${phase(0.28, 0.64)})`, transform: "scale(calc(1 + var(--p) * var(--p) * 3.2))" }}
+            className="flex h-full origin-[50%_62%] flex-col items-center justify-center gap-2 pt-14"
+          >
+            {/* The keyboard takes the height that is left, so the buttons stay on the first screen. */}
+            <Keyboard3d
+              as="h1"
+              text={title}
+              description={description}
+              className="[&_[role=group]]:h-[clamp(11rem,min(46vw,100svh-21rem),38rem)] max-sm:[&_[role=group]]:h-68 [&_h1]:text-[clamp(2.5rem,min(7vw,12svh),5.5rem)]!"
+            />
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 px-5">{children}</div>
+          </div>
+        </div>
+      </div>
+      <div
+        style={{ opacity: phase(0.58, 0.92) }}
+        className="pointer-events-none relative -mt-[100svh] motion-reduce:pointer-events-auto motion-reduce:mt-0 motion-reduce:opacity-100! *:pointer-events-auto"
+      >
+        <Stage className="min-h-[320svh] motion-reduce:min-h-[min(100svh,760px)]">
+          <ExplodedChip
+            title="See what’s inside"
+            className="bg-transparent"
+            layers={[
+              { title: "Your theme", detail: "It picks up your colours" },
+              { title: "The component", detail: "One file, and it’s yours to edit" },
+              { title: "Small helpers", detail: "They come along when you install" },
+              { title: "React and Tailwind", detail: "The stack you already use" },
+              { title: "No 3D packages", detail: "Plain canvas, CSS and WebGL" },
+            ]}
+          />
+        </Stage>
+        <div className="absolute inset-x-0 bottom-2 flex justify-center">
+          <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            Get this chip
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -101,8 +97,14 @@ export function LibraryWall({ items, className }: { items: { name: string; title
     [items],
   );
   return (
-    <Stage className={cn("h-[80svh] min-h-[32rem]", className)}>
-      <InfiniteCanvas label="Animated components" items={pictures} size={300} className="h-full" />
+    <Stage className={cn("h-svh min-h-[32rem]", className)}>
+      {/* Fades out at the top and bottom, so the wall has no edge. */}
+      <InfiniteCanvas
+        label="Animated components"
+        items={pictures}
+        size={300}
+        className="h-full mask-[linear-gradient(transparent,black_18%,black_80%,transparent)]"
+      />
     </Stage>
   );
 }
