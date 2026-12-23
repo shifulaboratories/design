@@ -6,7 +6,7 @@ import { getSeoPage, jsonLdFor, ogImagePath, pageMetadata, seoPages } from "../l
 
 const APP = join(__dirname, "../app");
 /** Routes that are deliberately not indexed. */
-const UNINDEXED = [/^\/test$/, /^\/embed\//, /^\/kit$/, /^\/api\//];
+const UNINDEXED = [/^\/embed\//, /^\/kit$/, /^\/api\//, /^\/test2?$/];
 
 function pageRoutes(dir = APP): string[] {
   return readdirSync(dir).flatMap((name) => {
