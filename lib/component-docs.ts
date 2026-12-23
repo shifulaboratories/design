@@ -98,6 +98,13 @@ export const a11yGuidance: Record<string, string[]> = {
   "flow-field": ["The particles are decoration, hidden from screen readers, and thin out behind your content. With reduced motion the trails are still."],
   "water-caustics": ["The water is decoration, hidden from screen readers. It softens behind your content until `text-foreground` passes AA contrast."],
   "dither-wave": ["The scene is decoration, hidden from screen readers. Its pixels thin out behind your content so text stays readable."],
+  "magnetic-button": ["The pull is decoration for mouse users: touch, keyboard and reduced-motion visitors get a normal button that stays put.", "Put a real `<button>` or `<a>` inside `<Magnetic>`; the wrapper itself can't be focused."],
+  "push-button": ["Pass `pressed` for a toggle and it sets `aria-pressed`. Keep the label the same in both states, so it isn't announced as \"Unmute, pressed\"."],
+  "liquid-button": ["Fills on keyboard focus as well as hover. With reduced motion the colour changes at once, with no waves.", "`progress` is only visual, so put the value in the label, like \"70% uploaded\"."],
+  "spotlight-border": ["The glow is decoration and also shows while something inside the card has focus.", "The card isn't interactive. Put a link or button inside it when it leads somewhere."],
+  dock: ["A `<nav>` with a list inside. Each icon is named by `label`, a badge is read as \"Inbox, 3 new\", and the current item has `aria-current`.", "Keyboard focus swells the icon and shows its name, the same as hover."],
+  "image-trail": ["The pictures are hidden from screen readers, so say what matters in the content you pass as children.", "With reduced motion the pictures stay in a still fan."],
+  "confetti-burst": ["Confetti isn't announced, so also say what happened in text, like a toast or a status message.", "With reduced motion it shows a still burst for four seconds instead of flying pieces."],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
