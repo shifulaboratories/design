@@ -56,8 +56,17 @@ vec3 hour(vec3 a, vec3 b, vec3 c, vec3 d) {
   return mix(mix(mix(a, b, smoothstep(0.08, 0.4, uDay)), c, smoothstep(0.4, 0.62, uDay)), d, smoothstep(0.6, 0.82, uDay));
 }
 const float SHORE = 0.3;
-vec2 sunAt(float wide) { return vec2(wide * mix(0.91, 0.72, uDay), mix(0.86, 0.18, smoothstep(0.0, 0.62, uDay))); }
-vec2 moonAt(float wide) { return vec2(wide * 0.86, mix(0.2, 0.84, smoothstep(0.62, 1.0, uDay))); }
+// On narrow screens the text fills the width, so the sun and moon keep to the right edge while they are level with it.
+float narrow(float wide) { return smoothstep(1.75, 1.35, wide); }
+vec2 sunAt(float wide) {
+  float x = mix(wide * mix(0.91, 0.72, uDay), mix(wide + 0.025, wide * 0.72, smoothstep(0.38, 0.6, uDay)), narrow(wide));
+  return vec2(x, mix(0.86, 0.18, smoothstep(0.0, 0.62, uDay)));
+}
+vec2 moonAt(float wide) {
+  float n = narrow(wide);
+  float x = wide * 0.86 + n * (wide * 0.14 + 0.02) * smoothstep(1.0, 0.9, uDay);
+  return vec2(x, mix(0.2, mix(0.84, 0.94, n), smoothstep(0.62, 1.0, uDay)));
+}
 
 /** Everything above the water line. p.y runs from 0 at the bottom to 1 at the top. */
 vec3 land(vec2 p, float wide) {
@@ -227,7 +236,7 @@ export function DayToNight({ title, as: Heading = "h2", moments, actions, still 
         className="sticky! top-0 h-[var(--scroll-view,100svh)] overflow-clip rounded-none! motion-reduce:static!"
       >
         {/* White on purpose: the sky behind it stays deep enough for white text at every hour. */}
-        <div className="flex h-[58%] flex-col items-center justify-center gap-4 bg-[radial-gradient(56%_52%_at_50%_54%,rgb(3_12_40/0.5),transparent)] px-5 text-center text-white">
+        <div className="flex h-[58%] flex-col items-center justify-center gap-4 bg-[radial-gradient(115%_54%_at_50%_56%,rgb(3_12_40/0.56),transparent)] md:bg-[radial-gradient(56%_52%_at_50%_54%,rgb(3_12_40/0.5),transparent)] px-5 text-center text-white">
           <Heading className="display max-w-4xl text-4xl text-balance [text-shadow:0_1px_24px_rgb(0_10_40/0.35)] md:text-7xl">{title}</Heading>
           <ol className="grid w-full motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-3">
             {moments.map((m, i) => (
