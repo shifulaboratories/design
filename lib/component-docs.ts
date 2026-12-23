@@ -98,6 +98,16 @@ export const a11yGuidance: Record<string, string[]> = {
     "Colour repeats what height already shows, so nothing depends on telling colours apart.",
   ],
   "node-network": ["Arrow keys turn the network, and its connections are listed as text for screen readers. Give small nodes a `label` so hovering names them."],
+  "media-expansion-hero": ["The video never plays with reduced motion, and has a pause button otherwise. The headline and media then sit one above the other."],
+  "scroll-morph-hero": ["Every picture needs `alt` text. Tabbing to a linked picture turns the arc until it is on top. With reduced motion the pictures form a grid."],
+  "gravity-headline": ["Screen readers get the headline as one sentence. A button drops the letters and puts them back, and with reduced motion they never fall."],
+  "text-window": ["The word is real text for screen readers. With reduced motion the letters stay still and the next section follows below."],
+  "xray-hero": ["A button opens the whole hidden picture, so nothing depends on a mouse. Describe both layers in their `alt` text."],
+  "magnifying-lens": ["Focus the lens and move it with the arrow keys. The magnified copy is hidden from screen readers, so nothing is read twice."],
+  "keyboard-3d": ["The headline is there from the start for screen readers. Keys only reach the keyboard while it has focus, and Tab always moves on."],
+  "shattered-glass": ["The headline is real text for screen readers. Focus the glass and press Enter to break it. With reduced motion it is cracked but still."],
+  "day-to-night": ["All moments are in the page as a list from the start. With reduced motion it holds one time of day, chosen with `still`, and shows every moment."],
+  "portal-hero": ["Tabbing to a link on either side of the doorway scrolls to it. With reduced motion the doorway stays still and the next section follows below."],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
