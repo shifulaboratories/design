@@ -53,15 +53,27 @@ async function drawScrolled(page: Page) {
   await area.evaluate((el) => {
     el.scrollTop = (el.scrollHeight - el.clientHeight) * Number((el as HTMLElement).dataset.thumbScroll);
   });
-  // Let the browser send its scroll event before the clock moves on.
-  await page.waitForTimeout(150);
-  await page.clock.runFor(1_500);
+  // Step the clock in slices with real pauses between, so scroll events, React and WebGL set-up keep pace with it.
+  for (let i = 0; i < 10; i++) {
+    await page.waitForTimeout(80);
+    await page.clock.runFor(150);
+  }
+  // CSS transitions run on real time, not on the page's clock, so jump to where they end.
+  await page.evaluate(() => {
+    for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish();
+  });
   return true;
 }
 
 /** Picks the smallest viewport the whole demo fits in, or the widest if none does. */
 async function frame(page: Page, entry: RegistryEntry) {
   if (await drawScrolled(page)) return;
+  if (entry.layout === "full" && entry.tags?.includes("shader")) {
+    // Shader backgrounds look right at any height, so let them fill the frame.
+    await setWidth(page, 960);
+    await page.evaluate(() => (document.querySelector<HTMLElement>("[class*='group/scene']")!.style.minHeight = "100vh"));
+    return;
+  }
   if (entry.layout === "full") {
     await setWidth(page, 1280);
     // Centre short sections, like nav bars, instead of leaving them at the top of an empty frame.

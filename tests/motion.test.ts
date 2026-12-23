@@ -19,6 +19,7 @@ test("shared helpers are served, and exactly the components that import them dep
   }
   assert.deepEqual(libsUsed(item("tilt-card").files[0].content).map((l) => l.name), ["motion"]);
   assert.deepEqual(libsUsed(item("dot-wave").files[0].content).map((l) => l.name), ["motion", "backdrop"]);
+  assert.deepEqual(libsUsed(item("silk-gradient").files[0].content).map((l) => l.name), ["scene", "shader"]);
 });
 
 test("each shared helper names the helpers it imports", () => {

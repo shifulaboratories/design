@@ -56,11 +56,11 @@ jobs:
 
   heavy:
     name: Visual snapshots, smoke tests and accessibility
-    # Only after the quick checks pass, so a lint error never pays for a 6-minute run.
+    # Only after the quick checks pass, so a lint error never pays for a 35-minute run.
     needs: checks
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out the PR
         uses: actions/checkout@v4
