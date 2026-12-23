@@ -247,6 +247,17 @@ const demos: Record<string, ComponentType> = {
   "shattered-glass": dynamic(() => import("./shattered-glass")),
   "day-to-night": dynamic(() => import("./day-to-night")),
   "portal-hero": dynamic(() => import("./portal-hero")),
+  // Motion: liquids and materials
+  "ink-bloom": dynamic(() => import("./ink-bloom")),
+  "smoke-word": dynamic(() => import("./smoke-word")),
+  "foggy-window": dynamic(() => import("./foggy-window")),
+  "frost-over": dynamic(() => import("./frost-over")),
+  "wax-seal": dynamic(() => import("./wax-seal")),
+  "sand-garden": dynamic(() => import("./sand-garden")),
+  "flip-sequins": dynamic(() => import("./flip-sequins")),
+  "embroidered-patch": dynamic(() => import("./embroidered-patch")),
+  "burn-away": dynamic(() => import("./burn-away")),
+  "ferrofluid": dynamic(() => import("./ferrofluid")),
 };
 
 /** One component's demo. Still rendered on the server. */
