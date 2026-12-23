@@ -40,8 +40,28 @@ async function setWidth(page: Page, width: number) {
   await page.setViewportSize({ width, height: Math.round((width * SIZE.height) / SIZE.width) });
 }
 
+/**
+ * Scroll effects are drawn part way through, with motion on, because their first frame shows little.
+ * The demo's scroll area says where: data-thumb-scroll="0.4" is 40% of the way down.
+ */
+async function drawScrolled(page: Page) {
+  const area = page.locator("[data-thumb-scroll]").first();
+  if (!(await area.count())) return false;
+  await setWidth(page, 800);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.runFor(200);
+  await area.evaluate((el) => {
+    el.scrollTop = (el.scrollHeight - el.clientHeight) * Number((el as HTMLElement).dataset.thumbScroll);
+  });
+  // Let the browser send its scroll event before the clock moves on.
+  await page.waitForTimeout(150);
+  await page.clock.runFor(1_500);
+  return true;
+}
+
 /** Picks the smallest viewport the whole demo fits in, or the widest if none does. */
 async function frame(page: Page, entry: RegistryEntry) {
+  if (await drawScrolled(page)) return;
   if (entry.layout === "full") {
     await setWidth(page, 1280);
     // Centre short sections, like nav bars, instead of leaving them at the top of an empty frame.
@@ -107,6 +127,7 @@ async function main() {
     const cdp = await context.newCDPSession(page);
     for (let job = jobs.shift(); job; job = jobs.shift()) {
       const { theme, entry } = job;
+      await page.emulateMedia({ reducedMotion: "reduce" });
       const res = await page.goto(`${BASE}/embed/${entry.name}?theme=${theme}`, { waitUntil: "load" });
       if (!res?.ok()) throw new Error(`${entry.name}: HTTP ${res?.status()}`);
       await page.locator(`[data-theme="${theme}"]`).first().waitFor();

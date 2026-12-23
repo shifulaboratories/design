@@ -45,9 +45,14 @@ function Row({ items, reverse, speed, running, quiet }: { items: string[]; rever
         <div key={half} className="flex shrink-0">
           {Array.from({ length: COPIES }, (_, c) =>
             items.map((item, i) => (
-              <span key={`${c}-${i}`} className={cn("flex items-center whitespace-nowrap", quiet ? "text-muted" : "text-foreground")}>
+              <span
+                key={`${c}-${i}`}
+                className={cn(
+                  "flex items-center whitespace-nowrap after:mx-[0.35em] after:size-[0.16em] after:rounded-pill after:bg-accent after:content-['']",
+                  quiet ? "text-muted" : "text-foreground",
+                )}
+              >
                 {item}
-                <span className="mx-[0.35em] size-[0.16em] rounded-pill bg-accent" />
               </span>
             )),
           )}

@@ -72,6 +72,16 @@ const demos: Record<string, ComponentType> = {
   "product-spinner": dynamic(() => import("./product-spinner")),
   // Motion: 3D scenes
   // Motion: scroll effects
+  "scroll-zoom-hero": dynamic(() => import("./scroll-zoom-hero")),
+  "sticky-card-stack": dynamic(() => import("./sticky-card-stack")),
+  "parallax-layers": dynamic(() => import("./parallax-layers")),
+  "horizontal-gallery": dynamic(() => import("./horizontal-gallery")),
+  "scroll-text-reveal": dynamic(() => import("./scroll-text-reveal")),
+  "drawn-path": dynamic(() => import("./drawn-path")),
+  "image-sequence": dynamic(() => import("./image-sequence")),
+  "curtain-reveal": dynamic(() => import("./curtain-reveal")),
+  "depth-timeline": dynamic(() => import("./depth-timeline")),
+  "cylinder-carousel": dynamic(() => import("./cylinder-carousel")),
   // Motion: text and numbers
   "text-scramble": dynamic(() => import("./text-scramble")),
   "split-flap-board": dynamic(() => import("./split-flap-board")),
@@ -81,7 +91,20 @@ const demos: Record<string, ComponentType> = {
   "text-morph": dynamic(() => import("./text-morph")),
   "perspective-marquee": dynamic(() => import("./perspective-marquee")),
   // Motion: buttons and cursor
+  "magnetic-button": dynamic(() => import("./magnetic-button")),
+  "push-button": dynamic(() => import("./push-button")),
+  "liquid-button": dynamic(() => import("./liquid-button")),
+  "spotlight-border": dynamic(() => import("./spotlight-border")),
+  dock: dynamic(() => import("./dock")),
+  "image-trail": dynamic(() => import("./image-trail")),
+  "confetti-burst": dynamic(() => import("./confetti-burst")),
   // Motion: backgrounds and transitions
+  "aurora-background": dynamic(() => import("./aurora-background")),
+  "animated-beams": dynamic(() => import("./animated-beams")),
+  "dot-wave": dynamic(() => import("./dot-wave")),
+  "meteor-field": dynamic(() => import("./meteor-field")),
+  "page-peel": dynamic(() => import("./page-peel")),
+  "expanding-card": dynamic(() => import("./expanding-card")),
 };
 
 /** One component's demo. Still rendered on the server. */
