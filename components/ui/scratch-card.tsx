@@ -96,6 +96,7 @@ export function ScratchCard({
     let stroke: { x: number; y: number } | null = null;
 
     const paintMetal = () => {
+      seed = 7;
       const m = metal.getContext("2d")!;
       m.setTransform(scale, 0, 0, scale, 0, 0);
       const base = m.createLinearGradient(0, 0, width, height);
@@ -249,8 +250,8 @@ export function ScratchCard({
     };
 
     const fit = () => {
-      // Keep a half-scratched card as it is when the window changes size.
-      if (started || (el.offsetWidth === width && el.offsetHeight === height)) return;
+      // Keep a half-scratched card as it is when the window or the theme changes.
+      if (started) return;
       [width, height] = [el.offsetWidth, el.offsetHeight];
       if (!width || !height) return;
       scale = Math.min(window.devicePixelRatio || 1, 2);
@@ -259,18 +260,19 @@ export function ScratchCard({
       [canvas.width, canvas.height] = [(width + SIDE * 2) * scale, (height + ROOM * 2) * scale];
       columns = Math.ceil(width / CELL);
       gone = new Uint8Array(columns * Math.ceil(height / CELL));
-      seed = 7;
       paintMetal();
       paint();
       if (cover.current) cover.current.style.display = "none";
     };
     const watch = new ResizeObserver(fit);
     watch.observe(el);
-    document.fonts.ready.then(() => {
-      if (started || !width) return;
-      paintMetal();
-      paint();
-    });
+    // The lettering and the corners come from the theme, which can change on any wrapper marked data-theme.
+    const themed = new MutationObserver(fit);
+    const wrapper = el.closest("[data-theme]");
+    for (const target of [document.documentElement, wrapper])
+      if (target) themed.observe(target, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    let alive = true;
+    document.fonts.ready.then(() => alive && fit());
 
     const place = (e: PointerEvent) => {
       const box = el.getBoundingClientRect();
@@ -302,7 +304,9 @@ export function ScratchCard({
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
       el.removeEventListener("pointercancel", up);
+      alive = false;
       watch.disconnect();
+      themed.disconnect();
       cancelAnimationFrame(frame);
     };
   }, [foil, message, threshold, brush]);
