@@ -1,0 +1,1 @@
+{ "seconds": 5, "steps": [{ "at": 0.5, "click": "button[aria-label]" }] }

@@ -1,0 +1,9 @@
+{
+  "seconds": 4.5,
+  "start": 0,
+  "steps": [
+    {"at": 0.3, "click": "[role=tab][id$='-tab-2']"},
+    {"at": 1.6, "click": "[role=tab][id$='-tab-0']"},
+    {"at": 3, "click": "[role=tab][id$='-tab-1']"}
+  ]
+}
