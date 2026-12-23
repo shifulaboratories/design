@@ -30,13 +30,13 @@ export default function Home() {
         title="Your site shouldn’t sit still"
         description={`${animated.length} free React components that move, bend, splash and spin.`}
         keyboard={{ title: "It’s a keyboard", text: "A real one, so type on it. Every component here is plain code you copy, paste and keep.", link: get("keyboard-3d", "Get this keyboard") }}
-        card={{ title: "Now it’s a card", text: "Tilt it and the foil moves. One command adds it to your project.", link: get("holographic-card", "Get this card") }}
+        chip={{ title: "Now it’s a chip", text: "Keep scrolling and it opens up. This is what’s inside every component.", link: get("exploded-chip", "Get this chip") }}
         chart={{ title: "Now it’s a chart", text: "Give it your numbers, then turn it around.", link: get("bar-chart-3d", "Get this chart") }}
         looks={[
           {
             theme: "shifu",
             title: "Now it’s your site",
-            text: "Same metal, more parts. Everything on this page comes from the library.",
+            text: "Same liquid, more parts. Everything on this page comes from the library.",
             image: "/art/lattice.webp",
             action: <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>See all {registry.length} components</Link>,
           },
