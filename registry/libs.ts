@@ -30,6 +30,8 @@ export const sharedLibs: SharedLib[] = [
     path: "lib/menu.ts",
     title: "Full-screen menu helper",
     description: "A hook for opening and closing a full-screen menu, with Escape, focus and scroll locking. The full-screen menus import it.",
+  },
+  {
     name: "rope",
     path: "lib/rope.ts",
     title: "Rope helper",
@@ -59,6 +61,8 @@ export const sharedLibs: SharedLib[] = [
     path: "lib/land.ts",
     title: "World land",
     description: "Tells you whether a latitude and longitude is on land. The globe and the hex map import it.",
+  },
+  {
     name: "story",
     path: "lib/story.tsx",
     title: "Scroll story frame",
@@ -104,6 +108,8 @@ export const sharedLibs: SharedLib[] = [
     title: "Lettering helpers",
     description: "Fits a headline to its box in the theme's display font and turns letters into masks, distances and textures. The canvas text effects import it.",
     needs: ["scene"],
+  },
+  {
     name: "machine",
     path: "lib/machine.tsx",
     title: "Machine kit",
