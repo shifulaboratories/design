@@ -72,6 +72,16 @@ const demos: Record<string, ComponentType> = {
   "product-spinner": dynamic(() => import("./product-spinner")),
   // Motion: 3D scenes
   // Motion: scroll effects
+  "scroll-zoom-hero": dynamic(() => import("./scroll-zoom-hero")),
+  "sticky-card-stack": dynamic(() => import("./sticky-card-stack")),
+  "parallax-layers": dynamic(() => import("./parallax-layers")),
+  "horizontal-gallery": dynamic(() => import("./horizontal-gallery")),
+  "scroll-text-reveal": dynamic(() => import("./scroll-text-reveal")),
+  "drawn-path": dynamic(() => import("./drawn-path")),
+  "image-sequence": dynamic(() => import("./image-sequence")),
+  "curtain-reveal": dynamic(() => import("./curtain-reveal")),
+  "depth-timeline": dynamic(() => import("./depth-timeline")),
+  "cylinder-carousel": dynamic(() => import("./cylinder-carousel")),
   // Motion: text and numbers
   // Motion: buttons and cursor
   "magnetic-button": dynamic(() => import("./magnetic-button")),
