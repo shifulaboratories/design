@@ -72,6 +72,13 @@ export const a11yGuidance: Record<string, string[]> = {
   navbar: ["A `<nav aria-label=\"Main\">` inside `<header>`. Dropdown buttons and the phone menu button report `aria-expanded`, and Escape closes both."],
   avatar: ["Image avatars use `name` as their alt text, so always pass a real name."],
   badge: ["Tone colours are backed by text, so status is never shown by colour alone."],
+  "text-scramble": ["Screen readers get the finished text once; the scrambling letters are hidden from them.", "With `trigger=\"hover\"` inside a link or button, keyboard focus sets it off too."],
+  "split-flap-board": ["A real table with column headers and a caption, so each value is read as a word and not letter by letter.", "Changes aren't announced. If an update matters, say it in a live region of your own."],
+  "rolling-counter": ["Screen readers get the formatted number with its prefix and suffix, never the spinning digits."],
+  "particle-text": ["The word is real text for screen readers and the canvas is hidden from them. Wrap it in a heading when it is one."],
+  "wave-text": ["Screen readers get the text as one phrase. With `loop` it never stops by itself, so add a way to pause or remove it."],
+  "text-morph": ["Every word is read once as a list. With `loop`, wire `paused` to a button so people can stop it."],
+  "perspective-marquee": ["Each phrase is read once as a list item. A pause button stops the movement."],
   "interactive-globe": [
     "Arrow keys turn the globe once it has focus. Connections are also listed as text for screen readers.",
     "With reduced motion it is a still picture that people can still turn. A pause button stops it for everyone else.",
