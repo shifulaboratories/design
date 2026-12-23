@@ -1,0 +1,7 @@
+{ "steps": [
+  {"at":0.3,"move":"[role=menuitem] >> nth=0","for":0.4},
+  {"at":1,"move":"[role=menuitem] >> nth=1","for":0.3},
+  {"at":1.6,"move":"[role=menuitem] >> nth=2","for":0.3},
+  {"at":2.6,"click":"button:has-text(\"Sort and filter\")"},
+  {"at":3,"move":[0.5,0.7],"for":0.5}
+] }

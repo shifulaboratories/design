@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"failed\") >> nth=0"},
+  {"at":1.5,"click":"button:has-text(\"success\") >> nth=0"},
+  {"at":2.4,"click":"button:has-text(\"all\") >> nth=0"},
+  {"at":2.8,"move":[0.5,1.1],"for":0.5}
+] }

@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Pull apart\")"},
+  {"at":1.4,"move":"button >> nth=0","for":0.4},
+  {"at":2,"move":"button >> nth=2","for":0.4},
+  {"at":3,"click":"button >> nth=-1"}
+] }

@@ -12,6 +12,7 @@ import type { ComponentDocs } from "@/lib/component-docs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pageMetadata } from "@/lib/seo";
+import { filterTagsOf, tagLabel } from "@/lib/tags";
 import { PageSchema } from "@/components/site/page-schema";
 
 type Sources = Record<string, { source: string; sourceHtml: string }>;
@@ -54,6 +55,18 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
         <div className="flex min-w-0 flex-col gap-3">
           <h1 className="display text-4xl wrap-break-word md:text-5xl">{entry.title}</h1>
           <p className="max-w-xl text-muted">{entry.description}</p>
+          <ul aria-label="Tags" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {filterTagsOf(entry).map((tag) => (
+              <li key={tag}>
+                <Link
+                  href={`/components?tag=${tag}`}
+                  className="inline-block py-1 text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {tagLabel(tag)}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <UseActions command={installCommand([entry.name])} code={src.source} prompt={componentPrompt(entry)} v0Name={entry.name} />
       </div>

@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.5,"click":"textarea"},
+  {"at":0.7,"type":"Compare our plans with last quarter"}
+] }

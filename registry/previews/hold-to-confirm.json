@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.5,"click":"button:has-text(\"Hold to publish\")","for":1.9},
+  {"at":2.8,"move":[0.5,1.1],"for":0.5}
+] }

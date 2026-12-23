@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.6,"click":"summary >> nth=0"},
+  {"at":1.8,"click":"summary >> nth=1"},
+  {"at":2.2,"move":[0.5,1.1],"for":0.5}
+] }

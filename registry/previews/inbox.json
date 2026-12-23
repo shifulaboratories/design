@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Sam Achebe\")"},
+  {"at":1.5,"click":"button:has-text(\"Lena Lindqvist\")"},
+  {"at":2.4,"click":"button:has-text(\"Maya Chen\")"},
+  {"at":3.1,"click":"button:has-text(\"Assign to me\")"}
+] }

@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.5,"click":"summary"},
+  {"at":1.9,"click":"[aria-label=\"Question\"]"},
+  {"at":2.1,"type":"Who is slowing down?"}
+] }

@@ -1,0 +1,8 @@
+{ "steps": [
+  {"at":0.5,"click":"[aria-label=\"Next cover\"], [aria-label=\"Next cover\"]"},
+  {"at":1.1,"click":"[aria-label=\"Next cover\"]"},
+  {"at":1.7,"click":"[aria-label=\"Next cover\"]"},
+  {"at":2.4,"click":"[aria-label=\"Previous cover\"]"},
+  {"at":3,"click":"[aria-label=\"Previous cover\"]"},
+  {"at":3.5,"click":"[aria-label=\"Previous cover\"]"}
+] }

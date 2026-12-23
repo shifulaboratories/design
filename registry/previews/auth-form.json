@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.5,"click":"input[type=email]"},
+  {"at":0.7,"type":"ana@northwind.co"},
+  {"at":2.3,"click":"input[type=password]"},
+  {"at":2.5,"type":"harborlight"}
+] }

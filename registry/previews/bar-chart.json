@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.2,"move":"li >> nth=1","for":0.4},
+  {"at":0.9,"move":"li >> nth=4","for":0.6},
+  {"at":1.8,"move":"li >> nth=7","for":0.6},
+  {"at":2.7,"move":"li >> nth=9","for":0.4}
+] }

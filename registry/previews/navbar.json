@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Services\")"},
+  {"at":1,"move":[0.35,0.3],"for":0.5},
+  {"at":2.2,"click":"button:has-text(\"Resources\")"},
+  {"at":2.6,"move":[0.4,0.3],"for":0.5}
+] }

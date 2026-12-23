@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ComponentCard } from "@/components/site/component-card";
+import { clipNames } from "@/lib/clips";
 import { CopyButton } from "@/components/site/copy-button";
 import { a11yGuidance, libsImported, relatedComponents, type ComponentDocs, type ExportDoc } from "@/lib/component-docs";
 
@@ -102,6 +103,7 @@ export function ComponentDocsView({ docs, packages }: { docs: ComponentDocs; pac
   const a11y = [...(a11yGuidance[docs.name] ?? []), ...docs.a11y];
   const { uses, similar, usedBy } = relatedComponents(docs.name);
   const related = [...new Map([...uses, ...similar, ...usedBy].map((e) => [e.name, e])).values()].slice(0, 4);
+  const clips = clipNames();
   const multiple = docs.exports.length > 1;
 
   return (
@@ -211,7 +213,7 @@ export function ComponentDocsView({ docs, packages }: { docs: ComponentDocs; pac
           </h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
             {related.map((e) => (
-              <ComponentCard key={e.name} name={e.name} title={e.title} />
+              <ComponentCard key={e.name} name={e.name} title={e.title} clip={clips.has(e.name)} />
             ))}
           </div>
         </section>

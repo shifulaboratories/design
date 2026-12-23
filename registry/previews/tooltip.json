@@ -1,0 +1,7 @@
+{ "steps": [
+  {"at":0.2,"move":"[aria-label=\"Bold\"]","for":0.4},
+  {"at":0.9,"move":"[aria-label=\"Italic\"]","for":0.3},
+  {"at":1.6,"move":"[aria-label=\"Add link\"]","for":0.3},
+  {"at":2.3,"move":"[aria-label=\"Archive\"]","for":0.3},
+  {"at":3,"move":"[aria-label=\"Delete\"]","for":0.3}
+] }
