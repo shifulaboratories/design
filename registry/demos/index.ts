@@ -114,6 +114,17 @@ const demos: Record<string, ComponentType> = {
   "curtain-reveal": dynamic(() => import("./curtain-reveal")),
   "depth-timeline": dynamic(() => import("./depth-timeline")),
   "cylinder-carousel": dynamic(() => import("./cylinder-carousel")),
+  // Motion: scroll stories
+  "bulb-to-planet": dynamic(() => import("./bulb-to-planet")),
+  "blueprint-building": dynamic(() => import("./blueprint-building")),
+  "unboxing-hero": dynamic(() => import("./unboxing-hero")),
+  "pop-up-book": dynamic(() => import("./pop-up-book")),
+  "letter-to-plane": dynamic(() => import("./letter-to-plane")),
+  "match-cut": dynamic(() => import("./match-cut")),
+  "seed-to-chart": dynamic(() => import("./seed-to-chart")),
+  "two-way-words": dynamic(() => import("./two-way-words")),
+  "yarn-to-jumper": dynamic(() => import("./yarn-to-jumper")),
+  "eye-to-galaxy": dynamic(() => import("./eye-to-galaxy")),
   // Motion: text and numbers
   "text-scramble": dynamic(() => import("./text-scramble")),
   "split-flap-board": dynamic(() => import("./split-flap-board")),

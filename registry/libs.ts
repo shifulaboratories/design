@@ -38,6 +38,13 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "story",
+    path: "lib/story.tsx",
+    title: "Scroll story frame",
+    description: "A pinned stage where scrolling plays one picture from start to finish, with chapters of text beside it. The scroll stories import it.",
+    needs: ["motion", "scene"],
+  },
+  {
     name: "textures",
     path: "lib/textures.ts",
     title: "Image textures",
