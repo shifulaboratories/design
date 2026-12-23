@@ -70,6 +70,17 @@ const demos: Record<string, ComponentType> = {
   "radial-menu": dynamic(() => import("./radial-menu")),
   "scratch-card": dynamic(() => import("./scratch-card")),
   "tear-ticket": dynamic(() => import("./tear-ticket")),
+  // Motion: playful controls
+  "squish-button": dynamic(() => import("./squish-button")),
+  "shred-button": dynamic(() => import("./shred-button")),
+  "string-slider": dynamic(() => import("./string-slider")),
+  "metal-dial": dynamic(() => import("./metal-dial")),
+  "pull-cord": dynamic(() => import("./pull-cord")),
+  "drum-picker": dynamic(() => import("./drum-picker")),
+  "padlock-code": dynamic(() => import("./padlock-code")),
+  "flashlight-password": dynamic(() => import("./flashlight-password")),
+  "sun-slider": dynamic(() => import("./sun-slider")),
+  "face-rating": dynamic(() => import("./face-rating")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   "flip-card": dynamic(() => import("./flip-card")),
