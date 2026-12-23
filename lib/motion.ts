@@ -166,10 +166,13 @@ export function usePointer(
   }, [ref, on, speed, latest]);
 }
 
-/** The box an element scrolls in: its nearest scrolling ancestor, or null for the page. */
+/**
+ * The box an element scrolls in: its nearest scrolling ancestor, or null for the page. Boxes whose
+ * content fits don't count, since overflow-x: auto alone makes a box look scrollable both ways.
+ */
 function scrollParent(el: Element): HTMLElement | null {
   for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
-    if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowY)) return p;
+    if (p.scrollHeight > p.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
   }
   return null;
 }
