@@ -21,8 +21,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { clamp, lerp, useScrollScene } from "@/lib/motion";
-import { Scene, mix, seeded, type SceneSetup } from "@/lib/scene";
-import { createSolids, isDark, view, type Solid, type Vec3 } from "@/lib/solids";
+import { Scene, follow, mix, seeded, type SceneFrame, type SceneSetup } from "@/lib/scene";
+import { createSolids, isDark, view, type Solid, type Vec3, type View } from "@/lib/solids";
 
 export type ChipLayer = { title: string; detail?: string };
 
@@ -32,6 +32,10 @@ export type ExplodedChipProps = {
   layers: [ChipLayer, ChipLayer, ChipLayer, ChipLayer, ChipLayer];
   /** How long the teardown lasts, in screen heights. */
   screens?: number;
+  /** A ref from 0 (closed) to 1 (apart). Set it yourself to drive the teardown; the section then fills its parent. */
+  progress?: React.RefObject<number>;
+  /** Sets the chip inside a larger scene: gets its camera and returns the one to use, with anything to draw around it. Return null to draw nothing. */
+  place?: (frame: SceneFrame, camera: View, progress: number) => { camera: View; solids?: Solid[]; /** How far shadows cover. */ reach?: number; /** Share of the floor shadow to keep. */ shadow?: number; /** Height of the floor. */ floor?: number; /** False leaves the chip itself out. */ chip?: boolean } | null;
   className?: string;
 };
 
@@ -40,13 +44,14 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const closed = [0.42, 0.22, 0.08, -0.08, -0.24];
 const opened = [2.55, 1.25, 0.05, -1.15, -2.3];
 
-function createChip() {
+function createChip(outside?: React.RefObject<number>, place?: ExplodedChipProps["place"]) {
   let progress = 0;
   let redraw = () => {};
   const setup: SceneSetup = (canvas, root, again) => {
     const solids = createSolids(canvas);
     if (!solids) return null;
     redraw = again;
+    const outer = outside && follow(outside, again);
     const labels = [...root.querySelectorAll<HTMLElement>("[data-layer]")];
     const lines = [...root.querySelectorAll<SVGLineElement>("line")];
     const random = seeded(21);
@@ -58,7 +63,8 @@ function createChip() {
     return {
       draw(f) {
         // Smooth over a mouse wheel's steps.
-        shown = f.still ? progress : lerp(shown, progress, 1 - Math.exp(-f.dt * 12));
+        if (f.still) outer?.still();
+        shown = outside ? clamp(outside.current) : f.still ? progress : lerp(shown, progress, 1 - Math.exp(-f.dt * 12));
         const p = shown;
         const { accent, foreground } = f.colors;
         const dark = isDark(f);
@@ -119,7 +125,7 @@ function createChip() {
 
         const wide = f.width > 640;
         const apart = smooth(clamp(p / 0.7));
-        const camera = view(f, {
+        const own = view(f, {
           // Closed, it sits low to leave room for the title.
           target: [0, lerp(0.85, 0.1, apart), 0],
           width: wide ? lerp(6, 9.6, apart) : lerp(5.4, 6.6, apart),
@@ -129,7 +135,13 @@ function createChip() {
           yaw: f.yaw - 0.78 + apart * 0.5 + (f.pointer.x / f.width - 0.5) * 0.25 * f.pointer.over,
           pitch: clamp(lerp(0.95, 0.42, apart) + f.pitch, 0.1, 1.3),
         });
-        solids.draw(f, camera, boxes, { reach: lerp(2.9, 4, apart), floor: lerp(-0.32, -2.7, apart), shadow: dark ? 0.55 : 0.2 });
+        const placed = place ? place(f, own, p) : { camera: own };
+        const camera = placed?.camera ?? own;
+        solids.draw(f, camera, placed ? [...(placed.chip === false ? [] : boxes), ...(placed.solids ?? [])] : [], {
+          reach: placed?.reach ?? lerp(2.9, 4, apart),
+          floor: placed?.floor ?? lerp(-0.32, -2.7, apart),
+          shadow: (dark ? 0.55 : 0.2) * (placed ? (placed.shadow ?? 1) : 0),
+        });
 
         // Names slide in once their layer has room, with a line back to it.
         labels.forEach((el, i) => {
@@ -157,7 +169,10 @@ function createChip() {
         });
         root.style.setProperty("--closed", String(clamp(1 - p / 0.16)));
       },
-      dispose: solids.dispose,
+      dispose() {
+        outer?.stop();
+        solids.dispose();
+      },
     };
   };
   return {
@@ -169,17 +184,17 @@ function createChip() {
   };
 }
 
-export function ExplodedChip({ title, layers, screens = 3.2, className }: ExplodedChipProps) {
+export function ExplodedChip({ title, layers, screens = 3.2, progress, place, className }: ExplodedChipProps) {
   const ref = React.useRef<HTMLElement>(null);
-  const [chip] = React.useState(createChip);
+  const [chip] = React.useState(() => createChip(progress, place));
   useScrollScene(ref, { rest: 1, onProgress: chip.seek });
   return (
     <section
       ref={ref}
       style={{ "--p": 0, "--screens": screens } as React.CSSProperties}
-      className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] bg-background text-foreground motion-reduce:h-auto", className)}
+      className={cn("bg-background text-foreground motion-reduce:h-auto", progress ? "h-full" : "h-[calc(var(--scroll-view,100svh)*var(--screens))]", className)}
     >
-      <div className="@container sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip motion-reduce:static motion-reduce:h-[min(100svh,760px)]">
+      <div className={cn("@container overflow-clip motion-reduce:static", progress ? "h-full" : "sticky top-0 h-[var(--scroll-view,100svh)]", "motion-reduce:h-[min(100svh,760px)]")}>
         <Scene label={title ?? "Exploded chip"} setup={chip.setup} drag maxPitch={0.4} stillTime={3} className="size-full rounded-none">
           <svg aria-hidden className="pointer-events-none absolute inset-0 size-full text-accent">
             {layers.map((layer) => <line key={layer.title} stroke="currentColor" strokeWidth="1.5" style={{ opacity: 0 }} />)}

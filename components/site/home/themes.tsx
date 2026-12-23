@@ -13,12 +13,15 @@ const DashboardOverview = dynamic(() => import("@/registry/recipes/dashboard-ove
 
 const looks = ["shifu", "cobalt", "editorial", "console"].map(getTheme);
 const last = looks.length - 1;
+/** The next section rises over the end of this one, so the wipes are done by then. */
+const EARLY = 1.55;
 /** Scrolling spends this much of the time on each end, and the wipes share the middle. */
 const START = 0.14;
 const END = 0.9;
 
 export function Themes({ title, children }: { title: string; children: React.ReactNode }) {
   const root = React.useRef<HTMLElement>(null);
+  const scrolled = React.useRef(0);
   const reduced = useReducedMotion();
   const [on, setOn] = React.useState(0);
 
@@ -29,7 +32,9 @@ export function Themes({ title, children }: { title: string; children: React.Rea
   };
   const goTo = useScrollProgress(
     root,
-    (p) => {
+    (raw) => {
+      scrolled.current = raw;
+      const p = Math.min(1, raw * EARLY);
       root.current?.style.setProperty("--rise", Math.min(1, p / START).toFixed(4));
       // Each theme gets a rest before the next wipe starts.
       const t = Math.min(1, Math.max(0, (p - START) / (END - START))) * last;
@@ -41,7 +46,8 @@ export function Themes({ title, children }: { title: string; children: React.Rea
   );
 
   return (
-    <section ref={root} style={{ "--look": 0, "--rise": 0 } as React.CSSProperties} className="h-[320svh] max-md:-mt-[16svh] motion-reduce:mt-0 motion-reduce:h-auto">
+    // Coming back up with Tab, move clear of the section that covers this one.
+    <section ref={root} onFocus={() => scrolled.current > 0.64 && goTo(0.6)} style={{ "--look": 0, "--rise": 0 } as React.CSSProperties} className="h-[400svh] motion-reduce:h-auto">
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center gap-5 overflow-clip px-5 pt-18 pb-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-20 md:gap-7">
         <h2 className="display text-center text-[clamp(2rem,min(7vw,10svh),5rem)]! text-balance">{title}</h2>
         <div className="min-h-0 w-full max-w-5xl flex-1 perspective-[1400px] motion-reduce:flex-none md:max-h-[34rem]">
@@ -81,7 +87,7 @@ export function Themes({ title, children }: { title: string; children: React.Rea
               key={theme.slug}
               type="button"
               aria-pressed={on === i}
-              onClick={() => (reduced ? show(i) : goTo(START + (END - START) * (i / last)))}
+              onClick={() => (reduced ? show(i) : goTo((START + (END - START) * (i / last)) / EARLY))}
               className={cn(
                 "h-9 cursor-pointer px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-accent",
                 on === i ? "text-foreground underline decoration-accent decoration-2 underline-offset-8" : "text-muted hover:text-foreground",
