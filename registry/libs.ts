@@ -48,6 +48,11 @@ export const sharedLibs: SharedLib[] = [
     path: "lib/land.ts",
     title: "World land",
     description: "Tells you whether a latitude and longitude is on land. The globe and the hex map import it.",
+    name: "story",
+    path: "lib/story.tsx",
+    title: "Scroll story frame",
+    description: "A pinned stage where scrolling plays one picture from start to finish, with chapters of text beside it. The scroll stories import it.",
+    needs: ["motion", "scene"],
   },
   {
     name: "textures",
