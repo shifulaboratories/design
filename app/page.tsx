@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
 import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { Opening } from "@/components/site/home/scenes";
+import { Shapeshifter } from "@/components/site/home/shapeshifter";
 import { Studio } from "@/components/site/home/studio";
-import { Themes } from "@/components/site/home/themes";
 import { PageSchema } from "@/components/site/page-schema";
 import { installCommand } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
@@ -15,13 +14,6 @@ export const metadata: Metadata = pageMetadata("/");
 
 const animated = registry.filter((entry) => entry.category === "motion");
 
-/** The wall shows the ones that look best as a still picture. */
-const wall = [
-  "silk-gradient", "holographic-card", "isometric-city", "day-to-night", "voice-orb", "helix-gallery",
-  "contour-map", "product-spinner", "liquid-glass", "logo-3d", "portal-hero", "dither-wave",
-  "xray-hero", "cube-switcher", "liquid-blob", "film-strip", "bar-chart-3d", "water-caustics",
-].flatMap((name) => animated.find((entry) => entry.name === name) ?? []).map(({ name, title }) => ({ name, title }));
-
 /** Each service, next to an example of it from this library. */
 const work = [
   { ...services.web, title: "Websites", image: "/thumbs/examples/agency-site.webp", href: "/examples/agency-site" },
@@ -29,35 +21,46 @@ const work = [
   { ...services.ops, title: "Automations", image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
 ];
 
+const get = (name: string, label: string) => (
+  <Link href={`/components/${name}`} className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+    {label}
+  </Link>
+);
+
 export default function Home() {
   return (
     <>
       <PageSchema path="/" />
 
-      <Opening
+      <Shapeshifter
         title="Your site shouldn’t sit still"
         description={`${animated.length} free React components that move, bend, splash and spin.`}
-        line="Copy. Paste. Done."
-        detail="Every one is plain code that you keep. This keyboard too, so type on it."
-        inside="Now open it up"
-        dock="Put it in your site"
-        glass={"Then break\nsomething"}
-        wall={wall}
-        keyboardLink={
-          <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-            Get this keyboard
-          </Link>
-        }
-        chipLink={
-          <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-            Get this chip
-          </Link>
-        }
-        wallLink={
-          <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
-            See all {registry.length} components
-          </Link>
-        }
+        keyboard={{ title: "It’s a keyboard", text: "A real one, so type on it. Every component here is plain code you copy, paste and keep.", link: get("keyboard-3d", "Get this keyboard") }}
+        card={{ title: "Now it’s a card", text: "Tilt it and the foil moves. One command adds it to your project.", link: get("holographic-card", "Get this card") }}
+        chart={{ title: "Now it’s a chart", text: "Give it your numbers, then turn it around.", link: get("bar-chart-3d", "Get this chart") }}
+        looks={[
+          {
+            theme: "shifu",
+            title: "Now it’s your site",
+            text: "Same metal, more parts. Everything on this page comes from the library.",
+            image: "/art/lattice.webp",
+            action: <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>See all {registry.length} components</Link>,
+          },
+          {
+            theme: "cobalt",
+            title: "In your colours",
+            text: "Pick a theme and every part follows. One command puts a page like this in your project.",
+            image: "/art/ring.webp",
+            action: <Command value={installCommand(["recipe-landing-page"])} className="w-[min(24rem,88vw)] text-left" />,
+          },
+          {
+            theme: "editorial",
+            title: "In your style",
+            text: "Claude Code or Cursor can put it together for you.",
+            image: "/art/orbs.webp",
+            action: <Link href="/docs" className={buttonVariants({ size: "lg", className: "text-sm" })}>Read how</Link>,
+          },
+        ]}
       >
         <Link href="/components?category=motion" className={buttonVariants({ size: "lg", className: "text-sm" })}>
           Browse components
@@ -65,19 +68,7 @@ export default function Home() {
         <a href="#built-by-shifu" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
           What Shifu builds
         </a>
-      </Opening>
-
-      <Themes title="Make it look like you">
-        <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
-          <Command value={installCommand(["recipe-dashboard-overview"])} className="w-full text-left" />
-          <p>
-            One command puts this dashboard in your project.{" "}
-            <Link href="/docs" className="text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Claude Code or Cursor can run it for you.
-            </Link>
-          </p>
-        </div>
-      </Themes>
+      </Shapeshifter>
 
       <Studio
         title="Or have us build it"
