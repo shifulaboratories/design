@@ -7,13 +7,16 @@ export const at = {
   /** The mark falls and sets as the keyboard. */
   land: [0, 1.35],
   /** Then one thing melts into the next. The gaps between are for using the real one. */
-  card: [1.85, 3.25],
-  chart: [3.75, 5.15],
-  flood: [5.65, 7.35],
-  /** Waves of metal, each leaving the website in another theme. */
-  waves: [[7.95, 8.85], [9.35, 10.25]],
+  chip: [1.85, 3.25],
+  /** The chip comes apart, then closes again before it melts. */
+  open: [3.3, 4.9],
+  shut: [5.3, 5.9],
+  chart: [5.95, 7.35],
+  flood: [7.85, 9.55],
+  /** Waves of liquid, each leaving the website in another theme. */
+  waves: [[10.1, 11], [11.45, 12.35]],
   /** How long the section is pinned. The studio section rises over the last screen of it. */
-  end: 11.5,
+  end: 13.6,
 } satisfies Record<string, Span | Span[] | number>;
 
 /** How far through a span the story is, from 0 to 1. */
