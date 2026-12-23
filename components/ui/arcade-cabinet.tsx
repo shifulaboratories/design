@@ -68,10 +68,13 @@ type Game = ReturnType<typeof createGame>;
 function createGame(message: string, lives: number, font: string, beep: (kind: "shot" | "hit" | "boom" | "hurt" | "win") => void) {
   const g = {
     mode: "attract" as "attract" | "play" | "over", won: false, score: 0, lives, wave: 1,
-    ship: W / 2, tilt: 0, steer: 0, firing: false, heat: 0, safe: 0, shake: 0, flash: 0,
-    drift: 0, way: 1, enemies: blockLetters(message, font), shots: [] as Shot[], bombs: [] as Shot[], sparks: [] as Spark[], bombIn: 1.4,
+    ship: W / 2, tilt: 0, steer: 0, firing: false, tapped: false, heat: 0, safe: 0, shake: 0, flash: 0,
+    way: 1, enemies: blockLetters(message, font), shots: [] as Shot[], bombs: [] as Shot[], sparks: [] as Spark[], bombIn: 1.4,
     start() {
-      Object.assign(g, { mode: "play", won: false, score: 0, lives, wave: 1, ship: W / 2, drift: 0, way: 1, heat: 0, safe: 1, shots: [], bombs: [], sparks: [], enemies: blockLetters(message, font), bombIn: 1.6 });
+      Object.assign(g, { mode: "play", won: false, score: 0, lives, wave: 1, ship: W / 2, way: 1, tapped: false, heat: 0, safe: 1, shots: [], bombs: [], sparks: [], enemies: blockLetters(message, font), bombIn: 1.6 });
+      // The message starts at the left, so its first pass goes right over the ship.
+      const left = Math.min(...g.enemies.map((e) => e.x)) - 26;
+      for (const e of g.enemies) e.x -= Math.max(0, left);
     },
     burst(x: number, y: number, count: number, hue: number) {
       for (let i = 0; i < count; i++) {
@@ -99,7 +102,8 @@ function createGame(message: string, lives: number, font: string, beep: (kind: "
       g.ship = clamp(g.ship + g.tilt * 128 * dt, 10, W - 10);
       g.safe -= dt;
       g.heat -= dt;
-      if (g.firing && g.heat <= 0) {
+      if ((g.firing || g.tapped) && g.heat <= 0) {
+        g.tapped = false;
         g.heat = 0.2;
         g.shots.push({ x: g.ship, y: H - 24 });
         beep("shot");
@@ -369,6 +373,8 @@ const build = (title: string, message: string, lives: number, sound: boolean, ri
       if (on) press.fire = 1;
       game.firing = on;
       // A tap always gets one shot away.
+      // A tap shorter than one frame still fires.
+      if (on) game.tapped = true;
       if (on) game.heat = Math.min(game.heat, 0);
       m.wake();
     },

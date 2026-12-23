@@ -3,6 +3,6 @@
   "start": 0.4,
   "steps": [
     {"at": 0.2, "click": "textarea"},
-    {"at": 0.4, "type": "I have an idea for a better bakery."}
+    {"at": 0.4, "type": "a better way to run our bakery."}
   ]
 }
