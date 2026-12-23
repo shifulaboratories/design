@@ -26,6 +26,13 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "backdrop",
+    path: "lib/backdrop.tsx",
+    title: "Backdrop helpers",
+    description: "A section with a live canvas behind its content, theme colours for the canvas, and a pause button.",
+    needs: ["motion"],
+  },
+  {
     name: "shader",
     path: "lib/shader.tsx",
     title: "Shader backgrounds",

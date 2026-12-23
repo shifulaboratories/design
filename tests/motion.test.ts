@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { registry } from "../registry/index";
 import { libsUsed, sharedLibs } from "../registry/libs";
-import { clamp, damp, lerp } from "../lib/motion";
+import { clamp, damp, lerp, phase } from "../lib/motion";
 
 // Written by `npm run registry`, which `npm test` runs first.
 const item = (name: string) => JSON.parse(readFileSync(join(__dirname, "../public/r", `${name}.json`), "utf8"));
@@ -18,6 +18,7 @@ test("shared helpers are served, and exactly the components that import them dep
       assert.equal(registryDependencies.some((d: string) => d.endsWith(`/r/${lib.name}.json`)), used.includes(lib), `${e.name} and ${lib.name}`);
   }
   assert.deepEqual(libsUsed(item("tilt-card").files[0].content).map((l) => l.name), ["motion"]);
+  assert.deepEqual(libsUsed(item("dot-wave").files[0].content).map((l) => l.name), ["motion", "backdrop"]);
   assert.deepEqual(libsUsed(item("silk-gradient").files[0].content).map((l) => l.name), ["scene", "shader"]);
 });
 
@@ -41,4 +42,18 @@ test("damp lands in the same place at any frame rate", () => {
   assert.equal(clamp(3), 1);
   assert.equal(clamp(-3, -2, 2), -2);
   assert.equal(lerp(10, 20, 0.25), 12.5);
+});
+
+test("phase() maps a stretch of a scroll scene to 0 to 1 in CSS", () => {
+  assert.equal(phase(0, 0.8), "clamp(0, (var(--p) - 0) / 0.8, 1)");
+  assert.equal(phase(0.5, 1), "clamp(0, (var(--p) - 0.5) / 0.5, 1)");
+});
+
+test("scroll demos carry their own scroll area, since the gallery preview doesn't scroll", () => {
+  for (const e of registry) {
+    const component = readFileSync(join(__dirname, `../components/ui/${e.name}.tsx`), "utf8");
+    if (!component.includes("--scroll-view")) continue;
+    const demo = readFileSync(join(__dirname, `../registry/demos/${e.name}.tsx`), "utf8");
+    assert.ok(demo.includes("[--scroll-view:") && demo.includes("data-thumb-scroll="), e.name);
+  }
 });
