@@ -42,7 +42,7 @@ function useLatest<T>(value: T) {
 }
 
 /** Runs `step` once per frame until it returns false. `dt` is in seconds, capped so a background tab doesn't cause a jump. */
-function createLoop(step: (dt: number) => boolean) {
+export function createLoop(step: (dt: number) => boolean) {
   let frame = 0;
   let last = 0;
   const tick = (now: number) => {

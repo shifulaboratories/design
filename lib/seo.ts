@@ -46,12 +46,12 @@ const themeName = (slug?: string) => themes.find((t) => t.slug === slug)?.name;
 const staticPages: SeoPage[] = [
   {
     path: "/",
-    title: "Free React + Tailwind themes and components",
-    description: `${themes.length} themes and ${roundDown(registry.length)} copy-paste React components for Next.js and Tailwind v4. Open source, free, and wired for AI agents over MCP.`,
+    title: "Free animated and 3D React components",
+    description: `${themes.length} themes and ${roundDown(registry.length)} copy-paste React components for Next.js and Tailwind v4, from dashboards to 3D scenes and shaders. Open source, free, and wired for AI agents over MCP.`,
     eyebrow: "Open source · MIT",
     kind: "page",
     priority: 1,
-    card: { title: "Free themes and components for React + Tailwind." },
+    card: { title: "Free React components, 3D and motion included." },
   },
   { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
   { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },

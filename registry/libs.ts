@@ -38,11 +38,31 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "textures",
+    path: "lib/textures.ts",
+    title: "Image textures",
+    description: "Loads pictures into WebGL textures, one by one or as a stack of equal cards. The image effects and galleries import it.",
+  },
+  {
     name: "backdrop",
     path: "lib/backdrop.tsx",
     title: "Backdrop helpers",
     description: "A section with a live canvas behind its content, theme colours for the canvas, and a pause button.",
     needs: ["motion"],
+  },
+  {
+    name: "shader",
+    path: "lib/shader.tsx",
+    title: "Shader backgrounds",
+    description: "Full-bleed WebGL backgrounds on the scene frame: cursor, clicks, theme colours, noise, and text that stays readable on top.",
+    needs: ["scene"],
+  },
+  {
+    name: "solids",
+    path: "lib/solids.ts",
+    title: "Solid shapes",
+    description: "Draws hundreds of rounded 3D boxes and balls with real light, reflections and shadows in WebGL 2. The product and data scenes import it.",
+    needs: ["scene"],
   },
 ];
 
