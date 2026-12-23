@@ -223,7 +223,7 @@ const smoke =
           shape = next;
           build(f.width, f.height, f.font);
           // Start with the smoke already hanging in the air.
-          for (let i = 1; i <= 36; i++) step(1 / 12, [0, 0, 0, 0], 0, i === 36);
+          for (let i = 1; i <= 18; i++) step(1 / 6, [0, 0, 0, 0], 0, i === 18);
           hand = at;
         }
         if (f.dt) {

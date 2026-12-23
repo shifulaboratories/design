@@ -166,6 +166,8 @@ const pane =
     gl.vertexAttribDivisor(0, 1);
 
     let picture: WebGLTexture | null = null;
+    /** Seconds of fog still to be added. */
+    let misted = 0;
     let shape = 1;
     let soft: Target[] = [];
     let clear: Target[] = [];
@@ -276,17 +278,21 @@ const pane =
           built = next;
           build(f.width, f.height, f.font);
         }
-        const step = (dt: number, line: number[], wide: number) => {
+        const step = (dt: number, line: number[], wide: number, fogs = true) => {
           move(dt, aspect);
           gl.disable(gl.BLEND);
           wrote += dt;
-          wiper.use(
-            clear[1],
-            { uSize: [clear[1].width, clear[1].height], uDpr: aspect, uLine: line, uWide: wide, uFade: dt / refog, uWrite: Math.min(1, wrote * 0.8) },
-            { uA: clear[0].texture, uWritten: written },
-          );
-          wiper.fill();
-          clear.reverse();
+          misted += dt;
+          if (fogs) {
+            wiper.use(
+              clear[1],
+              { uSize: [clear[1].width, clear[1].height], uDpr: aspect, uLine: line, uWide: wide, uFade: misted / refog, uWrite: Math.min(1, wrote * 0.8) },
+              { uA: clear[0].texture, uWritten: written },
+            );
+            wiper.fill();
+            clear.reverse();
+            misted = 0;
+          }
           drops.forEach((d, i) => data.set([d.x, d.y, d.size, d.long], i * 4));
           gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
           gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, drops.length * 4);
@@ -296,8 +302,8 @@ const pane =
           gl.blendEquation(gl.FUNC_ADD);
         };
         const nobody = [-9, -9, -9, -9];
-        // Let some water run before anyone looks.
-        if (fresh) for (let i = 0; i < 130; i++) step(1 / 24, nobody, 0.001);
+        // Let some water run before anyone looks. The fog creeps back slowly, so it only needs a few of the steps.
+        if (fresh) for (let i = 0; i < 130; i++) step(1 / 24, nobody, 0.001, i % 13 === 12);
         if (f.dt) {
           const at = [f.pointer.x / f.width, 1 - f.pointer.y / f.height];
           const on = f.pointer.inside && (hand !== null || f.pointer.over > 0.02);
