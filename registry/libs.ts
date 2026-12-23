@@ -64,6 +64,13 @@ export const sharedLibs: SharedLib[] = [
     description: "Draws hundreds of rounded 3D boxes and balls with real light, reflections and shadows in WebGL 2. The product and data scenes import it.",
     needs: ["scene"],
   },
+  {
+    name: "lettering",
+    path: "lib/lettering.tsx",
+    title: "Lettering helpers",
+    description: "Fits a headline to its box in the theme's display font and turns letters into masks, distances and textures. The canvas text effects import it.",
+    needs: ["scene"],
+  },
 ];
 
 /** The shared helpers a list of imports calls for, with the helpers those need in turn. */

@@ -133,6 +133,17 @@ const demos: Record<string, ComponentType> = {
   "wave-text": dynamic(() => import("./wave-text")),
   "text-morph": dynamic(() => import("./text-morph")),
   "perspective-marquee": dynamic(() => import("./perspective-marquee")),
+  // Motion: animated text
+  "balloon-text": dynamic(() => import("./balloon-text")),
+  "fur-text": dynamic(() => import("./fur-text")),
+  "two-way-text": dynamic(() => import("./two-way-text")),
+  "stitched-text": dynamic(() => import("./stitched-text")),
+  "garden-text": dynamic(() => import("./garden-text")),
+  "burning-text": dynamic(() => import("./burning-text")),
+  "lenticular-text": dynamic(() => import("./lenticular-text")),
+  "ribbon-text": dynamic(() => import("./ribbon-text")),
+  "reflow-text": dynamic(() => import("./reflow-text")),
+  "twist-text": dynamic(() => import("./twist-text")),
   // Motion: buttons and cursor
   "magnetic-button": dynamic(() => import("./magnetic-button")),
   "push-button": dynamic(() => import("./push-button")),
