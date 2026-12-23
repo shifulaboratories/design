@@ -81,6 +81,17 @@ const demos: Record<string, ComponentType> = {
   "orbiting-icons": dynamic(() => import("./orbiting-icons")),
   "isometric-city": dynamic(() => import("./isometric-city")),
   "node-network": dynamic(() => import("./node-network")),
+  // Motion: galleries
+  "shader-slideshow": dynamic(() => import("./shader-slideshow")),
+  "cloth-image": dynamic(() => import("./cloth-image")),
+  "infinite-canvas": dynamic(() => import("./infinite-canvas")),
+  "cover-flow": dynamic(() => import("./cover-flow")),
+  "helix-gallery": dynamic(() => import("./helix-gallery")),
+  "pixel-dissolve": dynamic(() => import("./pixel-dissolve")),
+  "bulge-hover": dynamic(() => import("./bulge-hover")),
+  "photo-pile": dynamic(() => import("./photo-pile")),
+  "glass-folder": dynamic(() => import("./glass-folder")),
+  "film-strip": dynamic(() => import("./film-strip")),
   // Motion: scroll effects
   "scroll-zoom-hero": dynamic(() => import("./scroll-zoom-hero")),
   "sticky-card-stack": dynamic(() => import("./sticky-card-stack")),

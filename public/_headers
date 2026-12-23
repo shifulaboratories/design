@@ -1,3 +1,7 @@
 # Gallery thumbnails change rarely; let browsers keep them for a day.
 /thumbs/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Stand-in artwork for the gallery demos.
+/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

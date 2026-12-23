@@ -26,6 +26,12 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "textures",
+    path: "lib/textures.ts",
+    title: "Image textures",
+    description: "Loads pictures into WebGL textures, one by one or as a stack of equal cards. The image effects and galleries import it.",
+  },
+  {
     name: "backdrop",
     path: "lib/backdrop.tsx",
     title: "Backdrop helpers",
