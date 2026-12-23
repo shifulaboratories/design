@@ -3,15 +3,14 @@ import { GiantFooter } from "@/components/ui/giant-footer";
 
 export default function GiantFooterDemo() {
   return (
-    // A 640px window to scroll in. On a real page, drop this wrapper.
+    // A 600px window to scroll in. On a real page, drop this wrapper.
     <div
       tabIndex={0}
       role="region"
       aria-label="Scroll down to the footer"
-      data-thumb-scroll="1"
-      className="h-[640px] overflow-x-hidden overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-reduce:h-auto"
+      className="h-[600px] overflow-x-hidden overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-reduce:h-auto"
     >
-      <div className="flex h-[420px] items-center justify-center gap-2 bg-surface-2 text-sm text-foreground motion-reduce:hidden">
+      <div className="flex h-[380px] items-center justify-center gap-2 bg-surface-2 text-sm text-foreground motion-reduce:hidden">
         Scroll to the end of the page <ArrowDown aria-hidden className="size-4" />
       </div>
       <GiantFooter

@@ -8,7 +8,6 @@ export default function FlywheelDemo() {
       tabIndex={0}
       role="region"
       aria-label="Scroll to spin the wheel"
-      data-thumb-scroll="0.7"
       className="relative h-[640px] w-full overflow-x-hidden overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-reduce:h-auto"
     >
       <div className="h-[2400px] motion-reduce:h-auto">

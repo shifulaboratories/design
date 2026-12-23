@@ -119,7 +119,9 @@ const wheel =
           const a = ((i + 0.5) / count) * TAU;
           const p: Vec3 = [Math.cos(a) * 4.3, 0, -Math.sin(a) * (Math.sin(a) > 0 ? 4.6 : 3.7)];
           const [x, y] = camera.project(p);
-          el.style.setProperty("--x", `${x.toFixed(1)}px`);
+          // Kept inside the frame, whatever its width.
+          const half = el.offsetWidth / 2 + 8;
+          el.style.setProperty("--x", `${clamp(x, half, f.width - half).toFixed(1)}px`);
           el.style.setProperty("--y", `${y.toFixed(1)}px`);
         });
         if (meter) meter.style.transform = `scaleX(${(0.06 + heat * 0.94).toFixed(3)})`;

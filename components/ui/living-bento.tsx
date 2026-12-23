@@ -62,7 +62,7 @@ export function LivingBento({ tiles, className }: LivingBentoProps) {
         @keyframes sd-bento-ring { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
         @keyframes sd-bento-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -30; } }
         .sd-bento[data-running="false"] * { animation-play-state: paused !important; }
-        @media (prefers-reduced-motion: reduce) { .sd-bento * { animation: none !important; } }
+        @media (prefers-reduced-motion: reduce) { .sd-bento * { animation: none !important; transition: none !important; } }
       `}</style>
       <Running value={running}>
         <ul
@@ -243,7 +243,7 @@ export function BentoConnect({ sources, hub }: { sources: React.ReactNode[]; hub
 const lock = ["..xxxxx..", ".xx...xx.", ".x.....x.", ".x.....x.", "xxxxxxxxx", "xxxx.xxxx", "xxx...xxx", "xxxx.xxxx", "xxxx.xxxx", "xxxxxxxxx"];
 
 /** A field of dots that ripples, then settles into a padlock. */
-export function BentoVault() {
+export function BentoVault({ speed = 1 }: { /** How fast the ripple crosses, 1 is normal. */ speed?: number }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const running = React.useContext(Running);
   const paint = React.useCallback((time: number) => {
@@ -280,7 +280,7 @@ export function BentoVault() {
     }
     ctx.globalAlpha = 1;
   }, []);
-  useFrame(canvas, (_, time) => paint(time), running);
+  useFrame(canvas, (_, time) => paint(time * speed), running);
   // Drawn once more when it stops, sized or recoloured, so it never shows a blank tile.
   React.useEffect(() => {
     if (running) return;

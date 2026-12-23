@@ -202,7 +202,7 @@ export function BarChart3d({ title, columns, rows, prefix = "", suffix = "", cla
     setHover(null);
     chart.choose(row);
   };
-  const spot = "pointer-events-none absolute top-0 left-0 text-xs whitespace-nowrap tabular-nums will-change-transform";
+  const spot = "pointer-events-none absolute top-0 left-0 text-xs whitespace-nowrap tabular-nums";
 
   return (
     <figure className={cn("w-full max-w-3xl text-foreground", className)}>
