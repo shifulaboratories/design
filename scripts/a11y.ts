@@ -54,6 +54,24 @@ async function load(page: Page, path: string) {
 }
 
 /**
+ * Waits until nothing on the page is fading. The home page eases its scroll-driven fades from script, so they
+ * are still catching up after `load` scrolls back to the top, and half-faded text fails contrast.
+ * Gives up after three seconds, for a page with a fade that never ends.
+ */
+async function waitForFades(page: Page) {
+  await page.evaluate(async () => {
+    const faded = () => [...document.body.querySelectorAll("*")].map((el) => getComputedStyle(el).opacity).join();
+    let last = faded();
+    for (let i = 0, same = 0; i < 30 && same < 3; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      const now = faded();
+      same = now === last ? same + 1 : 0;
+      last = now;
+    }
+  });
+}
+
+/**
  * Runs in the page before its own scripts. Once `__still` is set, the page's timers and frames stop firing,
  * so every theme is checked at the same moment and not halfway through some later animation.
  */
@@ -167,6 +185,7 @@ async function main() {
 
   const checkSitePage = async (page: Page, path: string) => {
     await load(page, path);
+    await waitForFades(page);
     await runAxe(page, path, "site");
   };
   const checkComponent = async (page: Page, name: string) => {
