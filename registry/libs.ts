@@ -20,6 +20,12 @@ export const sharedLibs: SharedLib[] = [
     description: "Hooks for reduced motion, in-view checks, frame loops, pointer, scroll and drag. The animated components import it.",
   },
   {
+    name: "scene",
+    path: "lib/scene.tsx",
+    title: "Scene frame",
+    description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
+  },
+  {
     name: "backdrop",
     path: "lib/backdrop.tsx",
     title: "Backdrop helpers",
