@@ -118,9 +118,9 @@ function glyphs(gl: WebGL2RenderingContext, characters: string) {
   const list = [...characters, "|", "\\", "-", "/"];
   const w = 40, h = 72;
   const ctx = Object.assign(document.createElement("canvas"), { width: w * list.length, height: h }).getContext("2d")!;
-  ctx.fillStyle = "#000";
+  ctx.fillStyle = "black";
   ctx.fillRect(0, 0, ctx.canvas.width, h);
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = "white";
   ctx.font = `600 ${h * 0.82}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";

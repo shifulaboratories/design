@@ -159,6 +159,10 @@ const field =
           trails = [0, 1].map(() => createTarget(gl, canvas.width, canvas.height)) as [Target, Target];
           // Open on finished trails instead of an empty page.
           warm = 110;
+          for (const b of buffers) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, b);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, start);
+          }
         }
         for (; warm > 0; warm--) step({ ...values, uOver: 0, uPress: 100, uTime: Math.max(0, f.time - warm / 60) }, 1 / 60);
         // Several small steps on a slow frame, so trails stay lines instead of dots.

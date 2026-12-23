@@ -42,6 +42,12 @@ async function setWidth(page: Page, width: number) {
 
 /** Picks the smallest viewport the whole demo fits in, or the widest if none does. */
 async function frame(page: Page, entry: RegistryEntry) {
+  if (entry.layout === "full" && entry.tags?.includes("shader")) {
+    // Shader backgrounds look right at any height, so let them fill the frame.
+    await setWidth(page, 960);
+    await page.evaluate(() => (document.querySelector<HTMLElement>("[class*='group/scene']")!.style.minHeight = "100vh"));
+    return;
+  }
   if (entry.layout === "full") {
     await setWidth(page, 1280);
     // Centre short sections, like nav bars, instead of leaving them at the top of an empty frame.
