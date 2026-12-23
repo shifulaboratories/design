@@ -59,6 +59,17 @@ const demos: Record<string, ComponentType> = {
   "date-picker": dynamic(() => import("./date-picker")),
   "file-upload": dynamic(() => import("./file-upload")),
   "multi-step-form": dynamic(() => import("./multi-step-form")),
+  // AI: showpieces
+  "thought-tree": dynamic(() => import("./thought-tree")),
+  "word-forks": dynamic(() => import("./word-forks")),
+  "meaning-map": dynamic(() => import("./meaning-map")),
+  "image-dreamer": dynamic(() => import("./image-dreamer")),
+  "speech-catcher": dynamic(() => import("./speech-catcher")),
+  "agent-council": dynamic(() => import("./agent-council")),
+  "agent-cursors": dynamic(() => import("./agent-cursors")),
+  "context-tank": dynamic(() => import("./context-tank")),
+  "tone-pad": dynamic(() => import("./tone-pad")),
+  "source-threads": dynamic(() => import("./source-threads")),
   // Motion: glass and interactions
   "liquid-glass": dynamic(() => import("./liquid-glass")),
   "glass-slider": dynamic(() => import("./glass-slider")),

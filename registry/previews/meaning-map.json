@@ -1,0 +1,10 @@
+{
+  "seconds": 5,
+  "start": 0.8,
+  "steps": [
+    {
+      "at": 1.4,
+      "click": "section button:nth-of-type(2)[aria-pressed]"
+    }
+  ]
+}
