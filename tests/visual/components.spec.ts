@@ -8,11 +8,15 @@ const wanted = process.env.VISUAL_THEMES;
 const themeSlugs =
   wanted === "all" ? themes.map((t) => t.slug) : wanted ? wanted.split(",").map((s) => s.trim()) : DEFAULT_THEMES;
 
+// COMPONENTS=name,name checks just those components. Set but empty means none.
+const only = process.env.COMPONENTS?.split(",").filter(Boolean);
+const entries = only ? registry.filter((e) => only.includes(e.name)) : registry;
+
 const FIXED_TIME = new Date("2026-01-15T10:00:00Z");
 
 for (const slug of themeSlugs) {
   test.describe(slug, () => {
-    for (const entry of registry) {
+    for (const entry of entries) {
       test(entry.name, async ({ page }) => {
         // Freeze clocks so timers (thinking indicator) and dates render the same every run.
         await page.clock.install({ time: FIXED_TIME });
