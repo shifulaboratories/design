@@ -19,6 +19,8 @@ export type Keyboard3dProps = {
   as?: "h1" | "h2" | "h3";
   /** Shown under the headline. */
   description?: string;
+  /** Set to false to hold the typing, then to true when it should start. */
+  typing?: boolean;
   /** Longest text a visitor can type before it starts over. */
   maxLength?: number;
   /** Called with everything typed so far. */
@@ -26,7 +28,7 @@ export type Keyboard3dProps = {
   className?: string;
 };
 
-type Key = { id: string; legend: string; x: number; z: number; w: number; tone: 0 | 1 | 2 };
+export type KeyboardKey = { id: string; legend: string; x: number; z: number; w: number; tone: 0 | 1 | 2 };
 
 type Row = [id: string, legend: string, width: number, tone?: 1 | 2];
 const rows: Row[][] = [
@@ -36,14 +38,16 @@ const rows: Row[][] = [
   [["control", "ctrl", 1.25, 1], ["alt", "alt", 1.25, 1], ["meta", "⌘", 1.5, 1], [" ", "", 4], ["-", "–", 1.5, 1], ["arrowleft", "←", 1.25, 1], ["arrowright", "→", 1.25, 1]],
 ];
 const WIDE = 12;
-const keys: Key[] = rows.flatMap((row, r) => {
+/** Where every key sits: `x` and `z` are its middle, `w` its width, in key widths. */
+export const keyboardKeys: KeyboardKey[] = rows.flatMap((row, r) => {
   let x = -WIDE / 2;
   return row.map(([id, legend, w, tone = 0]) => {
-    const key: Key = { id, legend, x: x + w / 2, z: r - 1.5, w, tone: tone as Key["tone"] };
+    const key: KeyboardKey = { id, legend, x: x + w / 2, z: r - 1.5, w, tone: tone as KeyboardKey["tone"] };
     x += w;
     return key;
   });
 });
+const keys = keyboardKeys;
 /** Characters that share a key, like ! on the 1 key. Anything else still types, without a key moving. */
 const sharing: Record<string, string> = { "<": ",", ">": ".", "?": "/", "!": "/", _: "-", "—": "-", "'": ",", ":": "." };
 
@@ -104,7 +108,7 @@ void main() {
 
 const fragment = `
 uniform vec4 uTurn; uniform vec3 uKey, uMod, uAccent, uCase, uInk, uInk2, uGlow, uShade; uniform vec4 uRipple[8];
-uniform sampler2D uLetters; uniform float uDark;
+uniform sampler2D uLetters; uniform float uDark; uniform vec2 uCanvas;
 in vec3 vAt, vNormal; in vec2 vLocal; flat in vec4 vLook; flat in vec2 vHalf;
 out vec4 color;
 float slab(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
@@ -127,6 +131,9 @@ void main() {
     shadow *= 1.0 - light * 0.6;
     color = vec4(uShade * shadow + uGlow * light, shadow + light * 0.5);
     float edge = smoothstep(1.0, 0.6, length(vLocal / vHalf));
+    // Fade out before the canvas ends, so the light never shows a straight edge.
+    vec2 rim = min(gl_FragCoord.xy, uCanvas - gl_FragCoord.xy) / uCanvas;
+    edge *= smoothstep(0.0, 0.16, rim.x) * smoothstep(0.0, 0.16, rim.y);
     color *= edge;
     return;
   }
@@ -278,7 +285,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
   return {
     draw(f) {
       if (lettersFont !== f.font) drawLetters(f.font);
-      clock += f.dt;
+      if (!root.closest("[data-typing=false]")) clock += f.dt;
       if (f.still) {
         if (auto && f.dt === 0 && typed === 0) show(script);
       } else if (auto && clock > 0.7 + typed * 0.085 && typed < script.length) {
@@ -326,6 +333,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
       set("uTurn", [lens.cy, lens.sy, lens.cp, lens.sp]);
       set("uLens", [far, zoom, lens.lift]);
       set("uView", [f.width, f.height]);
+      set("uCanvas", [canvas.width, canvas.height]);
 
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -333,7 +341,8 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
       gl.enable(gl.DEPTH_TEST);
       gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, keys.length + 2);
     },
-    key: enter,
+    // Tab presses its key and still moves on, so nobody gets stuck here.
+    key: (key) => enter(key) && key !== "Tab",
     dispose() {
       root.removeEventListener("pointerdown", down);
       root.removeEventListener("click", click);
@@ -342,8 +351,8 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
   };
 };
 
-export function Keyboard3d({ text, as: Heading = "h2", description, maxLength = 32, onType, className }: Keyboard3dProps) {
-  const [shown, setShown] = React.useState(text);
+export function Keyboard3d({ text, as: Heading = "h2", description, typing = true, maxLength = 32, onType, className }: Keyboard3dProps) {
+  const [shown, setShown] = React.useState(typing ? text : "");
   const report = React.useRef(onType);
   React.useEffect(() => {
     report.current = onType;
@@ -354,7 +363,7 @@ export function Keyboard3d({ text, as: Heading = "h2", description, maxLength = 
   const setup = React.useMemo(() => keyboard(text, Math.max(maxLength, text.length), setShown), [text, maxLength]);
 
   return (
-    <div className={cn("flex w-full flex-col items-center", className)}>
+    <div data-typing={typing} className={cn("flex w-full flex-col items-center", className)}>
       <div className="relative z-10 flex flex-col items-center gap-3 px-5 text-center">
         <Heading className="display text-4xl text-balance md:text-6xl">
           <span className="sr-only">{text}</span>

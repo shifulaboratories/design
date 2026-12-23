@@ -1,5 +1,5 @@
 /**
- * What Shifu does for clients, for the "Built by Shifu" section.
+ * What Shifu does for clients.
  */
 
 export type Service = "crm" | "ops" | "web";
