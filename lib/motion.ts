@@ -220,6 +220,8 @@ export function useDragSpin(
     sensitivity = 0.5,
     auto = 0,
     tip = 0,
+    snap = 0,
+    onSnap,
     disabled = false,
   }: {
     /** Starting turn, in degrees. */
@@ -232,10 +234,15 @@ export function useDragSpin(
     auto?: number;
     /** Furthest it can tip up or down, in degrees. 0 locks it to turning left and right. */
     tip?: number;
+    /** After a drag, settle on the nearest multiple of this many degrees, like 90 for a cube. 0 lets it stop anywhere. */
+    snap?: number;
+    /** Called with the turn it is settling on, in degrees. */
+    onSnap?: (angle: number) => void;
     disabled?: boolean;
   } = {},
 ) {
   const latest = useLatest(onSpin);
+  const latestSnap = useLatest(onSnap);
   const reduced = useReducedMotion();
   const now = React.useRef<SpinState>({ x: initialTip, y: initial });
   const goal = React.useRef<SpinState | null>(null);
@@ -300,6 +307,11 @@ export function useDragSpin(
       // Letting go after a pause shouldn't throw it.
       if (reduced || event.timeStamp - drag.at > 80) velocity = { x: 0, y: 0 };
       drag = null;
+      if (snap) {
+        goal.current = { x: angle.x, y: Math.round((angle.y + velocity.y * 0.2) / snap) * snap };
+        latestSnap.current?.(goal.current.y);
+        velocity = { x: 0, y: 0 };
+      }
       loop.start();
     };
     const hold = () => {
@@ -338,7 +350,7 @@ export function useDragSpin(
       loop.stop();
       wake.current = () => {};
     };
-  }, [ref, reduced, disabled, sensitivity, auto, tip, latest]);
+  }, [ref, reduced, disabled, sensitivity, auto, tip, snap, latest, latestSnap]);
 
   const spinTo = React.useCallback((y: number, x = now.current.x) => {
     goal.current = { x, y };
