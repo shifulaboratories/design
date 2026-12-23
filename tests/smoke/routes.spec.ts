@@ -15,6 +15,7 @@ const PAGES = [
   "/examples/client-portal",
   "/examples/landing-page",
   "/docs",
+  "/test",
 ];
 
 /** Collects uncaught errors, console errors and failed same-origin requests while a page loads. */
