@@ -44,6 +44,12 @@ export const sharedLibs: SharedLib[] = [
     description: "Loads pictures into WebGL textures, one by one or as a stack of equal cards. The image effects and galleries import it.",
   },
   {
+    name: "shapes",
+    path: "lib/shapes.ts",
+    title: "Logo and letter shapes",
+    description: "Measures a logo or word so a shader can light it: distance to the edge, and how it puffs up when inflated. The material effects import it.",
+  },
+  {
     name: "backdrop",
     path: "lib/backdrop.tsx",
     title: "Backdrop helpers",
