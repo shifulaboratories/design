@@ -1,0 +1,8 @@
+{
+  "seconds": 5.5,
+  "start": 0,
+  "steps": [
+    {"at": 0.3, "click": "[role=tab]:nth-child(5)"},
+    {"at": 3, "click": "[role=tab]:nth-child(3)"}
+  ]
+}

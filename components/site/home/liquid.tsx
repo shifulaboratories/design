@@ -1,19 +1,20 @@
 "use client";
 
 /**
- * One blob of liquid metal that becomes everything on the home page: the Shifu mark, a keyboard, a card, a
+ * One blob of liquid that becomes everything on the home page: the Shifu mark, a keyboard, a chip, a
  * chart and a whole website. Each shape is the exact size and place of the real component under it, so the
- * metal can pull back and leave the real one standing.
+ * liquid can pull back and leave the real one standing.
  *
- * The solid shapes are ray-marched. From the website on the metal is a sheet over the screen, which is
+ * The solid shapes are ray-marched. From the website on the liquid is a sheet over the screen, which is
  * drawn flat, as a height map, so it costs little to fill a phone with it.
  */
 import * as React from "react";
 import { keyboardKeys } from "@/components/ui/keyboard-3d";
 import { clamp, lerp } from "@/lib/motion";
 import { createProgram, follow, fullScreenVertex, Scene, seeded, type SceneFrame, type SceneSetup } from "@/lib/scene";
-import { apply, compose, isDark, spin, view, type Turn, type Vec3 } from "@/lib/solids";
+import { apply, compose, spin, view, type Turn, type Vec3, type View } from "@/lib/solids";
 import { keyboardLens, PITCH, spotIn, YAW, type Spot } from "./keyboard-case";
+import { CHIP_LENS, chipCamera } from "./chip-camera";
 import { at, part, type Span } from "./timeline";
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -34,8 +35,8 @@ const fragment = `
 uniform vec2 uScreen, uMiddle; uniform float uScale, uDpr, uFar, uUnit, uTime, uBound, uEps;
 uniform mat3 uWorld; uniform vec3 uTarget;
 uniform int uShape; uniform bool uSheet;
-uniform float uBall, uForm, uWobble, uRing, uCount, uRelief, uFlood, uLight;
-uniform vec4 uOrb, uDrops[${DROPS}], uSlab, uHole, uParts[${PARTS}];
+uniform float uBall, uForm, uWobble, uRing, uCount, uRelief, uFlood;
+uniform vec4 uOrb, uDrops[${DROPS}], uHole, uParts[${PARTS}];
 uniform vec2 uGrid, uBand; uniform float uBars[${BARS}];
 uniform vec3 uColor;
 uniform sampler2D uKeys;
@@ -92,15 +93,21 @@ float chart(vec3 p) {
   }
   return d;
 }
+/** ExplodedChip, closed: contacts, board, cores and a stepped lid with a cross on it. */
+float chip(vec3 p) {
+  float k = mix(0.4, 0.015, uForm);
+  float d = box(p - vec3(0.0, -0.17, 0.0), vec3(1.8, 0.13, 1.8), 0.04);
+  d = blend(d, box(p - vec3(0.0, -0.08, 0.0), vec3(1.95, 0.07, 1.95), 0.05), k);
+  d = blend(d, box(p - vec3(0.0, 0.17, 0.0), vec3(1.33, 0.2, 0.9), 0.02), k);
+  d = blend(d, box(p - vec3(0.0, 0.42, 0.0), vec3(1.45, 0.1, 1.45), 0.07), k);
+  d = blend(d, box(p - vec3(0.0, 0.55, 0.0), vec3(1.175, 0.05, 1.175), 0.04), k);
+  return min(d, min(box(p - vec3(0.0, 0.605, 0.0), vec3(0.37, 0.015, 0.05), 0.01), box(p - vec3(0.0, 0.605, 0.0), vec3(0.05, 0.015, 0.37), 0.01)));
+}
 float shape(vec3 c) {
   vec3 w = c * uWorld;
   if (uShape == 0) return mark(w / uUnit) * uUnit;
   if (uShape == 1) return uForm <= 0.0 ? splat(w) : uForm >= 1.0 ? board(w) : mix(splat(w), board(w), uForm);
-  if (uShape == 2) {
-    w.z += uSlab.w;
-    vec2 q = vec2(tile(w.xy, uSlab.xy, uSlab.z), abs(w.z) - uSlab.w) + uSlab.w;
-    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uSlab.w;
-  }
+  if (uShape == 2) return chip(w + uTarget);
   return chart(w + uTarget);
 }
 float map(vec3 c) {
@@ -121,25 +128,23 @@ vec3 normalAt(vec3 p) {
   vec2 e = vec2(1.0, -1.0) * uEps;
   return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
 }
-/** The room the metal reflects: a dark floor lit by the brand colour, a bright horizon, a window and a lamp. */
-vec3 room(vec3 r) {
-  float y = r.y + 0.12 * sin(r.x * 3.0 + 0.6) + 0.05 * sin(r.x * 7.0 - r.z * 4.0);
-  vec3 c = mix(vec3(0.05, 0.05, 0.06), vec3(0.4, 0.42, 0.46), smoothstep(-0.1, 0.75, y));
-  c += vec3(0.95, 0.97, 1.0) * smoothstep(0.02, 0.16, y) * smoothstep(0.5, 0.2, y) * 0.75;
-  c += vec3(1.0) * smoothstep(0.7, 0.92, y) * 0.8;
-  c += uColor * (smoothstep(0.05, -0.12, y) * smoothstep(-0.55, -0.15, y) * 0.95 + smoothstep(-0.55, -1.0, y) * 0.35);
-  float lamp = smoothstep(0.1, 0.05, abs(r.x - 0.72)) * smoothstep(-0.75, -0.55, r.y) * smoothstep(0.8, 0.6, r.y);
-  float window = smoothstep(0.2, 0.14, abs(r.x + 0.55)) * smoothstep(0.34, 0.26, abs(r.y - 0.42));
-  return c + lamp * 1.3 + window * 1.1;
+/** The room it reflects: a tall window, a long strip light and a soft ceiling. */
+float room(vec3 r) {
+  float window = smoothstep(0.34, 0.27, abs(r.x + 0.5)) * smoothstep(0.36, 0.29, abs(r.y - 0.42));
+  window *= 1.0 - 0.75 * smoothstep(0.025, 0.012, abs(r.x + 0.5));
+  float strip = smoothstep(0.09, 0.05, abs(r.x - 0.74)) * smoothstep(-0.75, -0.6, r.y) * smoothstep(0.75, 0.6, r.y);
+  float ceiling = smoothstep(0.72, 0.95, r.y);
+  return window * 2.2 + strip * 1.5 + ceiling * 1.1 + 0.16 + 0.2 * smoothstep(-0.3, 0.9, r.y);
 }
-vec3 metal(vec3 dir, vec3 n, float open) {
-  vec3 r = reflect(dir, n);
+/** Glossy liquid in the brand colour. Light passes through where it is thin, so the edges glow a little. */
+vec3 liquid(vec3 dir, vec3 n, float open) {
   float edge = pow(1.0 - max(dot(n, -dir), 0.0), 4.0);
-  vec3 c = room(r) * mix(0.35, 1.0, open) * vec3(0.96, 0.95, 0.97) + edge * mix(vec3(0.5), uColor, 0.35);
-  c = mix(c, c * 0.8 + 0.12, uLight);
-  return clamp(c / (1.0 + max(c - 0.8, 0.0) * 0.8), 0.0, 1.0);
+  float lit = dot(n, normalize(vec3(-0.45, 0.75, 0.6))) * 0.5 + 0.5;
+  vec3 c = mix(uColor * uColor * vec3(0.62, 0.5, 0.5), uColor, smoothstep(0.1, 0.85, lit * open)) + uColor * edge * 0.35;
+  c += room(reflect(dir, n)) * (0.13 + edge * 0.55) * mix(0.5, 1.0, open);
+  return clamp(c / (1.0 + max(c - 0.85, 0.0) * 0.7), 0.0, 1.0);
 }
-/** How far a pixel is from the hole the metal is pulling back from, with a slow wavy rim. Inside is below zero. */
+/** How far a pixel is from the hole the liquid is pulling back from, with a slow wavy rim. Inside is below zero. */
 float rim(vec2 at) {
   vec2 q = (at - uHole.xy) / uScreen.y;
   float wave = 0.03 * sin(q.x * 9.0 + uTime * 1.1) + 0.025 * sin(q.y * 11.0 - uTime * 1.4 + 1.0) + 0.018 * sin((q.x + q.y) * 17.0 + uTime);
@@ -184,13 +189,16 @@ void main() {
       if (d > 26.0) continue;
       vec2 out2 = vec2(tile(p + vec2(1.0, 0.0), at.zw, round), tile(p + vec2(0.0, 1.0), at.zw, round)) - d;
       tilt = mix(tilt, tilt * 0.4, uRelief * smoothstep(0.0, -10.0, d)) + out2 * uRelief * exp(-pow((d + 5.0) / 6.0, 2.0)) * 0.95;
-      open *= 1.0 - uRelief * 0.5 * smoothstep(26.0, 0.0, d) * step(0.0, d);
+      open *= 1.0 - uRelief * 0.8 * smoothstep(26.0, 0.0, d) * step(0.0, d);
     }
     tilt += lip;
     vec3 n = normalize(vec3(tilt, sqrt(max(1.0 - dot(tilt, tilt), 0.12))));
     vec3 dir = normalize(vec3((pixel2 - uScreen * 0.5) / uScreen.y * 0.7, -1.0));
     float cover = smoothstep(0.0, 1.4, min(deep, hole));
-    color = vec4(metal(dir, n, open) * cover, cover);
+    // Seen straight on there is little to shade, so slopes catch more light than they would.
+    float more = uFlood > 0.0 ? 0.75 * smoothstep(1.0, 3.0, uFlood / uOrb.w) : 0.75;
+    vec3 c = liquid(dir, n, open) * clamp(1.0 + dot(n.xy, vec2(-0.35, 0.75)) * more, 0.3, 1.5);
+    color = vec4(min(c, 1.0) * cover, cover);
     return;
   }
 
@@ -211,7 +219,7 @@ void main() {
   vec3 p = from + dir * best, n = normalAt(p);
   n = normalize(n + vec3(lip, 0.0));
   float reach = 0.22 * uUnit, open = clamp(0.35 + map(p + n * reach) / reach * 0.65, 0.0, 1.0);
-  color = vec4(metal(dir, n, open) * cover, cover);
+  color = vec4(liquid(dir, n, open) * cover, cover);
 }`;
 
 /** The keys from above, as the distance to the nearest one's edge. */
@@ -231,11 +239,17 @@ function drawPlan() {
   return { data, w, h };
 }
 
-/** Drops thrown by a click, by the splat and each time the metal lets go of a shape. */
+/** Drops thrown by a click, by the splat and each time the liquid lets go of a shape. */
 const thrown = (() => {
   const random = seeded(5);
   return Array.from({ length: DROPS }, (_, i) => ({ angle: ((i + random() * 0.6) / DROPS) * Math.PI * 2, far: 0.7 + random() * 0.6, size: 0.045 + random() * 0.05, up: random() }));
 })();
+
+/** How far a camera stands back, and its pixels per unit at a distance of 1. */
+const lensOf = (camera: View, target: Vec3, lens: number, spot: Spot) => ({
+  far: Math.hypot(...camera.eye.map((v, i) => v - target[i])),
+  scale: spot.height / 2 / Math.tan((lens * Math.PI) / 360),
+});
 
 export type Bars = { columns: number; /** Each bar's height as a share of the tallest line, front row first. */ shares: number[][] };
 /** BarChart3d's own camera, from components/ui/bar-chart-3d.tsx. */
@@ -249,13 +263,12 @@ function chartLens(spot: Spot, { columns, shares }: Bars) {
     yaw: -0.62,
     pitch: 0.42,
   });
-  const far = Math.hypot(...camera.eye.map((v, i) => v - target[i]));
-  return { far, scale: spot.height / 2 / Math.tan((24 * Math.PI) / 360), target, tall, world: compose(spin([1, 0, 0], 0.42), spin([0, 1, 0], -0.62)), bound: Math.hypot(wide, deep, tall * 0.7) + 0.6 };
+  return { ...lensOf(camera, target, 24, spot), target, tall, world: compose(spin([1, 0, 0], 0.42), spin([0, 1, 0], -0.62)), bound: Math.hypot(wide, deep, tall * 0.7) + 0.6 };
 }
 
 type Ref = React.RefObject<HTMLElement | null>;
-/** The elements that mark where each shape goes. `site` holds the website, whose `data-part` pieces rise out of the metal. */
-export type Places = { logo: Ref; keyboard: Ref; card: Ref; chart: Ref; site: Ref };
+/** The elements that mark where each shape goes. `site` holds the website, whose `data-part` pieces rise out of the liquid. */
+export type Places = { logo: Ref; keyboard: Ref; chip: Ref; chart: Ref; site: Ref };
 
 const liquid =
   (story: React.RefObject<number>, places: Places, bars: Bars): SceneSetup =>
@@ -289,7 +302,7 @@ const liquid =
         else following.stop();
 
         // Which leg of the trip this is. In between, the real thing stands on its own and there is nothing to draw.
-        const leg: "land" | "card" | "chart" | "flood" | null = now < at.land[1] ? "land" : now >= at.card[0] && now < at.card[1] ? "card" : now >= at.chart[0] && now < at.chart[1] ? "chart" : now >= at.flood[0] && now < at.flood[1] ? "flood" : null;
+        const leg: "land" | "chip" | "chart" | "flood" | null = now < at.land[1] ? "land" : now >= at.chip[0] && now < at.chip[1] ? "chip" : now >= at.chart[0] && now < at.chart[1] ? "chart" : now >= at.flood[0] && now < at.flood[1] ? "flood" : null;
         const wave = at.waves.find((span) => now > span[0] && now < span[1]);
         if (!leg && !wave) return;
 
@@ -299,7 +312,6 @@ const liquid =
         set("uDpr", canvas.width / width);
         set("uTime", f.time);
         set("uColor", f.colors.accent.rgb);
-        set("uLight", isDark(f) ? 0 : 1);
         set("uRing", splash);
         set("uHole", [0, 0, 0, 1]);
         set("uRelief", 0);
@@ -307,7 +319,7 @@ const liquid =
         whole("uSheet", 0);
 
         if (wave) {
-          // A wave of metal climbs the page. The next theme is under it by the time it has passed.
+          // A wave of liquid climbs the page. The next theme is under it by the time it has passed.
           const p = part(now, wave);
           whole("uSheet", 1);
           set("uFlood", 0);
@@ -319,7 +331,7 @@ const liquid =
 
         if (!leg) return;
 
-        const [logo, board, card, chart] = [places.logo, places.keyboard, places.card, places.chart].map(({ current }) => {
+        const [logo, board, chip, chart] = [places.logo, places.keyboard, places.chip, places.chart].map(({ current }) => {
           const spot = spotIn(root, current);
           return current?.closest("[data-away]") ? { ...spot, y: spot.y + AWAY } : spot;
         });
@@ -373,27 +385,27 @@ const liquid =
           bound = shape ? 7.4 : 0;
           punch({ ...board, height: Math.min(board.height, board.width * 0.62) }, ease(p, [0.8, 1]));
         } else {
-          // Metal creeps back over the last shape, gathers into a ball, swings over and pours into the next one.
+          // Liquid creeps back over the last shape, gathers into a ball, swings over and pours into the next one.
           const span = at[leg], p = part(now, span);
-          const [a, b]: Spot[] = leg === "card" ? [board, card] : leg === "chart" ? [card, chart] : [chart, { x: width / 2, y: height / 2, width, height }];
+          const [a, b]: Spot[] = leg === "chip" ? [board, chip] : leg === "chart" ? [chip, chart] : [chart, { x: width / 2, y: height / 2, width, height }];
           const cover = ease(now, inside(span, 0, 0.2)), gather = ease(now, inside(span, 0.17, 0.4)), pour = ease(now, inside(span, 0.48, 0.68));
           const swing = ease(now, inside(span, 0.24, 0.6));
           const later = p >= 0.44;
           form = later ? ease(now, inside(span, 0.55, 0.8)) : 1 - gather;
           balled = later ? 1 - pour : gather;
-          shape = { card: later ? 2 : 1, chart: later ? 3 : 2, flood: 3 }[leg];
+          shape = { chip: later ? 2 : 1, chart: later ? 3 : 2, flood: 3 }[leg];
           wobble = (1 + 1.2 * Math.sin(p * Math.PI)) * balled;
           middle = [lerp(shape === 1 ? lens.x : a.x, b.x, swing), lerp(shape === 1 ? lens.y : a.y, b.y, swing)];
           high = Math.sin(swing * Math.PI) * 0.9;
           if (shape === 1) [bound, eps] = [7.4, lerp(1.8, 0.7, 1 - balled)];
           if (shape === 2) {
-            const px = far / scale, half = [(card.width / 2) * px, (card.height / 2) * px];
-            const round = parseFloat(getComputedStyle(places.card.current!).borderRadius) || 0;
-            set("uSlab", [...half, Math.min(round, card.width / 2) * px + 0.001, 5 * px]);
-            // It spins as it pours, and is facing the front when it sets.
+            const c = chipCamera({ width: chip.width, height: chip.height, yaw: 0, pitch: 0, pointer: { x: 0, y: 0, over: 0, inside: false } } as SceneFrame, 0);
+            ({ far, scale } = lensOf(c.camera, c.target, CHIP_LENS, chip));
+            set("uTarget", c.target);
+            // It spins as it pours, and is still when it sets.
             const left = later ? 1 - ease(now, inside(span, 0.44, 0.82)) : -ease(now, inside(span, 0.17, 0.44));
-            world = compose(spin([1, 0, 0], left * 0.5), spin([0, 1, 0], left * 3.4));
-            bound = Math.hypot(...half) + 0.2;
+            world = compose(spin([1, 0, 0], c.pitch), spin([0, 1, 0], c.yaw + left * 3.2));
+            bound = 3;
           }
           if (shape === 3) {
             const c = chartLens(chart, bars);
@@ -414,7 +426,7 @@ const liquid =
             drops.push([Math.cos(turnBy) * go * d.far * 0.85, Math.sin(turnBy) * go * d.far * 0.85 + high / 4, 0.2, d.size * 1.3 * go]);
           });
           const board2 = { ...board, height: Math.min(board.height, board.width * 0.62) };
-          const from = leg === "card" ? board2 : a;
+          const from = leg === "chip" ? board2 : a;
           if (p < 0.21) punch(from, 1 - cover);
           else if (leg !== "flood") punch(b, ease(now, inside(span, 0.82, 1)));
         }
@@ -474,7 +486,7 @@ const liquid =
   };
 
 /** `story` is how many screens have been scrolled; timeline.ts says what happens when. */
-export function Liquid({ story, logo, keyboard, card, chart, site, bars, className }: Places & { story: React.RefObject<number>; bars: Bars; className?: string }) {
-  const setup = React.useMemo(() => liquid(story, { logo, keyboard, card, chart, site }, bars), [story, logo, keyboard, card, chart, site, bars]);
-  return <Scene label="The Shifu logo in liquid metal. Click to splash it, drag to turn it." setup={setup} drag yaw={-0.3} pitch={0.1} maxPitch={0.8} maxDpr={1.5} className={className} />;
+export function Liquid({ story, logo, keyboard, chip, chart, site, bars, className }: Places & { story: React.RefObject<number>; bars: Bars; className?: string }) {
+  const setup = React.useMemo(() => liquid(story, { logo, keyboard, chip, chart, site }, bars), [story, logo, keyboard, chip, chart, site, bars]);
+  return <Scene label="The Shifu logo in liquid. Click to splash it, drag to turn it." setup={setup} drag yaw={-0.3} pitch={0.1} maxPitch={0.8} maxDpr={1.5} className={className} />;
 }

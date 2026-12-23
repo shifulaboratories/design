@@ -80,6 +80,7 @@ npm run new:component -- text-scramble --category motion --group "text and numbe
 - **Everything works without a mouse.** Hover effects are extra; anything that reveals content needs a real button and keys.
 - **Anything that moves by itself for over five seconds** needs a pause: a button, or stopping on hover and focus.
 - **Scroll effects** use `useScrollScene`, which sets `--p` from 0 to 1. Size pinned parts with `var(--scroll-view,100svh)`. Their demos need their own scroll area with `[--scroll-view:600px]` and `data-thumb-scroll="0.4"`, the point where the thumbnail is drawn; copy `registry/demos/curtain-reveal.tsx`.
+- **Thumbnails of things you click** can be drawn mid-effect: add `"poster": { "click": [0.4, 0.5], "after": 2 }` to `registry/previews/<name>.json`. The still is taken that many seconds after the click, with motion on.
 - **Keyframes** go in `<style href="sd-<name>" precedence="default">` inside the component, with names starting `sd-`.
 - A parent with `overflow: hidden`, `filter` or `opacity` below 1 flattens `transform-style: preserve-3d`. Clip on an inner layer instead.
 

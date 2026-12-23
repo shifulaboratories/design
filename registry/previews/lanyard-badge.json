@@ -1,0 +1,7 @@
+{
+  "seconds": 5, "start": 1,
+  "steps": [
+    {"at": 0.2, "drag": [[0.5, 0.6], [0.7, 0.45], [0.35, 0.5]], "for": 1},
+    {"at": 2.6, "click": "button:has-text('Turn')"}
+  ]
+}

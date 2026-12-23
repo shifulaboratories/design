@@ -1,6 +1,6 @@
 "use client";
 
-/** The website the metal turns into, built from the library's own parts. `data-part` marks what rises out of the metal. */
+/** The website the liquid turns into, built from the library's own parts. `data-part` marks what rises out of the liquid. */
 import * as React from "react";
 import { BarChart } from "@/components/ui/bar-chart";
 import { ThemeScope } from "@/components/site/preview-theme";

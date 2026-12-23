@@ -1,0 +1,6 @@
+{
+  "seconds": 5, "start": 1.5,
+  "steps": [
+    {"at": 0.5, "drag": ["[data-ball] >> nth=0", [0.68, 0.58]], "for": 0.9}
+  ]
+}

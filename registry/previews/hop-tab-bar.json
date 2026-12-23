@@ -1,0 +1,9 @@
+{
+  "seconds": 4.5,
+  "start": 0,
+  "steps": [
+    {"at": 0.3, "click": "li:nth-child(4) button"},
+    {"at": 1.5, "click": "li:nth-child(1) button"},
+    {"at": 2.8, "click": "li:nth-child(2) button"}
+  ]
+}

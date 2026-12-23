@@ -1,0 +1,9 @@
+{
+  "seconds": 5,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.6, "click": "[data-spot=knob]"},
+    {"at": 2, "click": "[data-spot=knob]"},
+    {"at": 3.5, "click": "[data-spot=knob]"}
+  ]
+}

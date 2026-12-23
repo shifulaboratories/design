@@ -1,25 +1,37 @@
 "use client";
 
 /**
- * The home page's pinned story. One blob of liquid metal turns into the Shifu mark, a keyboard, a card, a
- * chart and then a whole website, which changes themes as more metal washes over it. Every shape sets as the
+ * The home page's pinned story. One blob of liquid turns into the Shifu mark, a keyboard, a chip, a
+ * chart and then a whole website, which changes themes as more of it washes over it. Every shape sets as the
  * real component, so each one can be used before it melts again. Without motion they follow each other as
  * plain sections.
  */
 import * as React from "react";
 import dynamic from "next/dynamic";
-import { HolographicCard } from "@/components/ui/holographic-card";
 import { Keyboard3d } from "@/components/ui/keyboard-3d";
 import { clamp, lerp, useReducedMotion, useScrollProgress } from "@/lib/motion";
 import type { SceneFrame } from "@/lib/scene";
+import type { View } from "@/lib/solids";
 import { getTheme } from "@/lib/themes";
 import { cn } from "@/lib/utils";
 import { DemoSite } from "./demo-site";
 import { keyboardView, spotIn } from "./keyboard-case";
 import { AWAY, Liquid, type Bars } from "./liquid";
+import { chipCamera } from "./chip-camera";
 import { at, during, part } from "./timeline";
 
 const BarChart3d = dynamic(() => import("@/components/ui/bar-chart-3d").then((m) => m.BarChart3d));
+
+const ExplodedChip = dynamic(() => import("@/components/ui/exploded-chip").then((m) => m.ExplodedChip));
+
+const layers: React.ComponentProps<typeof ExplodedChip>["layers"] = [
+  { title: "Your theme", detail: "It picks up your colours" },
+  { title: "The component", detail: "One file, yours to edit" },
+  { title: "Small helpers", detail: "They come along too" },
+  { title: "React and Tailwind", detail: "What you already use" },
+  { title: "No 3D packages", detail: "Plain canvas and WebGL" },
+];
+const placeChip = (f: SceneFrame, _: View, open: number) => ({ camera: chipCamera(f, open).camera });
 
 const columns = ["Q1", "Q2", "Q3", "Q4"];
 const rows = [
@@ -29,11 +41,11 @@ const rows = [
 ];
 const bars: Bars = { columns: columns.length, shares: rows.map((r) => r.values.map((v) => v / 400)) };
 
-type Shape = "keyboard" | "card" | "chart";
-/** When each real component is standing: from when the metal starts to pull back, to when it has crept over it again. */
+type Shape = "keyboard" | "chip" | "chart";
+/** When each real component is standing: from when the liquid starts to pull back, to when it has crept over it again. */
 const stands: Record<Shape, readonly [from: number, to: number]> = {
-  keyboard: [lerp(at.land[0], at.land[1], 0.8), lerp(at.card[0], at.card[1], 0.2)],
-  card: [lerp(at.card[0], at.card[1], 0.82), lerp(at.chart[0], at.chart[1], 0.2)],
+  keyboard: [lerp(at.land[0], at.land[1], 0.8), lerp(at.chip[0], at.chip[1], 0.2)],
+  chip: [lerp(at.chip[0], at.chip[1], 0.82), lerp(at.chart[0], at.chart[1], 0.2)],
   chart: [lerp(at.chart[0], at.chart[1], 0.82), lerp(at.flood[0], at.flood[1], 0.2)],
 };
 const SITE = lerp(at.flood[0], at.flood[1], 0.8);
@@ -67,14 +79,15 @@ function Panel({ title, text, link, from, to, live, typed, onFocus, children }: 
   );
 }
 
-export function Shapeshifter({ title, description, children, keyboard, card, chart, looks }: { title: string; description: string; children: React.ReactNode; keyboard: Panel; card: Panel; chart: Panel; looks: Look[] }) {
+export function Shapeshifter({ title, description, children, keyboard, chip, chart, looks }: { title: string; description: string; children: React.ReactNode; keyboard: Panel; chip: Panel; chart: Panel; looks: Look[] }) {
   const root = React.useRef<HTMLDivElement>(null);
   const pin = React.useRef<HTMLDivElement>(null);
   const story = React.useRef(0);
   const logoSpot = React.useRef<HTMLDivElement>(null);
   const keyboardSpot = React.useRef<HTMLDivElement>(null);
-  const cardSpot = React.useRef<HTMLDivElement>(null);
+  const chipSpot = React.useRef<HTMLDivElement>(null);
   const chartSpot = React.useRef<HTMLElement>(null);
+  const open = React.useRef(0);
   const site = React.useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   /** What is on the page, as one string, so scrolling only re-renders when it changes. */
@@ -86,6 +99,7 @@ export function Shapeshifter({ title, description, children, keyboard, card, cha
     (p) => {
       const s = (story.current = p * at.end);
       root.current?.style.setProperty("--p", p.toFixed(5));
+      open.current = part(s, at.open) - part(s, at.shut);
       // The middle of each wave, where one theme ends and the next begins.
       at.waves.forEach((wave, i) => {
         const t = part(s, wave);
@@ -137,9 +151,9 @@ export function Shapeshifter({ title, description, children, keyboard, card, cha
             className="absolute top-[calc(3.5rem+21svh)] left-1/2 size-[150vmin] -translate-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_26%,transparent),color-mix(in_oklab,var(--accent)_9%,transparent)_45%,transparent)] landscape:top-1/2 landscape:left-[70%]"
           />
           <div ref={logoSpot} aria-hidden className="pointer-events-none absolute top-[calc(3.5rem+21svh)] left-1/2 size-[min(70vw,33svh)] -translate-1/2 landscape:top-[52%] landscape:left-[70%] landscape:size-[min(44vw,70svh)]" />
-          {/* The metal lies over everything. Only the mark on the first screen answers to the pointer. */}
+          {/* The liquid lies over everything. Only the mark on the first screen answers to the pointer. */}
           <div className={cn("absolute inset-0 z-20", !has("mark") && "pointer-events-none [&_button]:hidden")}>
-            <Liquid story={story} logo={logoSpot} keyboard={keyboardSpot} card={cardSpot} chart={chartSpot} site={site} bars={bars} className="size-full rounded-none" />
+            <Liquid story={story} logo={logoSpot} keyboard={keyboardSpot} chip={chipSpot} chart={chartSpot} site={site} bars={bars} className="size-full rounded-none" />
           </div>
           <div
             onFocus={() => story.current > 0.4 && window.scrollTo(0, 0)}
@@ -152,7 +166,7 @@ export function Shapeshifter({ title, description, children, keyboard, card, cha
           </div>
         </div>
 
-        <Panel {...keyboard} typed from={at.land[1]} to={at.card[0]} live={has("keyboard")} onFocus={rest("keyboard")}>
+        <Panel {...keyboard} typed from={at.land[1]} to={at.chip[0]} live={has("keyboard")} onFocus={rest("keyboard")}>
           <div {...stand("keyboard")} className="absolute inset-0 motion-reduce:transform-none! motion-reduce:opacity-100!">
             <Keyboard3d
               text={keyboard.title}
@@ -170,29 +184,17 @@ export function Shapeshifter({ title, description, children, keyboard, card, cha
           <div ref={keyboardSpot} aria-hidden className="pointer-events-none min-h-0 [grid-area:thing] portrait:-mx-5 motion-reduce:h-[24rem]" />
         </Panel>
 
-        <Panel {...card} from={at.card[1]} to={at.chart[0]} live={has("card")} onFocus={rest("card")}>
-          <div {...stand("card")} className="flex min-h-0 items-center justify-center [grid-area:thing] motion-reduce:transform-none! motion-reduce:opacity-100!">
-            <div ref={cardSpot} className="w-[min(17rem,66vw,34svh)] landscape:w-[min(25rem,34vw,50svh)] rounded-ui">
-              <HolographicCard className="flex aspect-[5/7] flex-col justify-between p-[8%] [container-type:inline-size]">
-                <div className="flex items-start justify-between text-sm font-medium">
-                  <span>Shifu</span>
-                  <span className="tabular-nums">0001</span>
-                </div>
-                <svg aria-hidden viewBox="0 0 100 100" className="mx-auto w-3/5 stroke-white" strokeWidth="13" strokeLinecap="round">
-                  {[0, 45, 90, 135].map((a) => <path key={a} d="M10 50H90" transform={`rotate(${a} 50 50)`} />)}
-                </svg>
-                <div>
-                  <p className="display text-[clamp(1.35rem,11cqw,2.75rem)]!">Holographic card</p>
-                  <p className="mt-2 text-sm">The foil moves with the light.</p>
-                </div>
-              </HolographicCard>
+        <Panel {...chip} from={at.chip[1]} to={at.chart[0]} live={has("chip")} onFocus={rest("chip")}>
+          <div ref={chipSpot} className="min-h-0 [grid-area:thing] portrait:-mx-5 motion-reduce:h-[34rem]">
+            <div {...stand("chip")} className="h-full motion-reduce:transform-none! motion-reduce:opacity-100!">
+              <ExplodedChip key={String(reduced)} layers={layers} progress={reduced ? undefined : open} place={reduced ? undefined : placeChip} className="bg-transparent motion-reduce:h-full" />
             </div>
           </div>
         </Panel>
 
         <Panel {...chart} from={at.chart[1]} to={at.flood[0]} live={has("chart")} onFocus={rest("chart")}>
           <div ref={findChart} {...stand("chart")} className="flex min-h-0 flex-col items-center justify-center [grid-area:thing] motion-reduce:transform-none! motion-reduce:opacity-100!">
-            {has("near-chart") || has("near-site") || now.includes("card") ? (
+            {has("near-chart") || has("near-site") || now.includes("chip") ? (
               <BarChart3d title="Orders" columns={columns} rows={rows} className="flex max-h-[40rem] min-h-0 flex-1 flex-col motion-reduce:min-h-[28rem] [&>[role=group]]:aspect-auto! [&>[role=group]]:min-h-0 [&>[role=group]]:flex-1 [&>[role=group]]:rounded-none" />
             ) : null}
           </div>
