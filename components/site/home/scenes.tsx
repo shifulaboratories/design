@@ -140,10 +140,10 @@ export function Opening({ title, description, line, detail, inside, children, ke
           <div className="relative z-10 opacity-[var(--words)] motion-reduce:opacity-100">{keyboardLink}</div>
         </div>
 
-        {/* Below the keyboard's canvas, so the keys pass in front of the chip. */}
+        {/* Below the keyboard in the stack, so the keys pass in front of the chip. Only the heading stays above them. */}
         <div
           onFocus={() => chip.current <= 0 && goTo((CHIP[0] + 1.1) / TOTAL)}
-          className={cn("absolute inset-0 z-0 motion-reduce:pointer-events-auto motion-reduce:relative", !opened && "pointer-events-none")}
+          className={cn("absolute inset-0 motion-reduce:pointer-events-auto motion-reduce:relative", !opened && "pointer-events-none")}
         >
           <h2
             style={{ opacity: `calc(${from(1.95, 2.2)} * (1 - ${from(2.42, 2.62)}))`, transform: `translateY(calc((1 - ${from(1.95, 2.3)}) * 3svh))` }}
