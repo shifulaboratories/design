@@ -4,7 +4,7 @@
  * (related components, usage fallback, Markdown for agents).
  */
 import { categories, getEntry, registry, type RegistryEntry } from "@/registry";
-import { sharedLibs } from "@/registry/libs";
+import { libsFor } from "@/registry/libs";
 
 export type PropDoc = {
   name: string;
@@ -98,6 +98,24 @@ export const a11yGuidance: Record<string, string[]> = {
   "curtain-reveal": ["Tabbing to a control behind the curtain scrolls until it is uncovered. With reduced motion the two sections follow each other."],
   "depth-timeline": ["An ordered list, oldest first. With reduced motion it is a plain column of cards."],
   "cylinder-carousel": ["Tabbing to a control inside a card turns that card to the front. With reduced motion the cards form a grid."],
+  "aurora-background": [
+    "The canvas is hidden from screen readers. With reduced motion it is a still picture.",
+    "Set text over it in `text-foreground`, because muted greys lose contrast on the brightest parts.",
+  ],
+  "dot-wave": ["The canvas is hidden from screen readers and is only decoration, so don't make a click on it the only way to do something."],
+  "meteor-field": [
+    "The canvas is hidden from screen readers. With reduced motion it is a still sky.",
+    "Meteors dim behind the middle of the section. Set text there in `text-foreground` so it stays readable as they pass.",
+  ],
+  "animated-beams": ["The figure's label says which tools send data and which receive it, so the lines aren't the only source."],
+  "page-peel": [
+    "Dragging the corner is extra: the Previous and Next buttons turn every page, and the page number is announced.",
+    "The page underneath is `inert` until it is on top. With reduced motion pages change without the fold.",
+  ],
+  "expanding-card": [
+    "Opens as a `role=\"dialog\"` that keeps Tab inside, closes on Escape and puts focus back on the card.",
+    "The picture is hidden from screen readers, so describe anything important in the title or text.",
+  ],
   "orbital-timeline": ["Planets are buttons in date order, and each says whether it is done, happening now or coming up. Escape closes the details and returns focus to the planet.", "With reduced motion the planets stand still and the view changes at once."],
   "bar-chart-3d": ["The same numbers are in a table for screen readers. Arrow keys move between bars and read each one out.", "Picking one row gives a flat view, since heights are hard to compare in perspective."],
   "voice-orb": ["The state is always written under the orb and announced. The microphone is only asked for when `start` is called."],
@@ -120,7 +138,7 @@ export const a11yGuidance: Record<string, string[]> = {
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
 
 /** Shared helper files, besides lib/utils.ts, that have to be copied along with a component. */
-export const libsImported = (docs: ComponentDocs) => sharedLibs.filter((l) => docs.imports.includes(`@/lib/${l.name}`));
+export const libsImported = (docs: ComponentDocs) => libsFor(docs.imports);
 
 /** Components that this one uses, that use it, and the closest siblings by tag overlap. */
 export function relatedComponents(name: string, limit = 4) {
