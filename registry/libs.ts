@@ -3,7 +3,14 @@
  * component that imports one lists it as a dependency, so the install command brings it along.
  * To add one: write lib/<name>.ts and add it here.
  */
-export type SharedLib = { name: string; path: string; title: string; description: string };
+export type SharedLib = {
+  name: string;
+  path: string;
+  title: string;
+  description: string;
+  /** Other shared helpers this one imports, by name. */
+  needs?: string[];
+};
 
 export const sharedLibs: SharedLib[] = [
   {
@@ -12,7 +19,20 @@ export const sharedLibs: SharedLib[] = [
     title: "Motion helpers",
     description: "Hooks for reduced motion, in-view checks, frame loops, pointer, scroll and drag. The animated components import it.",
   },
+  {
+    name: "backdrop",
+    path: "lib/backdrop.tsx",
+    title: "Backdrop helpers",
+    description: "A section with a live canvas behind its content, theme colours for the canvas, and a pause button.",
+    needs: ["motion"],
+  },
 ];
 
-/** The shared helpers a component's source imports, besides lib/utils.ts, which they all use. */
-export const libsUsed = (source: string) => sharedLibs.filter((lib) => new RegExp(`from ["']@/lib/${lib.name}["']`).test(source));
+/** The shared helpers a list of imports calls for, with the helpers those need in turn. */
+export function libsFor(imports: string[]) {
+  const direct = sharedLibs.filter((lib) => imports.includes(`@/lib/${lib.name}`));
+  return sharedLibs.filter((lib) => direct.includes(lib) || direct.some((d) => d.needs?.includes(lib.name)));
+}
+
+/** The shared helpers a component's source uses, besides lib/utils.ts, which they all use. */
+export const libsUsed = (source: string) => libsFor([...source.matchAll(/from ["'](@\/lib\/[\w-]+)["']/g)].map((m) => m[1]));

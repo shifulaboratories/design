@@ -4,7 +4,7 @@
  * (related components, usage fallback, Markdown for agents).
  */
 import { categories, getEntry, registry, type RegistryEntry } from "@/registry";
-import { sharedLibs } from "@/registry/libs";
+import { libsFor } from "@/registry/libs";
 
 export type PropDoc = {
   name: string;
@@ -72,6 +72,24 @@ export const a11yGuidance: Record<string, string[]> = {
   navbar: ["A `<nav aria-label=\"Main\">` inside `<header>`. Dropdown buttons and the phone menu button report `aria-expanded`, and Escape closes both."],
   avatar: ["Image avatars use `name` as their alt text, so always pass a real name."],
   badge: ["Tone colours are backed by text, so status is never shown by colour alone."],
+  "aurora-background": [
+    "The canvas is hidden from screen readers. With reduced motion it is a still picture.",
+    "Set text over it in `text-foreground`, because muted greys lose contrast on the brightest parts.",
+  ],
+  "dot-wave": ["The canvas is hidden from screen readers and is only decoration, so don't make a click on it the only way to do something."],
+  "meteor-field": [
+    "The canvas is hidden from screen readers. With reduced motion it is a still sky.",
+    "Meteors dim behind the middle of the section. Set text there in `text-foreground` so it stays readable as they pass.",
+  ],
+  "animated-beams": ["The figure's label says which tools send data and which receive it, so the lines aren't the only source."],
+  "page-peel": [
+    "Dragging the corner is extra: the Previous and Next buttons turn every page, and the page number is announced.",
+    "The page underneath is `inert` until it is on top. With reduced motion pages change without the fold.",
+  ],
+  "expanding-card": [
+    "Opens as a `role=\"dialog\"` that keeps Tab inside, closes on Escape and puts focus back on the card.",
+    "The picture is hidden from screen readers, so describe anything important in the title or text.",
+  ],
   "magnetic-button": ["The pull is decoration for mouse users: touch, keyboard and reduced-motion visitors get a normal button that stays put.", "Put a real `<button>` or `<a>` inside `<Magnetic>`; the wrapper itself can't be focused."],
   "push-button": ["Pass `pressed` for a toggle and it sets `aria-pressed`. Keep the label the same in both states, so it isn't announced as \"Unmute, pressed\"."],
   "liquid-button": ["Fills on keyboard focus as well as hover. With reduced motion the colour changes at once, with no waves.", "`progress` is only visual, so put the value in the label, like \"70% uploaded\"."],
@@ -84,7 +102,7 @@ export const a11yGuidance: Record<string, string[]> = {
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
 
 /** Shared helper files, besides lib/utils.ts, that have to be copied along with a component. */
-export const libsImported = (docs: ComponentDocs) => sharedLibs.filter((l) => docs.imports.includes(`@/lib/${l.name}`));
+export const libsImported = (docs: ComponentDocs) => libsFor(docs.imports);
 
 /** Components that this one uses, that use it, and the closest siblings by tag overlap. */
 export function relatedComponents(name: string, limit = 4) {
