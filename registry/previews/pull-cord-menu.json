@@ -1,0 +1,10 @@
+{
+  "seconds": 5,
+  "start": 0,
+  "steps": [
+    {"at": 1.6, "move": "nav li:nth-child(2) a", "for": 0.4},
+    {"at": 2.3, "move": "nav li:nth-child(4) a", "for": 0.3},
+    {"at": 3.3, "move": "button[aria-expanded]", "for": 0.4},
+    {"at": 3.8, "click": "button[aria-expanded]"}
+  ]
+}

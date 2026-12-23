@@ -26,6 +26,12 @@ export const sharedLibs: SharedLib[] = [
     description: "A hook that moves values with overshoot and wobble, and stops at rest. The playful controls import it.",
   },
   {
+    name: "menu",
+    path: "lib/menu.ts",
+    title: "Full-screen menu helper",
+    description: "A hook for opening and closing a full-screen menu, with Escape, focus and scroll locking. The full-screen menus import it.",
+  },
+  {
     name: "motion",
     path: "lib/motion.ts",
     title: "Motion helpers",
