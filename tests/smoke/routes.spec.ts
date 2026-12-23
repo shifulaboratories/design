@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { registry } from "../../registry/index";
+import { isServed } from "../pages";
 
 /**
  * Smoke tests: every key route loads, renders a heading, logs no errors and fits a phone screen.
@@ -15,7 +17,7 @@ const PAGES = [
   "/examples/client-portal",
   "/examples/landing-page",
   "/docs",
-];
+].filter(isServed);
 
 /** Collects uncaught errors, console errors and failed same-origin requests while a page loads. */
 function watch(page: Page) {
@@ -70,7 +72,7 @@ test("machine-readable endpoints respond", async ({ request }) => {
   expect(manifest.status()).toBe(200);
   const body = await manifest.json();
   expect(body.themes.length).toBeGreaterThan(0);
-  expect((await request.get("/r/button.json")).status()).toBe(200);
+  expect((await request.get(`/r/${registry[0].name}.json`)).status()).toBe(200);
   for (const path of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }

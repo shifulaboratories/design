@@ -434,6 +434,21 @@ const subscribe = (fn: () => void) => {
   return () => media.removeEventListener("change", fn);
 };
 
+/** Redraws a paused scene when a number it follows, such as scroll progress, moves. Call `still` after each still frame. */
+export function follow(value: React.RefObject<number>, redraw: () => void) {
+  let frame = 0;
+  const stop = () => cancelAnimationFrame(frame);
+  return {
+    stop,
+    still() {
+      stop();
+      const drawn = value.current;
+      const check = () => (value.current === drawn ? (frame = requestAnimationFrame(check)) : redraw());
+      frame = requestAnimationFrame(check);
+    },
+  };
+}
+
 export type SceneProps = {
   /** What the scene shows, for screen readers. Leave out when it is only decoration. */
   label?: string;

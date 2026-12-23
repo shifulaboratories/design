@@ -10,8 +10,9 @@
  * ```
  */
 import * as React from "react";
+import { clamp } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { Scene, createProgram, mix, type SceneColor, type SceneSetup } from "@/lib/scene";
+import { Scene, createProgram, follow, mix, type SceneColor, type SceneFrame, type SceneSetup } from "@/lib/scene";
 
 export type Keyboard3dProps = {
   /** The headline. The keyboard types it out once it is on screen. */
@@ -21,6 +22,10 @@ export type Keyboard3dProps = {
   description?: string;
   /** Set to false to hold the typing, then to true when it should start. */
   typing?: boolean;
+  /** A ref from 0 to 1 that pops the keys off, up and out of the picture. The case fades, so you can draw what is inside behind it. */
+  open?: React.RefObject<number>;
+  /** Sets the keyboard inside a larger scene: gets the turn it would use and returns a view matrix, 16 numbers by column. */
+  camera?: (frame: SceneFrame, yaw: number, pitch: number) => Float32Array | null;
   /** Longest text a visitor can type before it starts over. */
   maxLength?: number;
   /** Called with everything typed so far. */
@@ -87,7 +92,7 @@ function capMesh() {
 const vertex = `
 layout(location=0) in vec4 aShape; layout(location=1) in vec2 aOut; layout(location=2) in vec3 aNormal;
 layout(location=3) in vec4 aPlace; layout(location=4) in vec4 aLook;
-uniform vec2 uView; uniform vec4 uTurn; uniform vec3 uLens;
+uniform vec2 uView; uniform vec4 uTurn; uniform vec3 uLens; uniform mat4 uCamera; uniform float uPlaced;
 out vec3 vAt, vNormal; out vec2 vLocal; flat out vec4 vLook; flat out vec2 vHalf;
 void main() {
   // aPlace: x, z, half width, half depth. aLook: kind, press, letter, height.
@@ -100,6 +105,7 @@ void main() {
   vec3 p = vec3(aPlace.x + local.x, y, aPlace.y + local.y);
   vAt = p; vLocal = local; vLook = aLook; vHalf = halfSize;
   vNormal = aNormal;
+  if (uPlaced > 0.5) { gl_Position = uCamera * vec4(p, 1.0); return; }
   p.xz = vec2(p.x * uTurn.x + p.z * uTurn.y, p.z * uTurn.x - p.x * uTurn.y);
   p.yz = vec2(p.y * uTurn.z - p.z * uTurn.w, p.y * uTurn.w + p.z * uTurn.z);
   float depth = uLens.x - p.z;
@@ -108,7 +114,7 @@ void main() {
 
 const fragment = `
 uniform vec4 uTurn; uniform vec3 uKey, uMod, uAccent, uCase, uInk, uInk2, uGlow, uShade; uniform vec4 uRipple[8];
-uniform sampler2D uLetters; uniform float uDark; uniform vec2 uCanvas;
+uniform sampler2D uLetters; uniform float uDark; uniform vec2 uCanvas; uniform float uOpen;
 in vec3 vAt, vNormal; in vec2 vLocal; flat in vec4 vLook; flat in vec2 vHalf;
 out vec4 color;
 float slab(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
@@ -134,9 +140,11 @@ void main() {
     // Fade out before the canvas ends, so the light never shows a straight edge.
     vec2 rim = min(gl_FragCoord.xy, uCanvas - gl_FragCoord.xy) / uCanvas;
     edge *= smoothstep(0.0, 0.16, rim.x) * smoothstep(0.0, 0.16, rim.y);
-    color *= edge;
+    color *= edge * max(0.0, 1.0 - uOpen * 6.0);
     return;
   }
+  float solid = vLook.x > 3.5 ? max(0.0, 1.0 - uOpen * 9.0) : 1.0;
+  if (solid <= 0.0) discard;
   vec3 n = normalize(vNormal);
   vec3 base = vLook.x < 0.5 ? uKey : vLook.x < 1.5 ? uMod : vLook.x < 2.5 ? uAccent : uCase;
   // Where the viewer is, undone from the turn, for highlights.
@@ -162,19 +170,20 @@ void main() {
   float g = glow(vAt.xz);
   float low = cap ? 1.0 - smoothstep(0.0, 0.42, vAt.y) : smoothstep(0.6, 0.95, n.y);
   c += uGlow * min(g, 1.4) * low * 0.95;
-  c += uGlow * vLook.y * (cap ? 0.12 : 0.0);
+  c += uGlow * max(vLook.y, 0.0) * (cap ? 0.12 : 0.0);
   c += shine * (cap ? 0.2 : 0.28) + pow(1.0 - max(dot(n, eye), 0.0), 4.0) * 0.12;
-  color = vec4(c, 1.0);
+  color = vec4(c, 1.0) * solid;
 }`;
 
 const light = ({ rgb: [r, g, b] }: SceneColor) => 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2;
 const scaled = ({ rgb }: SceneColor, by: number) => rgb.map((v) => v * by);
 
 /** `show` gets the whole text after every change. */
-const keyboard = (script: string, maxLength: number, show: (text: string) => void): SceneSetup => (canvas, root) => {
+const keyboard = (script: string, maxLength: number, show: (text: string) => void, open?: React.RefObject<number>, place?: Keyboard3dProps["camera"]): SceneSetup => (canvas, root, redraw) => {
   const made = createProgram(canvas, vertex, fragment);
   if (!made) return null;
-  const { gl, set, dispose } = made;
+  const { gl, set, program, dispose } = made;
+  const opening = open && follow(open, redraw);
 
   const mesh = capMesh();
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -228,6 +237,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
   const write = (next: string) => show((line = next));
   let typed = 0;
   let auto = true;
+  let matrix: Float32Array | null = null;
   let lens = { cy: 1, sy: 0, cp: 1, sp: 0, far: 1, zoom: 1, lift: 0, aspect: 1 };
 
   const strike = (id: string) => {
@@ -254,10 +264,21 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
     return true;
   };
 
+  const hit = (x: number, z: number) => {
+    const key = keys.find((k) => Math.abs(x - k.x) < k.w / 2 && Math.abs(z - k.z) < 0.5);
+    if (key) enter(key.id);
+  };
   // Which key is under a click: follow the line of sight down to the tops of the caps.
   const tap = (event: MouseEvent) => {
     const box = root.getBoundingClientRect();
     const u = ((event.clientX - box.left) / box.width) * 2 - 1, v = 1 - ((event.clientY - box.top) / box.height) * 2;
+    if (matrix) {
+      // Solve for the point on the caps' tops that the camera puts under the pointer.
+      const m = matrix, y = 0.6;
+      const [a, b, c] = [0, 8, 12].map((i) => m[i] - u * m[i + 3]), [d, e, g] = [1, 9, 13].map((i) => m[i] - v * m[i + 2]);
+      const p = c + (m[4] - u * m[7]) * y, q = g + (m[5] - v * m[7]) * y, det = a * e - b * d;
+      return hit((b * q - e * p) / det, (d * p - a * q) / det);
+    }
     const { cy, sy, cp, sp, far, zoom, lift, aspect } = lens;
     const turn = (x: number, y: number, z: number) => {
       const y1 = y * cp + z * sp, z1 = z * cp - y * sp;
@@ -267,8 +288,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
     const [dx, dy, dz] = turn((u * aspect) / zoom, (v - lift) / zoom, -1);
     const t = (0.6 - oy) / dy;
     const x = ox + dx * t, z = oz + dz * t;
-    const key = keys.find((k) => Math.abs(x - k.x) < k.w / 2 && Math.abs(z - k.z) < 0.5);
-    if (key) enter(key.id);
+    hit(x, z);
   };
   let from = { x: 0, y: 0 };
   const down = (event: PointerEvent) => (from = { x: event.clientX, y: event.clientY });
@@ -284,6 +304,14 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
 
   return {
     draw(f) {
+      if (f.still) opening?.still();
+      const opened = open?.current ?? 0;
+      set("uOpen", opened);
+      if (opened >= 1) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return;
+      }
       if (lettersFont !== f.font) drawLetters(f.font);
       if (!root.closest("[data-typing=false]")) clock += f.dt;
       if (f.still) {
@@ -313,7 +341,11 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
         // A still picture shows one key half pressed.
         const goal = held[i] > 0 || (f.still && keys[i].id === "enter") ? 1 : 0;
         press[i] += (goal - press[i]) * (f.dt ? 1 - Math.exp(-f.dt * (goal ? 48 : 16)) : 1);
-        parts[(i + 2) * 8 + 5] = press[i];
+        // Opening starts in the middle and spreads. A key pops up faster and faster, and outwards a little.
+        const k = keys[i], pop = opened > 0 ? clamp((opened - Math.hypot(k.x, k.z * 1.6) * 0.03) / 0.5) ** 2 : 0;
+        parts[(i + 2) * 8] = k.x * (1 + pop * 0.5);
+        parts[(i + 2) * 8 + 1] = k.z * (1 + pop * 0.5);
+        parts[(i + 2) * 8 + 5] = press[i] - (pop * 9) / 0.3;
       }
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, parts);
       ripples.forEach((r, i) => {
@@ -332,6 +364,9 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
       lens = { cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), far, zoom, lift: 0.06, aspect };
       set("uTurn", [lens.cy, lens.sy, lens.cp, lens.sp]);
       set("uLens", [far, zoom, lens.lift]);
+      matrix = place?.(f, yaw, pitch) ?? null;
+      set("uPlaced", matrix ? 1 : 0);
+      if (matrix) gl.uniformMatrix4fv(gl.getUniformLocation(program, "uCamera"), false, matrix);
       set("uView", [f.width, f.height]);
       set("uCanvas", [canvas.width, canvas.height]);
 
@@ -344,6 +379,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
     // Tab presses its key and still moves on, so nobody gets stuck here.
     key: (key) => enter(key) && key !== "Tab",
     dispose() {
+      opening?.stop();
       root.removeEventListener("pointerdown", down);
       root.removeEventListener("click", click);
       dispose();
@@ -351,7 +387,7 @@ const keyboard = (script: string, maxLength: number, show: (text: string) => voi
   };
 };
 
-export function Keyboard3d({ text, as: Heading = "h2", description, typing = true, maxLength = 32, onType, className }: Keyboard3dProps) {
+export function Keyboard3d({ text, as: Heading = "h2", description, typing = true, open, camera, maxLength = 32, onType, className }: Keyboard3dProps) {
   const [shown, setShown] = React.useState(typing ? text : "");
   const report = React.useRef(onType);
   React.useEffect(() => {
@@ -360,7 +396,7 @@ export function Keyboard3d({ text, as: Heading = "h2", description, typing = tru
   React.useEffect(() => {
     if (shown !== text) report.current?.(shown);
   }, [shown, text]);
-  const setup = React.useMemo(() => keyboard(text, Math.max(maxLength, text.length), setShown), [text, maxLength]);
+  const setup = React.useMemo(() => keyboard(text, Math.max(maxLength, text.length), setShown, open, camera), [text, maxLength, open, camera]);
 
   return (
     <div data-typing={typing} className={cn("flex w-full flex-col items-center", className)}>

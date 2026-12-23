@@ -4,7 +4,7 @@ import { HoverLink as Link } from "@/components/site/hover-link";
 import { installCommand } from "@/lib/links";
 import { CONTACT_URL } from "@/lib/site";
 import { registry } from "@/registry";
-import { GlassWall, Inside, Opening } from "./scenes";
+import { Opening } from "./scenes";
 import { services } from "./services";
 import { Studio } from "./studio";
 import { Themes } from "./themes";
@@ -33,9 +33,23 @@ export default function Home() {
         description={`${animated.length} free React components that move, bend, splash and spin.`}
         line="Copy. Paste. Done."
         detail="Every one is plain code that you keep. This keyboard too, so type on it."
-        action={
+        inside="Now open it up"
+        dock="Put it in your site"
+        glass={"Then break\nsomething"}
+        wall={wall}
+        keyboardLink={
           <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
             Get this keyboard
+          </Link>
+        }
+        chipLink={
+          <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            Get this chip
+          </Link>
+        }
+        wallLink={
+          <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
+            See all {registry.length} components
           </Link>
         }
       >
@@ -46,12 +60,6 @@ export default function Home() {
           What Shifu builds
         </a>
       </Opening>
-
-      <Inside title="Now open it up">
-        <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-          Get this chip
-        </Link>
-      </Inside>
 
       <Themes title="Make it look like you">
         <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
@@ -64,12 +72,6 @@ export default function Home() {
           </p>
         </div>
       </Themes>
-
-      <GlassWall text={"Then break\nsomething"} items={wall}>
-        <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
-          See all {registry.length} components
-        </Link>
-      </GlassWall>
 
       <Studio
         title="Or have us build it"
