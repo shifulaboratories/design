@@ -192,6 +192,17 @@ const demos: Record<string, ComponentType> = {
   "exploded-chip": dynamic(() => import("./exploded-chip")),
   "pricing-3d": dynamic(() => import("./pricing-3d")),
   "giant-footer": dynamic(() => import("./giant-footer")),
+  // Motion: live data
+  "live-line": dynamic(() => import("./live-line")),
+  "ridge-stream": dynamic(() => import("./ridge-stream")),
+  "dot-crowd": dynamic(() => import("./dot-crowd")),
+  "bar-race": dynamic(() => import("./bar-race")),
+  "instrument-gauge": dynamic(() => import("./instrument-gauge")),
+  "hex-map": dynamic(() => import("./hex-map")),
+  "money-flow": dynamic(() => import("./money-flow")),
+  "year-towers": dynamic(() => import("./year-towers")),
+  "market-map": dynamic(() => import("./market-map")),
+  "future-fan": dynamic(() => import("./future-fan")),
   // Motion: heroes
   "media-expansion-hero": dynamic(() => import("./media-expansion-hero")),
   "scroll-morph-hero": dynamic(() => import("./scroll-morph-hero")),
