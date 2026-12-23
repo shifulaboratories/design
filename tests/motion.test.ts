@@ -18,6 +18,14 @@ test("shared helpers are served, and exactly the components that import them dep
       assert.equal(registryDependencies.some((d: string) => d.endsWith(`/r/${lib.name}.json`)), used.includes(lib), `${e.name} and ${lib.name}`);
   }
   assert.deepEqual(libsUsed(item("tilt-card").files[0].content).map((l) => l.name), ["motion"]);
+  assert.deepEqual(libsUsed(item("silk-gradient").files[0].content).map((l) => l.name), ["scene", "shader"]);
+});
+
+test("each shared helper names the helpers it imports", () => {
+  for (const lib of sharedLibs) {
+    const imported = libsUsed(item(lib.name).files[0].content).map((l) => l.name);
+    assert.deepEqual(imported, lib.needs ?? [], lib.name);
+  }
 });
 
 test("shared helpers don't share a name with a component", () => {

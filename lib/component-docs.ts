@@ -4,7 +4,7 @@
  * (related components, usage fallback, Markdown for agents).
  */
 import { categories, getEntry, registry, type RegistryEntry } from "@/registry";
-import { sharedLibs } from "@/registry/libs";
+import { libsFor } from "@/registry/libs";
 
 export type PropDoc = {
   name: string;
@@ -88,12 +88,22 @@ export const a11yGuidance: Record<string, string[]> = {
     "Colour repeats what height already shows, so nothing depends on telling colours apart.",
   ],
   "node-network": ["Arrow keys turn the network, and its connections are listed as text for screen readers. Give small nodes a `label` so hovering names them."],
+  "liquid-metal": ["Set `label` to the brand's name when the logo is the only place it appears. With reduced motion the metal is a still picture."],
+  "silk-gradient": ["The cloth is decoration, hidden from screen readers. It softens behind your content until `text-foreground` passes AA contrast; `text-muted` may not."],
+  "fluid-cursor": ["The ink is decoration, so don't make stirring it the only way to do something. With reduced motion it is one finished swirl."],
+  "ascii-scene": ["The characters are a picture, not text, so screen readers get `label` instead. Arrow keys turn the object once it has focus."],
+  "black-hole": ["Arrow keys orbit it once it has focus. With reduced motion the disc is still, but people can still turn the view."],
+  "light-rays": ["The beams are decoration, hidden from screen readers. They soften behind your content until `text-foreground` passes AA contrast."],
+  "contour-map": ["The map is decoration and shows no real place. With reduced motion its lines are still."],
+  "flow-field": ["The particles are decoration, hidden from screen readers, and thin out behind your content. With reduced motion the trails are still."],
+  "water-caustics": ["The water is decoration, hidden from screen readers. It softens behind your content until `text-foreground` passes AA contrast."],
+  "dither-wave": ["The scene is decoration, hidden from screen readers. Its pixels thin out behind your content so text stays readable."],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
 
 /** Shared helper files, besides lib/utils.ts, that have to be copied along with a component. */
-export const libsImported = (docs: ComponentDocs) => sharedLibs.filter((l) => docs.imports.includes(`@/lib/${l.name}`));
+export const libsImported = (docs: ComponentDocs) => libsFor(docs.imports);
 
 /** Components that this one uses, that use it, and the closest siblings by tag overlap. */
 export function relatedComponents(name: string, limit = 4) {

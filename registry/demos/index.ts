@@ -76,6 +76,17 @@ const demos: Record<string, ComponentType> = {
   // Motion: text and numbers
   // Motion: buttons and cursor
   // Motion: backgrounds and transitions
+  // Motion: shaders
+  "liquid-metal": dynamic(() => import("./liquid-metal")),
+  "silk-gradient": dynamic(() => import("./silk-gradient")),
+  "fluid-cursor": dynamic(() => import("./fluid-cursor")),
+  "ascii-scene": dynamic(() => import("./ascii-scene")),
+  "black-hole": dynamic(() => import("./black-hole")),
+  "light-rays": dynamic(() => import("./light-rays")),
+  "contour-map": dynamic(() => import("./contour-map")),
+  "flow-field": dynamic(() => import("./flow-field")),
+  "water-caustics": dynamic(() => import("./water-caustics")),
+  "dither-wave": dynamic(() => import("./dither-wave")),
 };
 
 /** One component's demo. Still rendered on the server. */
