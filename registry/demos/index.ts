@@ -83,6 +83,13 @@ const demos: Record<string, ComponentType> = {
   "depth-timeline": dynamic(() => import("./depth-timeline")),
   "cylinder-carousel": dynamic(() => import("./cylinder-carousel")),
   // Motion: text and numbers
+  "text-scramble": dynamic(() => import("./text-scramble")),
+  "split-flap-board": dynamic(() => import("./split-flap-board")),
+  "rolling-counter": dynamic(() => import("./rolling-counter")),
+  "particle-text": dynamic(() => import("./particle-text")),
+  "wave-text": dynamic(() => import("./wave-text")),
+  "text-morph": dynamic(() => import("./text-morph")),
+  "perspective-marquee": dynamic(() => import("./perspective-marquee")),
   // Motion: buttons and cursor
   "magnetic-button": dynamic(() => import("./magnetic-button")),
   "push-button": dynamic(() => import("./push-button")),
