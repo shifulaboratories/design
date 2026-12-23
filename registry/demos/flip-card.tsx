@@ -7,7 +7,7 @@ const people = [
 
 export default function FlipCardDemo() {
   return (
-    <div className="grid w-full max-w-xl gap-5 sm:grid-cols-2">
+    <div className="grid w-full max-w-xl gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]">
       {people.map((p, i) => (
         <FlipCard
           key={p.name}

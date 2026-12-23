@@ -63,8 +63,8 @@ export function Hero({
   const lines = Array.isArray(title) ? title : [title];
   const emailId = React.useId();
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20 md:py-28", className)}>
-      <div className={cn("grid items-center gap-12", !centered && aside && "md:grid-cols-[1.3fr_1fr]")}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-[calc(var(--space-section)*1.4)]", className)}>
+      <div className={cn("grid grid-cols-1 items-center gap-(--space-gap)", !centered && aside && "@3xl:grid-cols-[1.3fr_1fr]")}>
         <div className={cn("flex flex-col gap-7", centered && "mx-auto max-w-4xl items-center text-center")}>
           {badge && (
             <a
@@ -80,16 +80,16 @@ export function Hero({
             </a>
           )}
           {eyebrow && <p className="label text-muted">{eyebrow}</p>}
-          <h1 className="display text-4xl text-balance sm:text-5xl md:text-7xl">
+          <h1 className="display text-(length:--type-hero) text-balance">
             {lines.map((line, i) => (
               <span key={i} className={cn("block", i > 0 && centered && "text-muted")}>
                 {line}
               </span>
             ))}
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">{description}</p>
+          <p className="max-w-xl text-(length:--type-lead) leading-relaxed text-muted">{description}</p>
           {emailCapture ? (
-            <form action={emailCapture.action} method="post" className="flex w-full max-w-md flex-col gap-2 sm:flex-row">
+            <form action={emailCapture.action} method="post" className="flex w-full max-w-md flex-col gap-2 @md:flex-row">
               <label className="sr-only" htmlFor={emailId}>
                 Email address
               </label>
@@ -100,7 +100,7 @@ export function Hero({
                 required
                 autoComplete="email"
                 placeholder={emailCapture.placeholder ?? "you@company.com"}
-                className="h-[calc(var(--control-height,2.5rem)*1.2)] flex-1 rounded-control border border-border bg-surface px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
+                className="h-[calc(var(--control-height,2.5rem)*1.2)] @md:flex-1 rounded-control border border-border bg-surface px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
               />
               <button type="submit" className={buttonVariants({ size: "lg" })}>
                 {emailCapture.buttonLabel ?? "Get started"}
@@ -109,7 +109,7 @@ export function Hero({
             </form>
           ) : (
             (primary || secondary) && (
-              <div className={cn("flex flex-wrap gap-3", centered && "justify-center")}>
+              <div className={cn("flex flex-wrap gap-3 @max-2xs:[&>a]:h-auto @max-2xs:[&>a]:shrink @max-2xs:[&>a]:py-3 @max-2xs:[&>a]:whitespace-normal", centered && "justify-center")}>
                 {primary && (
                   <a href={primary.href} className={buttonVariants({ size: "lg" })}>
                     {primary.label}
@@ -135,9 +135,9 @@ export function Hero({
             </ul>
           )}
         </div>
-        {!centered && aside && <div className="hidden min-w-0 md:block">{aside}</div>}
+        {!centered && aside && <div className="min-w-0">{aside}</div>}
       </div>
-      {media && <div className="mt-14 md:mt-20">{media}</div>}
+      {media && <div className="mt-(--space-section)">{media}</div>}
     </section>
   );
 }

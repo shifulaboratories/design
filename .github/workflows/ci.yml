@@ -55,7 +55,7 @@ jobs:
       - run: npm run build
 
   heavy:
-    name: Visual snapshots, smoke tests and accessibility
+    name: Visual snapshots, smoke tests, responsiveness and accessibility
     # Only after the quick checks pass, so a lint error never pays for a 35-minute run.
     needs: checks
     if: github.event_name == 'pull_request'
@@ -129,6 +129,10 @@ jobs:
       - name: Smoke tests (key routes load cleanly and fit a phone)
         working-directory: head
         run: VISUAL_BASE_URL=http://127.0.0.1:3100 npm run smoke
+
+      - name: Responsiveness (every component from 280px to 1440px)
+        working-directory: head
+        run: RESPONSIVE_URL=http://127.0.0.1:3100 npm run responsive
 
       - name: Accessibility (axe + keyboard focus, every theme)
         working-directory: head

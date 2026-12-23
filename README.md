@@ -42,6 +42,7 @@ npm run dev        # builds the registry, then starts next dev
 npm run build      # builds the registry, then next build
 npm test           # kit, MCP and theme contrast tests
 npm run a11y       # axe + keyboard focus check on every page, every component in every theme (needs a running build; set A11Y_URL)
+npm run responsive # looks for layout bugs in every component from 280px to 1440px wide (needs a running build; set RESPONSIVE_URL)
 ```
 
 `npm run registry` runs `scripts/build-registry.ts`, which writes `public/r/` and `registry/__generated__/` (both git-ignored).

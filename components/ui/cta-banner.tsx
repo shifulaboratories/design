@@ -28,11 +28,11 @@ export function CtaBanner({
   className?: string;
 }) {
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-16", className)}>
-      <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-ui bg-accent p-8 text-accent-foreground md:flex-row md:items-end md:justify-between md:p-12">
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-[calc(var(--space-section)*0.8)]", className)}>
+      <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-ui bg-accent p-(--space-panel) text-accent-foreground @2xl:flex-row @2xl:items-end @2xl:justify-between">
         <div className="relative z-10 flex max-w-2xl flex-col gap-3">
-          <h2 className="display text-3xl md:text-5xl">{title}</h2>
-          {description && <p className="text-base opacity-95">{description}</p>}
+          <h2 className="display text-(length:--type-title) text-balance">{title}</h2>
+          {description && <p className="text-base text-pretty opacity-95">{description}</p>}
         </div>
         <a
           href={action.href}
@@ -71,8 +71,8 @@ export type CtaCenteredProps = {
 
 export function CtaCentered({ eyebrow, title, description, primary, secondary, note, people, className }: CtaCenteredProps) {
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-16", className)}>
-      <div className="relative isolate overflow-hidden rounded-ui border border-border bg-surface px-6 py-16 text-center shadow-ui md:py-20">
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-[calc(var(--space-section)*0.8)]", className)}>
+      <div className="relative isolate overflow-hidden rounded-ui border border-border bg-surface px-(--space-panel) py-(--space-section) text-center shadow-ui">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
@@ -95,8 +95,8 @@ export function CtaCentered({ eyebrow, title, description, primary, secondary, n
             </ul>
           )}
           {eyebrow && <p className="label text-accent">{eyebrow}</p>}
-          <h2 className="display text-3xl leading-[1.08] text-balance md:text-5xl">{title}</h2>
-          {description && <p className="max-w-lg text-base leading-relaxed text-muted">{description}</p>}
+          <h2 className="display text-(length:--type-title) leading-[1.08] text-balance">{title}</h2>
+          {description && <p className="max-w-lg text-base leading-relaxed text-pretty text-muted">{description}</p>}
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             <a href={primary.href} className={buttonVariants({ size: "lg" })}>
               {primary.label}

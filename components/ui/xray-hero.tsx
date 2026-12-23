@@ -133,7 +133,7 @@ export function XrayHero({
     pointer.current = { x: event.clientX - box.left, y: event.clientY - box.top };
     touched.current = true;
   };
-  const text = "absolute inset-0 flex flex-col p-6 md:p-12";
+  const text = "absolute inset-0 flex flex-col p-6 @2xl:p-12";
 
   return (
     <div
@@ -142,7 +142,7 @@ export function XrayHero({
       onPointerMove={point}
       onPointerLeave={() => (pointer.current = null)}
       onPointerCancel={() => (pointer.current = null)}
-      className={cn("relative isolate h-[min(100svh,44rem)] w-full touch-pan-y overflow-hidden bg-surface", className)}
+      className={cn("@container relative isolate h-[min(100svh,44rem)] w-full touch-pan-y overflow-hidden bg-surface", className)}
     >
       <div className="absolute inset-0">{front}</div>
       <div className={text}>{children}</div>
@@ -159,7 +159,7 @@ export function XrayHero({
         type="button"
         aria-pressed={open}
         onClick={() => setOpen(!open)}
-        className="absolute bottom-5 left-6 z-10 cursor-pointer rounded-control border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:bottom-10 md:left-12"
+        className="absolute bottom-5 left-6 z-10 cursor-pointer rounded-control border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent @2xl:bottom-10 @2xl:left-12"
       >
         {open ? hideLabel : showLabel}
       </button>

@@ -192,8 +192,8 @@ export function ExplodedChip({ title, layers, screens = 3.2, className }: Explod
           )}
           <ol className="pointer-events-none">
             {layers.map((layer, i) => (
-              <li key={layer.title} data-layer={i} style={{ opacity: 0 }} className="absolute top-0 left-0 max-w-[40cqw] rounded-[calc(var(--radius)*0.5)] border border-border bg-surface px-2 py-1 @2xl:max-w-52 @2xl:border-0 @2xl:bg-transparent @2xl:p-0 @2xl:backdrop-filter-none">
-                <h3 className="text-xs font-semibold tracking-tight @2xl:text-xl">{layer.title}</h3>
+              <li key={layer.title} data-layer={i} style={{ opacity: 0 }} className="absolute top-0 left-0 max-w-[34cqw] rounded-[calc(var(--radius)*0.5)] border border-border bg-surface px-2 py-1 @2xl:max-w-52 @2xl:border-0 @2xl:bg-transparent @2xl:p-0 @2xl:backdrop-filter-none">
+                <h3 className="truncate text-xs font-semibold tracking-tight @2xl:text-xl @2xl:whitespace-normal">{layer.title}</h3>
                 {layer.detail && <p className="hidden text-sm text-muted @2xl:block">{layer.detail}</p>}
               </li>
             ))}

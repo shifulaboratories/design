@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run registry && tsx --test tests/*.test.ts",
     "thumbs": "tsx scripts/build-thumbs.ts",
+    "responsive": "tsx scripts/responsive.ts",
     "a11y": "tsx scripts/a11y.ts",
     "check:components": "tsx scripts/check-components.ts",
     "new:component": "tsx scripts/new-component.ts",

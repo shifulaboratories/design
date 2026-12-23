@@ -29,7 +29,7 @@ function Facade({ turn }: { turn: number }) {
 
 export default function ExpandingCardDemo() {
   return (
-    <div className="relative grid min-h-[520px] w-full max-w-4xl content-center gap-5 overflow-hidden rounded-ui border border-border bg-background p-5 sm:grid-cols-3">
+    <div className="relative grid min-h-[520px] w-full max-w-4xl content-center gap-5 overflow-hidden rounded-ui border border-border bg-background p-5 grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
       {projects.map((p) => (
         <ExpandingCard key={p.title} contained title={p.title} subtitle={p.subtitle} media={<Facade turn={p.turn} />}>
           <p className="max-w-xl text-base leading-relaxed text-muted">{p.text}</p>

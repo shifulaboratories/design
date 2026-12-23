@@ -203,8 +203,8 @@ export function AgentWorkflow({ steps, tasks = ["Task"], pace = 2, label = "Agen
   const shown = steps[open < 0 ? now.step : open];
 
   return (
-    <div className={cn("w-full max-w-4xl text-foreground", className)}>
-      <Scene label={`${label}. Drag or use the arrow keys to look around.`} setup={line.setup} drag yaw={-0.5} pitch={0.52} maxPitch={1} stillTime={pace * 1.6} className="aspect-[4/5] w-full sm:aspect-[2/1]">
+    <div className={cn("@container w-full max-w-4xl text-foreground", className)}>
+      <Scene label={`${label}. Drag or use the arrow keys to look around.`} setup={line.setup} drag yaw={-0.5} pitch={0.52} maxPitch={1} stillTime={pace * 1.6} className="aspect-[4/5] w-full @lg:aspect-[2/1]">
         <ol>
           {steps.map((step, i) => (
             <li key={step.title}>

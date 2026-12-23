@@ -158,7 +158,7 @@ export function CommandDialog({
             aria-label="Command menu"
             onKeyDown={modalKeyDown}
             className={cn(
-              "relative flex h-fit max-h-[min(30rem,calc(100%_-_2rem))] w-full max-w-xl flex-col overflow-hidden rounded-ui border border-border text-foreground shadow-2xl",
+              "@container relative flex h-fit max-h-[min(30rem,calc(100%_-_2rem))] w-full max-w-xl flex-col overflow-hidden rounded-ui border border-border text-foreground shadow-2xl",
               overlaySurface,
               "transition-[opacity,transform] duration-150 starting:scale-[0.98] starting:opacity-0 motion-reduce:transition-none",
               className,
@@ -217,7 +217,7 @@ export function CommandDialog({
                           </span>
                         )}
                         <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                        {item.hint && <span className="shrink-0 truncate text-xs text-muted">{item.hint}</span>}
+                        {item.hint && <span className="hidden max-w-[40%] shrink-0 truncate text-xs text-muted @xs:block">{item.hint}</span>}
                         {item.shortcut && (
                           <span className="flex shrink-0 gap-1">
                             {item.shortcut.map((k) => (
@@ -240,7 +240,7 @@ export function CommandDialog({
               )}
             </div>
 
-            <div className="flex items-center gap-4 border-t border-border bg-surface-2/60 px-4 py-2 text-xs text-muted">
+            <div className="flex flex-wrap items-center gap-x-4 border-t border-border bg-surface-2/60 px-4 py-2 text-xs text-muted">
               <span>
                 <kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> to move
               </span>

@@ -62,11 +62,11 @@ export default function AppShellDemo() {
             { label: "Lost", href: "#", count: 6 },
           ]}
         />
-        <div aria-hidden className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div aria-hidden className="mt-5 grid grid-cols-3 gap-3">
           <div className="h-24 rounded-ui bg-surface-2" />
           <div className="h-24 rounded-ui bg-surface-2" />
           <div className="h-24 rounded-ui bg-surface-2" />
-          <div className="h-64 rounded-ui bg-surface-2/70 sm:col-span-3" />
+          <div className="h-64 rounded-ui bg-surface-2/70 col-span-3" />
         </div>
         <CommandDialog
           contained

@@ -15,7 +15,7 @@ const shots = [
 export default function ImageTrailDemo() {
   return (
     <ImageTrail
-      className="h-[560px]"
+      className="h-[35rem]"
       size={190}
       items={shots.map(({ icon: Icon, className }, i) => (
         <div key={i} className={`flex size-full items-center justify-center ${className}`}>
@@ -23,7 +23,7 @@ export default function ImageTrailDemo() {
         </div>
       ))}
     >
-      <div className="mt-[440px] text-center">
+      <div className="mt-[27rem] text-center">
         <h2 className="display text-3xl">Seven years of work</h2>
         <p className="mt-2 text-sm text-muted">Move your cursor to flick through it.</p>
       </div>

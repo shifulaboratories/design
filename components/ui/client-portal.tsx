@@ -78,7 +78,7 @@ export function ClientPortal({ client, project, phases, actions = [], files = []
   const doneCount = phases.filter((p) => p.status === "done").length;
 
   return (
-    <div className={cn("w-full max-w-5xl rounded-[calc(var(--radius)+8px)] bg-surface-2 p-2", className)}>
+    <div className={cn("@container w-full max-w-5xl rounded-[calc(var(--radius)+8px)] bg-surface-2 p-2", className)}>
       <div className="rounded-ui border border-border bg-surface p-5 shadow-ui">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -109,7 +109,7 @@ export function ClientPortal({ client, project, phases, actions = [], files = []
         </ol>
       </div>
 
-      <div className="mt-2 grid gap-2 md:grid-cols-[1.5fr_1fr]">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 @2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-2">
           <Panel title={open ? `Needs you (${open})` : "Needs you"}>
             <ul className="divide-y divide-border">

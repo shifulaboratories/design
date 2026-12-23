@@ -97,14 +97,14 @@ export function IntegrationGrid({
   }
 
   return (
-    <section aria-label={title} className={cn("w-full rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)}>
+    <section aria-label={title} className={cn("@container w-full rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)}>
       <header className="flex flex-col gap-2.5 px-2.5 pb-2.5 pt-1.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <h3 className="text-[14px] font-semibold tracking-tight text-foreground">{title}</h3>
             <span className="text-xs text-muted tabular-nums">{connectedCount} connected</span>
           </div>
-          <label className="relative w-full sm:w-56">
+          <label className="relative w-full @md:w-56">
             <span className="sr-only">{searchPlaceholder}</span>
             <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
             <input
@@ -138,7 +138,7 @@ export function IntegrationGrid({
       {shown.length === 0 ? (
         <p className="rounded-ui border border-border bg-surface px-4 py-10 text-center text-[13px] text-muted shadow-ui">{emptyText}</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-1.5 @md:grid-cols-2 @3xl:grid-cols-3">
           {shown.map((i) => {
             const t = palette[(i.tint ?? hash(i.name)) % palette.length];
             const isOn = connected[i.id];
@@ -291,7 +291,7 @@ export function SyncStatus({
     setPending(new Set());
   }
 
-  const wrap = cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const wrap = cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
   const card = "overflow-hidden rounded-ui border border-border bg-surface shadow-ui";
 
   if (state === "loading") {
@@ -385,11 +385,11 @@ export function SyncStatus({
                       {[s.records !== undefined && `${s.records.toLocaleString()} records`, s.lastSync && `Synced ${s.lastSync}`].filter(Boolean).join(" · ")}
                     </span>
                   </span>
-                  <span className={cn("hidden shrink-0 items-center gap-1.5 rounded-pill px-2 py-0.5 text-[11px] font-medium sm:inline-flex", meta.chip)}>
+                  <span className={cn("hidden shrink-0 items-center gap-1.5 rounded-pill px-2 py-0.5 text-[11px] font-medium @md:inline-flex", meta.chip)}>
                     <span aria-hidden className={cn("size-1.5 rounded-full", meta.dot)} />
                     {meta.label}
                   </span>
-                  <span className="sr-only sm:hidden">{meta.label}</span>
+                  <span className="sr-only @md:hidden">{meta.label}</span>
                   {onSync && (
                     <button
                       type="button"
@@ -410,7 +410,7 @@ export function SyncStatus({
                   )}
                 </div>
                 {s.status === "error" && s.error && !pending.has(s.id) && (
-                  <p className="mt-2 flex items-center gap-2 rounded-[calc(var(--radius)*0.7)] bg-danger/5 px-3 py-1.5 text-xs text-danger sm:ml-[5.5rem]">
+                  <p className="mt-2 flex items-center gap-2 rounded-[calc(var(--radius)*0.7)] bg-danger/5 px-3 py-1.5 text-xs text-danger @md:ml-[5.5rem]">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span className="min-w-0 flex-1">{s.error}</span>
                     {s.fixHref && (

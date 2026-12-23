@@ -33,11 +33,11 @@ const statusTone = { Healthy: "success", Busy: "warning", "Short-staffed": "dang
 
 export default function OpsDashboardPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="flex h-12 items-center gap-3 border-b border-border px-4">
+    <div className="@container min-h-screen bg-background text-foreground">
+      <header className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-1.5">
         <Activity className="size-4 text-accent" />
         <span className="text-sm font-semibold">Clinic ops</span>
-        <span className="label hidden text-muted sm:inline">4 locations · live</span>
+        <span className="label hidden text-muted @xl:inline">4 locations · live</span>
         <div className="ml-auto flex items-center gap-2">
           <CommandDialog
             hotkey="k"
@@ -49,8 +49,8 @@ export default function OpsDashboardPage() {
                 className="flex h-8 items-center gap-2 rounded-control border border-border bg-surface px-2.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <Search aria-hidden className="size-3.5" />
-                <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden font-mono text-[10px] sm:inline">⌘K</kbd>
+                <span className="hidden @xl:inline">Search</span>
+                <kbd className="hidden font-mono text-[10px] @xl:inline">⌘K</kbd>
               </button>
             }
             groups={[
@@ -82,9 +82,9 @@ export default function OpsDashboardPage() {
         </div>
       </header>
 
-      <main className="grid grid-cols-1 gap-4 p-4 xl:grid-cols-[1fr_340px] [&>*]:min-w-0">
+      <main className="grid grid-cols-1 gap-4 p-4 @5xl:grid-cols-[1fr_340px] [&>*]:min-w-0">
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 @xl:grid-cols-2 @5xl:grid-cols-4">
             <StatCard label="Referrals waiting" value="76" progress={58} segments={10} footer="22 over 5 days" />
             <StatCard label="Oldest referral" value="12" unit="days" tone="warning" progress={80} footer="Riverside · Cardiology" />
             <StatCard label="Booked today" value="412" tone="success" progress={91} footer="91% of chairs filled" />

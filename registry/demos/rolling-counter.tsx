@@ -10,10 +10,10 @@ export default function RollingCounterDemo() {
   const [count, setCount] = React.useState(0);
   const total = 1284930 + Array.from({ length: count }, (_, i) => sales[i % sales.length]).reduce((a, b) => a + b, 0);
   return (
-    <div className="flex w-full max-w-xl flex-col items-center gap-8 text-center">
+    <div className="@container flex w-full max-w-xl flex-col items-center gap-8 text-center">
       <div>
         <p className="text-sm text-muted">Revenue this year</p>
-        <RollingCounter value={total} prefix="$" className="display mt-2 text-5xl sm:text-7xl" />
+        <RollingCounter value={total} prefix="$" className="display mt-2 text-(length:--type-hero)" />
       </div>
       <dl className="flex flex-wrap justify-center gap-x-12 gap-y-4">
         <div className="flex flex-col-reverse">

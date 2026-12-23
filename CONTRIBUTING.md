@@ -40,6 +40,25 @@ This writes `components/ui/deal-card.tsx` and `registry/demos/deal-card.tsx` fro
 5. **Data-driven props with defaults.** The demo should be the only place sample data lives.
 6. **Theme tokens only** for colour, shape and type: `bg-background`, `bg-surface`, `bg-surface-2`, `text-foreground`, `text-muted`, `border-border`, `bg-primary`, `text-accent`, `text-success|warning|danger`, `rounded-ui|control|pill`, `shadow-ui`, `label`, `display`. Raw colours (hex, `bg-blue-500`) show up as warnings in the check; keep them for things like avatar palettes.
 7. **Accessible by default.** Real `<button>` and `<a>` elements, visible focus, `aria-label` on icon-only controls.
+8. **Responsive to its box, not the window.** See below.
+
+### Responsive components
+
+People drop these into sidebars, grid columns and full pages, so a component adapts to the space it is given.
+
+- **Container queries.** Put `@container` on the root and use `@md:`, `@2xl:` and so on inside. `sm:` and `md:` are not allowed (`npm test` checks). An element can't query itself, so the `@container` goes one level above what changes.
+- **Break where the content breaks.** Pick the width at which the layout stops fitting, not a device size. For a row of equal cards you often need no breakpoint: `grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]`.
+- **Fluid type and spacing.** Use the tokens in `lib/fluid.ts` for headings, section padding and large gaps: `text-(length:--type-title)`, `py-(--space-section)`, `p-(--space-panel)`. Body text stays 14 to 16px.
+- **Expect long text.** Give flex children `min-w-0`, let rows wrap, keep badges and dates on one line with `whitespace-nowrap`, and put wide tables in a scroller.
+
+Then look for bugs with a build running:
+
+```bash
+npm run responsive -- deal-card --shots   # one component, with pictures in .visual/responsive
+npm run responsive                        # everything
+```
+
+It loads each demo in boxes from 280px to 1440px, on 320px and 390px phones, with menus open, with text at 150% and with text 40% longer. It reports text that is cut off, overlapping, squeezed, tiny or outside its box, badges split over two lines, sideways scrolling and tap targets that are too small. The top of `scripts/responsive.ts` lists every rule and how to mark something as deliberate.
 
 ### Motion components
 
@@ -102,6 +121,7 @@ Every indexable page has one entry in `lib/seo.ts` (title, description, card tex
 ```bash
 npm run lint && npm run typecheck && npm run check:components && npm test && npm run build
 npm start & npm run a11y
+RESPONSIVE_URL=http://localhost:3000 npm run responsive
 ```
 
-CI runs the same, plus the visual snapshots and the accessibility check, once you mark the PR ready for review. To keep Actions minutes down, draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.
+CI runs the same, plus the visual snapshots, the accessibility check and the responsiveness check, once you mark the PR ready for review. To keep Actions minutes down, draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.

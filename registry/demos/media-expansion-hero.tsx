@@ -24,8 +24,8 @@ export default function MediaExpansionHeroDemo() {
           </a>
         }
       >
-        <div className="flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h3 className="display max-w-xl text-4xl text-balance md:text-5xl">196 columns, one slow wave.</h3>
+        <div className="flex max-w-6xl flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+          <h3 className="display max-w-xl text-(length:--type-title) text-balance">196 columns, one slow wave.</h3>
           <p className="max-w-sm leading-relaxed">Each column has its own motor and listens to the four around it. No two hours look the same.</p>
         </div>
       </MediaExpansionHero>

@@ -111,11 +111,11 @@ export function ImageSequence({ frames, alt, captions = [], screens = 4, still =
       style={{ "--p": 0, "--screens": screens } as React.CSSProperties}
       className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
     >
-      <div className="sticky top-0 flex h-[var(--scroll-view,100svh)] flex-col overflow-clip motion-reduce:static motion-reduce:h-auto motion-reduce:pb-10">
+      <div className="@container sticky top-0 flex h-[var(--scroll-view,100svh)] flex-col overflow-clip motion-reduce:static motion-reduce:h-auto motion-reduce:pb-10">
         <canvas ref={canvas} role="img" aria-label={alt} className="min-h-0 w-full flex-1 motion-reduce:aspect-video motion-reduce:flex-none" />
         {captions.length > 0 && (
           <>
-            <ol className="sr-only motion-reduce:not-sr-only motion-reduce:mx-auto motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-4xl motion-reduce:gap-6 motion-reduce:px-5 sm:motion-reduce:grid-cols-3">
+            <ol className="sr-only motion-reduce:not-sr-only motion-reduce:mx-auto motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-4xl motion-reduce:gap-6 motion-reduce:px-5 @xl:motion-reduce:grid-cols-3">
               {captions.map((c) => (
                 <li key={c.title}>
                   <p className="font-medium">{c.title}</p>
@@ -132,7 +132,7 @@ export function ImageSequence({ frames, alt, captions = [], screens = 4, still =
                     i === caption ? "visible" : cn("invisible opacity-0", i < caption ? "-translate-y-4" : "translate-y-4"),
                   )}
                 >
-                  <p className="display text-2xl md:text-3xl">{c.title}</p>
+                  <p className="display text-(length:--type-heading)">{c.title}</p>
                   {c.description && <p className="max-w-md text-sm text-muted">{c.description}</p>}
                 </div>
               ))}

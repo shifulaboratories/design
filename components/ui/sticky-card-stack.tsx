@@ -58,18 +58,18 @@ export function StickyCardStack({ items, className }: StickyCardStackProps) {
         <li
           key={item.title}
           style={{ "--depth": 0, "--i": i } as React.CSSProperties}
-          className="sticky top-[calc(var(--scroll-view,100svh)*0.12+var(--i)*0.875rem)] perspective-[1000px] motion-reduce:static"
+          className="sticky top-[calc(var(--scroll-view,100svh)*0.12+var(--i)*0.875rem)] @container perspective-[1000px] motion-reduce:static"
         >
           <div
             style={{ transform: "scale(calc(1 - var(--depth) * 0.045)) rotateX(calc(min(var(--depth), 1) * -5deg))" }}
-            className="relative grid min-h-[calc(var(--scroll-view,100svh)*0.62)] origin-top overflow-hidden rounded-ui border border-border bg-surface shadow-ui will-change-transform motion-reduce:min-h-0 motion-reduce:transform-none! md:grid-cols-2"
+            className="relative grid min-h-[calc(var(--scroll-view,100svh)*0.62)] origin-top overflow-hidden rounded-ui border border-border bg-surface shadow-ui will-change-transform motion-reduce:min-h-0 motion-reduce:transform-none! @2xl:grid-cols-2"
           >
-            <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
+            <div className="flex flex-col justify-between gap-8 p-(--space-panel)">
               <span aria-hidden className="text-sm text-muted tabular-nums">
                 {i + 1} / {items.length}
               </span>
               <div className="flex flex-col gap-3">
-                <h3 className="display text-3xl text-balance md:text-4xl">{item.title}</h3>
+                <h3 className="display text-(length:--type-heading) text-balance">{item.title}</h3>
                 <p className="max-w-md leading-relaxed text-muted">{item.description}</p>
               </div>
             </div>

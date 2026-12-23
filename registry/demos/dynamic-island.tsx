@@ -25,13 +25,13 @@ export default function DynamicIslandDemo() {
       id: "call",
       label: "Call from Ana Ruiz",
       content: (
-        <div className="flex w-[min(21rem,calc(100vw-6rem))] items-center gap-3 p-4">
-          <span aria-hidden className="grid size-12 place-items-center rounded-full bg-background text-sm font-semibold text-foreground">
+        <div className="flex w-[min(21rem,100cqw)] flex-wrap items-center justify-end gap-2 p-3 @xs:gap-3 @xs:p-4">
+          <span aria-hidden className="hidden size-12 shrink-0 place-items-center rounded-full bg-background @2xs:grid text-sm font-semibold text-foreground">
             AR
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm">Incoming call</p>
-            <p className="font-semibold">Ana Ruiz</p>
+          <div className="min-w-28 flex-1">
+            <p className="truncate text-sm">Incoming call</p>
+            <p className="truncate font-semibold">Ana Ruiz</p>
           </div>
           <button type="button" aria-label="Decline" onClick={() => setView("idle")} className={`${round} bg-danger text-background`}>
             <PhoneOff aria-hidden className="size-5" />
@@ -46,7 +46,7 @@ export default function DynamicIslandDemo() {
       id: "music",
       label: "Playing Night Swim by Ana Ruiz",
       content: (
-        <div className="w-[min(20rem,calc(100vw-6rem))] p-5">
+        <div className="w-[min(20rem,100cqw)] p-5">
           <div className="flex items-center gap-4">
             <span aria-hidden className="size-14 rounded-xl bg-[radial-gradient(circle_at_30%_25%,#ffd36b,#ff5a1f_45%,#5a2a86)]" />
             <div className="flex-1">

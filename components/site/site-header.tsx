@@ -13,7 +13,7 @@ const nav = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:gap-8 sm:px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 max-[23.5rem]:[&_a>span>span]:sr-only sm:gap-8 sm:px-5">
         <Link href="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark />
         </Link>

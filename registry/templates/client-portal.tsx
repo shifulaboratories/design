@@ -47,19 +47,19 @@ const files = [
 function Header() {
   return (
     <header className="border-b border-border bg-surface">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-6">
         <span className="grid size-7 place-items-center rounded-control bg-foreground text-xs font-bold text-background">N</span>
         <span className="text-sm font-semibold">{studio}</span>
-        <span className="text-sm text-muted">/</span>
-        <span className="truncate text-sm text-muted">{client}</span>
-        <nav aria-label="Portal" className="ml-auto hidden items-center gap-1 text-sm md:flex">
+        <span className="hidden text-sm text-muted @md:inline">/</span>
+        <span className="hidden truncate text-sm text-muted @md:inline">{client}</span>
+        <nav aria-label="Portal" className="ml-auto hidden items-center gap-1 text-sm @3xl:flex">
           {["Overview", "Files", "Invoices", "Messages"].map((l, i) => (
             <a key={l} href="#" className={i === 0 ? "rounded-pill bg-surface-2 px-3 py-1.5 font-medium" : "rounded-pill px-3 py-1.5 text-muted hover:text-foreground"}>
               {l}
             </a>
           ))}
         </nav>
-        <div className="ml-auto md:ml-3">
+        <div className="ml-auto @3xl:ml-3">
           <AvatarStack names={["Elena Ruiz", "Tom Achterberg"]} />
         </div>
       </div>
@@ -69,23 +69,23 @@ function Header() {
 
 export default function ClientPortalPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="@container min-h-screen bg-background text-foreground">
       <Header />
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 md:px-6">
-        <section className="flex flex-col gap-5 rounded-ui border border-border bg-surface p-5 shadow-ui md:p-6">
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 @3xl:px-6">
+        <section className="flex flex-col gap-5 rounded-ui border border-border bg-surface p-5 shadow-ui @3xl:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
                 <Badge tone="accent" dot>Build</Badge>
                 <span className="text-xs text-muted">Launch planned for January 12</span>
               </div>
-              <h1 className="display text-2xl md:text-3xl">New website and online booking</h1>
+              <h1 className="display text-(length:--type-heading)">New website and online booking</h1>
               <p className="max-w-xl text-sm text-muted">
                 Everything about your project in one place. Approve work, pay invoices and ask questions here instead of
                 digging through email.
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm">
                 <MessageSquare className="size-3.5" /> Message us
               </Button>
@@ -96,7 +96,7 @@ export default function ClientPortalPage() {
           </div>
           <div className="flex flex-col gap-2">
             <Progress value={62} segments={12} />
-            <ol className="grid grid-cols-4 text-xs">
+            <ol className="grid grid-cols-2 gap-1 text-xs @md:grid-cols-4">
               {milestones.map((m) => (
                 <li key={m.label} className={m.current ? "font-medium" : m.done ? "text-foreground" : "text-muted"}>
                   {m.done ? "✓ " : ""}
@@ -107,7 +107,7 @@ export default function ClientPortalPage() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <div className="grid grid-cols-1 gap-6 @4xl:grid-cols-2 [&>*]:min-w-0">
           <ApprovalQueue
             className="max-w-none self-start"
             title="Decisions waiting on you"
@@ -134,7 +134,7 @@ export default function ClientPortalPage() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
+        <div className="grid grid-cols-1 gap-6 @4xl:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
           <section className="flex flex-col gap-3">
             <h2 className="font-semibold">Invoices</h2>
             <DataTable<Invoice>
@@ -142,7 +142,7 @@ export default function ClientPortalPage() {
               rows={invoices}
               columns={[
                 { key: "number", header: "Invoice", render: (r) => <span className="font-mono text-xs">{r.number}</span> },
-                { key: "item", header: "For", render: (r) => <span className="font-medium">{r.item}</span> },
+                { key: "item", header: "For", render: (r) => <span className="inline-block min-w-32 font-medium">{r.item}</span> },
                 { key: "amount", header: "Amount", align: "right" },
                 { key: "due", header: "Due", render: (r) => <span className="text-muted">{r.due}</span> },
                 {
@@ -161,7 +161,7 @@ export default function ClientPortalPage() {
                 <li key={f.name} className="flex items-center gap-3 px-4 py-3 text-sm">
                   <FileText className="size-4 text-muted" />
                   <span className="min-w-0 flex-1 truncate font-medium">{f.name}</span>
-                  <span className="hidden text-xs text-muted sm:inline">{f.meta}</span>
+                  <span className="hidden text-xs text-muted @xl:inline">{f.meta}</span>
                   <a href="#" aria-label={`Download ${f.name}`} className="text-muted hover:text-foreground">
                     <Download className="size-4" />
                   </a>

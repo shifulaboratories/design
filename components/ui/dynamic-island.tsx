@@ -81,7 +81,7 @@ export function DynamicIsland({ views, view, className }: DynamicIslandProps) {
   }, [spring, active.id, active.round]);
 
   return (
-    <div ref={shell} className={cn("relative flex justify-center drop-shadow-[0_10px_18px_rgb(0_0_0/0.3)]", className)}>
+    <div ref={shell} className={cn("@container relative flex w-full justify-center drop-shadow-[0_10px_18px_rgb(0_0_0/0.3)]", className)}>
       <p role="status" className="sr-only">
         {active.label}
       </p>
@@ -94,7 +94,7 @@ export function DynamicIsland({ views, view, className }: DynamicIslandProps) {
               ref={on ? shown : undefined}
               inert={!on}
               className={cn(
-                "col-start-1 row-start-1 h-fit w-max max-w-[calc(100vw-4rem)] origin-top transition-[opacity,filter,scale] motion-reduce:transition-none",
+                "col-start-1 row-start-1 h-fit w-max max-w-[100cqw] origin-top transition-[opacity,filter,scale] motion-reduce:transition-none",
                 on ? "delay-75 duration-300" : "scale-75 opacity-0 blur-md duration-150",
               )}
             >

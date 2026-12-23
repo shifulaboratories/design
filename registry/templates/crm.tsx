@@ -119,7 +119,7 @@ const accounts: Account[] = [
 
 function Sidebar() {
   return (
-    <aside className="hidden w-56 shrink-0 flex-col gap-6 border-r border-border bg-surface-2 p-3 lg:flex">
+    <aside className="hidden w-56 shrink-0 flex-col gap-6 border-r border-border bg-surface-2 p-3 @4xl:flex">
       <div className="flex items-center gap-2 px-2 pt-1">
         <span className="grid size-7 place-items-center rounded-control bg-accent text-xs font-bold text-accent-foreground">B</span>
         <span className="font-semibold tracking-tight">{company}</span>
@@ -155,11 +155,11 @@ function Sidebar() {
 
 export default function CrmPage() {
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="@container flex min-h-screen bg-background text-foreground">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center gap-3 border-b border-border bg-surface px-4 md:px-6">
-          <div className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border bg-surface-2 px-3 text-sm text-muted md:max-w-sm">
+        <header className="flex h-14 items-center gap-2 border-b border-border bg-surface px-4 @md:gap-3 @3xl:px-6">
+          <div className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border bg-surface-2 px-3 text-sm text-muted @3xl:max-w-sm">
             <Search className="size-4 shrink-0" />
             <span className="truncate">Search customers, jobs, invoices…</span>
           </div>
@@ -167,15 +167,15 @@ export default function CrmPage() {
             <Bell className="size-4" />
           </button>
           <Button size="sm">
-            <Plus className="size-3.5" /> New job
+            <Plus className="size-3.5" /> New<span className="hidden @md:inline"> job</span>
           </Button>
         </header>
 
-        <main className="flex flex-col gap-5 p-4 md:p-6">
+        <main className="flex flex-col gap-5 p-4 @3xl:p-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-sm text-muted">Monday, December 14</p>
-              <h1 className="display text-2xl md:text-3xl">Good morning, Maya</h1>
+              <h1 className="display text-(length:--type-heading)">Good morning, Maya</h1>
             </div>
             <div className="flex items-center gap-2">
               <Badge tone="warning" dot>1 follow-up late</Badge>
@@ -235,7 +235,7 @@ export default function CrmPage() {
             </div>
           </section>
 
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.25fr_1fr] [&>*]:min-w-0">
+          <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-[1.25fr_1fr] [&>*]:min-w-0">
             <DataTable<FollowUp>
               className="self-start"
               caption="Follow-ups"

@@ -117,7 +117,7 @@ export function ImageTrail({ items, children, spacing = 80, duration = 1100, siz
   const card = "absolute overflow-hidden rounded-ui border border-border bg-surface shadow-[0_24px_48px_-20px_rgb(0_0_0/0.5)]";
   const box = { width: size, aspectRatio: ratio };
   return (
-    <div ref={root} className={cn("group/trail relative isolate flex w-full items-center justify-center overflow-hidden", className)}>
+    <div ref={root} className={cn("group/trail @container relative isolate flex w-full items-center justify-center overflow-hidden", className)}>
       <div aria-hidden inert className="pointer-events-none absolute inset-0 perspective-[900px]">
         {/* The fan at rest */}
         {fan.map((item, i) => {

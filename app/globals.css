@@ -28,6 +28,19 @@
   --font-mono: var(--mono-font);
 }
 
+/* Fluid type and spacing, measured against the nearest @container. Copied from lib/fluid.ts. */
+:root {
+  --type-hero: clamp(2.25rem, 1.23rem + 5.11cqi, 4.5rem);
+  --type-title: clamp(1.75rem, 1.18rem + 2.84cqi, 3rem);
+  --type-heading: clamp(1.375rem, 0.977rem + 1.99cqi, 2.25rem);
+  --type-figure: clamp(1.375rem, 1.15rem + 1.14cqi, 1.875rem);
+  --type-lead: clamp(1rem, 0.943rem + 0.284cqi, 1.125rem);
+  --space-section: clamp(3rem, 2.09rem + 4.55cqi, 5rem);
+  --space-panel: clamp(1.25rem, 0.682rem + 2.84cqi, 2.5rem);
+  --space-card: clamp(0.875rem, 0.705rem + 0.852cqi, 1.25rem);
+  --space-gap: clamp(1.25rem, 0.455rem + 3.98cqi, 3rem);
+}
+
 @utility label {
   font-family: var(--label-font);
   text-transform: var(--label-transform);

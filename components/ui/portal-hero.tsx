@@ -186,7 +186,7 @@ export function PortalHero({ title, as: Heading = "h2", description, actions, be
       style={{ "--p": 0, "--near": 1, "--screens": screens, "--end": phase(0.8, 0.96) } as React.CSSProperties}
       className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
     >
-      <div className="sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip motion-reduce:static motion-reduce:h-auto">
+      <div className="@container sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip motion-reduce:static motion-reduce:h-auto">
         <div className="absolute inset-0 overflow-clip motion-reduce:relative motion-reduce:h-[var(--scroll-view,100svh)]">
           <div style={{ transform: "scale(calc(1 + var(--p) * 0.16))" }} className="absolute inset-0 origin-[50%_57%] motion-reduce:transform-none!">
             {beyond}
@@ -201,7 +201,7 @@ export function PortalHero({ title, as: Heading = "h2", description, actions, be
               style={{ transform: "scale(var(--near))", transformOrigin: `50% ${(EYE / ABOVE) * 100}%`, height: `${ABOVE * 100}%` }}
               className="absolute inset-x-0 top-0 flex flex-col items-center justify-center gap-3 px-5 text-center motion-reduce:transform-none!"
             >
-              <Heading className="display max-w-3xl text-4xl text-balance md:text-6xl">{title}</Heading>
+              <Heading className="display max-w-3xl text-(length:--type-hero) text-balance">{title}</Heading>
               {description && <p className="max-w-lg leading-relaxed text-pretty text-foreground">{description}</p>}
               {actions && <div className="flex flex-wrap justify-center gap-3">{actions}</div>}
             </div>
@@ -211,7 +211,7 @@ export function PortalHero({ title, as: Heading = "h2", description, actions, be
           <div
             onFocus={() => scrollTo(1)}
             style={{ transform: "translateY(calc((1 - var(--end)) * 102%))" }}
-            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 md:px-12"
+            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 @3xl:px-12"
           >
             {children}
           </div>

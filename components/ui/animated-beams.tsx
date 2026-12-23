@@ -69,8 +69,8 @@ function Tile({ node, hub }: { node: BeamNode; hub?: boolean }) {
         className={cn(
           "relative grid place-items-center border [&_svg]:size-[45%]",
           hub
-            ? "sd-beam-hub size-16 rounded-[calc(var(--radius)*1.2)] border-transparent bg-primary text-primary-foreground shadow-[0_5px_0_-1px_color-mix(in_oklab,var(--primary),var(--background)_35%),0_18px_30px_-8px_color-mix(in_oklab,var(--accent)_45%,transparent)] sm:size-20"
-            : "size-11 rounded-ui border-border bg-background bg-linear-to-b from-surface to-surface text-foreground shadow-[0_3px_0_-1px_var(--border),0_10px_18px_-8px_rgb(0_0_0/0.25)] sm:size-12",
+            ? "sd-beam-hub size-16 rounded-[calc(var(--radius)*1.2)] border-transparent bg-primary text-primary-foreground shadow-[0_5px_0_-1px_color-mix(in_oklab,var(--primary),var(--background)_35%),0_18px_30px_-8px_color-mix(in_oklab,var(--accent)_45%,transparent)] @md:size-20"
+            : "size-11 rounded-ui border-border bg-background bg-linear-to-b from-surface to-surface text-foreground shadow-[0_3px_0_-1px_var(--border),0_10px_18px_-8px_rgb(0_0_0/0.25)] @md:size-12",
         )}
       >
         {node.icon}
@@ -107,7 +107,7 @@ export function AnimatedBeams({ sources, hub, targets, duration = 4.8, pauseButt
       ref={root}
       data-beams={visible && !paused ? "on" : "off"}
       aria-label={`${hub.name} takes data from ${list(sources)} and sends it to ${list(targets)}`}
-      className={cn("relative isolate h-[360px] w-full", className)}
+      className={cn("@container relative isolate h-[360px] w-full", className)}
       style={{ "--beam-time": `${duration}s`, "--beam-beat": `${duration / Math.max(1, sources.length)}s`, "--beam-arrive": `${duration * ARRIVE}s` } as React.CSSProperties}
     >
       <style href="sd-animated-beams" precedence="default">
@@ -147,14 +147,14 @@ export function AnimatedBeams({ sources, hub, targets, duration = 4.8, pauseButt
       {beams.map(({ node, x, y, out }) => (
         <div
           key={`${out}-${node.name}`}
-          className="absolute flex -translate-x-1/2 -translate-y-[22px] flex-col items-center gap-1.5 sm:-translate-y-6"
+          className="absolute flex -translate-x-1/2 -translate-y-[22px] flex-col items-center gap-1.5 @md:-translate-y-6"
           style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
         >
           <Tile node={node} />
         </div>
       ))}
-      <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-8 flex-col items-center gap-3 sm:-translate-y-10">
-        <span aria-hidden className="sd-beam-ring absolute top-0 left-1/2 -ml-8 size-16 rounded-[calc(var(--radius)*1.2)] border-2 border-accent sm:-ml-10 sm:size-20" />
+      <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-8 flex-col items-center gap-3 @md:-translate-y-10">
+        <span aria-hidden className="sd-beam-ring absolute top-0 left-1/2 -ml-8 size-16 rounded-[calc(var(--radius)*1.2)] border-2 border-accent @md:-ml-10 @md:size-20" />
         <Tile node={hub} hub />
       </div>
       {pauseButton && <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} className="absolute bottom-0 left-1/2 -translate-x-1/2" />}

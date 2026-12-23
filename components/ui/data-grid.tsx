@@ -92,7 +92,7 @@ export type DataGridProps<T> = {
 };
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const hide = { sm: "hidden sm:table-cell", md: "hidden md:table-cell", lg: "hidden lg:table-cell" } as const;
+const hide = { sm: "hidden @lg:table-cell", md: "hidden @2xl:table-cell", lg: "hidden @4xl:table-cell" } as const;
 const control =
   "h-8 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface text-[13px] text-foreground transition-colors hover:bg-surface-2";
 
@@ -261,10 +261,10 @@ export function DataGrid<T>({
     <section
       aria-labelledby={title ? `${uid}-title` : undefined}
       aria-label={title ? undefined : "Records"}
-      className={cn("relative w-full min-w-0 overflow-hidden rounded-ui border border-border bg-surface shadow-ui", className)}
+      className={cn("@container relative w-full min-w-0 overflow-hidden rounded-ui border border-border bg-surface shadow-ui", className)}
     >
       {/* Toolbar, or the bulk bar when rows are selected. */}
-      <div className="flex min-h-14 flex-wrap items-center gap-2 border-b border-border px-3 py-2.5 sm:px-4">
+      <div className="flex min-h-14 flex-wrap items-center gap-2 border-b border-border px-3 py-2.5 @lg:px-4">
         {count > 0 ? (
           <>
             <p className="mr-auto flex items-center gap-2 text-[13px] font-medium text-foreground">
@@ -334,7 +334,7 @@ export function DataGrid<T>({
                     resetPage();
                   }}
                   placeholder={searchPlaceholder}
-                  className={cn(control, "w-44 pl-8 pr-2 placeholder:text-muted hover:bg-surface sm:w-56 disabled:opacity-60", focus)}
+                  className={cn(control, "w-44 pl-8 pr-2 placeholder:text-muted hover:bg-surface @lg:w-56 disabled:opacity-60", focus)}
                 />
               </label>
             )}
@@ -561,7 +561,7 @@ export function DataGrid<T>({
       {!failed && !noRows && (
         <nav
           aria-label="Pagination"
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-3 py-2.5 text-[13px] text-muted sm:px-4"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-3 py-2.5 text-[13px] text-muted @lg:px-4"
         >
           <label className="flex items-center gap-2">
             Rows per page

@@ -70,20 +70,20 @@ export type LogoWallProps = {
   className?: string;
 };
 
-const colClass = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5", 6: "lg:grid-cols-6" } as const;
+const colClass = { 3: "", 4: "@3xl:grid-cols-4", 5: "@4xl:grid-cols-5", 6: "@5xl:grid-cols-6" } as const;
 
 export function LogoWall({ eyebrow, title, stat, logos, columns = 4, className }: LogoWallProps) {
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
       {(eyebrow || title || stat) && (
-        <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-6 @2xl:flex-row @2xl:items-end @2xl:justify-between">
           <div className="flex max-w-xl flex-col gap-3">
             {eyebrow && <p className="label text-muted">{eyebrow}</p>}
-            {title && <h2 className="display text-2xl leading-[1.1] text-balance md:text-4xl">{title}</h2>}
+            {title && <h2 className="display text-(length:--type-heading) leading-[1.1] text-balance">{title}</h2>}
           </div>
           {stat && (
-            <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0">
-              <span className="display text-4xl tabular-nums md:text-5xl">{stat.value}</span>
+            <p className="flex items-baseline gap-2 @2xl:flex-col @2xl:items-end @2xl:gap-0">
+              <span className="display text-(length:--type-title) tabular-nums">{stat.value}</span>
               <span className="text-sm text-muted">{stat.label}</span>
             </p>
           )}
@@ -91,7 +91,7 @@ export function LogoWall({ eyebrow, title, stat, logos, columns = 4, className }
       )}
       <ul
         className={cn(
-          "grid grid-cols-2 gap-px overflow-hidden rounded-ui border border-border bg-border sm:grid-cols-3",
+          "grid grid-cols-1 gap-px @3xs:grid-cols-2 overflow-hidden rounded-ui border border-border bg-border @xl:grid-cols-3",
           colClass[columns],
         )}
       >

@@ -14,7 +14,7 @@ const rest: ([string, string] | undefined)[] = [undefined, ["100%", "100%"], ["0
 
 export default function SpotlightBorderDemo() {
   return (
-    <div className="grid w-full max-w-3xl gap-3 sm:grid-cols-2 md:grid-cols-3">
+    <div className="grid w-full max-w-3xl gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
       {features.map(({ icon: Icon, title, text }, i) => (
         <SpotlightBorder key={title} rest={rest[i]}>
           <Icon aria-hidden className="size-5 text-foreground" />

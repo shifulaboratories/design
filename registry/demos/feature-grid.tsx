@@ -28,7 +28,7 @@ function Chips() {
 
 function MiniList() {
   return (
-    <ul className="w-full max-w-60 divide-y divide-border rounded-control border border-border bg-surface text-xs shadow-ui" aria-hidden>
+    <ul className="w-full max-w-60 divide-y divide-border overflow-hidden rounded-ui border border-border bg-surface text-xs shadow-ui" aria-hidden>
       {[["Okafor roof", "6.4 kW"], ["Lindqvist barn", "11.2 kW"], ["Haddad duplex", "8.0 kW"]].map(([n, kw]) => (
         <li key={n} className="flex justify-between px-3 py-2">
           <span className="font-medium">{n}</span>

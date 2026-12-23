@@ -137,7 +137,7 @@ export function CreditCard({
               <div className="h-[10cqw] flex-1 rounded-sm bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.85)_0_3px,rgb(255_255_255/0.65)_3px_6px)]" />
               <span className="rounded-sm bg-white px-[3cqw] py-[1.6cqw] font-mono text-[4.6cqw] text-black tabular-nums">{cvc.padEnd(3, "•")}</span>
             </div>
-            <p className="mt-[5cqw] px-[6cqw] text-[3.4cqw]">{issuer}. If found, please return to any branch.</p>
+            <p className="mt-[5cqw] px-[6cqw] text-[max(0.5625rem,3.4cqw)]">{issuer}. If found, please return to any branch.</p>
             {sweep}
           </div>
         </div>

@@ -210,7 +210,7 @@ export function WorkflowBuilder({
     tick(0);
   }
 
-  const wrap = cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const wrap = cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
   const card = "rounded-ui border border-border bg-surface shadow-ui";
 
   if (state === "loading") {
@@ -326,7 +326,7 @@ export function WorkflowBuilder({
               <p className="text-sm font-semibold text-foreground">Start with a trigger</p>
               <p className="mt-1 text-[13px] text-muted">Pick the event that should start this workflow.</p>
             </div>
-            <div className="grid w-full max-w-md gap-1.5 sm:grid-cols-2">
+            <div className="grid w-full max-w-md gap-1.5 @md:grid-cols-2">
               {triggers.map((t) => (
                 <button
                   key={t.title}
@@ -353,7 +353,7 @@ export function WorkflowBuilder({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_16rem]">
+          <div className="grid grid-cols-[minmax(0,1fr)] @2xl:grid-cols-[minmax(0,1fr)_16rem]">
             <ol
               className="flex flex-col items-center bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:16px_16px] px-4 py-6"
               aria-label="Workflow steps"
@@ -400,7 +400,7 @@ export function WorkflowBuilder({
               </li>
             </ol>
 
-            <aside className="border-t border-border p-4 md:border-t-0 md:border-l" aria-label="Step settings">
+            <aside className="border-t border-border p-4 @2xl:border-t-0 @2xl:border-l" aria-label="Step settings">
               {sel ? (
                 <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
                   <div className="flex items-center justify-between">
@@ -441,7 +441,7 @@ export function WorkflowBuilder({
                   )}
                 </form>
               ) : (
-                <div className="flex flex-col gap-1 text-center md:text-left">
+                <div className="flex flex-col gap-1 text-center @2xl:text-left">
                   <p className="text-xs font-semibold text-foreground">{test?.done ? "Test run passed" : "Select a step"}</p>
                   <p className="text-xs text-muted">
                     {test?.done

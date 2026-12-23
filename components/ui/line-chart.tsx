@@ -234,7 +234,7 @@ export function LineChart({
     <section
       aria-label={title ?? "Line chart"}
       aria-busy={shown === "loading" || undefined}
-      className={cn("relative flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+      className={cn("@container relative flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
     >
       {(title || value || series.length > 1) && (
         <header className="flex flex-wrap items-start justify-between gap-3">
@@ -242,7 +242,7 @@ export function LineChart({
             {title && <h3 className="truncate text-xs text-muted">{title}</h3>}
             {value && shown !== "loading" && (
               <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-                <span className="display text-[28px] leading-none text-foreground tabular-nums sm:text-3xl">{value}</span>
+                <span className="display text-(length:--type-figure) leading-none text-foreground tabular-nums">{value}</span>
                 {caption && <span className="text-xs text-muted">{caption}</span>}
               </p>
             )}
@@ -435,11 +435,13 @@ export function LineChart({
               </span>
             </div>
             <div className="relative mt-2 h-4 text-[11px] text-muted tabular-nums" aria-hidden>
-              {xLabels.map(({ i, l }) => (
+              {xLabels.map(({ i, l }, at) => (
                 <span
                   key={i}
                   className={cn(
                     "absolute top-0 whitespace-nowrap leading-none",
+                    // Every other label steps aside when the chart is narrow.
+                    xLabels.length > 4 && at % 2 === 1 && i !== n - 1 && "@max-md:hidden",
                     n === 1 ? "-translate-x-1/2" : i === 0 ? "" : i === n - 1 ? "-translate-x-full" : "-translate-x-1/2",
                   )}
                   style={{ left: `${xAt(i)}%` }}
@@ -582,13 +584,13 @@ export function AreaChart({
   return (
     <section
       aria-label={label}
-      className={cn("flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+      className={cn("@container flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-xs text-muted">{label}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="display text-[28px] leading-none text-foreground tabular-nums sm:text-3xl">{value}</p>
+            <p className="display text-(length:--type-figure) leading-none text-foreground tabular-nums">{value}</p>
             {delta && (
               <span className="flex items-center gap-1.5 text-xs text-muted">
                 <span

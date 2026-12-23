@@ -233,12 +233,12 @@ export function DayToNight({ title, as: Heading = "h2", moments, actions, still 
         setup={setup}
         maxDpr={1.25}
         fallback={<div className="size-full bg-[linear-gradient(#0e2f66,#4b7fa8_55%,#0c3346)]" />}
-        className="sticky! top-0 h-[var(--scroll-view,100svh)] overflow-clip rounded-none! motion-reduce:static!"
+        className="@container sticky! top-0 h-[var(--scroll-view,100svh)] overflow-clip rounded-none! motion-reduce:static!"
       >
         {/* White on purpose: the sky behind it stays deep enough for white text at every hour. */}
-        <div className="flex h-[58%] flex-col items-center justify-center gap-4 bg-[radial-gradient(115%_54%_at_50%_56%,rgb(3_12_40/0.56),transparent)] md:bg-[radial-gradient(56%_52%_at_50%_54%,rgb(3_12_40/0.5),transparent)] px-5 text-center text-white">
-          <Heading className="display max-w-4xl text-4xl text-balance [text-shadow:0_1px_24px_rgb(0_10_40/0.35)] md:text-7xl">{title}</Heading>
-          <ol className="grid w-full motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-3">
+        <div className="flex min-h-[58%] flex-col items-center justify-center gap-[clamp(0.5rem,2cqi,1rem)] bg-[radial-gradient(115%_54%_at_50%_56%,rgb(3_12_40/0.56),transparent)] @2xl:bg-[radial-gradient(56%_52%_at_50%_54%,rgb(3_12_40/0.5),transparent)] px-5 text-center text-white">
+          <Heading className="display max-w-4xl text-[clamp(1.75rem,0.4rem+6.4cqi,4.5rem)] text-balance [text-shadow:0_1px_24px_rgb(0_10_40/0.35)]">{title}</Heading>
+          <ol className="grid w-full motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-2.5 @2xl:motion-reduce:gap-y-3">
             {moments.map((m, i) => (
               <li
                 key={m.time}
@@ -250,7 +250,7 @@ export function DayToNight({ title, as: Heading = "h2", moments, actions, still 
                 )}
               >
                 <p className="text-sm font-medium tabular-nums">{m.time}</p>
-                <p className="mt-1 leading-relaxed text-pretty md:text-lg">{m.text}</p>
+                <p className="mt-1 text-sm leading-normal text-pretty @2xl:leading-relaxed @2xl:text-lg">{m.text}</p>
               </li>
             ))}
           </ol>

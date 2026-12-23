@@ -83,18 +83,18 @@ export function Pricing({
   const cols = { gridTemplateColumns: `minmax(10rem,1.4fr) repeat(${plans.length}, minmax(7rem,1fr))` };
 
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
       {(eyebrow || title || description) && (
         <div className="mx-auto mb-10 flex max-w-2xl flex-col items-center gap-4 text-center">
           {eyebrow && <p className="label text-muted">{eyebrow}</p>}
-          {title && <h2 className="display text-3xl leading-[1.05] text-balance md:text-5xl">{title}</h2>}
+          {title && <h2 className="display text-(length:--type-title) leading-[1.05] text-balance">{title}</h2>}
           {description && <p className="max-w-xl text-[15px] leading-relaxed text-muted">{description}</p>}
         </div>
       )}
 
       {periods.length > 1 && (
         <div className="mb-8 flex justify-center">
-          <div role="radiogroup" aria-label="Billing" className="inline-flex gap-1 rounded-pill bg-surface-2 p-1">
+          <div role="radiogroup" aria-label="Billing" className="flex w-full flex-col gap-1 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1 @lg:w-auto @lg:flex-row @lg:rounded-pill">
             {periods.map((p) => (
               <button
                 key={p.id}
@@ -103,7 +103,7 @@ export function Pricing({
                 aria-checked={period === p.id}
                 onClick={() => setPeriod(p.id)}
                 className={cn(
-                  "inline-flex h-8 items-center gap-2 rounded-pill px-4 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "inline-flex min-h-8 items-center justify-center gap-2 rounded-pill px-4 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   period === p.id ? "bg-surface text-foreground shadow-ui" : "text-muted hover:text-foreground",
                 )}
               >
@@ -115,12 +115,20 @@ export function Pricing({
         </div>
       )}
 
-      <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(15rem, 1fr))` }}>
+      <div
+        className={cn(
+          "grid gap-4",
+          // Three plans never leave one stranded: stacked, then two over one wide, then a row.
+          plans.length === 3
+            ? "@xl:grid-cols-2 @xl:*:last:col-span-2 @3xl:grid-cols-3 @3xl:*:last:col-span-1"
+            : "grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]",
+        )}
+      >
         {plans.map((p) => (
           <div
             key={p.name}
             className={cn(
-              "relative flex flex-col gap-5 rounded-ui border bg-surface p-6 shadow-ui",
+              "relative flex flex-col gap-5 rounded-ui border bg-surface p-5 @md:p-6 shadow-ui",
               p.featured ? "border-accent ring-4 ring-accent/10" : "border-border",
             )}
           >
