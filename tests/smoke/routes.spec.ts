@@ -17,6 +17,7 @@ const PAGES = [
   "/examples/client-portal",
   "/examples/landing-page",
   "/docs",
+  "/test",
 ].filter(isServed);
 
 /** Collects uncaught errors, console errors and failed same-origin requests while a page loads. */

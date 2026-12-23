@@ -114,6 +114,8 @@ ${
 
 // The home page: drop Shifu's, start from the plain one.
 for (const f of readdirSync(join(ROOT, "company/home"))) rmSync(join(ROOT, "company/home", f));
+// Shifu's trial home pages, when there are any.
+for (const dir of ["app/test", "app/test2", "components/site/home-build", "components/site/factory"]) rmSync(join(ROOT, dir), { recursive: true, force: true });
 write("company/home/index.tsx", read("templates/company/home.tsx.tmpl"));
 
 // Hosting: this company's Worker name and address, and no storage id, so Cloudflare makes a new one.

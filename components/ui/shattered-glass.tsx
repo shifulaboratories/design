@@ -264,7 +264,7 @@ const glass = (text: string, breakAfter: number | null, hold: number, pieces: nu
         shatter([w * 0.3, h * 0.12]);
       }
       const { foreground, surface, accent, background } = f.colors;
-      const wide = (w / k / 2) * f.height * f.dpr, high = (h / k / 2) * f.height * f.dpr;
+      const wide = (w / k) * f.height * f.dpr, high = (h / k) * f.height * f.dpr;
       const wanted = [f.font, foreground.css, Math.round(wide), Math.round(high), document.fonts.status].join();
       if (label !== wanted) {
         label = wanted;
