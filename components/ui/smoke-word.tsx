@@ -124,7 +124,7 @@ void main() {
 }`;
 
 /** Specks of smoke. They never leave the GPU, so the count costs the page nothing. */
-const COUNT = 60000;
+const COUNT = 42000;
 
 const smoke =
   (text: string, path: string | undefined, viewBox: string | undefined, tint: string, drift: number): SceneSetup =>
@@ -152,7 +152,7 @@ const smoke =
       const aspect = width / height;
       air = [0, 1].map(() => createTarget(gl, Math.round(72 * aspect), 72));
       // The smoke is soft, so it doesn't need every pixel of a sharp screen.
-      const tall = Math.round(Math.min(height, 480, 1000 / aspect));
+      const tall = Math.round(Math.min(height, 380, 800 / aspect));
       cloud = createTarget(gl, Math.round(tall * aspect), tall);
       const ctx = sketch(Math.round(300 * aspect), 300);
       drawOutline(ctx, { path, viewBox, text }, font, aspect > 1.4 ? 0.8 : 0.86, 700);
@@ -183,7 +183,7 @@ const smoke =
       draw(f) {
         const values = input.read(f);
         const next = `${Math.round(f.width / 24)}x${Math.round(f.height / 24)} ${f.font} ${document.fonts?.status}`;
-        const step = (dt: number, line: number[], blow = 0) => {
+        const step = (dt: number, line: number[], blow = 0, seen = true) => {
           clock += dt;
           gl.disable(gl.BLEND);
           wind.use(air[1], { ...values, uCell: [1 / air[1].width, 1 / air[1].height], uLine: line, uBlow: blow }, { uA: air[0].texture });
@@ -206,9 +206,12 @@ const smoke =
           gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, specks[1]);
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.ONE, gl.ONE);
+          // Specks can be moved without being drawn, which is far quicker.
+          if (!seen) gl.enable(gl.RASTERIZER_DISCARD);
           gl.beginTransformFeedback(gl.POINTS);
           gl.drawArrays(gl.POINTS, 0, COUNT);
           gl.endTransformFeedback();
+          gl.disable(gl.RASTERIZER_DISCARD);
           gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null);
           gl.disableVertexAttribArray(0);
           gl.disableVertexAttribArray(1);
@@ -220,7 +223,7 @@ const smoke =
           shape = next;
           build(f.width, f.height, f.font);
           // Start with the smoke already hanging in the air.
-          for (let i = 0; i < 36; i++) step(1 / 12, [0, 0, 0, 0]);
+          for (let i = 1; i <= 36; i++) step(1 / 12, [0, 0, 0, 0], 0, i === 36);
           hand = at;
         }
         if (f.dt) {

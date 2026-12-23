@@ -1,6 +1,6 @@
 /**
- * Turns a logo or a word into numbers a shader can light: how far each point is from the edge, and
- * how far it would puff out if you blew air into it. Used with lib/scene.tsx and lib/shader.tsx.
+ * Turns a logo or a word into numbers a shader can light: how far each point is from the edge.
+ * Used with lib/scene.tsx and lib/shader.tsx.
  */
 export type Outline = {
   /** The `d` of an SVG path. Join several into one string. */
@@ -101,21 +101,6 @@ export function soften(field: Float32Array, width: number, height: number, round
           field[k * next + i * step] = (line[Math.max(0, i - 2)] + line[Math.max(0, i - 1)] + line[i] + line[Math.min(n - 1, i + 1)] + line[Math.min(n - 1, i + 2)]) / 5;
       }
   return field;
-}
-
-/**
- * How high a sheet glued along the edge rises when air is blown under it, in cells. `grow` fattens the
- * shape first, which rounds its corners.
- */
-export function inflate(field: Float32Array, width: number, height: number, grow = 0, rounds = 110) {
-  const u = new Float32Array(field.length);
-  const cells: number[] = [];
-  for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) if (field[y * width + x] < grow) cells.push(y * width + x);
-  // Start from a good guess, then even out the tension until it balances.
-  for (const i of cells) u[i] = ((grow - field[i]) ** 2) * 0.7;
-  for (let r = 0; r < rounds; r++) for (const i of cells) u[i] += 1.9 * ((u[i - 1] + u[i + 1] + u[i - width] + u[i + width] + 1) / 4 - u[i]);
-  for (const i of cells) u[i] = Math.sqrt(Math.max(0, u[i] * 2));
-  return u;
 }
 
 /** Puts one to four fields of the same size into a texture that blends between cells. */

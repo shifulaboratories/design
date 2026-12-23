@@ -213,7 +213,7 @@ export const a11yGuidance: Record<string, string[]> = {
   "foggy-window": ["The picture's `alt` text and the message are read out together. Don't make wiping the only way to see something important.", "Put text on a solid panel, since the glass behind it keeps changing."],
   "frost-over": ["The ice is decoration and never blocks clicks or keys, so say in words that something is frozen, and disable its controls yourself.", "Keep `coverage` low enough that text people need stays clear. With reduced motion the ice appears and goes at once."],
   "wax-seal": ["It is one toggle button, and `sealedLabel` is announced once sealed. With reduced motion the finished seal appears at once.", "For anything binding, ask for a clear yes in words too."],
-  "foil-balloons": ["Screen readers get `label`, or the text. Poking the balloons is only for fun. With reduced motion they hang still."],
+  "sand-garden": ["The button rakes a new pattern, so the garden changes without a mouse. Drawing by hand is only for fun.", "With reduced motion the new pattern appears at once."],
   "flip-sequins": ["The button flips every sequin, so nothing depends on stroking. Describe the hidden side in `label`."],
   "embroidered-patch": ["Say what the patch shows in `label`. Pressing it sews it again. With reduced motion it is finished from the start."],
   "burn-away": ["The words on the paper are read out as the button's name, and what is behind it can't be reached until it burns. Focus then moves to it.", "With reduced motion the paper is gone at once."],

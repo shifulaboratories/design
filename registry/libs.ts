@@ -47,7 +47,7 @@ export const sharedLibs: SharedLib[] = [
     name: "shapes",
     path: "lib/shapes.ts",
     title: "Logo and letter shapes",
-    description: "Measures a logo or word so a shader can light it: distance to the edge, and how it puffs up when inflated. The material effects import it.",
+    description: "Measures a logo or word so a shader can light it: how far each point is from the edge. The material effects import it.",
   },
   {
     name: "backdrop",
