@@ -1,8 +1,13 @@
 import { buttonVariants } from "@/components/ui/button";
+import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
+import { installCommand } from "@/lib/links";
+import { CONTACT_URL } from "@/lib/site";
 import { registry } from "@/registry";
-import { BuiltByShifu } from "./built-by-shifu";
-import { LibraryWall, Opening } from "./scenes";
+import { GlassWall, Inside, Opening } from "./scenes";
+import { services } from "./services";
+import { Studio } from "./studio";
+import { Themes } from "./themes";
 
 const animated = registry.filter((entry) => entry.category === "motion");
 
@@ -13,27 +18,66 @@ const wall = [
   "xray-hero", "cube-switcher", "liquid-blob", "film-strip", "bar-chart-3d", "water-caustics",
 ].flatMap((name) => animated.find((entry) => entry.name === name) ?? []).map(({ name, title }) => ({ name, title }));
 
+/** Each service, next to an example of it from this library. */
+const work = [
+  { ...services.web, title: "Websites", image: "/thumbs/examples/agency-site.webp", href: "/examples/agency-site" },
+  { ...services.crm, title: "CRMs", image: "/thumbs/examples/crm.webp", href: "/examples/crm" },
+  { ...services.ops, title: "Automations", image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
+];
+
 export default function Home() {
   return (
     <>
-      <Opening title="Make your site move" description={`${animated.length} free 3D and animated React components to copy and paste.`}>
+      <Opening
+        title="Your site shouldn’t sit still"
+        description={`${animated.length} free React components that move, bend, splash and spin.`}
+        line="Copy. Paste. Done."
+        detail="Every one is plain code that you keep. This keyboard too, so type on it."
+        action={
+          <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            Get this keyboard
+          </Link>
+        }
+      >
         <Link href="/components?category=motion" className={buttonVariants({ size: "lg", className: "text-sm" })}>
           Browse components
         </Link>
-        <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-          Get this keyboard
-        </Link>
+        <a href="#built-by-shifu" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+          What Shifu builds
+        </a>
       </Opening>
 
-      <section className="relative flex flex-col items-center gap-6 pt-20 text-center md:pt-28">
-        <h2 className="display px-5 text-[clamp(2.5rem,7vw,5.5rem)]! text-balance">Throw the library around</h2>
-        <Link href="/components" className={buttonVariants({ size: "lg", className: "relative z-10 text-sm" })}>
-          See all {registry.length}
+      <Inside title="Now open it up">
+        <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+          Get this chip
         </Link>
-        <LibraryWall items={wall} className="-mt-10 w-full text-left" />
-      </section>
+      </Inside>
 
-      <BuiltByShifu />
+      <Themes title="Make it look like you">
+        <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
+          <Command value={installCommand(["recipe-dashboard-overview"])} className="w-full text-left" />
+          <p>
+            One command puts this dashboard in your project.{" "}
+            <Link href="/docs" className="text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Claude Code or Cursor can run it for you.
+            </Link>
+          </p>
+        </div>
+      </Themes>
+
+      <GlassWall text={"Then break\nsomething"} items={wall}>
+        <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
+          See all {registry.length} components
+        </Link>
+      </GlassWall>
+
+      <Studio
+        title="Or have us build it"
+        description="We’re Shifu Labs, the studio that made all this. Our client work uses the same parts."
+        work={work}
+        action="Tell us what you need"
+        href={CONTACT_URL ?? "/"}
+      />
     </>
   );
 }
