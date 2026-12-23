@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
 import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { GlassWall, Opening } from "@/components/site/home/scenes";
+import { GlassWall, Inside, Opening } from "@/components/site/home/scenes";
 import { Studio } from "@/components/site/home/studio";
 import { Themes } from "@/components/site/home/themes";
 import { PageSchema } from "@/components/site/page-schema";
@@ -34,14 +34,29 @@ export default function Home() {
     <>
       <PageSchema path="/" />
 
-      <Opening title="Make your site move" description={`${animated.length} free 3D and animated React components to copy and paste.`}>
+      <Opening
+        title="Make your site move"
+        description={`${animated.length} free 3D and animated React components to copy and paste.`}
+        line="Type anything"
+        action={
+          <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            Get this keyboard
+          </Link>
+        }
+      >
         <Link href="/components?category=motion" className={buttonVariants({ size: "lg", className: "text-sm" })}>
           Browse components
         </Link>
-        <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-          Get this keyboard
-        </Link>
+        <a href="#built-by-shifu" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+          What Shifu builds
+        </a>
       </Opening>
+
+      <Inside title="See what’s inside">
+        <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+          Get this chip
+        </Link>
+      </Inside>
 
       <Themes title="Change the look, keep the code">
         <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">

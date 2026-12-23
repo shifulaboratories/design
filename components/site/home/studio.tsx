@@ -16,7 +16,7 @@ export function Studio({ title, description, work, children }: { title: string; 
       ref={root}
       id="built-by-shifu"
       style={{ "--p": 0, "--flat": flat } as React.CSSProperties}
-      className="scroll-mt-14 md:h-[240svh] md:motion-reduce:h-auto"
+      className="scroll-mt-14 md:h-[200svh] md:motion-reduce:h-auto"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-10 px-5 py-24 md:sticky md:top-0 md:min-h-svh md:gap-[min(3.5rem,5svh)] md:overflow-clip md:pt-20 md:pb-8 md:motion-reduce:static">
         <div className="flex flex-col items-center gap-4 text-center">

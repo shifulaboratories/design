@@ -41,7 +41,7 @@ export function Themes({ title, children }: { title: string; children: React.Rea
   );
 
   return (
-    <section ref={root} style={{ "--look": 0, "--rise": 0 } as React.CSSProperties} className="h-[380svh] motion-reduce:h-auto">
+    <section ref={root} style={{ "--look": 0, "--rise": 0 } as React.CSSProperties} className="h-[320svh] max-md:-mt-[16svh] motion-reduce:mt-0 motion-reduce:h-auto">
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center gap-5 overflow-clip px-5 pt-18 pb-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-20 md:gap-7">
         <h2 className="display text-center text-[clamp(2rem,min(7vw,10svh),5rem)]! text-balance">{title}</h2>
         <div className="min-h-0 w-full max-w-5xl flex-1 perspective-[1400px] motion-reduce:flex-none md:max-h-[34rem]">
