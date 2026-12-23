@@ -18,6 +18,12 @@ export const sharedLibs: SharedLib[] = [
     title: "Scene frame",
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
+  {
+    name: "solids",
+    path: "lib/solids.ts",
+    title: "Solid shapes",
+    description: "Draws hundreds of rounded 3D boxes and balls with real light, reflections and shadows in WebGL 2. The product and data scenes import it.",
+  },
 ];
 
 /** The shared helpers a component's source imports, besides lib/utils.ts, which they all use. */

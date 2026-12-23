@@ -98,6 +98,16 @@ export const a11yGuidance: Record<string, string[]> = {
   "curtain-reveal": ["Tabbing to a control behind the curtain scrolls until it is uncovered. With reduced motion the two sections follow each other."],
   "depth-timeline": ["An ordered list, oldest first. With reduced motion it is a plain column of cards."],
   "cylinder-carousel": ["Tabbing to a control inside a card turns that card to the front. With reduced motion the cards form a grid."],
+  "orbital-timeline": ["Planets are buttons in date order, and each says whether it is done, happening now or coming up. Escape closes the details and returns focus to the planet.", "With reduced motion the planets stand still and the view changes at once."],
+  "bar-chart-3d": ["The same numbers are in a table for screen readers. Arrow keys move between bars and read each one out.", "Picking one row gives a flat view, since heights are hard to compare in perspective."],
+  "voice-orb": ["The state is always written under the orb and announced. The microphone is only asked for when `start` is called."],
+  "folding-loader": ["The text is a live region, so keep steps short. With reduced motion the blocks hold one pose and the text still updates."],
+  "living-bento": ["Visuals are hidden from screen readers, so say what matters in the title and description. A button pauses every tile, and reduced motion stops them all."],
+  "agent-workflow": ["Steps are buttons, and the full list is also there as text. A pause button stops the line."],
+  flywheel: ["Stages are an ordered list. Left and right arrow keys push the wheel. With reduced motion it stands still."],
+  "exploded-chip": ["Layers are an ordered list with real headings. With reduced motion nothing is pinned and the chip is shown already apart."],
+  "pricing-3d": ["Only the side that faces the visitor can be read or reached by keyboard. With reduced motion prices swap without turning."],
+  "giant-footer": ["The giant word is decoration, so repeat your name in `note`. With reduced motion the letters stand still at full height."],
 };
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));

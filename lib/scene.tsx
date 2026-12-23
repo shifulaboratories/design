@@ -47,8 +47,11 @@ export type SceneInstance = {
   dispose?: () => void;
 };
 
-/** Returns null when the scene can't run here, such as when WebGL 2 is missing; the fallback stays up. */
-export type SceneSetup = (canvas: HTMLCanvasElement, root: HTMLElement) => SceneInstance | null;
+/**
+ * Returns null when the scene can't run here, such as when WebGL 2 is missing; the fallback stays up.
+ * Call `redraw` after changing something from outside the scene, so a paused or still one shows it too.
+ */
+export type SceneSetup = (canvas: HTMLCanvasElement, root: HTMLElement, redraw: () => void) => SceneInstance | null;
 
 type EngineOptions = {
   playing: boolean;
@@ -235,7 +238,7 @@ function createEngine(root: HTMLElement, host: HTMLElement, setup: SceneSetup, t
       if (rebuilds++ < 3) setTimeout(() => visible && (start(), kick()), 500);
     });
     resize();
-    instance = setup(canvas, root);
+    instance = setup(canvas, root, () => !raf && kick());
     failed = !instance;
     if (failed) host.replaceChildren();
     options.onReady(!failed);
