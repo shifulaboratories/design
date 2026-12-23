@@ -29,6 +29,12 @@ for (const slug of themeSlugs) {
         const preview = page.locator(`[data-theme="${slug}"]`).first();
         await expect(preview).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
+        // The demo must be running before the clock jumps, or anything it does on load happens after the jump and stays.
+        await page.waitForFunction((theme) => {
+          const demo = document.querySelector(`[data-theme="${theme}"] > :not(template, script, style)`);
+          return demo && Object.keys(demo).some((key) => key.startsWith("__reactFiber"));
+        }, slug);
+        await page.evaluate(() => new Promise((done) => setTimeout(done, 50)));
         // Well past the real loading time: the clock can't go back, and WebGL scenes draw slowly on a busy runner.
         await page.clock.pauseAt(new Date(FIXED_TIME.getTime() + 10_000));
 

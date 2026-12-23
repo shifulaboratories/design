@@ -53,6 +53,27 @@ async function load(page: Page, path: string) {
   );
 }
 
+/**
+ * Runs in the page before its own scripts. Once `__still` is set, the page's timers and frames stop firing,
+ * so every theme is checked at the same moment and not halfway through some later animation.
+ */
+const HOLD_TIMERS = `
+  window.__still = false;
+  window.__timers = { setTimeout: window.setTimeout.bind(window), requestAnimationFrame: window.requestAnimationFrame.bind(window) };
+  for (const name of ["setTimeout", "setInterval", "requestAnimationFrame"]) {
+    const native = window[name].bind(window);
+    window[name] = (fn, ...rest) => native(typeof fn === "function" ? (...args) => { if (!window.__still) fn(...args); } : fn, ...rest);
+  }
+`;
+
+/** Holds the page still from here on. */
+async function holdStill(page: Page) {
+  await page.evaluate(() => {
+    (window as unknown as { __still: boolean }).__still = true;
+    for (const a of document.getAnimations()) if (!(a instanceof CSSTransition)) a.pause();
+  });
+}
+
 /** Picks a theme the way a visitor does, and settles the preview in it. */
 async function switchTheme(page: Page, theme: string) {
   await page.evaluate((slug) => {
@@ -65,15 +86,20 @@ async function switchTheme(page: Page, theme: string) {
   await page.waitForSelector(`main [data-theme="${theme}"]`);
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const { requestAnimationFrame: frame } = (window as unknown as { __timers: Window }).__timers;
+    await new Promise((r) => frame(() => frame(r)));
     // Colours fade between themes. Jump to the end instead of waiting it out 28 times a page.
-    for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish();
+    for (const a of document.getAnimations()) {
+      if (a instanceof CSSTransition) a.finish();
+      else a.pause();
+    }
   });
 }
 
 /** Runs axe on the whole page, or on one part of it. */
 async function runAxe(page: Page, path: string, theme: string, scope?: string) {
-  await page.evaluate(`window.axe || (() => { ${axeSource} })()`);
+  // axe needs working timers when the page's own are held.
+  await page.evaluate(`window.axe || ((setTimeout) => { ${axeSource} })(window.__timers.setTimeout)`);
   const violations = await page.evaluate(async (scope) => {
     // @ts-expect-error axe is injected above
     const res = await window.axe.run(scope ?? document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] });
@@ -124,6 +150,7 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     // tsx keeps function names with a __name() helper that doesn't exist in the page.
     await context.addInitScript("window.__name = (f) => f");
+    await context.addInitScript(HOLD_TIMERS);
     await context.addInitScript(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, themeSlugs[0]] as const);
     const page = await context.newPage();
     // Make focus() behave like keyboard focus so :focus-visible applies.
@@ -146,6 +173,7 @@ async function main() {
     const path = `/components/${name}`;
     await load(page, path);
     await page.keyboard.press("Tab");
+    await holdStill(page);
     // Every theme gets axe before any gets the keyboard pass, which can leave menus and fields touched.
     for (const [i, theme] of themeSlugs.entries()) {
       if (i > 0) await switchTheme(page, theme);

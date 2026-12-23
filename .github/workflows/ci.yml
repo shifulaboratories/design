@@ -6,7 +6,7 @@ name: CI
 #  - A new push cancels the run it supersedes.
 #  - Pushes to main run only the quick checks (the PR already ran the browser checks).
 #  - Browser checks (visual snapshots, smoke tests, accessibility) open only the components the PR can
-#    affect (scripts/affected.ts), split over up to six runners, and start alongside the quick checks.
+#    affect (scripts/affected.ts), split over up to eight runners, and start alongside the quick checks.
 
 on:
   pull_request:
@@ -101,27 +101,27 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('head/package-lock.json') }}
 
+      # The runner image already has the system libraries Chromium needs.
       - name: Install
         working-directory: head
         run: |
           npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
 
-      - name: Build the PR
-        working-directory: head
-        run: npm run build
-
-      - name: Build the base branch
-        if: env.COMPONENTS != ''
+      - name: Build the PR and the base branch
         working-directory: head
         run: |
-          git worktree add --quiet ../base HEAD^1
-          if cmp -s package-lock.json ../base/package-lock.json; then
-            cp -al node_modules ../base/node_modules
-          else
-            (cd ../base && npm ci --no-audit --no-fund)
+          if [ -n "$COMPONENTS" ]; then
+            git worktree add --quiet ../base HEAD^1
+            if cmp -s package-lock.json ../base/package-lock.json; then
+              cp -al node_modules ../base/node_modules
+            else
+              (cd ../base && npm ci --no-audit --no-fund)
+            fi
+            (cd ../base && npm run build) & base=$!
           fi
-          cd ../base && npm run build
+          npm run build
+          if [ -n "$COMPONENTS" ]; then wait "$base"; fi
 
       - name: Start both builds
         run: |

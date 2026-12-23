@@ -108,6 +108,6 @@ npm start & npm run a11y
 
 ### What CI checks
 
-CI runs the same, plus the visual snapshots, once you mark the PR ready for review. `scripts/affected.ts` follows imports to find the components your change can affect, and only those are opened in a browser, split over up to six runners. A change to themes, global styles, packages or the checks themselves runs all of them. The site's own pages are always checked. `node scripts/affected.ts origin/main` lists what your branch would run.
+CI runs the same, plus the visual snapshots, once you mark the PR ready for review. `scripts/affected.ts` follows imports to find the components your change can affect, and only those are opened in a browser, split over up to eight runners. A change to themes, global styles, packages or the checks themselves runs all of them. The site's own pages are always checked. `node scripts/affected.ts origin/main` lists what your branch would run.
 
 Draft PRs and docs-only changes run nothing, a new push cancels the run before it, and pushes to main run only the quick checks. Add the `run-ci` label to run CI on a draft. Fill in the PR template's checklist.

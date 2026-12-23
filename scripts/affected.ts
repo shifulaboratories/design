@@ -18,8 +18,8 @@ type Entry = { name: string };
 type Registry = { registry: Entry[] };
 
 /** One runner per this many components, up to MAX_GROUPS. */
-const GROUP_SIZE = 25;
-const MAX_GROUPS = 6;
+const GROUP_SIZE = 20;
+const MAX_GROUPS = 8;
 
 const REGISTRY = "registry/index.ts";
 const DEMO_INDEX = "registry/demos/index.ts";
