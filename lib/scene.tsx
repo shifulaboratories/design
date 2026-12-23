@@ -47,8 +47,9 @@ export type SceneInstance = {
   dispose?: () => void;
 };
 
-/** Returns null when the scene can't run here, such as when WebGL 2 is missing; the fallback stays up. */
-export type SceneSetup = (canvas: HTMLCanvasElement, root: HTMLElement) => SceneInstance | null;
+/** Returns null when the scene can't run here, such as when WebGL 2 is missing; the fallback stays up.
+ * Call `redraw` after something changes outside the loop, like a picture that finished loading. */
+export type SceneSetup = (canvas: HTMLCanvasElement, root: HTMLElement, redraw: () => void) => SceneInstance | null;
 
 type EngineOptions = {
   playing: boolean;
@@ -235,7 +236,7 @@ function createEngine(root: HTMLElement, host: HTMLElement, setup: SceneSetup, t
       if (rebuilds++ < 3) setTimeout(() => visible && (start(), kick()), 500);
     });
     resize();
-    instance = setup(canvas, root);
+    instance = setup(canvas, root, () => !raf && kick());
     failed = !instance;
     if (failed) host.replaceChildren();
     options.onReady(!failed);
@@ -449,6 +450,8 @@ export type SceneProps = {
   stillTime?: number;
   /** Resolution cap. Lower it for heavy shaders. */
   maxDpr?: number;
+  /** Turn off only when nothing moves by itself, or when the component has its own pause button. */
+  pauseButton?: boolean;
   /** Shown until the scene starts, and instead of it where it can't run. */
   fallback?: React.ReactNode;
   /** Content on top of the scene. */
@@ -466,6 +469,7 @@ export function Scene({
   maxPitch = 1.2,
   stillTime = 4,
   maxDpr = 2,
+  pauseButton = true,
   fallback,
   children,
   className,
@@ -509,21 +513,23 @@ export function Scene({
       {fallback && <div aria-hidden className={cn("absolute inset-0 -z-10", ready && "hidden")}>{fallback}</div>}
       <div ref={host} aria-hidden className="absolute inset-0 -z-10" />
       {children}
-      <button
-        type="button"
-        onClick={() => setChoice(!playing)}
-        aria-label={playing ? "Pause motion" : "Play motion"}
-        title={playing ? "Pause motion" : "Play motion"}
-        className={cn(
-          "absolute right-3 bottom-3 z-20 grid size-8 cursor-pointer place-items-center rounded-control border border-border bg-surface text-muted transition-opacity duration-150 hover:text-foreground motion-reduce:transition-none",
-          "focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-          "opacity-0 group-focus-within/scene:opacity-100 group-hover/scene:opacity-100 pointer-coarse:opacity-100",
-        )}
-      >
-        <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="currentColor">
-          {playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M5 3l8 5-8 5z" />}
-        </svg>
-      </button>
+      {pauseButton && (
+        <button
+          type="button"
+          onClick={() => setChoice(!playing)}
+          aria-label={playing ? "Pause motion" : "Play motion"}
+          title={playing ? "Pause motion" : "Play motion"}
+          className={cn(
+            "absolute right-3 bottom-3 z-20 grid size-8 cursor-pointer place-items-center rounded-control border border-border bg-surface text-muted transition-opacity duration-150 hover:text-foreground motion-reduce:transition-none",
+            "focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "opacity-0 group-focus-within/scene:opacity-100 group-hover/scene:opacity-100 pointer-coarse:opacity-100",
+          )}
+        >
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="currentColor">
+            {playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M5 3l8 5-8 5z" />}
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
