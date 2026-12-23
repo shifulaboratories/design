@@ -71,7 +71,7 @@ async function frame(page: Page, entry: RegistryEntry) {
   if (entry.layout === "full" && entry.tags?.includes("shader")) {
     // Shader backgrounds look right at any height, so let them fill the frame.
     await setWidth(page, 960);
-    await page.evaluate(() => (document.querySelector<HTMLElement>("[class*='group/scene']")!.style.minHeight = "100vh"));
+    await page.evaluate(() => (document.querySelector<HTMLElement>("[class*='group/scene'], [data-theme] section")!.style.minHeight = "100vh"));
     return;
   }
   if (entry.layout === "full") {

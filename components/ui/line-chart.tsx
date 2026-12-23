@@ -753,11 +753,12 @@ export function AreaChart({
 
           {/* X axis labels */}
           <div className="relative mt-2 h-4 text-[11px] text-muted tabular-nums" aria-hidden>
-            {xLabels.map(({ i, label: l }) => (
+            {xLabels.map(({ i, label: l }, at) => (
               <span
                 key={i}
                 className={cn(
                   "absolute top-0 whitespace-nowrap leading-none",
+                  xLabels.length > 4 && at % 2 === 1 && i !== n - 1 && "@max-md:hidden",
                   i === 0 ? "" : i === n - 1 ? "-translate-x-full" : "-translate-x-1/2",
                 )}
                 style={{ left: `${xAt(i)}%` }}

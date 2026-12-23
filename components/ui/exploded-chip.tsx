@@ -145,7 +145,9 @@ function createChip() {
           const w = el.offsetWidth;
           const inset = wide ? f.width * 0.05 : 12;
           const x = right ? f.width - inset - w : inset;
-          el.style.transform = `translate(${(x + (right ? 1 : -1) * (1 - on) * 24).toFixed(1)}px, ${high.toFixed(1)}px) translateY(-50%)`;
+          // Held by its outer edge, so a name that changes length stays inside.
+          const outer = (right ? f.width - inset : inset) + (right ? 1 : -1) * (1 - on) * 24;
+          el.style.transform = `translate(${outer.toFixed(1)}px, ${high.toFixed(1)}px) translate(${right ? "-100%" : "0"}, -50%)`;
           el.style.opacity = on.toFixed(3);
           const line = lines[i];
           const end = right ? x - 10 : x + w + 10;

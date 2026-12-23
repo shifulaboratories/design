@@ -81,7 +81,7 @@ export function MediaExpansionHero({
     <section
       ref={ref}
       style={{ "--p": 0, "--screens": screens, "--z": phase(0.04, 0.72), "--end": phase(0.74, 0.92) } as React.CSSProperties}
-      className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
+      className={cn("@container h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
     >
       <div className="@container-size sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip [--h:42cqh] [--out-x:0cqw] [--out-y:60cqh] [--turn:0deg] [--w:62cqw] motion-reduce:static motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-col motion-reduce:pt-14 motion-reduce:[container-type:normal] @3xl:[--h:46cqh] @3xl:[--out-x:58cqw] @3xl:[--out-y:0cqh] @3xl:[--turn:-28deg] @3xl:[--w:21cqw]">
         <div

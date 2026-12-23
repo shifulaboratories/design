@@ -363,9 +363,9 @@ export function Keyboard3d({ text, as: Heading = "h2", description, typing = tru
   const setup = React.useMemo(() => keyboard(text, Math.max(maxLength, text.length), setShown), [text, maxLength]);
 
   return (
-    <div data-typing={typing} className={cn("flex w-full flex-col items-center", className)}>
+    <div data-typing={typing} className={cn("@container flex w-full flex-col items-center", className)}>
       <div className="relative z-10 flex flex-col items-center gap-3 px-5 text-center">
-        <Heading className="display text-4xl text-balance md:text-6xl">
+        <Heading className="display text-[clamp(2.25rem,1.4rem+3.6cqi,3.75rem)] text-balance">
           <span className="sr-only">{text}</span>
           {/* The full headline holds the space, so nothing below moves while it types. */}
           <span aria-hidden className="grid">
@@ -384,7 +384,7 @@ export function Keyboard3d({ text, as: Heading = "h2", description, typing = tru
         drag
         yaw={-0.2}
         maxPitch={0.42}
-        className="-mt-4 h-[clamp(17rem,46vw,31rem)] w-full max-w-6xl"
+        className="-mt-4 h-[clamp(17rem,46cqi,31rem)] w-full max-w-6xl"
       />
     </div>
   );

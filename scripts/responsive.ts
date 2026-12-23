@@ -7,6 +7,8 @@
  *   npm run responsive -- examples             # just the example pages
  *   npm run responsive -- hero --shots         # also save a picture of each width to .visual/responsive
  *
+ * COMPONENTS=hero,data-grid does the same as naming them. RESPONSIVE_CONCURRENCY sets how many pages run at once (4).
+ *
  * Each demo is loaded once and put through five passes:
  *   slot   the window stays 1440px wide and the component's box goes from 280px to 1440px, the way a
  *          sidebar or a grid column squeezes it. Anything that asks the window for its size, instead of
@@ -50,7 +52,8 @@ const PAGES = [320, 390, 768, 1024, 1440];
 const args = process.argv.slice(2);
 const shots = args.includes("--shots");
 const examples = [...templates, ...recipes].map((x) => `examples/${x.slug}`);
-const only = args.filter((a) => !a.startsWith("--")).flatMap((a) => (a === "examples" ? examples : [a]));
+const named = [...args.filter((a) => !a.startsWith("--")), ...(process.env.COMPONENTS ?? "").split(",").map((n) => n.trim()).filter(Boolean)];
+const only = named.flatMap((a) => (a === "examples" ? examples : [a]));
 const all = [...registry.map((e) => e.name), ...examples];
 const unknown = only.filter((n) => !all.includes(n));
 if (unknown.length) throw new Error(`Unknown components: ${unknown.join(", ")}`);
