@@ -391,7 +391,8 @@ function createEngine(root: HTMLElement, host: HTMLElement, setup: SceneSetup, t
       if (visible) start();
       kick();
     },
-    { rootMargin: "120px" },
+    // Early enough that a scene is drawn before it scrolls into view.
+    { rootMargin: "50%" },
   );
   seen.observe(root);
   const sized = new ResizeObserver(() => !raf && kick());
