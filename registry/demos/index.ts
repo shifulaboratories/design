@@ -102,6 +102,12 @@ const demos: Record<string, ComponentType> = {
   "image-trail": dynamic(() => import("./image-trail")),
   "confetti-burst": dynamic(() => import("./confetti-burst")),
   // Motion: backgrounds and transitions
+  "aurora-background": dynamic(() => import("./aurora-background")),
+  "animated-beams": dynamic(() => import("./animated-beams")),
+  "dot-wave": dynamic(() => import("./dot-wave")),
+  "meteor-field": dynamic(() => import("./meteor-field")),
+  "page-peel": dynamic(() => import("./page-peel")),
+  "expanding-card": dynamic(() => import("./expanding-card")),
   // Motion: heroes
   "media-expansion-hero": dynamic(() => import("./media-expansion-hero")),
   "scroll-morph-hero": dynamic(() => import("./scroll-morph-hero")),
