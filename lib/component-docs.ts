@@ -70,6 +70,45 @@ export const a11yGuidance: Record<string, string[]> = {
     "Renders `role=\"switch\"` with `aria-checked`, toggled with Space, Enter, a click or a drag.",
     "`label` is required, because the text beside it isn't linked to the switch.",
   ],
+  "squish-button": [
+    "A real `<button>` whose label stays in the page as text. The bending copy you see is a picture of it.",
+    "Space and Enter dent it in the middle. With reduced motion it dents but doesn't wobble.",
+  ],
+  "shred-button": [
+    "Focus stays on the same button while it changes from delete to undo, and a status message says how long there is to undo.",
+    "Five seconds is short for some people. Raise `undoWindow`, or keep deleted items somewhere they can be found again.",
+    "The strips are hidden from screen readers, so the item isn't read out many times.",
+  ],
+  "string-slider": [
+    "A real `<input type=\"range\">` with a visible label. Pulling and strumming are extras; the arrow keys do the job.",
+    "`sound` is off by default. Turn it on only from a control people can see.",
+  ],
+  "metal-dial": [
+    "A real `<input type=\"range\">` sits under the knob, so arrow keys, Page Up, Home and End work and it reads as a slider.",
+    "The scroll wheel turns it only after it has been clicked or focused, so scrolling the page never changes the value.",
+  ],
+  "pull-cord": [
+    "The end of the cord is a `role=\"switch\"` button. Click it, or press Space or Enter, and the cord pulls itself.",
+    "The room is dark in every theme, so give the content underneath light text.",
+  ],
+  "drum-picker": [
+    "Each drum is a `role=\"spinbutton\"` that reads its value. Use Up and Down, Home and End, or type the first letters.",
+    "The scroll wheel turns a drum only once it is focused.",
+  ],
+  "padlock-code": [
+    "One text input with `autocomplete=\"one-time-code\"`, so pasting and codes offered by the phone both work.",
+    "Checking, wrong and unlocked are announced as text, not only shown by the lock.",
+  ],
+  "flashlight-password": [
+    "The eye is a toggle button named \"Show password\". With no pointer over the field, the beam lights the whole password.",
+    "A normal password input, so password managers and `autocomplete` work.",
+  ],
+  "sun-slider": [
+    "A real `<input type=\"range\">` that reads out the time, like \"5:15 PM\". Arrow keys move it one step.",
+  ],
+  "face-rating": [
+    "A real `<input type=\"range\">` that reads out the name of the score. The face is hidden from screen readers.",
+  ],
   "morphing-dialog": [
     "Moves focus into the window, keeps Tab inside, closes on Escape and returns focus to the button.",
   ],

@@ -1,0 +1,9 @@
+{
+  "seconds": 5.6,
+  "start": 0.5,
+  "steps": [
+    {"at": 0.2, "move": "[data-theme] button", "for": 0.4},
+    {"at": 0.7, "click": "[data-theme] button"},
+    {"at": 3.9, "click": "[data-theme] button"}
+  ]
+}
