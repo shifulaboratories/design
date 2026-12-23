@@ -30,6 +30,17 @@ export const sharedLibs: SharedLib[] = [
     path: "lib/menu.ts",
     title: "Full-screen menu helper",
     description: "A hook for opening and closing a full-screen menu, with Escape, focus and scroll locking. The full-screen menus import it.",
+    name: "rope",
+    path: "lib/rope.ts",
+    title: "Rope helper",
+    description: "Strings, straps, cables and chains that swing, sag and can be pulled about, in 2D or 3D. The hanging and cable components import it.",
+  },
+  {
+    name: "bodies",
+    path: "lib/bodies.ts",
+    title: "Solid bodies",
+    description: "Boxes and balls that fall, stack, topple and collide in 3D, fall asleep at rest and can play time backwards. Made to be drawn with the solid shapes helper.",
+    needs: ["scene", "solids"],
   },
   {
     name: "motion",

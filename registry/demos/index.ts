@@ -103,6 +103,17 @@ const demos: Record<string, ComponentType> = {
   "page-deck": dynamic(() => import("./page-deck")),
   "metro-map": dynamic(() => import("./metro-map")),
   "ripple-rail": dynamic(() => import("./ripple-rail")),
+  // Motion: physics toys
+  "lanyard-badge": dynamic(() => import("./lanyard-badge")),
+  "patch-cables": dynamic(() => import("./patch-cables")),
+  "swinging-lamp": dynamic(() => import("./swinging-lamp")),
+  "jelly-pile": dynamic(() => import("./jelly-pile")),
+  "wrecking-ball": dynamic(() => import("./wrecking-ball")),
+  "domino-run": dynamic(() => import("./domino-run")),
+  "pin-art": dynamic(() => import("./pin-art")),
+  "gravity-sheet": dynamic(() => import("./gravity-sheet")),
+  "balloon-bunch": dynamic(() => import("./balloon-bunch")),
+  "iron-filings": dynamic(() => import("./iron-filings")),
   // Motion: 3D cards and objects
   "tilt-card": dynamic(() => import("./tilt-card")),
   "flip-card": dynamic(() => import("./flip-card")),

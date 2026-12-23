@@ -1,0 +1,7 @@
+{
+  "seconds": 5,
+  "steps": [
+    { "at": 0.4, "drag": ["[data-port='phone'] [data-socket]", "[data-port='tel'] [data-socket]"], "for": 1.2 },
+    { "at": 2.4, "drag": ["[data-port='company'] [data-socket]", "[data-port='account'] [data-socket]"], "for": 1.2 }
+  ]
+}

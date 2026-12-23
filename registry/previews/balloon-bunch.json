@@ -1,0 +1,7 @@
+{
+  "seconds": 5,
+  "steps": [
+    {"at": 0.6, "click": "button:has-text('Pop')"},
+    {"at": 2.2, "click": "button:has-text('Pop')"}
+  ]
+}
