@@ -2,35 +2,19 @@
 
 /**
  * The live scenes on the home page, each one a component from the library. The page opens on the keyboard;
- * the chip and the wall load as they come near the screen.
+ * the rest load as they come near the screen.
  */
 import * as React from "react";
 import dynamic from "next/dynamic";
 import { buttonVariants } from "@/components/ui/button";
 import { Keyboard3d } from "@/components/ui/keyboard-3d";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { phase, useScrollProgress } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { phase, useScrollProgress, useScrollScene } from "@/lib/motion";
+import { Stage } from "./stage";
 
 const ExplodedChip = dynamic(() => import("@/components/ui/exploded-chip").then((m) => m.ExplodedChip));
+const ShatteredGlass = dynamic(() => import("@/components/ui/shattered-glass").then((m) => m.ShatteredGlass));
 const InfiniteCanvas = dynamic(() => import("@/components/ui/infinite-canvas").then((m) => m.InfiniteCanvas));
-
-/** Holds a scene's space until it is about a screen away, then loads and keeps it. */
-function Stage({ className, children }: { className: string; children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [near, setNear] = React.useState(false);
-  React.useEffect(() => {
-    if (near || !ref.current) return;
-    const seen = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "900px 0px" });
-    seen.observe(ref.current);
-    return () => seen.disconnect();
-  }, [near]);
-  return (
-    <div ref={ref} className={className}>
-      {near && children}
-    </div>
-  );
-}
 
 /**
  * The keyboard, then the chip inside it. Scrolling flies the camera into the keys, and the chip rises
@@ -91,20 +75,44 @@ export function Opening({ title, description, children }: { title: string; descr
   );
 }
 
-export function LibraryWall({ items, className }: { items: { name: string; title: string }[]; className?: string }) {
+/**
+ * A pane of glass with the whole library behind it. It breaks where you click, and scrolling blows it
+ * out of the way, which leaves the wall to throw around.
+ */
+export function GlassWall({ text, items, children }: { text: string; items: { name: string; title: string }[]; children: React.ReactNode }) {
+  const root = React.useRef<HTMLElement>(null);
+  const blown = React.useRef(0);
   const pictures = React.useMemo(
     () => items.map(({ name, title }) => ({ src: `/thumbs/shifu/${name}.webp`, alt: title, title, href: `/components/${name}` })),
     [items],
   );
+  useScrollScene(root, { rest: 0, onProgress: (p) => {
+    blown.current = Math.max(0, (p - 0.2) / 0.42);
+    // Once it is gone, clicks and focus belong to the wall.
+    root.current?.style.setProperty("--glass", p > 0.66 ? "hidden" : "visible");
+  } });
   return (
-    <Stage className={cn("h-svh min-h-[32rem]", className)}>
-      {/* Fades out at the top and bottom, so the wall has no edge. */}
-      <InfiniteCanvas
-        label="Animated components"
-        items={pictures}
-        size={300}
-        className="h-full mask-[linear-gradient(transparent,black_18%,black_80%,transparent)]"
-      />
-    </Stage>
+    <section ref={root} style={{ "--p": 0 } as React.CSSProperties} className="h-[260svh] motion-reduce:h-auto">
+      <Stage className="sticky top-0 h-svh min-h-[32rem] overflow-clip motion-reduce:static motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-col">
+        <div style={{ opacity: `calc(0.18 + ${phase(0.18, 0.45)} * 0.82)` }} className="h-full motion-reduce:h-svh motion-reduce:opacity-100!">
+          {/* Fades out at the top and bottom, so the wall has no edge. */}
+          <InfiniteCanvas
+            label="Animated components"
+            items={pictures}
+            size={300}
+            className="h-full mask-[linear-gradient(transparent,black_18%,black_74%,transparent)]"
+          />
+        </div>
+        <div
+          style={{ opacity: `calc(1 - ${phase(0.5, 0.66)})`, visibility: `var(--glass, visible)` as React.CSSProperties["visibility"] }}
+          className="absolute inset-0 motion-reduce:static motion-reduce:order-first"
+        >
+          <ShatteredGlass text={text} breakAfter={null} progress={blown} className="h-full [&_[role=group]]:h-full motion-reduce:[&_[role=group]]:h-[30rem]" />
+        </div>
+        <div style={{ opacity: phase(0.55, 0.7) }} className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-10 motion-reduce:static motion-reduce:opacity-100! *:pointer-events-auto">
+          {children}
+        </div>
+      </Stage>
+    </section>
   );
 }

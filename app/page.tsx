@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
-import { BuiltByShifu } from "@/components/site/built-by-shifu";
+import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { LibraryWall, Opening } from "@/components/site/home/scenes";
+import { GlassWall, Opening } from "@/components/site/home/scenes";
+import { Studio } from "@/components/site/home/studio";
+import { Themes } from "@/components/site/home/themes";
 import { PageSchema } from "@/components/site/page-schema";
+import { installCommand } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
+import { services, WORK_WITH_US_URL } from "@/lib/showcase";
 import { registry } from "@/registry";
 
 export const metadata: Metadata = pageMetadata("/");
@@ -17,6 +21,13 @@ const wall = [
   "contour-map", "product-spinner", "liquid-glass", "logo-3d", "portal-hero", "dither-wave",
   "xray-hero", "cube-switcher", "liquid-blob", "film-strip", "bar-chart-3d", "water-caustics",
 ].flatMap((name) => animated.find((entry) => entry.name === name) ?? []).map(({ name, title }) => ({ name, title }));
+
+/** Each service, next to an example of it from this library. */
+const work = [
+  { ...services.web, image: "/thumbs/examples/agency-site.webp", href: "/examples/agency-site" },
+  { ...services.crm, image: "/thumbs/examples/crm.webp", href: "/examples/crm" },
+  { ...services.ops, image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
+];
 
 export default function Home() {
   return (
@@ -32,15 +43,29 @@ export default function Home() {
         </Link>
       </Opening>
 
-      <section className="relative flex flex-col items-center gap-6 pt-20 text-center md:pt-28">
-        <h2 className="display px-5 text-[clamp(2.5rem,7vw,5.5rem)]! text-balance">Throw the library around</h2>
-        <Link href="/components" className={buttonVariants({ size: "lg", className: "relative z-10 text-sm" })}>
-          See all {registry.length}
-        </Link>
-        <LibraryWall items={wall} className="-mt-10 w-full text-left" />
-      </section>
+      <Themes title="Change the look, keep the code">
+        <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
+          <Command value={installCommand(["recipe-dashboard-overview"])} className="w-full text-left" />
+          <p>
+            One command adds it to your project.{" "}
+            <Link href="/docs" className="text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Claude Code and Cursor can install it too.
+            </Link>
+          </p>
+        </div>
+      </Themes>
 
-      <BuiltByShifu />
+      <GlassWall text={"Go on,\nbreak it"} items={wall}>
+        <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
+          See all {registry.length} components
+        </Link>
+      </GlassWall>
+
+      <Studio title="Want it built for you?" description="Shifu Labs is the studio behind the library. We build websites, CRMs and internal tools with these same parts." work={work}>
+        <a href={WORK_WITH_US_URL} className={buttonVariants({ size: "lg", className: "text-sm" })}>
+          Email Shifu
+        </a>
+      </Studio>
     </>
   );
 }

@@ -23,6 +23,8 @@ export type ShatteredGlassProps = {
   hold?: number;
   /** About how many pieces it breaks into. */
   pieces?: number;
+  /** A ref from 0 (whole) to 1 (blown apart). Set it as the page scrolls to tie the break to scrolling. */
+  progress?: React.RefObject<number>;
   className?: string;
 };
 
@@ -164,7 +166,7 @@ function turnMatrix([x, y, z]: readonly number[], a: number) {
   return [t * x * x + c, t * x * y + s * z, t * x * z - s * y, t * x * y - s * z, t * y * y + c, t * y * z + s * x, t * x * z + s * y, t * y * z - s * x, t * z * z + c];
 }
 
-const pane = (text: string, breakAfter: number | null, hold: number, pieces: number): SceneSetup => (canvas, root) => {
+const pane = (text: string, breakAfter: number | null, hold: number, pieces: number, progress?: React.RefObject<number>): SceneSetup => (canvas, root) => {
   const made = createProgram(canvas, vertex, fragment);
   if (!made) return null;
   const { gl, program, set, dispose } = made;
@@ -284,15 +286,16 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
+      const blown = f.still ? 0 : (progress?.current ?? 0);
       const posed = shards.map((s) => {
         // The still picture is just cracked: the pieces have barely moved.
-        const away = f.still ? 0.075 : spread(since - s.delay);
-        const falling = f.still ? 0 : -0.045 * Math.min(since, hold + 0.6) ** 2 * Math.min(1, away);
+        const away = f.still ? 0.075 : Math.max(spread(since - s.delay), blown * 3.4);
+        const falling = f.still ? 0 : -0.045 * Math.min(since, hold + 0.6) ** 2 * Math.min(1, away) - blown * blown * 0.9;
         return { s, away, move: [s.fly[0] * away, s.fly[1] * away + falling, s.fly[2] * away] as const };
       });
       // Glass is see-through, so the pieces are drawn from the back to the front.
       posed.sort((p, q) => p.move[2] - q.move[2]);
-      const apart = f.still ? 0.8 : Math.min(1, spread(since) * 6);
+      const apart = f.still ? 0.8 : Math.min(1, Math.max(spread(since), blown) * 6);
       for (const { s, away, move } of posed) {
         gl.uniformMatrix3fv(uSpin, false, turnMatrix(s.axis, s.spin * away * 1.5));
         set("uCentre", [s.x, s.y]);
@@ -317,8 +320,8 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
   };
 };
 
-export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hold = 1.5, pieces = 80, className }: ShatteredGlassProps) {
-  const setup = React.useMemo(() => pane(text, breakAfter, hold, pieces), [text, breakAfter, hold, pieces]);
+export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hold = 1.5, pieces = 80, progress, className }: ShatteredGlassProps) {
+  const setup = React.useMemo(() => pane(text, breakAfter, hold, pieces, progress), [text, breakAfter, hold, pieces, progress]);
   return (
     <div className={cn("relative isolate w-full overflow-hidden", className)}>
       {/* Colour behind the glass, so there is something to see through it. */}
