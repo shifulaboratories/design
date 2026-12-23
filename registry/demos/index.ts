@@ -59,6 +59,22 @@ const demos: Record<string, ComponentType> = {
   "date-picker": dynamic(() => import("./date-picker")),
   "file-upload": dynamic(() => import("./file-upload")),
   "multi-step-form": dynamic(() => import("./multi-step-form")),
+  // Motion: 3D cards and objects
+  "tilt-card": dynamic(() => import("./tilt-card")),
+  "flip-card": dynamic(() => import("./flip-card")),
+  "card-stack": dynamic(() => import("./card-stack")),
+  "holographic-card": dynamic(() => import("./holographic-card")),
+  "exploded-layers": dynamic(() => import("./exploded-layers")),
+  "folding-panel": dynamic(() => import("./folding-panel")),
+  "cube-switcher": dynamic(() => import("./cube-switcher")),
+  "credit-card": dynamic(() => import("./credit-card")),
+  "device-mockup": dynamic(() => import("./device-mockup")),
+  "product-spinner": dynamic(() => import("./product-spinner")),
+  // Motion: 3D scenes
+  // Motion: scroll effects
+  // Motion: text and numbers
+  // Motion: buttons and cursor
+  // Motion: backgrounds and transitions
 };
 
 /** One component's demo. Still rendered on the server. */

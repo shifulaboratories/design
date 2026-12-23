@@ -4,6 +4,7 @@
  * (related components, usage fallback, Markdown for agents).
  */
 import { categories, getEntry, registry, type RegistryEntry } from "@/registry";
+import { sharedLibs } from "@/registry/libs";
 
 export type PropDoc = {
   name: string;
@@ -75,6 +76,9 @@ export const a11yGuidance: Record<string, string[]> = {
 
 const tagsOf = (e: RegistryEntry) => new Set((e.tags ?? []).map((t) => t.toLowerCase()));
 
+/** Shared helper files, besides lib/utils.ts, that have to be copied along with a component. */
+export const libsImported = (docs: ComponentDocs) => sharedLibs.filter((l) => docs.imports.includes(`@/lib/${l.name}`));
+
 /** Components that this one uses, that use it, and the closest siblings by tag overlap. */
 export function relatedComponents(name: string, limit = 4) {
   const entry = getEntry(name);
@@ -135,6 +139,7 @@ export function componentMarkdown(docs: ComponentDocs, opts: { site: string; dem
     `${h} ${e.title} (\`${e.name}\`)`,
     `${e.description}${e.useWhen ? ` Use when: ${e.useWhen}` : ""}`,
     `Category: ${cat}. Page: ${opts.site}/components/${e.name}. Install: \`npx shadcn@latest add ${opts.site}/r/${e.name}.json\``,
+    ...libsImported(docs).map((l) => `Also needs ${l.path} (the install command adds it): ${opts.site}/r/${l.name}.json`),
     "",
     `${h}# Usage`,
     "```tsx",

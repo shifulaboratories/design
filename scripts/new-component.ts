@@ -2,9 +2,11 @@
  * Scaffolds a component in the agent-friendly format.
  *
  *   npm run new:component -- <name> [--category app] [--theme cobalt] [--title "Deal card"]
+ *   npm run new:component -- <name> --category motion --group "scroll effects"
  *
  * Writes components/ui/<name>.tsx and registry/demos/<name>.tsx from templates/component/,
  * registers the demo in registry/demos/index.ts and adds a registry entry with TODO metadata.
+ * --group puts both under that comment ("// Motion: scroll effects") instead of at the end of the file.
  * Fill in the TODOs, then run `npm run check:components`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,7 +18,7 @@ import { themes } from "../lib/themes";
 const ROOT = join(__dirname, "..");
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { category: { type: "string", default: "app" }, theme: { type: "string" }, title: { type: "string" } },
+  options: { category: { type: "string", default: "app" }, theme: { type: "string" }, title: { type: "string" }, group: { type: "string" } },
 });
 
 const name = positionals[0];
@@ -43,22 +45,35 @@ const fill = (tmpl: string) =>
     .replace("__PURPOSE__", "TODO one line: what it is and what it shows.")
     .replace("__USE_WHEN__", "TODO one line: the situation an agent should pick this for.");
 
+/** Adds a line at the end of the list, or at the end of the --group comment's block. */
+function insert(src: string, listEnd: number, line: string) {
+  let at = listEnd;
+  if (values.group) {
+    const comment = src.slice(0, listEnd).lastIndexOf(`: ${values.group}\n`);
+    const last = src.slice(0, listEnd).endsWith(`: ${values.group}`);
+    if (comment === -1 && !last) die(`No "// …: ${values.group}" comment to put it under`);
+    const next = last ? -1 : src.indexOf("\n  //", comment);
+    if (next !== -1 && next < listEnd) at = next;
+  }
+  return `${src.slice(0, at)}\n${line}${src.slice(at)}`;
+}
+
+// Work out both lists first, so a wrong --group leaves nothing half-written.
+const demoIndexPath = join(ROOT, "registry/demos/index.ts");
+const demoIndexSrc = readFileSync(demoIndexPath, "utf8");
+const demoIndex = insert(demoIndexSrc, demoIndexSrc.indexOf("\n};\n"), `  "${name}": dynamic(() => import("./${name}")),`);
+
+const registryPath = join(ROOT, "registry/index.ts");
+const registrySrc = readFileSync(registryPath, "utf8");
+const theme = values.theme ? `, theme: "${values.theme}"` : "";
+const line = `  { name: "${name}", title: "${title}", category: "${values.category}", description: "TODO one sentence for the gallery card.", tags: ["TODO"], useWhen: "TODO one sentence telling an agent when to pick this."${theme} },`;
+const registryIndex = insert(registrySrc, registrySrc.indexOf("\n];", registrySrc.indexOf("export const registry")), line);
+
 writeFileSync(componentPath, fill("component.tsx.tmpl"));
 writeFileSync(demoPath, fill("demo.tsx.tmpl"));
 
-// registry/demos/index.ts: entry before the closing brace of `demos`.
-const demoIndexPath = join(ROOT, "registry/demos/index.ts");
-const demoIndex = readFileSync(demoIndexPath, "utf8").replace(/\n};\n/, `\n  "${name}": dynamic(() => import("./${name}")),\n};\n`);
 writeFileSync(demoIndexPath, demoIndex);
-
-// registry/index.ts: entry before the closing bracket of `registry`.
-const registryPath = join(ROOT, "registry/index.ts");
-const registrySrc = readFileSync(registryPath, "utf8");
-const start = registrySrc.indexOf("export const registry");
-const end = registrySrc.indexOf("\n];", start);
-const theme = values.theme ? `, theme: "${values.theme}"` : "";
-const line = `  { name: "${name}", title: "${title}", category: "${values.category}", description: "TODO one sentence for the gallery card.", tags: ["TODO"], useWhen: "TODO one sentence telling an agent when to pick this."${theme} },`;
-writeFileSync(registryPath, `${registrySrc.slice(0, end)}\n${line}${registrySrc.slice(end)}`);
+writeFileSync(registryPath, registryIndex);
 
 console.log(`Created
   components/ui/${name}.tsx

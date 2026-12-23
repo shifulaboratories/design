@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { registry } from "../registry/index";
+import { libsUsed, sharedLibs } from "../registry/libs";
+import { clamp, damp, lerp } from "../lib/motion";
+
+// Written by `npm run registry`, which `npm test` runs first.
+const item = (name: string) => JSON.parse(readFileSync(join(__dirname, "../public/r", `${name}.json`), "utf8"));
+
+test("shared helpers are served, and exactly the components that import them depend on them", () => {
+  for (const lib of sharedLibs) assert.equal(item(lib.name).files[0].path, lib.path);
+  for (const e of registry) {
+    const { files, registryDependencies } = item(e.name);
+    const used = libsUsed(files[0].content);
+    for (const lib of sharedLibs)
+      assert.equal(registryDependencies.some((d: string) => d.endsWith(`/r/${lib.name}.json`)), used.includes(lib), `${e.name} and ${lib.name}`);
+  }
+  assert.deepEqual(libsUsed(item("tilt-card").files[0].content).map((l) => l.name), ["motion"]);
+});
+
+test("shared helpers don't share a name with a component", () => {
+  for (const lib of sharedLibs) assert.ok(!registry.some((e) => e.name === lib.name), lib.name);
+});
+
+test("damp lands in the same place at any frame rate", () => {
+  let slow = 0;
+  let fast = 0;
+  for (let i = 0; i < 30; i++) slow = damp(slow, 1, 8, 1 / 30);
+  for (let i = 0; i < 120; i++) fast = damp(fast, 1, 8, 1 / 120);
+  assert.ok(Math.abs(slow - fast) < 1e-9);
+  assert.equal(clamp(3), 1);
+  assert.equal(clamp(-3, -2, 2), -2);
+  assert.equal(lerp(10, 20, 0.25), 12.5);
+});

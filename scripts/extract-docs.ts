@@ -152,7 +152,7 @@ export function a11yFacts(src: string): string[] {
   if (/<button\b/.test(src)) facts.push("Interactive parts are native `<button>` elements, so they work with Tab, Enter and Space.");
   if (/<label\b|htmlFor=/.test(src)) facts.push("Form controls have visible `<label>`s tied to their inputs.");
   if (/focus-visible:/.test(src)) facts.push("Shows a visible focus ring on keyboard focus.");
-  if (/motion-reduce:|prefers-reduced-motion/.test(src)) facts.push("Turns off its animation for people who prefer reduced motion.");
+  if (/motion-reduce:|prefers-reduced-motion|useReducedMotion|usePointer|useFrame/.test(src)) facts.push("Turns off its animation for people who prefer reduced motion.");
   if (/<svg\b/.test(src) && /role=["']img["']|<title>|aria-label=/.test(src)) facts.push("Charts and graphics carry a text alternative.");
   return facts;
 }

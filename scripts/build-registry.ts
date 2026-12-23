@@ -10,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { categories, registry } from "../registry/index";
+import { libsUsed, sharedLibs } from "../registry/libs";
 import { portable, themes, themeTokens } from "../lib/themes";
 import { templateTarget, templates } from "../registry/templates";
 import { recipes } from "../registry/recipes/index";
@@ -98,6 +99,16 @@ async function main() {
     files: [{ path: "lib/utils.ts", type: "registry:lib", content: read("lib/utils.ts") }],
   });
 
+  // Helpers only some components need, like the animation hooks
+  for (const lib of sharedLibs)
+    write(lib.name, {
+      type: "registry:lib",
+      title: lib.title,
+      description: lib.description,
+      dependencies: [],
+      files: [{ path: lib.path, type: "registry:lib", content: read(lib.path) }],
+    });
+
   // Themes
   for (const theme of themes) {
     const light: Record<string, string> = {};
@@ -123,7 +134,7 @@ async function main() {
       title: entry.title,
       description: entry.description,
       dependencies: entry.dependencies ?? [],
-      registryDependencies: [url("utils"), ...(entry.registryDependencies ?? []).map(url)],
+      registryDependencies: [url("utils"), ...libsUsed(source).map((l) => url(l.name)), ...(entry.registryDependencies ?? []).map(url)],
       files: [{ path: `components/ui/${entry.name}.tsx`, type: "registry:ui", content: source }],
       meta: { category: entry.category, tags: entry.tags ?? [], useWhen: entry.useWhen, theme: entry.theme },
     });
