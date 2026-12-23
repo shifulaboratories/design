@@ -106,6 +106,7 @@ async function main() {
       title: lib.title,
       description: lib.description,
       dependencies: [],
+      registryDependencies: libsUsed(read(lib.path)).map((l) => url(l.name)).concat(/@\/lib\/utils/.test(read(lib.path)) ? url("utils") : []),
       files: [{ path: lib.path, type: "registry:lib", content: read(lib.path) }],
     });
 
