@@ -12,17 +12,13 @@ import { keyboardKeys } from "@/components/ui/keyboard-3d";
 import { clamp, lerp } from "@/lib/motion";
 import { createProgram, fullScreenVertex, mix, Scene, seeded, type SceneSetup } from "@/lib/scene";
 import { apply, compose, isDark, spin, type Turn, type Vec3 } from "@/lib/solids";
+import { keyboardLens, PITCH, spotIn, YAW } from "./keyboard-case";
 
 const ramp = (from: number, to: number, v: number) => {
   const t = clamp((v - from) / (to - from));
   return t * t * (3 - 2 * t);
 };
 
-/** The keyboard's camera, from components/ui/keyboard-3d.tsx. */
-const YAW = -0.2;
-const PITCH = 0.92;
-const ZOOM = 3.4;
-const LIFT = 0.06;
 /** The keyboard seen from above: how much of it the texture covers, in key widths. */
 const PLAN = [13.2, 5.2] as const;
 const DROPS = 10;
@@ -177,11 +173,6 @@ const mark =
     let splash = 9;
     let gone = 0;
 
-    const spot = (el: HTMLElement | null | undefined) => {
-      const a = root.getBoundingClientRect(), b = el?.getBoundingClientRect() ?? a;
-      return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, width: b.width, height: b.height };
-    };
-
     return {
       draw(f) {
         const p = f.still ? 0 : flight.current;
@@ -194,11 +185,9 @@ const mark =
         if (gone > 0.6) return;
 
         // The camera looks through the middle of the mark, then through the middle of the keyboard.
-        const a = spot(logo.current), b = spot(keyboard.current?.querySelector<HTMLElement>("[role=group]"));
+        const a = spotIn(root, logo.current), { far, scale, x, y } = keyboardLens(spotIn(root, keyboard.current));
         const move = ramp(0, 0.5, p);
-        const far = Math.max(15, (24.5 * b.height) / b.width);
-        const middle = [lerp(a.x, b.x, move), lerp(a.y, b.y - (LIFT * b.height) / 2, move)];
-        const scale = (b.height * ZOOM) / 2;
+        const middle = [lerp(a.x, x, move), lerp(a.y, y, move)];
         const size = Math.min(a.width, a.height) / 2;
         const unit = (size * far) / scale;
 

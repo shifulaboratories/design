@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
 import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { GlassWall, Inside, Opening } from "@/components/site/home/scenes";
+import { GlassWall, Opening } from "@/components/site/home/scenes";
 import { Studio } from "@/components/site/home/studio";
 import { Themes } from "@/components/site/home/themes";
 import { PageSchema } from "@/components/site/page-schema";
@@ -39,9 +39,15 @@ export default function Home() {
         description={`${animated.length} free React components that move, bend, splash and spin.`}
         line="Copy. Paste. Done."
         detail="Every one is plain code that you keep. This keyboard too, so type on it."
-        action={
+        inside="Now open it up"
+        keyboardLink={
           <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
             Get this keyboard
+          </Link>
+        }
+        chipLink={
+          <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            Get this chip
           </Link>
         }
       >
@@ -52,12 +58,6 @@ export default function Home() {
           What Shifu builds
         </a>
       </Opening>
-
-      <Inside title="Now open it up">
-        <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-          Get this chip
-        </Link>
-      </Inside>
 
       <Themes title="Make it look like you">
         <div className="flex w-full max-w-2xl flex-col items-center gap-3 text-center text-sm text-muted">
