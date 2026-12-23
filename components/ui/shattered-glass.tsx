@@ -25,6 +25,8 @@ export type ShatteredGlassProps = {
   pieces?: number;
   /** A ref from 0 (whole) to 1 (blown apart). Set it as the page scrolls to tie the break to scrolling. */
   progress?: React.RefObject<number>;
+  /** Lays the glass exactly over this element, such as a screen, so pieces can fly past its edges. By default it hangs in the middle. */
+  pane?: React.RefObject<HTMLElement | null>;
   className?: string;
 };
 
@@ -166,7 +168,7 @@ function turnMatrix([x, y, z]: readonly number[], a: number) {
   return [t * x * x + c, t * x * y + s * z, t * x * z - s * y, t * x * y - s * z, t * y * y + c, t * y * z + s * x, t * x * z + s * y, t * y * z - s * x, t * z * z + c];
 }
 
-const pane = (text: string, breakAfter: number | null, hold: number, pieces: number, progress?: React.RefObject<number>): SceneSetup => (canvas, root) => {
+const glass = (text: string, breakAfter: number | null, hold: number, pieces: number, progress?: React.RefObject<number>, pane?: React.RefObject<HTMLElement | null>): SceneSetup => (canvas, root) => {
   const made = createProgram(canvas, vertex, fragment);
   if (!made) return null;
   const { gl, program, set, dispose } = made;
@@ -185,6 +187,8 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
 
   const FAR = 6, ZOOM = 2.35;
   let halfW = 0, halfH = 0;
+  /** The middle of the pane. */
+  let centre: Vec = [0, 0];
   let shards: Shard[] = [];
   let label = "";
   let clock = 0;
@@ -229,7 +233,7 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
   const point = (event: PointerEvent) => {
     const box = root.getBoundingClientRect();
     const k = FAR / ZOOM;
-    aim = [((event.clientX - box.left) / box.width * 2 - 1) * k * (box.width / box.height), (1 - ((event.clientY - box.top) / box.height) * 2) * k];
+    aim = [((event.clientX - box.left) / box.width * 2 - 1) * k * (box.width / box.height) - centre[0], (1 - ((event.clientY - box.top) / box.height) * 2) * k - centre[1]];
   };
   root.addEventListener("pointerdown", point);
 
@@ -245,17 +249,26 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
   return {
     draw(f) {
       const aspect = f.width / f.height;
-      const w = (FAR / ZOOM) * aspect * 0.9, h = (FAR / ZOOM) * 0.8;
+      const k = FAR / ZOOM;
+      let w = k * aspect * 0.9, h = k * 0.8;
+      if (pane?.current) {
+        const a = root.getBoundingClientRect(), b = pane.current.getBoundingClientRect();
+        // Its size before any transform, so nothing is cut again while the element moves into place.
+        w = (pane.current.offsetWidth / f.height) * k;
+        h = (pane.current.offsetHeight / f.height) * k;
+        centre = [(((b.left - a.left) * 2 + b.width) / f.height - aspect) * k, (1 - ((b.top - a.top) * 2 + b.height) / f.height) * k];
+      }
       if (Math.abs(w - halfW) + Math.abs(h - halfH) > 0.01) {
         halfW = w;
         halfH = h;
         shatter([w * 0.3, h * 0.12]);
       }
       const { foreground, surface, accent, background } = f.colors;
-      const wanted = [f.font, foreground.css, Math.round(f.width * f.dpr), Math.round(f.height * f.dpr), document.fonts.status].join();
+      const wide = (w / k / 2) * f.height * f.dpr, high = (h / k / 2) * f.height * f.dpr;
+      const wanted = [f.font, foreground.css, Math.round(wide), Math.round(high), document.fonts.status].join();
       if (label !== wanted) {
         label = wanted;
-        print(f.font, foreground.css, f.width * f.dpr * 0.9, f.height * f.dpr * 0.8);
+        print(f.font, foreground.css, wide, high);
       }
 
       clock += f.dt;
@@ -269,6 +282,8 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
       const over = f.still ? 0 : f.pointer.over;
       const goal = { x: (f.pointer.y / f.height - 0.5) * 0.3 * over, y: (f.pointer.x / f.width - 0.5) * 0.42 * over };
       tilt = { x: goal.x + (f.still ? 0.05 : Math.sin(clock * 0.7) * 0.03), y: goal.y + (f.still ? -0.16 : Math.cos(clock * 0.5) * 0.07) };
+      // A pane that sits in something doesn't sway.
+      if (pane) tilt = { x: 0, y: 0 };
       const a = turnMatrix([1, 0, 0], tilt.x), b = turnMatrix([0, 1, 0], tilt.y);
       const both = [0, 1, 2].flatMap((c) => [0, 1, 2].map((r) => a[r] * b[c * 3] + a[r + 3] * b[c * 3 + 1] + a[r + 6] * b[c * 3 + 2]));
       gl.uniformMatrix3fv(uTilt, false, both);
@@ -299,7 +314,7 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
       for (const { s, away, move } of posed) {
         gl.uniformMatrix3fv(uSpin, false, turnMatrix(s.axis, s.spin * away * 1.5));
         set("uCentre", [s.x, s.y]);
-        set("uMove", move);
+        set("uMove", [move[0] + centre[0], move[1] + centre[1], move[2]]);
         set("uCrack", [0.05 + apart * 0.6, Math.max(0.02, Math.min(1, away * 8))]);
         gl.drawArrays(gl.TRIANGLES, s.first, s.count);
       }
@@ -320,8 +335,8 @@ const pane = (text: string, breakAfter: number | null, hold: number, pieces: num
   };
 };
 
-export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hold = 1.5, pieces = 80, progress, className }: ShatteredGlassProps) {
-  const setup = React.useMemo(() => pane(text, breakAfter, hold, pieces, progress), [text, breakAfter, hold, pieces, progress]);
+export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hold = 1.5, pieces = 80, progress, pane, className }: ShatteredGlassProps) {
+  const setup = React.useMemo(() => glass(text, breakAfter, hold, pieces, progress, pane), [text, breakAfter, hold, pieces, progress, pane]);
   return (
     <div className={cn("relative isolate w-full overflow-hidden", className)}>
       {/* Colour behind the glass, so there is something to see through it. */}

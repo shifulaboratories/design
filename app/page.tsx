@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
 import { Command } from "@/components/site/copy-button";
 import { HoverLink as Link } from "@/components/site/hover-link";
-import { GlassWall, Opening } from "@/components/site/home/scenes";
+import { Opening } from "@/components/site/home/scenes";
 import { Studio } from "@/components/site/home/studio";
 import { Themes } from "@/components/site/home/themes";
 import { PageSchema } from "@/components/site/page-schema";
@@ -40,6 +40,9 @@ export default function Home() {
         line="Copy. Paste. Done."
         detail="Every one is plain code that you keep. This keyboard too, so type on it."
         inside="Now open it up"
+        dock="Put it in your site"
+        glass={"Then break\nsomething"}
+        wall={wall}
         keyboardLink={
           <Link href="/components/keyboard-3d" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
             Get this keyboard
@@ -48,6 +51,11 @@ export default function Home() {
         chipLink={
           <Link href="/components/exploded-chip" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
             Get this chip
+          </Link>
+        }
+        wallLink={
+          <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
+            See all {registry.length} components
           </Link>
         }
       >
@@ -70,12 +78,6 @@ export default function Home() {
           </p>
         </div>
       </Themes>
-
-      <GlassWall text={"Then break\nsomething"} items={wall}>
-        <Link href="/components" className={buttonVariants({ size: "lg", className: "text-sm" })}>
-          See all {registry.length} components
-        </Link>
-      </GlassWall>
 
       <Studio
         title="Or have us build it"

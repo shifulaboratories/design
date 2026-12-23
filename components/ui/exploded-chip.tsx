@@ -35,7 +35,7 @@ export type ExplodedChipProps = {
   /** A ref from 0 (closed) to 1 (apart). Set it yourself to drive the teardown; the section then fills its parent. */
   progress?: React.RefObject<number>;
   /** Sets the chip inside a larger scene: gets its camera and returns the one to use, with anything to draw around it. Return null to draw nothing. */
-  place?: (frame: SceneFrame, camera: View, progress: number) => { camera: View; solids?: Solid[]; /** How far shadows cover. */ reach?: number; /** Share of the floor shadow to keep. */ shadow?: number } | null;
+  place?: (frame: SceneFrame, camera: View, progress: number) => { camera: View; solids?: Solid[]; /** How far shadows cover. */ reach?: number; /** Share of the floor shadow to keep. */ shadow?: number; /** Height of the floor. */ floor?: number; /** False leaves the chip itself out. */ chip?: boolean } | null;
   className?: string;
 };
 
@@ -137,9 +137,9 @@ function createChip(outside?: React.RefObject<number>, place?: ExplodedChipProps
         });
         const placed = place ? place(f, own, p) : { camera: own };
         const camera = placed?.camera ?? own;
-        solids.draw(f, camera, placed ? [...boxes, ...(placed.solids ?? [])] : [], {
+        solids.draw(f, camera, placed ? [...(placed.chip === false ? [] : boxes), ...(placed.solids ?? [])] : [], {
           reach: placed?.reach ?? lerp(2.9, 4, apart),
-          floor: lerp(-0.32, -2.7, apart),
+          floor: placed?.floor ?? lerp(-0.32, -2.7, apart),
           shadow: (dark ? 0.55 : 0.2) * (placed ? (placed.shadow ?? 1) : 0),
         });
 
