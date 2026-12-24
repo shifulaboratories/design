@@ -25,7 +25,7 @@ const moved: [string, string][] = [
   ["/tools/:slug*", "/"],
   ["/themes", "/components"],
   ["/kit", "/components?category=saved"],
-  ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
+  ["/changelog/:slug*", "https://github.com/shifulaboratories/shifu-design/commits/main"],
   ...Object.entries(movedTo).flatMap(([from, to]): [string, string][] => [
     [`/components/${from}`, `/components/${to}`],
     [`/r/${from}.json`, `/r/${to}.json`],

@@ -198,7 +198,7 @@ each component and put the page together in app/page.tsx.`,
           <H2 id="contribute">Contribute</H2>
           <p>
             The library is MIT licensed and lives on{" "}
-            <a className="text-foreground underline underline-offset-4" href="https://github.com/shifulaboratories/design">GitHub</a>.
+            <a className="text-foreground underline underline-offset-4" href="https://github.com/shifulaboratories/shifu-design">GitHub</a>.
             A new component is three files: the component in <code>components/ui/</code>, a demo in{" "}
             <code>registry/demos/</code> and one line in <code>registry/index.ts</code>. Keep it to one file, use
             only tokens for colour and shape, and check it in every theme.

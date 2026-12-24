@@ -2,7 +2,7 @@ import { HoverLink as Link } from "@/components/site/hover-link";
 import { Wordmark } from "./logo";
 import { CommandMenu } from "./command-menu";
 
-export const GITHUB_URL = "https://github.com/shifulaboratories/design";
+export const GITHUB_URL = "https://github.com/shifulaboratories/shifu-design";
 
 const nav = [
   { label: "Components", href: "/components" },

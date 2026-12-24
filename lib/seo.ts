@@ -16,7 +16,7 @@ import { CONTACT_EMAIL, SERVICES } from "@/lib/site";
 
 export const SITE_URL = "https://design.shifulab.com";
 export const SITE_NAME = "Shifu Design Library";
-export const REPO_URL = "https://github.com/shifulaboratories/design";
+export const REPO_URL = "https://github.com/shifulaboratories/shifu-design";
 export const ORG = { name: "Shifu Labs", url: "https://shifulab.com" } as const;
 
 export type SeoKind = "page" | "component" | "example";
