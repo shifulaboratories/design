@@ -115,7 +115,7 @@ const terrain =
 export function TerrainGrid({ height = 1, speed = 1, peaks = true, children, className }: TerrainGridProps) {
   const setup = React.useMemo(() => terrain(height, speed, peaks), [height, speed, peaks]);
   return (
-    <Scene setup={setup} className={cn("h-[32rem] w-full bg-background", className)}>
+    <Scene setup={setup} className={cn("@container h-[32rem] w-full bg-background", className)}>
       {children && <div className="relative flex h-1/2 flex-col items-center justify-center gap-4 px-6 text-center">{children}</div>}
     </Scene>
   );

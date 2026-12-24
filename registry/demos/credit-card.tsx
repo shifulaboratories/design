@@ -10,7 +10,7 @@ export default function CreditCardDemo() {
   const set = (key: keyof typeof card) => (e: React.ChangeEvent<HTMLInputElement>) => setCard({ ...card, [key]: e.target.value });
 
   return (
-    <div className="grid w-full max-w-3xl items-center gap-10 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl items-center gap-10 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
       <CreditCard issuer="Northbank" {...card} flipped={back} onFlippedChange={setBack} className="mx-auto" />
       <div className="grid grid-cols-2 gap-4">
         <Field label="Card number" className="col-span-2">

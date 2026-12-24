@@ -114,7 +114,7 @@ function Bone({ className }: { className?: string }) {
 
 function Shell({ children, className, busy }: { children: React.ReactNode; className?: string; busy?: boolean }) {
   return (
-    <div className={cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)} aria-busy={busy || undefined}>
+    <div className={cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)} aria-busy={busy || undefined}>
       <div className="overflow-hidden rounded-ui border border-border bg-surface shadow-ui">{children}</div>
     </div>
   );
@@ -165,8 +165,8 @@ export function ContactRecord({
     return (
       <Shell className={className} busy>
         <span className="sr-only">Loading contact</span>
-        <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-4 border-b border-border p-5 md:border-r md:border-b-0">
+        <div className="grid grid-cols-[minmax(0,1fr)] @2xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+          <div className="flex flex-col gap-4 border-b border-border p-5 @2xl:border-r @2xl:border-b-0">
             <div className="flex items-center gap-3">
               <Bone className="size-12 rounded-full" />
               <div className="flex flex-1 flex-col gap-2">
@@ -247,15 +247,15 @@ export function ContactRecord({
 
   return (
     <Shell className={className}>
-      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] @2xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
         {/* Left: identity, actions, properties */}
-        <aside className="flex flex-col gap-5 border-b border-border p-5 md:border-r md:border-b-0">
+        <aside className="flex flex-col gap-5 border-b border-border p-5 @2xl:border-r @2xl:border-b-0">
           <div className="flex items-center gap-3">
             {contact.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={contact.avatarUrl} alt="" className="size-12 rounded-full object-cover" />
+              <img src={contact.avatarUrl} alt="" className="size-12 shrink-0 rounded-full object-cover" />
             ) : (
-              <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-accent/12 text-sm font-semibold text-accent">
+              <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent/12 text-sm font-semibold text-accent">
                 {initials(contact.name)}
               </span>
             )}
@@ -386,7 +386,7 @@ export function ContactRecord({
             ))}
           </div>
 
-          <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-${tab}`} className="flex flex-col gap-4 p-4 sm:p-5">
+          <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-${tab}`} className="flex flex-col gap-4 p-4 @md:p-5">
             <form onSubmit={addNote} className="rounded-[calc(var(--radius)*0.7)] border border-border bg-surface focus-within:border-accent/60">
               <label htmlFor={`${tabsId}-note`} className="sr-only">
                 Add a note
@@ -404,7 +404,7 @@ export function ContactRecord({
                 className="block w-full resize-none bg-transparent px-3 pt-2.5 text-[13px] text-foreground placeholder:text-muted focus:outline-none"
               />
               <div className="flex items-center justify-between px-2 pb-2">
-                <span className="px-1 text-[11px] text-muted">⌘ Enter to save</span>
+                <span className="px-1 text-[11px] text-muted"><span className="hidden @xs:inline">⌘ Enter to save</span></span>
                 <button
                   type="submit"
                   disabled={!draft.trim()}

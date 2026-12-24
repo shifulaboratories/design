@@ -229,6 +229,6 @@ export function TwoWayText({ front, side, hold = 2, as, className }: TwoWayTextP
   const a = front.replace(/\s+/g, "").toUpperCase(), b = side.replace(/\s+/g, "").toUpperCase();
   const setup = React.useMemo(() => sculpture(a, b, hold), [a, b, hold]);
   return (
-    <LetteringScene text={`${front}, ${side}`} as={as} setup={setup} drag maxPitch={0} className={cn("h-64 sm:h-80", className)} />
+    <LetteringScene text={`${front}, ${side}`} as={as} setup={setup} drag maxPitch={0} className={cn("h-[clamp(16rem,38cqi,20rem)]", className)} />
   );
 }

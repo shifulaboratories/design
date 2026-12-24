@@ -342,7 +342,7 @@ export function IronFilings({ children, magnets = 2, className }: IronFilingsPro
     <Scene
       setup={filings.setup}
       fallback={<div className="size-full bg-[radial-gradient(circle_at_center,transparent_40%,color-mix(in_oklab,var(--foreground)_14%,transparent))]" />}
-      className={cn("grid min-h-[34rem] w-full place-items-center bg-background", className)}
+      className={cn("@container grid min-h-[34rem] w-full grid-cols-1 place-items-center bg-background", className)}
     >
       <div data-shader-text className="relative mx-6 my-40 text-center text-foreground">{children}</div>
       <p id={hint} className="sr-only">Arrow keys move a magnet and Enter turns it.</p>

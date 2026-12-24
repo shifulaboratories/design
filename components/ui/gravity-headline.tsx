@@ -310,7 +310,7 @@ export function GravityHeadline({
 
   let index = 0;
   return (
-    <div ref={root} className={cn("relative isolate flex min-h-[34rem] w-full flex-col items-center gap-6 overflow-hidden px-5 pt-20 pb-6", className)}>
+    <div ref={root} className={cn("@container relative isolate flex min-h-[34rem] w-full flex-col items-center gap-6 overflow-hidden px-5 pt-20 pb-6", className)}>
       <Heading
         onPointerDown={pick}
         onPointerMove={(event) => {
@@ -318,7 +318,7 @@ export function GravityHeadline({
         }}
         onPointerUp={letGo}
         onPointerCancel={letGo}
-        className="display z-10 text-center text-[clamp(2.75rem,10.5vw,7.5rem)] select-none"
+        className="display z-10 text-center text-[clamp(2.75rem,10.5cqi,7.5rem)] select-none"
       >
         <span className="sr-only">{text.replaceAll("\n", " ")}</span>
         <span aria-hidden>

@@ -81,9 +81,9 @@ export function MediaExpansionHero({
     <section
       ref={ref}
       style={{ "--p": 0, "--screens": screens, "--z": phase(0.04, 0.72), "--end": phase(0.74, 0.92) } as React.CSSProperties}
-      className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
+      className={cn("@container h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
     >
-      <div className="@container-size sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip [--h:42cqh] [--out-x:0cqw] [--out-y:60cqh] [--turn:0deg] [--w:62cqw] motion-reduce:static motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-col motion-reduce:pt-14 motion-reduce:[container-type:normal] md:[--h:46cqh] md:[--out-x:58cqw] md:[--out-y:0cqh] md:[--turn:-28deg] md:[--w:21cqw]">
+      <div className="@container-size sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip [--h:42cqh] [--out-x:0cqw] [--out-y:60cqh] [--turn:0deg] [--w:62cqw] motion-reduce:static motion-reduce:flex motion-reduce:h-auto motion-reduce:flex-col motion-reduce:pt-14 motion-reduce:[container-type:normal] @3xl:[--h:46cqh] @3xl:[--out-x:58cqw] @3xl:[--out-y:0cqh] @3xl:[--turn:-28deg] @3xl:[--w:21cqw]">
         <div
           style={{
             clipPath:
@@ -93,7 +93,7 @@ export function MediaExpansionHero({
         >
           <div
             style={{ transform: "scale(calc(1 - (1 - var(--z)) * var(--shrink)))" }}
-            className="size-full [--shrink:0.1] motion-reduce:transform-none! md:[--shrink:0.42]"
+            className="size-full [--shrink:0.1] motion-reduce:transform-none! @3xl:[--shrink:0.42]"
           >
             {video ? (
               <video ref={player} src={video} poster={poster} aria-label={alt || undefined} aria-hidden={!alt || undefined} muted loop playsInline preload="metadata" className="size-full object-cover" />
@@ -107,12 +107,12 @@ export function MediaExpansionHero({
         {/* On top of the media, so the words pass in front of it as it grows. */}
         <h2
           onFocus={() => scrollTo(0)}
-          className="pointer-events-none absolute inset-0 grid grid-rows-[1fr_var(--h)_1fr] justify-items-center gap-5 motion-reduce:static motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-4 motion-reduce:gap-y-0 motion-reduce:px-5 motion-reduce:text-center md:grid-cols-[1fr_var(--w)_1fr] md:grid-rows-1 md:items-center md:gap-[2.2cqw]"
+          className="pointer-events-none absolute inset-0 grid grid-rows-[1fr_var(--h)_1fr] justify-items-center gap-5 motion-reduce:static motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-4 motion-reduce:gap-y-0 motion-reduce:px-5 motion-reduce:text-center @3xl:grid-cols-[1fr_var(--w)_1fr] @3xl:grid-rows-1 @3xl:items-center @3xl:gap-[2.2cqw]"
         >
-          <span style={leave(-1)} className={cn(word, "self-end md:self-auto md:justify-self-end")}>
+          <span style={leave(-1)} className={cn(word, "self-end @3xl:self-auto @3xl:justify-self-end")}>
             {before}{" "}
           </span>
-          <span style={leave(1)} className={cn(word, "row-start-3 self-start md:col-start-3 md:row-start-1 md:self-auto md:justify-self-start")}>
+          <span style={leave(1)} className={cn(word, "row-start-3 self-start @3xl:col-start-3 @3xl:row-start-1 @3xl:self-auto @3xl:justify-self-start")}>
             {after}
           </span>
         </h2>
@@ -121,9 +121,9 @@ export function MediaExpansionHero({
           <div
             onFocus={() => scrollTo(0)}
             style={{ transform: "translateY(calc(var(--z) * 40cqh))" }}
-            className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 px-5 pb-[4cqh] text-center motion-reduce:static motion-reduce:transform-none! motion-reduce:pt-6 md:pb-[6cqh]"
+            className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 px-5 pb-[4cqh] text-center motion-reduce:static motion-reduce:transform-none! motion-reduce:pt-6 @3xl:pb-[6cqh]"
           >
-            {description && <p className="hidden max-w-md leading-relaxed text-pretty text-muted motion-reduce:block md:block">{description}</p>}
+            {description && <p className="hidden max-w-md leading-relaxed text-pretty text-muted motion-reduce:block @3xl:block">{description}</p>}
             {actions && <div className="flex flex-wrap justify-center gap-3">{actions}</div>}
           </div>
         )}
@@ -132,7 +132,7 @@ export function MediaExpansionHero({
           <div
             onFocus={() => scrollTo(1)}
             style={{ transform: "translateY(calc((1 - var(--end)) * 102%))" }}
-            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:order-3 motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 md:px-12"
+            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:order-3 motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 @3xl:px-12"
           >
             {children}
           </div>

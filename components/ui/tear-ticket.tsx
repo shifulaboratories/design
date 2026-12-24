@@ -156,8 +156,8 @@ export function TearTicket({ children, stub, label, tornLabel = "Torn off", onTe
 
   const paper = "bg-background [background-image:linear-gradient(var(--surface),var(--surface))]";
   return (
-    <div className={cn("relative flex w-full max-w-xl text-foreground perspective-[900px] drop-shadow-[0_12px_18px_rgb(0_0_0/0.18)]", className)}>
-      <div ref={keep} tabIndex={-1} className={cn("min-w-0 flex-1 rounded-l-ui p-6 outline-none", paper)} style={holes("100%")}>
+    <div className={cn("@container relative flex w-full max-w-xl text-foreground perspective-[900px] drop-shadow-[0_12px_18px_rgb(0_0_0/0.18)]", className)}>
+      <div ref={keep} tabIndex={-1} className={cn("min-w-0 flex-1 rounded-l-ui p-[clamp(1rem,5cqi,1.5rem)] outline-none", paper)} style={holes("100%")}>
         {children}
       </div>
       {/* Zero wide and pinned to the perforation: the line the two halves share. */}
@@ -181,7 +181,7 @@ export function TearTicket({ children, stub, label, tornLabel = "Torn off", onTe
           pull((piece.current?.offsetHeight ?? 0) * 2.4);
         }}
         className={cn(
-          "relative w-32 shrink-0 origin-bottom-left cursor-grab touch-none rounded-r-ui p-4 text-left select-none active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-accent sm:w-40",
+          "relative w-[clamp(6.5rem,32cqi,10rem)] shrink-0 origin-bottom-left cursor-grab touch-none rounded-r-ui p-4 text-left select-none active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-accent",
           paper,
           stubClassName,
           torn && "invisible",

@@ -119,8 +119,8 @@ export function LeadCaptureForm({
     }
   }
 
-  const wrap = cn("w-full max-w-xl rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
-  const card = "rounded-ui border border-border bg-surface p-5 shadow-ui sm:p-6";
+  const wrap = cn("@container w-full max-w-xl rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const card = "rounded-ui border border-border bg-surface p-5 shadow-ui @md:p-6";
 
   if (status === "success") {
     return (
@@ -166,7 +166,7 @@ export function LeadCaptureForm({
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 @md:grid-cols-2">
           {(
             [
               { k: "name", label: "Name", type: "text", auto: "name", ph: "Maya Chen" },
@@ -279,7 +279,7 @@ export function LeadCaptureForm({
           <legend className="mb-1.5 text-[13px] font-medium text-foreground">
             Budget <span className="font-normal text-muted">(optional)</span>
           </legend>
-          <div className="grid grid-cols-2 gap-1 rounded-[calc(var(--radius)*0.7)] bg-surface-2 p-1 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-1 rounded-[calc(var(--radius)*0.7)] bg-surface-2 p-1 @md:grid-cols-4">
             {budgets.map((b) => (
               <label
                 key={b}

@@ -27,7 +27,7 @@ const brand = "Northline";
 
 export default function AgencySitePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="@container min-h-screen bg-background text-foreground">
       <Navbar
         brand={brand}
         links={[
@@ -124,10 +124,10 @@ export default function AgencySitePage() {
       </div>
 
       <section id="contact" className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-(--space-section) @3xl:grid-cols-2">
           <div className="flex flex-col gap-4">
             <p className="label text-muted">Contact</p>
-            <h2 className="display text-4xl md:text-5xl">Tell us where the time goes.</h2>
+            <h2 className="display text-(length:--type-title)">Tell us where the time goes.</h2>
             <p className="max-w-md text-muted">
               Send a few lines about your business and we will come back within a day with times for a 20-minute call.
             </p>

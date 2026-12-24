@@ -158,7 +158,7 @@ export function SettingsSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("overflow-hidden rounded-ui border bg-surface shadow-ui", tone === "danger" ? "border-danger/40" : "border-border", className)}
+      className={cn("@container overflow-hidden rounded-ui border bg-surface shadow-ui", tone === "danger" ? "border-danger/40" : "border-border", className)}
     >
       <div className="px-5 pt-5">
         <h3 id={id} className={cn("text-[15px] font-semibold", tone === "danger" && "text-danger")}>
@@ -188,14 +188,14 @@ export function SettingsRow({
 }) {
   const Label = htmlFor ? "label" : "div";
   return (
-    <div className={cn("flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6", className)}>
+    <div className={cn("flex flex-col gap-3 py-4 @md:flex-row @md:items-center @md:justify-between @md:gap-6", className)}>
       <div className="min-w-0">
         <Label {...(htmlFor ? { htmlFor } : {})} className="text-sm font-medium text-foreground">
           {label}
         </Label>
         {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
       </div>
-      <div className="shrink-0 sm:max-w-[55%]">{children}</div>
+      <div className="shrink-0 @md:max-w-[55%]">{children}</div>
     </div>
   );
 }

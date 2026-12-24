@@ -38,22 +38,22 @@ export type FeatureGridProps = {
 };
 
 export function FeatureGrid({ eyebrow, title, description, features, layout = "grid", columns = 3, className }: FeatureGridProps) {
-  const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" }[columns];
+  const cols = { 2: "@xl:grid-cols-2", 3: "@3xl:grid-cols-3", 4: "@md:grid-cols-2 @4xl:grid-cols-4" }[columns];
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
       {(eyebrow || title || description) && (
         <div className="mb-10 flex max-w-2xl flex-col gap-4">
           {eyebrow && <p className="label text-muted">{eyebrow}</p>}
-          {title && <h2 className="display text-3xl text-balance md:text-5xl">{title}</h2>}
+          {title && <h2 className="display text-(length:--type-title) text-balance">{title}</h2>}
           {description && <p className="max-w-xl text-base leading-relaxed text-muted">{description}</p>}
         </div>
       )}
       {layout === "bento" ? (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 @lg:grid-cols-2 @4xl:grid-flow-dense @4xl:grid-cols-3">
           {features.map((f) => (
             <li
               key={f.title}
-              className={cn("flex flex-col gap-3 rounded-ui border border-border bg-surface p-2 shadow-ui", f.span === 2 && "sm:col-span-2")}
+              className={cn("flex flex-col gap-3 rounded-ui border border-border bg-surface p-2 shadow-ui", f.span === 2 && "@lg:col-span-2")}
             >
               {f.visual && (
                 <div className="flex min-h-40 flex-1 items-center justify-center overflow-hidden rounded-[calc(var(--radius)*0.7)] bg-surface-2 p-4">
@@ -69,9 +69,9 @@ export function FeatureGrid({ eyebrow, title, description, features, layout = "g
           ))}
         </ul>
       ) : (
-        <div className={cn("grid gap-px overflow-hidden rounded-ui border border-border bg-border", cols)}>
+        <div className={cn("grid grid-cols-1 gap-px overflow-hidden rounded-ui border border-border bg-border", cols)}>
           {features.map((f) => (
-            <div key={f.title} className="flex flex-col gap-3 bg-background p-6 transition-colors hover:bg-surface">
+            <div key={f.title} className="flex flex-col gap-3 bg-background p-5 @3xl:p-6 transition-colors hover:bg-surface">
               {f.icon && <span className="text-accent [&_svg]:size-5">{f.icon}</span>}
               <h3 className="text-base font-medium">{f.title}</h3>
               <p className="text-sm leading-relaxed text-muted">{f.description}</p>

@@ -19,8 +19,8 @@ export default function PortalHeroDemo() {
           <img src="/heroes/terrace.webp" alt="White terrace with arches and stepping stones across still water" className="size-full object-cover" />
         }
       >
-        <div className="flex max-w-6xl flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h3 className="display max-w-xl text-4xl text-balance md:text-5xl">Eleven rooms, all facing the water.</h3>
+        <div className="flex max-w-6xl flex-col gap-5 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+          <h3 className="display max-w-xl text-(length:--type-title) text-balance">Eleven rooms, all facing the water.</h3>
           <a href="#" className={buttonVariants()}>
             Ask for a room
           </a>

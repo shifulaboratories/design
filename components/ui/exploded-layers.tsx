@@ -51,7 +51,8 @@ export function ExplodedLayers({ layers, gap = 62, open, onOpenChange, className
   const middle = (layers.length - 1) / 2;
 
   return (
-    <div ref={root} className={cn("grid w-full items-center gap-8 text-foreground sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]", className)}>
+    <div ref={root} className={cn("@container w-full text-foreground", className)}>
+      <div className="grid items-center gap-8 @xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div aria-hidden inert className="flex h-96 items-center justify-center overflow-hidden">
         <div className="relative aspect-[4/3] w-[62%] max-w-72 rotate-x-[56deg] rotate-z-[-40deg] transform-3d">
           {layers.map((layer, i) => (
@@ -111,6 +112,7 @@ export function ExplodedLayers({ layers, gap = 62, open, onOpenChange, className
           <Layers2 aria-hidden className="size-4" />
           Pull apart
         </button>
+      </div>
       </div>
     </div>
   );

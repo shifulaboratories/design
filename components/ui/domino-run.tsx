@@ -192,12 +192,19 @@ function createRun(count: number) {
         }
         solids.draw(f, camera, list, { floor: 0, center: [0, 0.4, 0], reach: 5.6, shadow: dark ? 0.6 : 0.24 });
 
+        const taken: { x: number; y: number; w: number; h: number }[] = [];
         labels.forEach((el) => {
           const d = dominoes[marks[+el.dataset.step!]];
           if (!d || !camera) return;
           const [x, y] = camera.project([d.home[0], d.size[1] + 0.12, d.home[2]]);
           const w = el.offsetWidth / 2 + 6;
-          el.style.transform = `translate(${clamp(x, w, Math.max(w, f.width - w)).toFixed(1)}px, ${Math.max(y - 8, 34).toFixed(1)}px) translate(-50%, -100%)`;
+          const h = el.offsetHeight + 4;
+          const spot = { x: clamp(x, w, Math.max(w, f.width - w)), y: Math.max(y - 8, 34), w, h };
+          // On a small screen two names can want the same place: the later one moves below.
+          for (const other of [...taken].sort((a, b) => a.y - b.y))
+            if (Math.abs(spot.x - other.x) < w + other.w - 8 && Math.abs(spot.y - other.y) < Math.max(h, other.h)) spot.y = other.y + h;
+          taken.push(spot);
+          el.style.transform = `translate(${spot.x.toFixed(1)}px, ${spot.y.toFixed(1)}px) translate(-50%, -100%)`;
           el.style.opacity = "1";
         });
       },

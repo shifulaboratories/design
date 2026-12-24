@@ -216,7 +216,7 @@ export function Ferrofluid({ strength = 0.85, detail = 1, light = "accent", chil
     <Scene
       setup={setup}
       fallback={<div className="absolute inset-x-[20%] bottom-[18%] h-1/3 rounded-[50%] bg-neutral-950" />}
-      className={cn("flex min-h-[34rem] w-full flex-col items-center bg-background p-8 text-foreground", className)}
+      className={cn("@container flex min-h-[34rem] w-full flex-col items-center bg-background p-8 text-foreground", className)}
     >
       {children}
     </Scene>

@@ -14,13 +14,13 @@ export default function CurtainRevealDemo() {
       <CurtainReveal
         cover={
           <>
-            <h2 className="display max-w-2xl text-5xl text-balance md:text-7xl">Paperwork had a good run.</h2>
+            <h2 className="display max-w-2xl text-(length:--type-hero) text-balance">Paperwork had a good run.</h2>
             <p className="mt-6">Scroll inside this frame</p>
           </>
         }
       >
         <div className="flex max-w-xl flex-col items-center gap-5 text-center">
-          <h2 className="display text-4xl text-balance md:text-6xl">Now it does itself.</h2>
+          <h2 className="display text-(length:--type-hero) text-balance">Now it does itself.</h2>
           <p className="leading-relaxed text-muted">Invoices, reminders and reports go out on time, and you get your evenings back.</p>
           <a href="#" className={buttonVariants()}>
             See how it works

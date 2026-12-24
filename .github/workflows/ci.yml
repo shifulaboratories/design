@@ -82,7 +82,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      # Read by the visual tests and the accessibility check. Empty when the PR affects no component.
+      # Read by the visual tests, the responsiveness check and the accessibility check. Empty when the PR affects no component.
       COMPONENTS: ${{ matrix.components }}
     steps:
       - name: Check out the PR
@@ -148,6 +148,11 @@ jobs:
         if: matrix.pages
         working-directory: head
         run: VISUAL_BASE_URL=http://127.0.0.1:3100 npm run smoke
+
+      - name: Responsiveness (every component from 280px to 1440px)
+        if: env.COMPONENTS != '' || matrix.pages
+        working-directory: head
+        run: RESPONSIVE_URL=http://127.0.0.1:3100 npm run responsive ${{ matrix.pages && '-- examples' || '' }}
 
       - name: Accessibility (axe + keyboard focus, every theme)
         working-directory: head

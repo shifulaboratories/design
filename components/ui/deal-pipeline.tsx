@@ -153,7 +153,7 @@ export function DealPipeline({
     requestAnimationFrame(() => cardRefs.current.get(deal.id)?.focus());
   }
 
-  const wrap = cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const wrap = cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
 
   if (state === "loading") {
     return (
@@ -161,7 +161,7 @@ export function DealPipeline({
         <span className="sr-only">Loading pipeline</span>
         <div className="flex gap-1.5 overflow-hidden rounded-ui border border-border bg-surface p-1.5 shadow-ui">
           {Array.from({ length: Math.max(3, Math.min(stages.length, 5)) }).map((_, i) => (
-            <div key={i} className="flex w-52 shrink-0 flex-col gap-1.5 p-1.5 lg:w-auto lg:flex-1">
+            <div key={i} className="flex w-52 shrink-0 flex-col gap-1.5 p-1.5 @4xl:w-auto @4xl:flex-1">
               <Bone className="h-3.5 w-20" />
               <Bone className="mb-1 h-4 w-14" />
               {Array.from({ length: 3 - (i % 2) }).map((_, j) => (
@@ -218,7 +218,7 @@ export function DealPipeline({
       <p id={hintId} className="sr-only">
         Drag to another stage, or press the left or right arrow key to move this deal.
       </p>
-      <dl className="grid grid-cols-3 gap-1.5 pb-1.5">
+      <dl className="grid grid-cols-1 gap-1.5 pb-1.5 @xs:grid-cols-3">
         {[
           { label: "Open pipeline", value: fmt.format(openTotal), sub: `${open.length} deals` },
           { label: "Weighted forecast", value: fmt.format(weighted), sub: "by stage probability" },
@@ -233,7 +233,7 @@ export function DealPipeline({
       </dl>
       <div className="overflow-x-auto rounded-ui border border-border bg-surface shadow-ui">
         <div
-          className="flex min-w-max gap-1.5 p-1.5 lg:grid lg:min-w-0"
+          className="flex min-w-max gap-1.5 p-1.5 @4xl:grid @4xl:min-w-0"
           style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}
         >
           {stages.map((stage) => {
@@ -260,7 +260,7 @@ export function DealPipeline({
                   setDragging(null);
                 }}
                 className={cn(
-                  "flex w-52 shrink-0 flex-col gap-1.5 rounded-[calc(var(--radius)*0.7)] p-1 transition-colors lg:w-auto",
+                  "flex w-52 shrink-0 flex-col gap-1.5 rounded-[calc(var(--radius)*0.7)] p-1 transition-colors @4xl:w-auto",
                   isOver && "bg-accent/8 ring-1 ring-accent/40",
                 )}
               >
@@ -448,10 +448,10 @@ function ItemCard({ item, lateAfter, tone }: { item: PipelineItem; lateAfter: nu
 
 export function PipelineBoard({ columns, lateAfter = 30, activeColumn, emptyText = "Nothing in this stage", className }: PipelineBoardProps) {
   return (
-    <div className={cn("w-full overflow-x-auto rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}>
-      <div className="flex min-w-max gap-1.5 rounded-ui border border-border bg-surface p-1.5 shadow-ui lg:grid lg:min-w-0" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+    <div className={cn("@container w-full overflow-x-auto rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}>
+      <div className="flex min-w-max gap-1.5 rounded-ui border border-border bg-surface p-1.5 shadow-ui @4xl:grid @4xl:min-w-0" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
         {columns.map((col, i) => (
-          <section key={col.title} aria-label={col.title} className="flex w-44 shrink-0 flex-col gap-1.5 lg:w-auto">
+          <section key={col.title} aria-label={col.title} className="flex w-44 shrink-0 flex-col gap-1.5 @4xl:w-auto">
             <header className="px-2 pt-1.5 pb-1">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className={cn("truncate text-xs", i === activeColumn ? "font-semibold text-foreground" : "font-medium text-muted")}>

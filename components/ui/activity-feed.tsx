@@ -68,9 +68,9 @@ export function ActivityFeed({
       </p>
     );
   return (
-    <ol className={cn("relative flex flex-col", className)}>
+    <ol className={cn("@container relative flex w-full flex-col", className)}>
       {items.map((item, i) => (
-        <li key={item.id} className="relative grid grid-cols-[64px_16px_1fr] gap-3 pb-5 last:pb-0">
+        <li key={item.id} className="relative grid grid-cols-[2.5rem_0.75rem_minmax(0,1fr)] gap-2 pb-5 @xs:grid-cols-[4rem_1rem_minmax(0,1fr)] @xs:gap-3 last:pb-0">
           <span className="pt-0.5 text-right font-mono text-[11px] text-muted">{item.time}</span>
           <span className="relative flex justify-center">
             <span className={cn("relative z-10 mt-1.5 size-2 rounded-full", dot[item.tone ?? "neutral"])} />

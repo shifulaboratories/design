@@ -8,7 +8,7 @@ const trends = [
 export default function StatCardDemo() {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-6">
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
         <StatCard label="Revenue waiting" value="$462,300" progress={72} segments={10} footer="142 open deals" />
         <StatCard label="Longest wait" value="41" unit="days" tone="warning" progress={82} footer="Alvarez · Records" />
         <StatCard label="Collected in March" value="$152,600" tone="success" progress={64} footer="64 closed · $240k goal" />

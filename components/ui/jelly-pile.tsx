@@ -445,7 +445,7 @@ export function JellyPile({ label, items, wobble = 0.5, className }: JellyPilePr
   const json = JSON.stringify(items);
   const pile = React.useMemo(() => createPile(json, wobble), [json, wobble]);
   return (
-    <div className={cn("w-full text-foreground", className)}>
+    <div className={cn("@container w-full text-foreground", className)}>
       <Scene label={label} setup={pile.setup} className="aspect-square w-full select-none @lg:aspect-[16/10]">
         <ul className="sr-only">
           {items.map((it) => {

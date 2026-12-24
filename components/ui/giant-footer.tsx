@@ -105,7 +105,7 @@ export function GiantFooter({ word, headline, cta, columns = [], note, className
     <footer
       onPointerMove={(e) => (pointer.current = { x: e.clientX, y: e.clientY, on: e.pointerType !== "touch" || e.buttons > 0 })}
       onPointerLeave={() => (pointer.current.on = false)}
-      className={cn("@container overflow-clip bg-background px-5 pt-16 text-foreground @3xl:px-8", className)}
+      className={cn("@container overflow-clip bg-background px-[clamp(1.25rem,3cqi,2rem)] pt-16 text-foreground", className)}
     >
       <div className="flex flex-col gap-12 @3xl:flex-row @3xl:justify-between">
         <div className="max-w-xl">

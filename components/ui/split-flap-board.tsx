@@ -151,7 +151,7 @@ export function SplitFlapBoard({ columns, rows, caption, speed = 70, className }
   // Total width in em, so the type can shrink until the whole board fits its container.
   const ems = columns.reduce((sum, c) => sum + c.length * 1.03, 0) + (columns.length - 1) * 0.7;
   return (
-    <div className={cn("@container w-full rounded-ui border border-border bg-surface p-4 shadow-ui sm:p-5", className)}>
+    <div className={cn("@container w-full rounded-ui border border-border bg-surface p-(--space-card) shadow-ui", className)}>
       <table
         className="relative mx-auto border-separate border-spacing-0"
         style={{ fontSize: `min(1.5rem, calc(100cqw / ${(ems + 0.2).toFixed(2)}))` }}

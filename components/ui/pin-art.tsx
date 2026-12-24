@@ -236,7 +236,7 @@ export function PinArt({ label, shapes, every = 5, className }: PinArtProps) {
   return (
     <div
       className={cn(
-        "relative w-full rounded-ui border border-border bg-[color-mix(in_oklab,var(--foreground)_84%,black)] p-2 shadow-ui",
+        "@container relative w-full rounded-ui border border-border bg-[color-mix(in_oklab,var(--foreground)_84%,black)] p-2 shadow-ui",
         className,
       )}
     >

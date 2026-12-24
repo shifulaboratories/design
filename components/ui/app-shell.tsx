@@ -293,7 +293,7 @@ export function Breadcrumbs({ items, maxItems = 4, separator = "chevron", classN
   );
 
   const crumb = (item: BreadcrumbItem, index: number, last: boolean) => (
-    <li className="flex min-w-0 items-center gap-1">
+    <li className={cn("min-w-0 items-center gap-1", last ? "flex" : "hidden @[7rem]:flex")}>
       {last || !item.href ? (
         <span
           aria-current={last ? "page" : undefined}
@@ -320,7 +320,7 @@ export function Breadcrumbs({ items, maxItems = 4, separator = "chevron", classN
   );
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label="Breadcrumb" className={cn("@container w-full", className)}>
       <ol className="flex min-w-0 flex-wrap items-center gap-1 text-sm">
         {items.map((item, i) => {
           const last = i === items.length - 1;
@@ -400,7 +400,7 @@ export function UserAvatar({ name, avatarUrl, className }: { name: string; avata
 export function AppTopbar({ title, breadcrumbs, search, actions, notifications, user, userMenu, leading, className }: AppTopbarProps) {
   const unread = notifications?.count ?? 0;
   return (
-    <header className={cn("flex h-14 items-center gap-3 border-b border-border bg-surface px-4 text-foreground", className)}>
+    <header className={cn("@container flex h-14 items-center gap-3 border-b border-border bg-surface px-4 text-foreground", className)}>
       {leading}
       <div className="min-w-0 flex-1">
         {breadcrumbs?.length ? (
@@ -416,14 +416,14 @@ export function AppTopbar({ title, breadcrumbs, search, actions, notifications, 
           onClick={search.onClick}
           aria-keyshortcuts={search.keys?.join("+").replace("⌘", "Meta")}
           className={cn(
-            "flex h-8 w-9 items-center gap-2 rounded-control border border-border bg-background px-2.5 text-sm text-muted transition-colors hover:text-foreground sm:w-56",
+            "flex h-8 w-9 items-center gap-2 rounded-control border border-border bg-background px-2.5 text-sm text-muted transition-colors hover:text-foreground @lg:w-56",
             focusRing,
           )}
         >
           <Search aria-hidden className="size-4 shrink-0" />
-          <span className="sr-only sm:not-sr-only sm:flex-1 sm:text-left">{search.label ?? "Search…"}</span>
+          <span className="sr-only @lg:not-sr-only @lg:flex-1 @lg:text-left">{search.label ?? "Search…"}</span>
           {search.keys && (
-            <span aria-hidden className="hidden gap-0.5 sm:flex">
+            <span aria-hidden className="hidden gap-0.5 @lg:flex">
               {search.keys.map((k) => (
                 <kbd key={k} className="min-w-5 rounded-[calc(var(--radius)*0.4)] border border-border bg-surface px-1 text-center font-sans text-[11px]">
                   {k}
@@ -558,13 +558,13 @@ export function PageHeader({
 }: PageHeaderProps) {
   const tone = status?.tone ?? "neutral";
   return (
-    <header className={cn("w-full", className)}>
+    <header className={cn("@container w-full", className)}>
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-3" />}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-4 @lg:flex-row @lg:items-start @lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="display text-2xl leading-tight text-foreground sm:text-[28px]">{title}</h1>
+            <h1 className="display text-(length:--type-figure) leading-tight text-foreground">{title}</h1>
             {status && (
               <span className={cn("inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium", chip[tone])}>
                 <span aria-hidden className={cn("size-1.5 rounded-full", dot[tone])} />

@@ -32,10 +32,12 @@ export function __Pascal__({ title, items = [], className }: __Pascal__Props) {
   // bg-background, bg-surface, bg-surface-2, text-foreground, text-muted, border-border,
   // bg-primary / text-primary-foreground, text-accent, text-success / warning / danger,
   // rounded-ui / rounded-control / rounded-pill, shadow-ui, and the label / display utilities.
+  // Size: the root is a @container and children use @md: / @2xl:, never sm: / md:, so the component
+  // fits the box it is given. Headings and padding use the fluid tokens in lib/fluid.ts.
   return (
-    <section className={cn("rounded-ui border border-border bg-surface p-5 shadow-ui", className)}>
+    <section className={cn("@container rounded-ui border border-border bg-surface p-5 shadow-ui", className)}>
       <h3 className="label text-muted">{title}</h3>
-      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+      <dl className="mt-4 grid gap-3 @sm:grid-cols-2">
         {items.map((item) => (
           <div key={item.label} className="flex flex-col gap-1">
             <dt className="text-sm text-muted">{item.label}</dt>

@@ -39,7 +39,7 @@ export function CurtainReveal({ cover, children, coverClassName, screens = 2.2, 
       style={{ "--p": 0, "--screens": screens } as React.CSSProperties}
       className="h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto"
     >
-      <div className="sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip perspective-[1400px] motion-reduce:static motion-reduce:h-auto">
+      <div className="@container sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip perspective-[1400px] motion-reduce:static motion-reduce:h-auto">
         <div
           onFocus={() => scrollTo(0)}
           style={{

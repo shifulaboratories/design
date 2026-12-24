@@ -84,7 +84,7 @@ export function ApprovalQueue({ items, title = "Waiting on you", onDecide, class
   }
 
   return (
-    <section className={cn("w-full max-w-xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
+    <section className={cn("@container w-full max-w-xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
       <header className="flex items-baseline justify-between gap-3 px-2.5 pt-1.5 pb-2.5">
         <h3 className="text-[14px] font-semibold tracking-tight">{title}</h3>
         <span className="text-xs text-muted tabular-nums" aria-live="polite">
@@ -121,9 +121,9 @@ export function ApprovalQueue({ items, title = "Waiting on you", onDecide, class
             );
           }
           return (
-            <li key={i.id} className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center">
+            <li key={i.id} className="flex flex-col gap-2.5 px-3.5 py-3 @md:flex-row @md:items-center">
               <span
-                className={cn("hidden size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold sm:flex", tintFor(i.requester))}
+                className={cn("hidden size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold @md:flex", tintFor(i.requester))}
                 aria-hidden
               >
                 {initials(i.requester)}
@@ -134,9 +134,9 @@ export function ApprovalQueue({ items, title = "Waiting on you", onDecide, class
                   {i.flag && <span className="rounded-pill bg-warning/14 px-2 py-0.5 text-[11px] font-medium text-warning">{i.flag}</span>}
                   <span className="text-[11px] text-muted tabular-nums">{i.age} ago</span>
                 </div>
-                <p className="mt-1 truncate text-[13.5px] font-medium">
-                  {i.title}
-                  {i.amount && <span className="ml-1.5 font-semibold tabular-nums">{i.amount}</span>}
+                <p className="mt-1 flex gap-1.5 text-[13.5px] font-medium">
+                  <span className="truncate">{i.title}</span>
+                  {i.amount && <span className="shrink-0 font-semibold tabular-nums">{i.amount}</span>}
                 </p>
                 <p className="truncate text-xs text-muted">
                   {i.requester}

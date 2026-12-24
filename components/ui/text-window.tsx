@@ -169,7 +169,7 @@ export function TextWindow({ text, letter, media, as: Heading = "h2", descriptio
       style={{ "--p": 0, "--screens": screens, "--z": phase(0, 0.8), "--end": phase(0.76, 0.94) } as React.CSSProperties}
       className={cn("h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto", className)}
     >
-      <div className="sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip motion-reduce:static motion-reduce:h-auto">
+      <div className="@container sticky top-0 h-[var(--scroll-view,100svh)] overflow-clip motion-reduce:static motion-reduce:h-auto">
         <div className="absolute inset-0 overflow-clip motion-reduce:relative motion-reduce:h-[var(--scroll-view,100svh)]">
           <div style={{ transform: "scale(calc(1.35 - var(--z) * 0.35))" }} className="size-full motion-reduce:transform-none!">
             {media}
@@ -191,7 +191,7 @@ export function TextWindow({ text, letter, media, as: Heading = "h2", descriptio
           <div
             onFocus={() => scrollTo(1)}
             style={{ transform: "translateY(calc((1 - var(--end)) * 102%))" }}
-            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 md:px-12"
+            className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background from-35% via-background/75 to-transparent px-5 pt-32 pb-10 motion-reduce:static motion-reduce:transform-none! motion-reduce:bg-none motion-reduce:pt-10 @3xl:px-12"
           >
             {children}
           </div>

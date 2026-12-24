@@ -116,7 +116,7 @@ export function Backdrop({ setup, colors, pauseButton, children, className, canv
   useFrame(canvas, (dt) => scene.current?.draw(dt), !paused);
 
   return (
-    <section className={cn("relative isolate overflow-hidden bg-background text-foreground", className)}>
+    <section className={cn("@container relative isolate overflow-hidden bg-background text-foreground", className)}>
       <canvas ref={canvas} aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 size-full", canvasClassName)} style={themeWatch} />
       {children}
       {pauseButton && <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} className="absolute right-4 bottom-4" />}

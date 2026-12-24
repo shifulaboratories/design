@@ -133,7 +133,7 @@ export function ConversionFunnel({
     return (
       <section
         aria-label={title ?? "Conversion funnel"}
-        className={cn("w-full min-w-0 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}
+        className={cn("@container w-full min-w-0 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}
       >
         {(title || meta) && (
           <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-2.5 pt-1.5 pb-2.5">
@@ -149,12 +149,12 @@ export function ConversionFunnel({
           onRetry={onRetry}
           icon={<Filter />}
           skeleton={
-            <div aria-hidden className="grid grid-cols-1 gap-1.5 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none">
+            <div aria-hidden className="grid grid-cols-1 gap-1.5 @xl:grid-flow-col @xl:auto-cols-fr @xl:grid-cols-none">
               {[100, 62, 38, 18].map((h) => (
                 <div key={h} className="flex flex-col gap-3 rounded-ui border border-border bg-surface p-3.5 shadow-ui">
                   <span className="block h-3 w-16 animate-pulse rounded-pill bg-surface-2 motion-reduce:animate-none" />
                   <span className="block h-6 w-20 animate-pulse rounded-[6px] bg-surface-2 motion-reduce:animate-none" />
-                  <div className="relative hidden rounded-[8px] bg-foreground/5 sm:block" style={{ height: barHeight }}>
+                  <div className="relative hidden rounded-[8px] bg-foreground/5 @xl:block" style={{ height: barHeight }}>
                     <span className="absolute inset-x-0 bottom-0 animate-pulse rounded-[8px] bg-surface-2 motion-reduce:animate-none" style={{ height: `${h}%` }} />
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export function ConversionFunnel({
   return (
     <section
       aria-label={title ?? "Conversion funnel"}
-      className={cn("w-full min-w-0 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}
+      className={cn("@container w-full min-w-0 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}
     >
       {(title || meta || !hideOverall) && (
         <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-2.5 pt-1.5 pb-2.5">
@@ -182,7 +182,7 @@ export function ConversionFunnel({
           )}
         </header>
       )}
-      <ol aria-label={summary} className="grid grid-cols-1 gap-1.5 sm:grid-flow-col sm:grid-cols-none sm:auto-cols-fr">
+      <ol aria-label={summary} className="grid grid-cols-1 gap-1.5 @xl:grid-flow-col @xl:grid-cols-none @xl:auto-cols-fr">
         {steps.map((s, i) => {
           const p = share(s.count);
           const prev = i > 0 ? steps[i - 1].count : 0;
@@ -200,20 +200,20 @@ export function ConversionFunnel({
                 )}
                 <span className="truncate text-xs text-muted">{s.label}</span>
               </div>
-              <div className="flex items-baseline gap-2 pr-16 sm:pr-0">
+              <div className="flex items-baseline gap-2 pr-16 @xl:pr-0">
                 <span className="display text-2xl leading-none text-foreground tabular-nums">{s.display ?? fmt.format(s.count)}</span>
                 <span className="text-xs text-muted tabular-nums">{pctText(p)}</span>
               </div>
 
               {/* Wide: vertical bar */}
-              <div aria-hidden className="relative hidden rounded-[8px] bg-foreground/5 sm:block" style={{ height: barHeight }}>
+              <div aria-hidden className="relative hidden rounded-[8px] bg-foreground/5 @xl:block" style={{ height: barHeight }}>
                 <span
                   className="absolute inset-x-0 bottom-0 rounded-[8px] bg-accent"
                   style={{ height: `${p}%`, opacity: 1 - i * (0.5 / Math.max(1, steps.length - 1)), minHeight: s.count > 0 ? 3 : 0 }}
                 />
               </div>
               {/* Narrow: horizontal bar */}
-              <div aria-hidden className="h-2 overflow-hidden rounded-pill bg-foreground/5 sm:hidden">
+              <div aria-hidden className="h-2 overflow-hidden rounded-pill bg-foreground/5 @xl:hidden">
                 <span
                   className="block h-full rounded-pill bg-accent"
                   style={{ width: `${p}%`, opacity: 1 - i * (0.5 / Math.max(1, steps.length - 1)), minWidth: s.count > 0 ? 3 : 0 }}
@@ -222,7 +222,7 @@ export function ConversionFunnel({
 
               {drop !== null && (
                 <span
-                  className="absolute right-3.5 top-3 z-10 rounded-pill bg-surface sm:top-auto sm:right-auto sm:bottom-[var(--chip-bottom)] sm:left-0 sm:-translate-x-1/2 sm:shadow-ui"
+                  className="absolute right-3.5 top-3 z-10 rounded-pill bg-surface @xl:top-auto @xl:right-auto @xl:bottom-[var(--chip-bottom)] @xl:left-0 @xl:-translate-x-1/2 @xl:shadow-ui"
                   style={{ "--chip-bottom": `calc(${barHeight / 2}px + 0.875rem)` } as React.CSSProperties}
                 >
                   <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-pill bg-danger/10 px-1.5 py-0.5 text-[11px] font-medium text-danger tabular-nums">

@@ -1,3 +1,4 @@
+import { fluidCss } from "./fluid";
 import type { CSSProperties } from "react";
 
 /**
@@ -715,6 +716,11 @@ export const THEME_INLINE_CSS = `@theme inline {
   --font-display: var(--display-font);
   --font-sans: var(--body-font);
   --font-mono: var(--mono-font);
+}
+
+/* Fluid type and spacing, measured against the nearest @container. */
+:root {
+${fluidCss()}
 }
 
 @utility label {

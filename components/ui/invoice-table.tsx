@@ -81,12 +81,12 @@ export function InvoiceTable({ invoices, currency = "USD", title = "Invoices", o
   }
 
   return (
-    <section className={cn("w-full max-w-4xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
-      <div className="grid grid-cols-3 gap-1.5">
+    <section className={cn("@container w-full max-w-4xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
+      <div className="grid grid-cols-1 gap-1.5 @sm:grid-cols-3">
         {tiles.map((t) => (
           <div key={t.label} className="rounded-ui border border-border bg-surface px-3.5 py-3 shadow-ui">
             <p className="text-xs text-muted">{t.label}</p>
-            <p className={cn("mt-1 text-[20px] font-semibold tracking-tight tabular-nums sm:text-[24px]", t.tone)}>{money.format(t.value)}</p>
+            <p className={cn("mt-1 text-[clamp(1.125rem,4.4cqi,1.5rem)] font-semibold tracking-tight tabular-nums", t.tone)}>{money.format(t.value)}</p>
             <p className="mt-0.5 text-[11px] text-muted">{t.note}</p>
           </div>
         ))}
@@ -114,12 +114,12 @@ export function InvoiceTable({ invoices, currency = "USD", title = "Invoices", o
         <table className="w-full min-w-[560px] text-left text-[13px]">
           <thead className="border-b border-border text-xs text-muted">
             <tr>
-              <th scope="col" className="px-3.5 py-2 font-medium">Invoice</th>
-              <th scope="col" className="px-3.5 py-2 font-medium">Client</th>
-              <th scope="col" className="px-3.5 py-2 font-medium">Due</th>
+              <th scope="col" className="px-2.5 py-2 @md:px-3.5 font-medium">Invoice</th>
+              <th scope="col" className="px-2.5 py-2 @md:px-3.5 font-medium">Client</th>
+              <th scope="col" className="px-2.5 py-2 @md:px-3.5 font-medium">Due</th>
               <th scope="col" className="px-3.5 py-2 text-right font-medium">Amount</th>
-              <th scope="col" className="px-3.5 py-2 font-medium">Status</th>
-              <th scope="col" className="px-3.5 py-2"><span className="sr-only">Action</span></th>
+              <th scope="col" className="px-2.5 py-2 @md:px-3.5 font-medium">Status</th>
+              <th scope="col" className="px-2.5 py-2 @md:px-3.5"><span className="sr-only">Action</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -130,20 +130,20 @@ export function InvoiceTable({ invoices, currency = "USD", title = "Invoices", o
             )}
             {visible.map((inv) => (
               <tr key={inv.id} className="hover:bg-surface-2/50">
-                <td className="px-3.5 py-2.5">
+                <td className="px-2.5 py-2.5 @md:px-3.5 whitespace-nowrap">
                   <p className="font-medium tabular-nums">{inv.number}</p>
                   <p className="text-[11px] text-muted">Issued {inv.issued}</p>
                 </td>
-                <td className="px-3.5 py-2.5">{inv.client}</td>
-                <td className="px-3.5 py-2.5 text-muted tabular-nums">{inv.due}</td>
-                <td className="px-3.5 py-2.5 text-right font-medium tabular-nums">{money.format(inv.amount)}</td>
-                <td className="px-3.5 py-2.5">
+                <td className="px-2.5 py-2.5 @md:px-3.5">{inv.client}</td>
+                <td className="px-2.5 py-2.5 @md:px-3.5 whitespace-nowrap text-muted tabular-nums">{inv.due}</td>
+                <td className="px-2.5 py-2.5 @md:px-3.5 text-right font-medium tabular-nums">{money.format(inv.amount)}</td>
+                <td className="px-2.5 py-2.5 @md:px-3.5">
                   <span className={cn("rounded-pill px-2 py-0.5 text-[11px] font-medium whitespace-nowrap", statusChip[inv.status])}>
                     {statusLabel[inv.status]}
                     {inv.status === "overdue" && inv.late && ` · ${inv.late}`}
                   </span>
                 </td>
-                <td className="px-3.5 py-2.5 text-right">
+                <td className="px-2.5 py-2.5 @md:px-3.5 text-right">
                   {inv.status === "overdue" &&
                     (reminded[inv.id] ? (
                       <span className="text-xs text-muted">Reminder sent</span>

@@ -19,6 +19,7 @@ New components must pass `npm run check:components`, which CI runs. It checks mo
 - [ ] Colour, shape and type use theme tokens only (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…)
 - [ ] Demo in `registry/demos/<name>.tsx`, registered in `registry/demos/index.ts`
 - [ ] Checked in every theme with the header picker, light and dark
+- [ ] Sized by its container (`@container`, `@md:`, fluid tokens), and `npm run responsive -- <name>` is clean
 - [ ] Keyboard and screen reader basics: real buttons and links, visible focus, labels on icon-only controls
 
 ## Visual snapshots

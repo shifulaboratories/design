@@ -240,8 +240,8 @@ export function FileUpload({
                   <Icon className="size-4" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[13px] font-medium text-foreground">{item.name}</span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span className="min-w-[min(100%,9rem)] flex-1 truncate text-[13px] font-medium text-foreground">{item.name}</span>
                     <span className="shrink-0 text-xs text-muted tabular-nums">{formatBytes(item.size)}</span>
                   </div>
                   {item.status === "uploading" ? (

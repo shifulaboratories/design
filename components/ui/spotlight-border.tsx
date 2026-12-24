@@ -7,7 +7,7 @@
  *
  * Usage:
  * ```tsx
- * <div className="grid gap-3 sm:grid-cols-3">
+ * <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
  *   <SpotlightBorder>Fast setup</SpotlightBorder>
  *   <SpotlightBorder>Live sync</SpotlightBorder>
  *   <SpotlightBorder>Audit log</SpotlightBorder>

@@ -157,7 +157,9 @@ function createChip(outside?: React.RefObject<number>, place?: ExplodedChipProps
           const w = el.offsetWidth;
           const inset = wide ? f.width * 0.05 : 12;
           const x = right ? f.width - inset - w : inset;
-          el.style.transform = `translate(${(x + (right ? 1 : -1) * (1 - on) * 24).toFixed(1)}px, ${high.toFixed(1)}px) translateY(-50%)`;
+          // Held by its outer edge, so a name that changes length stays inside.
+          const outer = (right ? f.width - inset : inset) + (right ? 1 : -1) * (1 - on) * 24;
+          el.style.transform = `translate(${outer.toFixed(1)}px, ${high.toFixed(1)}px) translate(${right ? "-100%" : "0"}, -50%)`;
           el.style.opacity = on.toFixed(3);
           const line = lines[i];
           const end = right ? x - 10 : x + w + 10;
@@ -207,8 +209,8 @@ export function ExplodedChip({ title, layers, screens = 3.2, progress, place, cl
           )}
           <ol className="pointer-events-none">
             {layers.map((layer, i) => (
-              <li key={layer.title} data-layer={i} style={{ opacity: 0 }} className="absolute top-0 left-0 max-w-[40cqw] rounded-[calc(var(--radius)*0.5)] border border-border bg-surface px-2 py-1 @2xl:max-w-52 @2xl:border-0 @2xl:bg-transparent @2xl:p-0 @2xl:backdrop-filter-none">
-                <h3 className="text-xs font-semibold tracking-tight @2xl:text-xl">{layer.title}</h3>
+              <li key={layer.title} data-layer={i} style={{ opacity: 0 }} className="absolute top-0 left-0 max-w-[34cqw] rounded-[calc(var(--radius)*0.5)] border border-border bg-surface px-2 py-1 @2xl:max-w-52 @2xl:border-0 @2xl:bg-transparent @2xl:p-0 @2xl:backdrop-filter-none">
+                <h3 className="truncate text-xs font-semibold tracking-tight @2xl:text-xl @2xl:whitespace-normal">{layer.title}</h3>
                 {layer.detail && <p className="hidden text-sm text-muted @2xl:block">{layer.detail}</p>}
               </li>
             ))}

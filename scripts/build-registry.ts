@@ -14,6 +14,7 @@ import { libsUsed, sharedLibs } from "../registry/libs";
 import { portable, themes, themeTokens } from "../lib/themes";
 import { templateTarget, templates } from "../registry/templates";
 import { recipes } from "../registry/recipes/index";
+import { fluidTokens, fluidTokensIn } from "../lib/fluid";
 import { highlight } from "../lib/highlight";
 import { extractDocs } from "./extract-docs";
 import { componentMarkdown, importLine, usageExample } from "../lib/component-docs";
@@ -112,7 +113,7 @@ async function main() {
 
   // Themes
   for (const theme of themes) {
-    const light: Record<string, string> = {};
+    const light: Record<string, string> = { ...fluidTokens };
     for (const [k, v] of Object.entries(themeTokens(theme))) light[k] = portable(v);
     write(`theme-${theme.slug}`, {
       type: "registry:theme",
@@ -130,6 +131,7 @@ async function main() {
     const demo = read(`registry/demos/${entry.name}.tsx`);
     sources[entry.name] = { source, sourceHtml: await highlight(source), demo, demoHtml: await highlight(demo) };
     const type = entry.category === "basics" ? "registry:ui" : "registry:block";
+    const fluid = fluidTokensIn(source);
     write(entry.name, {
       type,
       title: entry.title,
@@ -137,6 +139,8 @@ async function main() {
       dependencies: entry.dependencies ?? [],
       registryDependencies: [url("utils"), ...libsUsed(source).map((l) => url(l.name)), ...(entry.registryDependencies ?? []).map(url)],
       files: [{ path: `components/ui/${entry.name}.tsx`, type: "registry:ui", content: source }],
+      // Projects that set up their theme before the fluid sizes existed get the ones this needs.
+      ...(Object.keys(fluid).length ? { cssVars: { light: fluid } } : {}),
       meta: { category: entry.category, tags: entry.tags ?? [], useWhen: entry.useWhen, theme: entry.theme },
     });
   }

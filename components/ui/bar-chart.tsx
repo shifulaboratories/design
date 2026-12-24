@@ -179,7 +179,7 @@ export function BarChart({
         {title && <h3 className="truncate text-xs text-muted">{title}</h3>}
         {value && (
           <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-            <span className="display text-[28px] leading-none text-foreground tabular-nums sm:text-3xl">{value}</span>
+            <span className="display text-(length:--type-figure) leading-none text-foreground tabular-nums">{value}</span>
             {caption && <span className="text-xs text-muted">{caption}</span>}
           </p>
         )}
@@ -202,7 +202,7 @@ export function BarChart({
     return (
       <section
         aria-label={title ?? "Bar chart"}
-        className={cn("flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+        className={cn("@container flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
       >
         {status === "loading" ? (
           title && <h3 className="truncate text-xs text-muted">{title}</h3>
@@ -241,7 +241,7 @@ export function BarChart({
     return (
       <section
         aria-label={title ?? "Ranked bars"}
-        className={cn("flex w-full min-w-0 flex-col gap-3 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+        className={cn("@container flex w-full min-w-0 flex-col gap-3 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
       >
         {header}
         <div className="flex items-center justify-between px-2 text-[11px] font-medium text-muted">
@@ -261,7 +261,7 @@ export function BarChart({
                 />
                 <span className="relative flex min-w-0 items-baseline gap-2">
                   <span className="truncate font-medium text-foreground">{b.label}</span>
-                  {b.hint && <span className="hidden truncate text-muted sm:inline">{b.hint}</span>}
+                  {b.hint && <span className="hidden truncate text-muted @sm:inline">{b.hint}</span>}
                 </span>
                 <span className="relative shrink-0 font-medium text-foreground tabular-nums">{fmt(totals[i])}</span>
               </>
@@ -291,7 +291,7 @@ export function BarChart({
   return (
     <section
       aria-label={title ?? "Bar chart"}
-      className={cn("flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
+      className={cn("@container flex w-full min-w-0 flex-col gap-4 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}
     >
       {header}
       <div className="flex gap-2">

@@ -205,7 +205,7 @@ export function BarChart3d({ title, columns, rows, prefix = "", suffix = "", cla
   const spot = "pointer-events-none absolute top-0 left-0 text-xs whitespace-nowrap tabular-nums";
 
   return (
-    <figure className={cn("w-full max-w-3xl text-foreground", className)}>
+    <figure className={cn("@container w-full max-w-3xl text-foreground", className)}>
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-lg font-semibold tracking-tight">{title}</span>
         <span role="group" aria-label="Show" className="flex flex-wrap gap-1 rounded-control border border-border bg-surface-2 p-1">
@@ -225,7 +225,7 @@ export function BarChart3d({ title, columns, rows, prefix = "", suffix = "", cla
           ))}
         </span>
       </figcaption>
-      <Scene label={`${title}. Use the arrow keys to read each bar.`} setup={chart.setup} drag yaw={-0.62} pitch={0.42} maxPitch={1.1} className="mt-3 aspect-[4/3] w-full sm:aspect-[16/10]">
+      <Scene label={`${title}. Use the arrow keys to read each bar.`} setup={chart.setup} drag yaw={-0.62} pitch={0.42} maxPitch={1.1} className="mt-3 aspect-[4/3] w-full @lg:aspect-[16/10]">
         <div aria-hidden>
           {columns.map((name, i) => (
             <span key={`c${name}`} data-spot={`column-${i}`} className={cn(spot, "text-foreground")}>{name}</span>

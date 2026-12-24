@@ -386,8 +386,9 @@ function createEngine(root: HTMLElement, host: HTMLElement, setup: SceneSetup, t
   });
 
   const seen = new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting;
+    (entries) => {
+      // Several can arrive at once, oldest first. Only the last one says where the scene is now.
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) start();
       kick();
     },
@@ -527,7 +528,7 @@ export function Scene({
       aria-label={label}
       tabIndex={drag ? 0 : undefined}
       className={cn(
-        "group/scene relative isolate overflow-hidden rounded-ui outline-none",
+        "group/scene relative isolate overflow-clip rounded-ui outline-none",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
         drag && "cursor-grab touch-pan-y select-none active:cursor-grabbing",
         className,
