@@ -215,7 +215,8 @@ function createEngine(root: HTMLElement, host: HTMLElement, setup: SceneSetup, t
   const resize = () => {
     width = root.clientWidth;
     height = root.clientHeight;
-    if (!canvas) return 1;
+    // Hidden for a moment: keep the picture. Resizing wipes it, and a scene that sees nothing new when it's back wouldn't redraw.
+    if (!canvas || !width || !height) return 1;
     const dpr = Math.min(window.devicePixelRatio || 1, options.maxDpr) * quality;
     const w = Math.max(1, Math.round(width * dpr));
     const h = Math.max(1, Math.round(height * dpr));
