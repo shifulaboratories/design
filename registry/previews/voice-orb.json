@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.4,"click":"button:text-is(\"Listening\")"},
+  {"at":1.5,"click":"button:text-is(\"Thinking\")"},
+  {"at":2.7,"click":"button:text-is(\"Speaking\")"}
+] }

@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"[role=tab]:has-text(\"notes\") >> nth=0"},
+  {"at":1.7,"click":"[role=tab]:has-text(\"activity\") >> nth=0"},
+  {"at":2.4,"click":"textarea >> nth=0"},
+  {"at":2.6,"type":"Call Friday"}
+] }

@@ -1,6 +1,7 @@
 import type { SearchItem } from "@/components/site/command-menu";
 import { categories, registry } from "@/registry";
 import { examples } from "./examples";
+import { filterTags, tagLabel } from "./tags";
 import { featuredThemes } from "./themes";
 
 /** Everything ⌘K can find. Served as /search.json. */
@@ -10,30 +11,41 @@ export function buildSearchIndex(): SearchItem[] {
   return [
     ...registry.map((e) => ({
       kind: "component" as const,
-      label: e.title,
+      title: e.title,
       hint: catTitle(e.category),
       href: `/components/${e.name}`,
-      keywords: [e.name, e.category, e.description, e.useWhen ?? "", ...(e.tags ?? []), e.theme ?? ""].join(" "),
+      tags: e.tags ?? [],
+      text: [e.name, e.category, e.description, e.useWhen, e.theme].join(" ").toLowerCase(),
+    })),
+    ...filterTags.map((tag) => ({
+      kind: "tag" as const,
+      title: tagLabel(tag),
+      hint: `${registry.filter((e) => e.tags?.includes(tag)).length} components`,
+      href: `/components?tag=${tag}`,
+      tags: [tag],
+      text: "",
     })),
     ...examples.map((x) => ({
       kind: "example" as const,
-      label: x.title,
+      title: x.title,
       hint: `${x.components.length} parts`,
       href: `/examples/${x.slug}`,
-      keywords: [x.slug, x.description, ...x.tags, ...x.components].join(" "),
+      tags: x.tags.map((t) => t.toLowerCase()),
+      text: [x.slug, x.description, ...x.components].join(" ").toLowerCase(),
     })),
     ...featuredThemes.map((t) => ({
       kind: "theme" as const,
-      label: t.name,
+      title: t.name,
       hint: t.tagline,
       href: `/components?theme=${t.slug}`,
-      keywords: [t.slug, t.mode, t.description].join(" "),
+      tags: [t.slug, t.mode],
+      text: t.description.toLowerCase(),
     })),
     ...[
-      { label: "All components", href: "/components", keywords: "browse gallery grid" },
-      { label: "Saved components", href: "/components?category=saved", keywords: "favorites favourites hearts kit mcp agent claude cursor setup key" },
-      { label: "Examples", href: "/examples", keywords: "pages screens templates starter kits recipes showcase" },
-      { label: "Docs", href: "/docs", keywords: "install setup cli tailwind" },
-    ].map((p) => ({ kind: "page" as const, hint: "", ...p })),
+      { title: "All components", href: "/components", tags: ["browse", "gallery", "grid"] },
+      { title: "Saved components", href: "/components?category=saved", tags: ["favorites", "favourites", "hearts", "kit", "mcp", "agent", "claude", "cursor", "setup", "key"] },
+      { title: "Examples", href: "/examples", tags: ["pages", "screens", "templates", "starter", "kits", "recipes", "showcase"] },
+      { title: "Docs", href: "/docs", tags: ["install", "setup", "cli", "tailwind"] },
+    ].map((p) => ({ kind: "page" as const, hint: "", text: "", ...p })),
   ];
 }

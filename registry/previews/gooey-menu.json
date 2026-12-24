@@ -1,0 +1,5 @@
+{ "seconds": 3.6, "steps": [
+  {"at":0.7,"click":"[aria-label=\"Create\"], button:has-text(\"Create\") >> nth=0"},
+  {"at":1.1,"move":[0.5,0.35],"for":0.5},
+  {"at":2.4,"click":"[aria-label=\"Create\"], button:has-text(\"Create\") >> nth=0"}
+] }

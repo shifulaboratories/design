@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"[aria-label=\"Next month\"]"},
+  {"at":1.6,"click":"[aria-label=\"Previous month\"]"},
+  {"at":2.5,"click":"button:text-is(\"20\")"},
+  {"at":3,"move":[0.5,1.1],"for":0.5}
+] }

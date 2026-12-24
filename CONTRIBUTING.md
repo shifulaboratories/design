@@ -60,6 +60,30 @@ npm run responsive                        # everything
 
 It loads each demo in boxes from 280px to 1440px, on 320px and 390px phones, with menus open, with text at 150% and with text 40% longer. It reports text that is cut off, overlapping, squeezed, tiny or outside its box, badges split over two lines, sideways scrolling and tap targets that are too small. The top of `scripts/responsive.ts` lists every rule and how to mark something as deliberate.
 
+### Tags and moving previews
+
+Start `tags` with the filter tags from `lib/tags.ts`: one or two for what it is, one or two for how it moves (required in the `motion` category) and up to three for its look. Then add the words people would search for.
+
+Gallery cards show a still image, then a few silent seconds of the component in use. Draw and commit both against a running build:
+
+```bash
+npm run build && npm start &
+npm run thumbs -- <name>
+npm run clips -- <name>     # needs ffmpeg
+```
+
+A clip follows the tags: `scroll` scrolls the demo, `drag` drags across it, `cursor` and `hover` glide a pointer over it. If that misses the best moment, script it in `registry/previews/<name>.json`:
+
+```json
+{ "seconds": 4, "steps": [
+  { "at": 0.7, "click": "button:has-text(\"Next\")" },
+  { "at": 1.5, "drag": [[0.3, 0.5], [0.7, 0.5]], "for": 1 },
+  { "at": 3, "move": [0.5, 1.1], "for": 0.5 }
+] }
+```
+
+Steps are `move`, `click` (with `for`, press and hold), `drag`, `type`, `press` and `scroll`. Times are in seconds. A target is a Playwright selector or a point given as fractions of the frame. `{ "still": true }` skips the clip for something that never moves.
+
 ### Motion components
 
 Animated components go in the `motion` category. Scaffold them under their group's comment, so parallel branches don't conflict:

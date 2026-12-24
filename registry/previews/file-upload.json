@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.3,"move":[0.5,0.3],"for":0.7},
+  {"at":1.7,"click":"[aria-label^=\"Remove screen\"]"},
+  {"at":2.6,"click":"[aria-label^=\"Remove current\"]"},
+  {"at":3,"move":[0.5,1.1],"for":0.5}
+] }

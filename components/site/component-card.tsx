@@ -4,6 +4,7 @@ import * as React from "react";
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { cn } from "@/lib/utils";
 import { defaultTheme, featuredThemes } from "@/lib/themes";
+import { Clip } from "./clip";
 import { FavoriteButton, useKit } from "./kit";
 import { usePreviewTheme } from "./preview-theme";
 
@@ -14,16 +15,17 @@ export function useThumbTheme() {
 }
 
 /**
- * One component in a grid: a static thumbnail and its name. Thumbnails are
- * images made by `npm run thumbs`, so a full gallery runs no component code.
+ * One component in a grid: a still image, a short film of it in use and its name. Both are files
+ * (`npm run thumbs`, `npm run clips`), so a full gallery runs no component code.
  */
-export function ComponentCard({ name, title, eager = false }: { name: string; title: string; eager?: boolean }) {
+export function ComponentCard({ name, title, clip, eager = false }: { name: string; title: string; clip: boolean; eager?: boolean }) {
+  const [hovered, setHovered] = React.useState(false);
   const theme = useThumbTheme();
   const { ready, isFavorite } = useKit();
   const saved = ready && isFavorite(name);
   return (
-    <div className="group relative">
-      <div className="aspect-[4/3] overflow-hidden border border-border bg-surface transition-colors group-hover:border-muted">
+    <div className="group relative" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
+      <div className="relative aspect-[4/3] overflow-hidden border border-border bg-surface transition-colors group-hover:border-muted">
         {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; the Worker has no image optimizer */}
         <img
           src={`/thumbs/${theme.slug}/${name}.webp`}
@@ -34,6 +36,7 @@ export function ComponentCard({ name, title, eager = false }: { name: string; ti
           decoding="async"
           className="size-full object-cover"
         />
+        {clip && <Clip src={`/clips/${theme.slug}/${name}.webm`} hovered={hovered} />}
       </div>
       <div className="mt-2 flex items-center justify-between gap-2">
         <Link

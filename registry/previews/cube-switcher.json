@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.5,"click":"[role=tab] >> nth=1"},
+  {"at":1.4,"click":"[role=tab] >> nth=2"},
+  {"at":2.3,"click":"[role=tab] >> nth=3"},
+  {"at":3.2,"click":"[role=tab] >> nth=0"}
+] }
