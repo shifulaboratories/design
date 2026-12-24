@@ -8,7 +8,11 @@ import { PageSchema } from "@/components/site/page-schema";
 export const metadata: Metadata = pageMetadata("/components");
 
 /** What the full gallery opens on, so the first screen shows the range. Everything else follows, motion first. */
-const OPENING = ["liquid-metal", "keyboard-3d", "photo-pile", "voice-orb", "scroll-zoom-hero", "day-to-night", "deal-pipeline", "black-hole", "push-button"];
+const OPENING = [
+  "burn-away", "retro-tv", "squish-button",
+  "jelly-pile", "liquid-metal", "agent-cursors",
+  "yarn-to-jumper", "pull-cord", "keyboard-3d",
+];
 
 export default function ComponentsPage() {
   const clips = clipNames();

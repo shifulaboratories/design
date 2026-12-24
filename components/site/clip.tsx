@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { Pause, Play } from "lucide-react";
-import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,6 +34,36 @@ function watchScroll(fn: (scrolling: boolean) => void) {
     if (!watchers.size) window.removeEventListener("scroll", onScroll);
   };
 }
+
+/**
+ * Tells each card when it comes into or goes out of view. One observer serves them all, and it rests while
+ * the page scrolls: checking hundreds of cards on every frame is what would make scrolling heavy.
+ */
+const cards = new Map<Element, (inView: boolean) => void>();
+let observer: IntersectionObserver | undefined;
+let unwatchScroll: (() => void) | undefined;
+function watchView(card: Element, fn: (inView: boolean) => void) {
+  observer ??= new IntersectionObserver((entries) => entries.forEach((e) => cards.get(e.target)?.(e.isIntersecting)), { threshold: 0.6 });
+  unwatchScroll ??= watchScroll((scrolling) => (scrolling ? observer!.disconnect() : cards.forEach((_, el) => observer!.observe(el))));
+  cards.set(card, fn);
+  if (!settling) observer.observe(card);
+  return () => {
+    cards.delete(card);
+    observer!.unobserve(card);
+    if (cards.size) return;
+    unwatchScroll?.();
+    unwatchScroll = undefined;
+  };
+}
+
+/** One media query for them all, too. */
+let motion: MediaQueryList | undefined;
+const lessMotion = () => (motion ??= window.matchMedia("(prefers-reduced-motion: reduce)"));
+const watchMotion = (fn: () => void) => {
+  lessMotion().addEventListener("change", fn);
+  return () => lessMotion().removeEventListener("change", fn);
+};
+const useLessMotion = () => React.useSyncExternalStore(watchMotion, () => lessMotion().matches, () => true);
 
 const listeners = new Set<() => void>();
 /** This visit only: the device dropped too many frames. */
@@ -95,36 +124,23 @@ export function PreviewsToggle({ className }: { className?: string }) {
   );
 }
 
-/** Plays over the still image it sits on, while in view or, when previews are paused, while `hovered`. */
+/** Plays over the still image it sits on, filling the box they share, while in view or, when previews are paused, while `hovered`. */
 export function Clip({ src, hovered }: { src: string; hovered: boolean }) {
-  const ref = React.useRef<HTMLDivElement>(null);
+  const ref = React.useRef<HTMLSpanElement>(null);
   const [inView, setInView] = React.useState(false);
   const paused = usePaused();
-  const reduced = useReducedMotion();
+  const reduced = useLessMotion();
 
   React.useEffect(() => {
     if (reduced || savesData()) return;
-    let near = false;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        near = entry.isIntersecting;
-        if (!near) setInView(false);
-        else if (!settling) setInView(true);
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(ref.current!);
-    const unwatch = watchScroll((scrolling) => !scrolling && near && setInView(true));
-    return () => {
-      unwatch();
-      observer.disconnect();
-    };
+    return watchView(ref.current!.parentElement!, setInView);
   }, [reduced]);
 
   return (
-    <div ref={ref} aria-hidden className="absolute inset-0">
+    <>
+      <span ref={ref} hidden />
       {inView && !reduced && (!paused || hovered) && <Film key={src} src={src} />}
-    </div>
+    </>
   );
 }
 
@@ -160,8 +176,10 @@ function Film({ src }: { src: string }) {
       disablePictureInPicture
       disableRemotePlayback
       tabIndex={-1}
+      aria-hidden
       onPlaying={() => setShown(true)}
-      className={cn("size-full object-cover transition-opacity duration-300", !shown && "opacity-0")}
+      // A pixel shorter than the still, or browsers time the page by when the clip arrives.
+      className={cn("absolute inset-x-0 top-0 h-[calc(100%-1px)] w-full object-cover transition-opacity duration-300", !shown && "opacity-0")}
     />
   );
 }
