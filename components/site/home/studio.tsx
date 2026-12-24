@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * What Shifu builds for clients. Liquid in the brand colour rises over the wall before it and fills the
+ * What Shifu builds for clients. Liquid in the brand colour rises over the website before it and fills the
  * screen. Then each kind of work takes a turn, with a real screen dealt on top of the last one.
  */
 import * as React from "react";

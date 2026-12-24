@@ -11,7 +11,7 @@
  * The images are committed, because the host that builds the site has no browser.
  * Run it again when a component's look changes. tests/thumbs.test.ts fails if one is missing.
  */
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { registry, type RegistryEntry } from "../registry/index";
@@ -63,6 +63,30 @@ async function drawScrolled(page: Page) {
     for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish();
   });
   return true;
+}
+
+/** In registry/previews/<name>.json: click here (a selector, or fractions of the frame), then draw this many seconds later. */
+type Poster = { click: string | [number, number]; after: number };
+
+function posterOf(name: string): Poster | undefined {
+  const file = join(__dirname, `../registry/previews/${name}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { poster?: Poster }).poster : undefined;
+}
+
+/** Things that only come alive when you touch them are drawn a moment after a click, with motion on. */
+async function drawPoster(page: Page, { click, after }: Poster) {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Let the scene notice that it may move.
+  await page.waitForTimeout(500);
+  await page.clock.runFor(100);
+  // Stop the clock, so a slow machine draws the same moment as a fast one.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.waitForTimeout(300);
+  await page.clock.runFor(100);
+  const { width, height } = page.viewportSize()!;
+  if (typeof click === "string") await page.locator(click).first().click();
+  else await page.mouse.click(click[0] * width, click[1] * height);
+  for (let t = 0; t < after * 1000; t += 50) await page.clock.runFor(50);
 }
 
 /** Picks the smallest viewport the whole demo fits in, or the widest if none does. */
@@ -152,6 +176,8 @@ async function main() {
       });
       await frame(page, entry);
       await page.clock.runFor(500);
+      const poster = posterOf(entry.name);
+      if (poster) await drawPoster(page, poster);
       const { width, height } = page.viewportSize()!;
       // Playwright only writes PNG and JPEG, so ask Chromium for WebP directly.
       const shot = await cdp.send("Page.captureScreenshot", {
@@ -160,6 +186,7 @@ async function main() {
         clip: { x: 0, y: 0, width, height, scale: SIZE.width / width },
       });
       writeFileSync(join(OUT, theme, `${entry.name}.webp`), Buffer.from(shot.data, "base64"));
+      if (poster) await page.clock.resume();
     }
     await context.close();
   };

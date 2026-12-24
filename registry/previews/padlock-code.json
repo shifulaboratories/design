@@ -1,0 +1,8 @@
+{
+  "seconds": 5,
+  "start": 0.5,
+  "steps": [
+    {"at": 0.3, "click": "input"},
+    {"at": 0.6, "type": "314159"}
+  ]
+}

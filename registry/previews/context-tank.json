@@ -1,0 +1,18 @@
+{
+  "seconds": 5,
+  "start": 1.2,
+  "steps": [
+    {
+      "at": 0.3,
+      "click": "button:has(.lucide-plus)"
+    },
+    {
+      "at": 1.7,
+      "click": "[aria-label^='Squash This chat']"
+    },
+    {
+      "at": 3,
+      "click": "[aria-label^='Take out Sales']"
+    }
+  ]
+}

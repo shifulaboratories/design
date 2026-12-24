@@ -435,6 +435,13 @@ const subscribe = (fn: () => void) => {
   return () => media.removeEventListener("change", fn);
 };
 
+export type LiveValue<T> = { get: () => T; set: (next: T) => void };
+
+/** A value the page sets and a scene reads as it draws, without restarting. Keep it in useState. */
+export function liveValue<T>(value: T): LiveValue<T> {
+  return { get: () => value, set: (next) => void (value = next) };
+}
+
 /** Redraws a paused scene when a number it follows, such as scroll progress, moves. Call `still` after each still frame. */
 export function follow(value: React.RefObject<number>, redraw: () => void) {
   let frame = 0;

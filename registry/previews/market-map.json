@@ -1,0 +1,14 @@
+{
+  "seconds": 5.5,
+  "start": 1,
+  "steps": [
+    {
+      "at": 1,
+      "click": "[data-tile] button"
+    },
+    {
+      "at": 3.3,
+      "click": "[data-tile] button"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "seconds": 4.5,
+  "start": 1.8,
+  "steps": [
+    {
+      "at": 1,
+      "move": "li:last-child button",
+      "for": 0.5
+    },
+    {
+      "at": 3.2,
+      "move": [
+        0.5,
+        0.03
+      ],
+      "for": 0.4
+    }
+  ]
+}

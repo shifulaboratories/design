@@ -1,0 +1,9 @@
+{
+  "seconds": 5.5,
+  "start": 0,
+  "steps": [
+    {"at": 1.3, "drag": [[0.6, 0.5], [0.25, 0.5]], "for": 0.4},
+    {"at": 2.5, "click": [0.5, 0.5]},
+    {"at": 3.8, "click": "button[aria-expanded]"}
+  ]
+}

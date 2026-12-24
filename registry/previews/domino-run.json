@@ -1,0 +1,7 @@
+{
+  "seconds": 6,
+  "steps": [
+    {"at": 0.1, "move": "button:has-text('Tip')", "for": 0.1},
+    {"at": 0.3, "click": "button:has-text('Tip')"}
+  ]
+}

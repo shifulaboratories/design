@@ -1,0 +1,8 @@
+{
+  "seconds": 5,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.2, "click": "textarea"},
+    {"at": 0.4, "type": "a better way to run our bakery."}
+  ]
+}

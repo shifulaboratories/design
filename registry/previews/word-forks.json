@@ -1,0 +1,10 @@
+{
+  "seconds": 4,
+  "start": 2.5,
+  "steps": [
+    {
+      "at": 0.8,
+      "click": "[data-spot='/2']"
+    }
+  ]
+}

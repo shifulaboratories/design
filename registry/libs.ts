@@ -26,6 +26,25 @@ export const sharedLibs: SharedLib[] = [
     description: "A hook that moves values with overshoot and wobble, and stops at rest. The playful controls import it.",
   },
   {
+    name: "menu",
+    path: "lib/menu.ts",
+    title: "Full-screen menu helper",
+    description: "A hook for opening and closing a full-screen menu, with Escape, focus and scroll locking. The full-screen menus import it.",
+  },
+  {
+    name: "rope",
+    path: "lib/rope.ts",
+    title: "Rope helper",
+    description: "Strings, straps, cables and chains that swing, sag and can be pulled about, in 2D or 3D. The hanging and cable components import it.",
+  },
+  {
+    name: "bodies",
+    path: "lib/bodies.ts",
+    title: "Solid bodies",
+    description: "Boxes and balls that fall, stack, topple and collide in 3D, fall asleep at rest and can play time backwards. Made to be drawn with the solid shapes helper.",
+    needs: ["scene", "solids"],
+  },
+  {
     name: "motion",
     path: "lib/motion.ts",
     title: "Motion helpers",
@@ -38,10 +57,29 @@ export const sharedLibs: SharedLib[] = [
     description: "The canvas frame behind the 3D scenes: draws only on screen, a still version, drag and arrow keys, a pause button and theme colours.",
   },
   {
+    name: "land",
+    path: "lib/land.ts",
+    title: "World land",
+    description: "Tells you whether a latitude and longitude is on land. The globe and the hex map import it.",
+  },
+  {
+    name: "story",
+    path: "lib/story.tsx",
+    title: "Scroll story frame",
+    description: "A pinned stage where scrolling plays one picture from start to finish, with chapters of text beside it. The scroll stories import it.",
+    needs: ["motion", "scene"],
+  },
+  {
     name: "textures",
     path: "lib/textures.ts",
     title: "Image textures",
     description: "Loads pictures into WebGL textures, one by one or as a stack of equal cards. The image effects and galleries import it.",
+  },
+  {
+    name: "shapes",
+    path: "lib/shapes.ts",
+    title: "Logo and letter shapes",
+    description: "Measures a logo or word so a shader can light it: how far each point is from the edge. The material effects import it.",
   },
   {
     name: "backdrop",
@@ -63,6 +101,20 @@ export const sharedLibs: SharedLib[] = [
     title: "Solid shapes",
     description: "Draws hundreds of rounded 3D boxes and balls with real light, reflections and shadows in WebGL 2. The product and data scenes import it.",
     needs: ["scene"],
+  },
+  {
+    name: "lettering",
+    path: "lib/lettering.tsx",
+    title: "Lettering helpers",
+    description: "Fits a headline to its box in the theme's display font and turns letters into masks, distances and textures. The canvas text effects import it.",
+    needs: ["scene"],
+  },
+  {
+    name: "machine",
+    path: "lib/machine.tsx",
+    title: "Machine kit",
+    description: "Builds lifelike objects people can operate: moulded shapes, metal, glass and tube screens in WebGL 2, with real buttons over the parts. The retro machines import it.",
+    needs: ["motion"],
   },
 ];
 

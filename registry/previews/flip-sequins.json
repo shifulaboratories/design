@@ -1,0 +1,26 @@
+{
+  "seconds": 5,
+  "start": 0.3,
+  "steps": [
+    {
+      "at": 0.3,
+      "move": [
+        0.2,
+        0.15
+      ],
+      "for": 0.1
+    },
+    {
+      "at": 0.5,
+      "move": [
+        0.75,
+        0.6
+      ],
+      "for": 1
+    },
+    {
+      "at": 2.2,
+      "click": "button:not([aria-label])"
+    }
+  ]
+}
