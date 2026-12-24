@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.5,"click":"button:text-is(\"2024\")"},
+  {"at":1.5,"click":"button:text-is(\"2026\")"},
+  {"at":2.6,"click":"button:text-is(\"All\")"},
+  {"at":3,"move":[0.5,1.1],"for":0.5}
+] }

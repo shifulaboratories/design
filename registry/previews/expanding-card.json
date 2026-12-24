@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Harbor House\") >> nth=0"},
+  {"at":2.7,"press":"Escape"}
+] }

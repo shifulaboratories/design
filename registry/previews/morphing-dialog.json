@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Give feedback\")"},
+  {"at":1.2,"move":[0.7,0.8],"for":0.5},
+  {"at":3,"press":"Escape"}
+] }

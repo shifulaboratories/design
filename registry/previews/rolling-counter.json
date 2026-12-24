@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Close a deal\")"},
+  {"at":1.7,"click":"button:has-text(\"Close a deal\")"},
+  {"at":2.8,"click":"button:has-text(\"Close a deal\")"}
+] }

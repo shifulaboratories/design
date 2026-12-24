@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"[role=radio] >> nth=0"},
+  {"at":1.7,"click":"[role=radio] >> nth=1"},
+  {"at":2.1,"move":"a:has-text(\"Start with Grow\")","for":0.5},
+  {"at":3.1,"move":[0.5,1.1],"for":0.5}
+] }

@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.2,"move":"[aria-label=\"Home\"]","for":0.4},
+  {"at":0.7,"move":"[aria-label=\"Settings\"]","for":1.2},
+  {"at":2.1,"move":"[aria-label^=\"Inbox\"]","for":0.7},
+  {"at":3.2,"move":[0.4,1.1],"for":0.5}
+] }

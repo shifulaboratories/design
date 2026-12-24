@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.2,"move":"button >> nth=0","for":0.4},
+  {"at":1.3,"move":"button >> nth=1","for":0.4},
+  {"at":2.4,"click":"button >> nth=2"},
+  {"at":3.1,"click":"button >> nth=2"}
+] }

@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"button[aria-expanded]:has-text(\"sidebar\")"},
+  {"at":1.1,"move":[0.4,0.5],"for":0.5},
+  {"at":2.6,"click":"button[aria-expanded]:has-text(\"sidebar\")"},
+  {"at":3,"move":[0.5,1.1],"for":0.4}
+] }

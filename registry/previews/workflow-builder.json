@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.7,"click":"button:has-text(\"Test run\")"},
+  {"at":1.1,"move":[0.5,1.1],"for":0.5}
+] }
