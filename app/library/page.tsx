@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata("/library");
 
 const does = [
   ["Copy it, say “add this one”", "Take a component from here or almost any other site. Give your agent the link, and it lands in your library with everything it needs."],
-  ["Agents build in your style", "Claude Code, Cursor and Codex read your colours, rules, skills and components before they write a page. They check their work against them too."],
+  ["Agents build in your style", "Claude Code, Cursor and Codex read your colours, rules and components before they write a page. They check their work against them too."],
   ["Correct it once", "Tell your agent what was wrong. It becomes a rule every agent follows, with an automatic check where one is possible."],
   ["One file for any agent", "The library writes a design.md with your style and rules, and a stylesheet to build pages from. Give them to agents that can’t connect."],
   ["Change a colour, change it all", "Every component is live. Turn your blue into green and watch the whole library follow before you save."],
@@ -25,7 +25,7 @@ export default function LibraryPage() {
     <>
       <PageSchema path="/library" />
       <PageHeader
-        title="Internal Design Library"
+        title="Design Library for your company"
         description="Your company’s own component library, in your own GitHub. Your agents add to it and build from it. Free and open source, with nothing to host."
       >
         <div className="flex flex-wrap items-center gap-3">
