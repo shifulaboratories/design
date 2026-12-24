@@ -47,7 +47,7 @@ Ask your agent, or run:
 npm run new:component -- deal-card --company
 ```
 
-Fill in the file it makes, then run `npm run check:components`. With a build running, `npm run thumbs -- deal-card` draws its gallery pictures. Open a pull request, and it goes live when it merges.
+Fill in the file it makes, then run `npm run check:components`. With a build running, `npm run thumbs -- deal-card` draws its gallery pictures and `npm run clips -- deal-card` films its moving previews (this one needs ffmpeg). Open a pull request, and it goes live when it merges.
 
 ## Host it on Cloudflare
 

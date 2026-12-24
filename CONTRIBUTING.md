@@ -43,6 +43,30 @@ In a company's own copy, add `--company` to put all of it in `company/` instead.
 6. **Theme tokens only** for colour, shape and type: `bg-background`, `bg-surface`, `bg-surface-2`, `text-foreground`, `text-muted`, `border-border`, `bg-primary`, `text-accent`, `text-success|warning|danger`, `rounded-ui|control|pill`, `shadow-ui`, `label`, `display`. Raw colours (hex, `bg-blue-500`) show up as warnings in the check; keep them for things like avatar palettes.
 7. **Accessible by default.** Real `<button>` and `<a>` elements, visible focus, `aria-label` on icon-only controls.
 
+### Tags and moving previews
+
+Start `tags` with the filter tags from `lib/tags.ts`: one or two for what it is, one or two for how it moves (required in the `motion` category) and up to three for its look. Then add the words people would search for.
+
+Gallery cards show a still image, then a few silent seconds of the component in use. Draw and commit both against a running build:
+
+```bash
+npm run build && npm start &
+npm run thumbs -- <name>
+npm run clips -- <name>     # needs ffmpeg
+```
+
+A clip follows the tags: `scroll` scrolls the demo, `drag` drags across it, `cursor` and `hover` glide a pointer over it. If that misses the best moment, script it in `registry/previews/<name>.json`:
+
+```json
+{ "seconds": 4, "steps": [
+  { "at": 0.7, "click": "button:has-text(\"Next\")" },
+  { "at": 1.5, "drag": [[0.3, 0.5], [0.7, 0.5]], "for": 1 },
+  { "at": 3, "move": [0.5, 1.1], "for": 0.5 }
+] }
+```
+
+Steps are `move`, `click` (with `for`, press and hold), `drag`, `type`, `press` and `scroll`. Times are in seconds. A target is a Playwright selector or a point given as fractions of the frame. `{ "still": true }` skips the clip for something that never moves.
+
 ### Motion components
 
 Animated components go in the `motion` category. Scaffold them under their group's comment, so parallel branches don't conflict:
@@ -58,6 +82,7 @@ npm run new:component -- text-scramble --category motion --group "text and numbe
 - **Everything works without a mouse.** Hover effects are extra; anything that reveals content needs a real button and keys.
 - **Anything that moves by itself for over five seconds** needs a pause: a button, or stopping on hover and focus.
 - **Scroll effects** use `useScrollScene`, which sets `--p` from 0 to 1. Size pinned parts with `var(--scroll-view,100svh)`. Their demos need their own scroll area with `[--scroll-view:600px]` and `data-thumb-scroll="0.4"`, the point where the thumbnail is drawn; copy `registry/demos/curtain-reveal.tsx`.
+- **Thumbnails of things you click** can be drawn mid-effect: add `"poster": { "click": [0.4, 0.5], "after": 2 }` to `registry/previews/<name>.json`. The still is taken that many seconds after the click, with motion on.
 - **Keyframes** go in `<style href="sd-<name>" precedence="default">` inside the component, with names starting `sd-`.
 - A parent with `overflow: hidden`, `filter` or `opacity` below 1 flattens `transform-style: preserve-3d`. Clip on an inner layer instead.
 

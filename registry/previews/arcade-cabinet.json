@@ -1,0 +1,23 @@
+{
+  "seconds": 5.5,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.3, "click": "[data-spot=start]"},
+    {"at": 1.4, "press": "Space"},
+    {"at": 1.62, "press": "Space"},
+    {"at": 1.84, "press": "Space"},
+    {"at": 2.06, "press": "Space"},
+    {"at": 2.28, "press": "Space"},
+    {"at": 2.5, "press": "Space"},
+    {"at": 2.72, "press": "Space"},
+    {"at": 2.94, "press": "Space"},
+    {"at": 3.16, "press": "Space"},
+    {"at": 3.38, "press": "Space"},
+    {"at": 3.6, "press": "Space"},
+    {"at": 3.82, "press": "Space"},
+    {"at": 4.04, "press": "Space"},
+    {"at": 4.26, "press": "Space"},
+    {"at": 4.48, "press": "Space"},
+    {"at": 4.7, "press": "Space"}
+  ]
+}

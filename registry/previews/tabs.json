@@ -1,0 +1,7 @@
+{ "steps": [
+  {"at":0.6,"click":"[role=tab] >> nth=1"},
+  {"at":1.4,"click":"[role=tab] >> nth=2"},
+  {"at":2.2,"click":"[role=tab]:has-text(\"Quarter\")"},
+  {"at":3,"click":"[role=tab] >> nth=0"},
+  {"at":3.3,"move":[0.5,1.1],"for":0.4}
+] }

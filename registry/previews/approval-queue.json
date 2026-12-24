@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"[aria-label^=\"Approve Van\"]"},
+  {"at":1.6,"click":"[aria-label^=\"Approve 15%\"]"},
+  {"at":2.5,"click":"[aria-label^=\"Decline Copper\"]"},
+  {"at":2.9,"move":[0.5,1.1],"for":0.5}
+] }

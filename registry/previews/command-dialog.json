@@ -1,0 +1,11 @@
+{ "steps": [
+  {"at":0.4,"click":"[role=combobox]"},
+  {"at":0.6,"type":"deal"},
+  {"at":1.8,"press":"ArrowDown"},
+  {"at":2.3,"press":"Backspace"},
+  {"at":2.4,"press":"Backspace"},
+  {"at":2.5,"press":"Backspace"},
+  {"at":2.6,"press":"Backspace"},
+  {"at":3,"press":"ArrowDown"},
+  {"at":3.3,"press":"ArrowDown"}
+] }

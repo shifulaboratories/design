@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Finance\")"},
+  {"at":1.4,"click":"button:has-text(\"Messaging\")"},
+  {"at":2.2,"click":"button:text-is(\"All\")"},
+  {"at":3,"click":"[aria-label=\"Connect Ledgerly\"], button:has-text(\"Connect\") >> nth=0"}
+] }

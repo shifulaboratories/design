@@ -1,0 +1,12 @@
+{ "steps": [
+  {"at":0.5,"click":"input[placeholder^=\"Search\"]"},
+  {"at":0.7,"type":"summit"},
+  {"at":2.1,"click":"input[placeholder^=\"Search\"]"},
+  {"at":2.3,"press":"Backspace"},
+  {"at":2.38,"press":"Backspace"},
+  {"at":2.46,"press":"Backspace"},
+  {"at":2.54,"press":"Backspace"},
+  {"at":2.6199999999999997,"press":"Backspace"},
+  {"at":2.6999999999999997,"press":"Backspace"},
+  {"at":3.3,"click":"thead button:has-text(\"Seats\")"}
+] }

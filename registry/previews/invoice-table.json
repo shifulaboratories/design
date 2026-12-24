@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:text-is(\"overdue\")"},
+  {"at":1.5,"click":"button:text-is(\"paid\")"},
+  {"at":2.4,"click":"button:text-is(\"all\")"},
+  {"at":3.1,"click":"button:has-text(\"Mark paid\") >> nth=0"}
+] }

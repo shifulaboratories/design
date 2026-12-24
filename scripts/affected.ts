@@ -34,7 +34,7 @@ const PAGE = ["app/components/[name]/page.tsx", "app/layout.tsx"];
 /** Stands in for all component pages when only the page around the preview changed (header, docs, buttons). */
 const SAMPLE = "button";
 /** Can't change how a component page looks or works. Unit tests and the build cover them. */
-const HARMLESS = [/\.md$/, /^docs\//, /^packages\//, /^public\/thumbs\//, /^templates\//, /^LICENSE$/, /^\.github\/(?!workflows\/)/, /^tests\/[^/]+\.test\.ts$/, /^scripts\/(build-thumbs|build-og|new-component|setup-company|check-components)\.tsx?$/];
+const HARMLESS = [/\.md$/, /^docs\//, /^packages\//, /^public\/(thumbs|clips)\//, /^registry\/previews\//, /^templates\//, /^LICENSE$/, /^\.github\/(?!workflows\/)/, /^tests\/[^/]+\.test\.ts$/, /^scripts\/(build-thumbs|build-clips|frame-demo|build-og|new-component|setup-company|check-components)\.tsx?$/];
 /** Site source: affects components only if one of them, or their page, imports it. */
 const SOURCE = /^(app|company|components|lib|registry)\//;
 

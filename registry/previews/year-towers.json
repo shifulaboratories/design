@@ -1,0 +1,14 @@
+{
+  "seconds": 6,
+  "start": 2.4,
+  "steps": [
+    {
+      "at": 0.6,
+      "click": "[role=group] button:nth-child(2)"
+    },
+    {
+      "at": 3.4,
+      "click": "[role=group] button:nth-child(1)"
+    }
+  ]
+}

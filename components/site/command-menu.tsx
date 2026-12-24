@@ -2,40 +2,24 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Box, CornerDownLeft, FileText, LayoutTemplate, Palette, Search } from "lucide-react";
+import { Box, CornerDownLeft, FileText, LayoutTemplate, Palette, Search, Tag } from "lucide-react";
+import { search, type Searchable } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
-export type SearchItem = {
-  kind: "component" | "example" | "theme" | "page";
-  label: string;
+export type SearchItem = Searchable & {
+  kind: "component" | "tag" | "example" | "theme" | "page";
   hint: string;
   href: string;
-  /** Extra words that should match: tags, category, description. */
-  keywords: string;
 };
 
 const KIND: Record<SearchItem["kind"], { title: string; icon: React.ComponentType<{ className?: string }> }> = {
   component: { title: "Components", icon: Box },
+  tag: { title: "Tags", icon: Tag },
   example: { title: "Examples", icon: LayoutTemplate },
   theme: { title: "Themes", icon: Palette },
   page: { title: "Pages", icon: FileText },
 };
-const ORDER: SearchItem["kind"][] = ["component", "example", "theme", "page"];
-
-/** Ranks an item for a query: label prefix > label word > label substring > keywords. 0 = no match. */
-function score(item: SearchItem, terms: string[]) {
-  let total = 0;
-  const label = item.label.toLowerCase();
-  const words = item.keywords.toLowerCase();
-  for (const t of terms) {
-    if (label.startsWith(t)) total += 8;
-    else if (label.includes(` ${t}`) || label.includes(`-${t}`)) total += 6;
-    else if (label.includes(t)) total += 4;
-    else if (words.includes(t)) total += 1;
-    else return 0;
-  }
-  return total;
-}
+const ORDER: SearchItem["kind"][] = ["tag", "component", "example", "theme", "page"];
 
 /**
  * ⌘K / Ctrl+K (or "/") search across components, examples and themes.
@@ -97,19 +81,10 @@ export function CommandMenu() {
     };
   }, [open]);
 
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const results = React.useMemo(() => {
-    if (!terms.length) {
-      // Empty query: a short tour of each kind.
-      return ORDER.flatMap((k) => items.filter((i) => i.kind === k).slice(0, k === "component" ? 6 : 4));
-    }
-    return items
-      .map((item) => ({ item, s: score(item, terms) }))
-      .filter((r) => r.s > 0)
-      .sort((a, b) => b.s - a.s || ORDER.indexOf(a.item.kind) - ORDER.indexOf(b.item.kind))
-      .slice(0, 40)
-      .map((r) => r.item);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- terms derives from query
+    // Empty query: a short tour of each kind.
+    if (!query.trim()) return ORDER.flatMap((k) => items.filter((i) => i.kind === k).slice(0, k === "component" ? 6 : 4));
+    return search(items, query).slice(0, 40);
   }, [items, query]);
 
   const groups = ORDER.map((k) => ({ kind: k, items: results.filter((r) => r.kind === k) })).filter((g) => g.items.length);
@@ -228,7 +203,7 @@ export function CommandMenu() {
                             )}
                           >
                             <Icon className="size-3.5 shrink-0" />
-                            <span className={cn("truncate", i === active && "text-foreground")}>{item.label}</span>
+                            <span className={cn("truncate", i === active && "text-foreground")}>{item.title}</span>
                             <span className="ml-auto truncate pl-3 text-xs text-muted">{item.hint}</span>
                             {i === active && <CornerDownLeft className="size-3 shrink-0 text-accent" aria-hidden />}
                           </li>

@@ -233,7 +233,7 @@ export function DayToNight({ title, as: Heading = "h2", moments, actions, still 
         setup={setup}
         maxDpr={1.25}
         fallback={<div className="size-full bg-[linear-gradient(#0e2f66,#4b7fa8_55%,#0c3346)]" />}
-        className="sticky! top-0 h-[var(--scroll-view,100svh)] overflow-clip rounded-none! motion-reduce:static!"
+        className="sticky! top-0 h-[var(--scroll-view,100svh)] overflow-clip rounded-none! motion-reduce:relative!"
       >
         {/* White on purpose: the sky behind it stays deep enough for white text at every hour. */}
         <div className="flex h-[58%] flex-col items-center justify-center gap-4 bg-[radial-gradient(115%_54%_at_50%_56%,rgb(3_12_40/0.56),transparent)] md:bg-[radial-gradient(56%_52%_at_50%_54%,rgb(3_12_40/0.5),transparent)] px-5 text-center text-white">

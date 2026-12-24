@@ -34,7 +34,7 @@ export function PlainHome() {
 
       <section aria-label="Some of the components" className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-3">
         {shown.map((e, i) => (
-          <ComponentCard key={e.name} name={e.name} title={e.title} eager={i < 3} />
+          <ComponentCard key={e.name} name={e.name} title={e.title} clip={false} eager={i < 3} />
         ))}
       </section>
 

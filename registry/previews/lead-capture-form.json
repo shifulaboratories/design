@@ -1,0 +1,7 @@
+{ "steps": [
+  {"at":0.5,"click":"input >> nth=0"},
+  {"at":0.7,"type":"Maya Chen"},
+  {"at":1.7,"click":"input >> nth=1"},
+  {"at":1.9,"type":"maya@fieldnote.co"},
+  {"at":3.3,"click":"label:has-text(\"CRM\")"}
+] }

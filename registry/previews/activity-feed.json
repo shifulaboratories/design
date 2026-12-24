@@ -1,0 +1,7 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Calls\")"},
+  {"at":1.4,"click":"button:has-text(\"Emails\")"},
+  {"at":2.2,"click":"button:has-text(\"Notes\")"},
+  {"at":3,"click":"button:has-text(\"All\")"},
+  {"at":3.3,"move":[0.5,1.1],"for":0.4}
+] }

@@ -48,6 +48,14 @@ async function load(page: Page, path: string) {
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(100);
+  // Scroll scenes glide back to the top. On a slow machine they can still be on their way here, half faded.
+  await page.waitForFunction(() => {
+    const w = window as unknown as { __scenes?: string; __same?: number };
+    const now = [...document.querySelectorAll<HTMLElement>("[style*='--p']")].map((el) => el.style.getPropertyValue("--p")).join();
+    w.__same = now === w.__scenes ? (w.__same ?? 0) + 1 : 0;
+    w.__scenes = now;
+    return w.__same >= 5;
+  });
   // Colours fade when the saved theme loads. On a page busy drawing, that can still be running here.
   await page.evaluate(() =>
     Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),

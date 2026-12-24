@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"button:has-text(\"Show a toast\")"},
+  {"at":1.5,"click":"button:has-text(\"Show a toast\")"},
+  {"at":2.2,"move":[0.5,0.5],"for":0.5},
+  {"at":3.4,"move":[0.5,1.1],"for":0.4}
+] }

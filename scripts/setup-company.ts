@@ -160,6 +160,7 @@ console.log(`${name} is set up, ${isPublic ? "public" : "private"}, for ${url}.
 Next:
   1. Put your logo in company/settings.ts.
   2. npm run dev, and look around.
-  3. Redraw the gallery pictures that showed Shifu's logo or name. With a build running:
+  3. Redraw the gallery pictures and previews that showed Shifu's logo or name. With a build running:
      npm run thumbs -- ${redrawn.join(" ")}
+     npm run clips -- ${redrawn.join(" ")}
   4. ${isPublic ? "Deploy" : "Deploy, and set up sign-in BEFORE you share the address. Until then anyone who has it can read everything"}: docs/company-library.md`);

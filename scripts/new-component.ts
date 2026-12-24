@@ -94,4 +94,4 @@ Next:
   2. Build the component; keep imports to react, lucide-react, @/lib/utils and components/ui.
   3. npm run dev, open /components/${name} and check it in every theme.
   4. npm run check:components && npm run lint
-  5. With a build running, npm run thumbs -- ${name}, and commit the pictures.`);
+  5. With a build running, npm run thumbs -- ${name} and npm run clips -- ${name}, and commit what they make.`);

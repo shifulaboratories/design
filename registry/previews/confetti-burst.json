@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Mark as paid\")"},
+  {"at":1,"move":[0.5,1.1],"for":0.5}
+] }

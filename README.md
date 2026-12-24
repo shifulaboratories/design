@@ -53,7 +53,7 @@ Every component is written so an agent (or a person) can paste one file and go: 
 1. Run `npm run new:component -- <name> --category app` to scaffold the component, its demo and its registry entry.
 2. Build it in `components/ui/<name>.tsx`. Use only token utilities (`bg-surface`, `text-muted`, `rounded-ui`, `label`, `display`…) for colour, shape and type.
 3. Replace the TODOs: the JSDoc header, `tags` and a one-sentence `useWhen` so agents can find it.
-4. Check it in the four themes on its page, then run `npm run check:components`. With a build running, `npm run thumbs -- <name>` draws its gallery images; commit them.
+4. Check it in the four themes on its page, then run `npm run check:components`. With a build running, `npm run thumbs -- <name>` draws its gallery images and `npm run clips -- <name>` films its moving previews; commit both.
 5. Hold the house standard: every interactive element gets a hover state and `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`; animations get `motion-reduce:` fallbacks; components that show data take `loading`, `error` and an empty message. `npm run a11y` must pass.
 
 CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -70,7 +70,7 @@ A company can copy this repo, put its own brand on it, choose the components, ad
 
 ## Add a theme
 
-Add an entry to `themes` in `lib/themes.ts`. It appears in Docs and in the registry. The gallery and component pages offer the four in `featuredThemes`; adding one there needs `npm run thumbs`. `tests/contrast.test.ts` checks its colours meet WCAG AA, including tone and accent text on their own tinted chips.
+Add an entry to `themes` in `lib/themes.ts`. It appears in Docs and in the registry. The gallery and component pages offer the four in `featuredThemes`; adding one there needs `npm run thumbs` and `npm run clips`. `tests/contrast.test.ts` checks its colours meet WCAG AA, including tone and accent text on their own tinted chips.
 
 ## Your kit and the MCP server
 

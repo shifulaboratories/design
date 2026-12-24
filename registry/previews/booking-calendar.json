@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.7,"click":"button[aria-label^=\"Thursday, 17 December\"]"},
+  {"at":1.6,"click":"button[aria-label^=\"Friday, 18 December\"]"},
+  {"at":2.5,"click":"section >> button:has-text(\"2:30\")"},
+  {"at":2.9,"move":[0.5,1.1],"for":0.5}
+] }

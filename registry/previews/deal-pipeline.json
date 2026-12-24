@@ -1,0 +1,4 @@
+{ "steps": [
+  {"at":0.8,"drag":["[role=button]:has-text(\"Website rebuild\")",[0.42,0.45]],"for":1.4},
+  {"at":2.8,"move":[0.5,1.1],"for":0.6}
+] }

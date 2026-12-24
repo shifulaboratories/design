@@ -24,6 +24,7 @@ import { join } from "node:path";
 import { allComponents, categories, componentFile, demoFile } from "../registry/index";
 import { sharedLibs } from "../registry/libs";
 import { themes } from "../lib/themes";
+import { tagGroups } from "../lib/tags";
 
 const ROOT = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -55,6 +56,9 @@ for (const entry of allComponents) {
   if (!entry.title?.trim()) fail(name, "registry entry needs a title");
   if (!entry.description?.trim()) fail(name, "registry entry needs a description");
   if (!entry.tags?.length) fail(name, "registry entry needs tags (search keywords for people and agents)");
+  const tagged = (group: string) => tagGroups.find((g) => g.slug === group)!.tags.some((t) => entry.tags?.includes(t));
+  if (!tagged("kind")) fail(name, `needs a filter tag for what it is, from lib/tags.ts: ${tagGroups[0].tags.join(", ")}`);
+  if (entry.category === "motion" && !tagged("moves")) fail(name, `needs a filter tag for how it moves, from lib/tags.ts: ${tagGroups[1].tags.join(", ")}`);
   if (!entry.useWhen?.trim()) fail(name, "registry entry needs useWhen (one sentence telling an agent when to pick it)");
   if (/TODO/.test(JSON.stringify(entry))) fail(name, "registry entry still has TODOs from the template");
   if (entry.theme && !themeSlugs.has(entry.theme)) fail(name, `theme "${entry.theme}" is not in lib/themes.ts`);

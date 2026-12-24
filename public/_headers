@@ -2,6 +2,10 @@
 /thumbs/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# Moving previews on the gallery cards.
+/clips/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 # Stand-in artwork for the gallery demos.
 /art/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

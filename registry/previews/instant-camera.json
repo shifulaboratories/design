@@ -1,0 +1,7 @@
+{
+  "seconds": 6,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.4, "click": "[data-spot=shutter]"}
+  ]
+}

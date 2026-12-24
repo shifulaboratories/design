@@ -1,0 +1,10 @@
+{
+  "seconds": 5,
+  "start": 0.4,
+  "steps": [
+    {"at": 0.3, "click": "[data-spot=play]"},
+    {"at": 1.6, "click": "[data-spot=pad-0-4]"},
+    {"at": 2.4, "click": "[data-spot=pad-3-2]"},
+    {"at": 3.2, "click": "[data-spot=pad-1-5]"}
+  ]
+}
