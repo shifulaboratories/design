@@ -15,6 +15,7 @@ const PAGES = [
   "/examples/client-portal",
   "/examples/landing-page",
   "/docs",
+  "/resources",
   "/test",
 ];
 
@@ -88,7 +89,6 @@ test("old pages redirect to where their content lives now", async ({ request }) 
     ["/templates/crm", "/examples/crm"],
     ["/recipes/landing-page", "/examples/landing-page"],
     ["/showcase", "/examples"],
-    ["/resources", "/docs"],
     ["/guides/make-your-own-theme", "/docs#new-theme"],
     ["/themes", "/components"],
     ["/kit", "/components?category=saved"],

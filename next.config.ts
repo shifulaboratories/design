@@ -21,7 +21,6 @@ const moved: [string, string][] = [
   ["/guides/build-a-site-with-your-agent", "/docs#agent"],
   ["/guides/make-your-own-theme", "/docs#new-theme"],
   ["/guides/:slug*", "/docs"],
-  ["/resources", "/docs"],
   ["/playbooks/:slug*", "/"],
   ["/tools/:slug*", "/"],
   ["/themes", "/components"],

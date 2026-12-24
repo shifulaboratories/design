@@ -10,6 +10,7 @@
 import type { Metadata } from "next";
 import { categories, registry } from "@/registry/index";
 import { examples } from "@/lib/examples";
+import { resourceCount } from "@/lib/resources";
 import { themes } from "@/lib/themes";
 import { CONTACT_EMAIL, SERVICES } from "@/lib/site";
 
@@ -56,6 +57,7 @@ const staticPages: SeoPage[] = [
   { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
   { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },
   { path: "/docs", title: "Docs", description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.", eyebrow: "Docs", kind: "page", priority: 0.8 },
+  { path: "/resources", title: "Design resources", description: `${resourceCount} design guides and essays worth reading, from Apple, Google, Vercel, Stripe, Linear and others, with a short note on why each one matters.`, eyebrow: "Resources", kind: "page", priority: 0.7 },
 ];
 
 function dynamicPages(): SeoPage[] {
