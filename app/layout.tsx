@@ -16,6 +16,7 @@ import { PreviewThemeProvider } from "@/components/site/preview-theme";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteChrome } from "@/components/site/site-chrome";
+import { RETRY_MISSING_FILES } from "@/lib/missing-files";
 import { siteStyle } from "@/lib/site-theme";
 import { OG_SIZE, ORG, SITE_NAME, SITE_URL, ogImagePath } from "@/lib/seo";
 import "./globals.css";
@@ -68,6 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${geist.variable} ${inter.variable} ${themeFonts} h-full`}
       style={siteStyle}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: RETRY_MISSING_FILES }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <PreviewThemeProvider>
           <KitProvider>

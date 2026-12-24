@@ -7,6 +7,7 @@
     "og": "tsx scripts/build-og.tsx",
     "dev": "npm run registry && npm run og && next dev",
     "build": "npm run registry && npm run og && next build",
+    "keep-old-files": "tsx scripts/keep-old-files.ts",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",

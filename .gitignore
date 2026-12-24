@@ -44,6 +44,7 @@ next-env.d.ts
 /public/r
 /public/og
 /public/llms-full.txt
+/public/deploy-files.json
 /registry/__generated__
 
 # visual snapshot tests
