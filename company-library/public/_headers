@@ -1,7 +1,0 @@
-# Components run in here. The sandbox keeps them away from the library's pages, cookies and data.
-/frame
-  Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox
-  X-Content-Type-Options: nosniff
-
-/frame.js
-  Access-Control-Allow-Origin: *

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.webp binary
+library.mjs linguist-generated
+registry.json linguist-generated
