@@ -21,12 +21,11 @@ const moved: [string, string][] = [
   ["/guides/build-a-site-with-your-agent", "/docs#agent"],
   ["/guides/make-your-own-theme", "/docs#new-theme"],
   ["/guides/:slug*", "/docs"],
-  ["/resources", "/docs"],
   ["/playbooks/:slug*", "/"],
   ["/tools/:slug*", "/"],
   ["/themes", "/components"],
   ["/kit", "/components?category=saved"],
-  ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
+  ["/changelog/:slug*", "https://github.com/shifulaboratories/shifu-design/commits/main"],
   ...Object.entries(movedTo).flatMap(([from, to]): [string, string][] => [
     [`/components/${from}`, `/components/${to}`],
     [`/r/${from}.json`, `/r/${to}.json`],

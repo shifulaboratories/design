@@ -46,7 +46,8 @@ export function buildSearchIndex(): SearchItem[] {
       { title: "Saved components", href: "/components?category=saved", tags: ["favorites", "favourites", "hearts", "kit", "mcp", "agent", "claude", "cursor", "setup", "key"] },
       { title: "Examples", href: "/examples", tags: ["pages", "screens", "templates", "starter", "kits", "recipes", "showcase"] },
       { title: "Docs", href: "/docs", tags: ["install", "setup", "cli", "tailwind"] },
-      { title: "Design Library for your company", href: "/library", tags: ["company", "private", "self-host", "own library", "team", "brand", "white label", "mcp", "github", "template"] },
+      { title: "Resources", href: "/resources", tags: ["guides", "reading", "essays", "taste", "guidelines", "apple", "links"] },
+      { title: "Design Library for your business", href: "/library", tags: ["company", "business", "private", "self-host", "own library", "team", "brand", "white label", "mcp", "github", "template"] },
     ].map((p) => ({ kind: "page" as const, hint: "", text: "", ...p })),
   ];
 }

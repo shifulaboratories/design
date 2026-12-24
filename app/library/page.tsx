@@ -25,15 +25,15 @@ export default function LibraryPage() {
     <>
       <PageSchema path="/library" />
       <PageHeader
-        title="Design Library for your company"
-        description="Your company’s own component library, in your own GitHub. Your agents add to it and build from it. Free and open source, with nothing to host."
+        title="Design Library for your business"
+        description="Your own component library, in your own GitHub. Your agents add to it and build from it. Free and open source, with nothing to host."
       >
         <div className="flex flex-wrap items-center gap-3">
-          <a href={LIBRARY_REPO_URL} className={buttonVariants({ size: "lg", className: "text-sm" })}>
-            Get it on GitHub
+          <a href={`${LIBRARY_REPO_URL}/generate`} className={buttonVariants({ size: "lg", className: "text-sm" })}>
+            Make your copy
           </a>
-          <a href="#set-up" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
-            How to set it up
+          <a href={LIBRARY_REPO_URL} className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>
+            See it on GitHub
           </a>
         </div>
       </PageHeader>
@@ -60,9 +60,9 @@ export default function LibraryPage() {
           <ol className="flex flex-col gap-8">
             <li>
               <h3 className="font-medium">1. Make your copy</h3>
-              <p className="mt-2 mb-3 leading-relaxed text-muted">Open the repository and press “Use this template”. Choose private or public.</p>
+              <p className="mt-2 mb-3 leading-relaxed text-muted">GitHub asks for a name, and whether it’s private or public. That’s all.</p>
               <a href={`${LIBRARY_REPO_URL}/generate`} className="text-accent underline underline-offset-4">
-                Make a copy on GitHub
+                Make your copy
               </a>
             </li>
             <li>

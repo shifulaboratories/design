@@ -171,7 +171,7 @@ async function main() {
   const unknown = only?.filter((name) => !registry.some((e) => e.name === name));
   if (unknown?.length) throw new Error(`Unknown components: ${unknown.join(", ")}`);
   const entries = only ? registry.filter((e) => only.includes(e.name)) : registry;
-  const sitePages = !only || args.includes("--pages") ? ["/", "/components", "/examples", "/examples/crm", "/docs", "/library"] : [];
+  const sitePages = !only || args.includes("--pages") ? ["/", "/components", "/examples", "/examples/crm", "/docs", "/resources", "/library"] : [];
 
   const checkSitePage = async (page: Page, path: string) => {
     await load(page, path);
