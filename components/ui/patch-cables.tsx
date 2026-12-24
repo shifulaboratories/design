@@ -380,7 +380,7 @@ export function PatchCables({ label, from, to, defaultLinks = {}, onChange, clas
   const column = (side: 0 | 1, data: PatchSide) => (
     <div role="group" aria-labelledby={`${id}-${side}`} className="min-w-0">
       <h3 id={`${id}-${side}`} className="px-1 text-sm font-medium text-muted">{data.title}</h3>
-      <ul className="mt-2 grid gap-2">
+      <ul className="mt-2 grid grid-cols-1 gap-2">
         {data.ports.map((port) => {
           const mate = side ? Object.keys(links).find((k) => links[k] === port.id) : links[port.id];
           const on = picked?.side === side && picked.id === port.id;
@@ -396,7 +396,8 @@ export function PatchCables({ label, from, to, defaultLinks = {}, onChange, clas
                 className={cn(
                   "group/port flex min-h-14 w-full cursor-grab touch-none items-center gap-2 rounded-ui border border-border bg-surface py-2 text-left shadow-ui transition-colors select-none active:cursor-grabbing motion-reduce:transition-none",
                   "hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-near:bg-surface-2",
-                  side ? "pr-3 pl-2.5" : "flex-row-reverse pr-2.5 pl-3",
+                  // Narrow, the sockets hang over the inner edge so the names keep their room.
+                  side ? "pr-1.5 @sm:pr-3 @sm:pl-2.5" : "flex-row-reverse pl-2 @sm:pr-2.5 @sm:pl-3",
                 )}
               >
                 <span
@@ -404,6 +405,7 @@ export function PatchCables({ label, from, to, defaultLinks = {}, onChange, clas
                   aria-hidden
                   className={cn(
                     "grid size-7 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--foreground)_16%,var(--surface))] shadow-[inset_0_1px_2px_rgb(0_0_0/0.3),0_1px_0_rgb(255_255_255/0.25)] ring-2 ring-transparent transition-shadow motion-reduce:transition-none",
+                    side ? "-ml-3.5 @sm:ml-0" : "-mr-3.5 @sm:mr-0",
                     "group-data-near/port:ring-accent",
                     (on || wanted) && "ring-accent",
                   )}
@@ -424,8 +426,8 @@ export function PatchCables({ label, from, to, defaultLinks = {}, onChange, clas
   );
 
   return (
-    <div ref={root} role="group" aria-label={label} className={cn("relative w-full text-foreground select-none", className)}>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(3.5rem,0.9fr)_minmax(0,1fr)]">
+    <div ref={root} role="group" aria-label={label} className={cn("@container relative w-full text-foreground select-none", className)}>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(3rem,0.55fr)_minmax(0,1fr)] @sm:grid-cols-[minmax(0,1fr)_minmax(3.5rem,0.9fr)_minmax(0,1fr)]">
         {column(0, from)}
         <span />
         {column(1, to)}

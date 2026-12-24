@@ -341,7 +341,8 @@ export function WordForks({ start, forks, temperature = true, pace = 0.75, onCha
 
   return (
     <section aria-label="Sentence with its alternatives" className={cn("@container w-full max-w-4xl text-foreground", className)}>
-      <div>
+      {/* The river runs past both edges on purpose, and the whole sentence is written out below. */}
+      <div data-responsive-ok="cut">
         <Scene
           setup={river.setup}
           drag

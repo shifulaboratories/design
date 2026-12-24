@@ -247,7 +247,7 @@ export function RibbonText({ text, back = text, speed = 70, loops = 2, as, class
       setup={setup}
       drag
       maxPitch={0.5}
-      className={cn("h-80 rounded-none! sm:h-[26rem]", className)}
+      className={cn("h-[clamp(20rem,45cqi,26rem)] rounded-none!", className)}
     />
   );
 }

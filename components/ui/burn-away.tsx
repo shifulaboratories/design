@@ -281,9 +281,9 @@ export function BurnAway({ heading = "", text = "", src = "", paper = "white", d
           setup={setup}
           maxDpr={2}
           pauseButton={false}
-          fallback={<div className="absolute inset-x-4 bottom-4 top-24 rounded-ui bg-surface-2" />}
+          fallback={<div className="absolute inset-x-[16px] bottom-[16px] top-[96px] rounded-ui bg-surface-2" />}
           // The flames need more room than the paper.
-          className="pointer-events-none absolute! -inset-x-4 -bottom-4 -top-24 z-10 rounded-none!"
+          className="pointer-events-none absolute! -inset-x-[16px] -bottom-[16px] -top-[96px] z-10 rounded-none!"
         >
           {state === "whole" && (
             <button
@@ -295,7 +295,7 @@ export function BurnAway({ heading = "", text = "", src = "", paper = "white", d
                 const [x, y] = e.detail ? [(e.clientX - box.left) * k, (e.clientY - box.top) * k] : [e.currentTarget.offsetWidth * 0.18, e.currentTarget.offsetHeight * 0.94];
                 light(x + SIDE, y + TOP);
               }}
-              className="pointer-events-auto absolute inset-x-4 bottom-4 top-24 cursor-pointer rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="pointer-events-auto absolute inset-x-[16px] bottom-[16px] top-[96px] cursor-pointer rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span className="sr-only">
                 {[heading, text].filter(Boolean).join(". ")} {burnLabel}

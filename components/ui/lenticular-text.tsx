@@ -192,5 +192,5 @@ const card =
 export function LenticularText({ words, hold = 1.8, ridge = 4, as, className }: LenticularTextProps) {
   const key = words.slice(0, MOST).join("\u0000");
   const setup = React.useMemo(() => card(key.split("\u0000"), hold, ridge), [key, hold, ridge]);
-  return <LetteringScene text={words.join(", ")} as={as} setup={setup} drag maxPitch={0} className={cn("h-80 sm:h-96", className)} />;
+  return <LetteringScene text={words.join(", ")} as={as} setup={setup} drag maxPitch={0} className={cn("h-[clamp(20rem,45cqi,24rem)]", className)} />;
 }

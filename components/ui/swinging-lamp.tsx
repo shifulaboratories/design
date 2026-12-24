@@ -244,7 +244,7 @@ export function SwingingLamp({ children, depth = 0.8, defaultOn = true, onToggle
       setup={lamp.setup}
       maxDpr={1.25}
       fallback={<div className="size-full bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_70%)]" />}
-      className={cn("grid min-h-[34rem] w-full place-items-center bg-background", className)}
+      className={cn("@container grid min-h-[34rem] w-full grid-cols-1 place-items-center bg-background", className)}
     >
       <div data-shader-text className="relative mx-6 mt-52 mb-14 text-center text-foreground">{children}</div>
       <svg aria-hidden className="pointer-events-none absolute inset-0 size-full">

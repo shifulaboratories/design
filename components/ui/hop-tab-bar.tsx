@@ -170,7 +170,7 @@ export function HopTabBar({ label, items, defaultIndex = 0, onChange, hop = 74, 
   };
 
   return (
-    <nav ref={root} aria-label={label} className={cn("relative w-full max-w-md select-none", className)} style={{ height: BAR }}>
+    <nav ref={root} aria-label={label} className={cn("@container relative w-full max-w-md select-none", className)} style={{ height: BAR }}>
       <svg aria-hidden className="absolute inset-0 size-full overflow-visible drop-shadow-[0_14px_22px_rgb(0_0_0/0.2)]">
         <path ref={skin} className="fill-primary" />
         <path ref={shine} fill="none" className="stroke-primary-foreground" strokeOpacity="0.28" strokeWidth="1.25" />
@@ -218,7 +218,7 @@ export function HopTabBar({ label, items, defaultIndex = 0, onChange, hop = 74, 
                     </span>
                   )}
                 </span>
-                <span className={cn("max-w-full truncate text-xs leading-none", on ? "font-semibold" : "font-medium")}>
+                <span className={cn("max-w-full truncate text-xs leading-none", on ? "font-semibold @max-[17rem]:max-w-none" : "font-medium @max-[17rem]:sr-only")}>
                   {item.label}
                   {!!item.badge && <span className="sr-only">, {item.badge} new</span>}
                 </span>

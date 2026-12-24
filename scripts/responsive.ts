@@ -179,8 +179,8 @@ function audit(touch: boolean): Finding[] {
       if (over > parseFloat(s.fontSize) * 0.25) say("box", el, `is ${Math.round(over)}px taller than its box`);
     }
 
-    // broken: an inline element with its own background that no longer fits on one line
-    if (s.display === "inline" && parseFloat(s.paddingLeft) > 2 && el.getClientRects().length > 1 && !/, 0\)$|^transparent$/.test(s.backgroundColor))
+    // broken: an inline element with its own background that no longer fits on one line. box-decoration-clone says it is a highlight, made to wrap.
+    if (s.display === "inline" && parseFloat(s.paddingLeft) > 2 && el.getClientRects().length > 1 && s.boxDecorationBreak !== "clone" && !/, 0\)$|^transparent$/.test(s.backgroundColor))
       say("broken", el, "is split across two lines");
 
     // squeezed
@@ -301,14 +301,18 @@ async function check(page: Page, name: string): Promise<Failure[]> {
   const out: Failure[] = [];
   const look = async (pass: string, touch = false) => {
     await settle(page);
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     let found = await page.evaluate(audit, touch);
+    let wider = touch ? await wide() : 0;
     // Canvas scenes place their labels a few frames after a resize, which takes seconds on a machine with no graphics card, so look again before believing it.
     for (const wait of [250, 1000, 3000]) {
-      if (!found.length) break;
+      if (!found.length && wider <= 0) break;
       await page.waitForTimeout(wait);
       await settle(page);
       found = await page.evaluate(audit, touch);
+      if (touch) wider = await wide();
     }
+    if (wider > 0) out.push({ name, pass, rule: "spill", what: `the page scrolls ${wider}px sideways` });
     for (const f of found) out.push({ ...f, name, pass });
     if (shots) {
       const scope = page.locator(name.startsWith("examples/") ? "main [data-theme]" : "[data-theme]").first();
@@ -324,8 +328,6 @@ async function check(page: Page, name: string): Promise<Failure[]> {
   const phone = async (w: number, pass: string) => {
     await page.setViewportSize({ width: w, height: 800 });
     await look(pass, true);
-    const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    if (wider > 0) out.push({ name, pass, rule: "spill", what: `the page scrolls ${wider}px sideways` });
   };
 
   await page.setViewportSize({ width: 1440, height: 900 });
