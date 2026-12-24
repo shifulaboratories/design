@@ -15,6 +15,7 @@ const PAGES = [
   "/examples/client-portal",
   "/examples/landing-page",
   "/docs",
+  "/library",
   "/test",
 ];
 

@@ -6,6 +6,9 @@
 export const SITE = "https://design.shifulab.com";
 export const MCP_URL = `${SITE}/api/mcp`;
 
+/** The template companies copy to get a library of their own. */
+export const LIBRARY_REPO_URL = "https://github.com/shifulaboratories/internal-design-library";
+
 export const registryUrl = (name: string) => `${SITE}/r/${name}.json`;
 
 /** One shadcn command that installs every item named. */

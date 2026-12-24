@@ -56,6 +56,7 @@ const staticPages: SeoPage[] = [
   { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
   { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },
   { path: "/docs", title: "Docs", description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.", eyebrow: "Docs", kind: "page", priority: 0.8 },
+  { path: "/library", title: "Internal Design Library", description: "An open-source design library for your company, in your own GitHub repository. Agents add components from any site and build pages in your style. Free, private or public, nothing to host.", eyebrow: "Open source · MIT", kind: "page", priority: 0.9, card: { title: "Your company’s own design library.", text: "In your own GitHub. Agents add to it and build from it." } },
 ];
 
 function dynamicPages(): SeoPage[] {
