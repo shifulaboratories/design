@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.8,"click":"button:has-text(\"Cancel\")"},
+  {"at":1.8,"click":"button:has-text(\"Open drawer\")"},
+  {"at":2.2,"move":[0.4,0.5],"for":0.5}
+] }

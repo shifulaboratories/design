@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.6,"click":"button:has-text(\"Launch renders\")"},
+  {"at":1.9,"click":"button:has-text(\"Launch renders\")"},
+  {"at":2.8,"move":[0.42,0.25],"for":0.4},
+  {"at":3.5,"move":[0.5,1.1],"for":0.4}
+] }

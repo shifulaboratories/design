@@ -1,0 +1,8 @@
+{ "steps": [
+  {"at":0.2,"move":"button:has-text(\"See the work\")","for":0.5},
+  {"at":1,"move":"button:has-text(\"Get in touch\")","for":0.4},
+  {"at":1.7,"move":"button:has-text(\"Large\")","for":0.5},
+  {"at":2.5,"move":"button:has-text(\"Book a site visit\")","for":0.5},
+  {"at":3.2,"click":"button:has-text(\"Book a site visit\")"},
+  {"at":3.5,"move":[0.5,1.1],"for":0.4}
+] }

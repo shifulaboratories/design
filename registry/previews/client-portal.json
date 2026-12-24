@@ -1,0 +1,5 @@
+{ "steps": [
+  {"at":0.7,"click":"button:text-is(\"Approve\")"},
+  {"at":1.6,"click":"button:text-is(\"Sign\")"},
+  {"at":2,"move":[0.5,1.1],"for":0.5}
+] }

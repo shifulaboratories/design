@@ -1,0 +1,6 @@
+{ "steps": [
+  {"at":0.5,"click":"input >> nth=0"},
+  {"at":0.7,"type":"Maya Chen"},
+  {"at":2.1,"click":"button:has-text(\"Continue\")"},
+  {"at":2.5,"move":[0.5,1.1],"for":0.5}
+] }
