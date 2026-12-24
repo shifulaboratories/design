@@ -99,6 +99,8 @@ npm run deploy    # build and deploy (needs `wrangler login` or CLOUDFLARE_API_T
 
 Production deploys come from Cloudflare Workers Builds, connected to this repo: every push to `main` builds with `npx opennextjs-cloudflare build` and deploys with `npx opennextjs-cloudflare deploy`, on Cloudflare's build minutes rather than GitHub Actions. The free Workers plan caps the compressed Worker at 3 MB; keep big generated data (like highlighted sources) out of server imports.
 
+An update never breaks a page someone has open. Each Cloudflare build keeps the scripts and styles of the versions replaced in the last seven days (`scripts/keep-old-files.ts`), and a page whose files aren't at its Cloudflare location yet keeps asking for them (`lib/missing-files.ts`).
+
 Any Node host works too (`npm run build && npm start`), with Upstash for kit storage.
 
 ## License
