@@ -7,19 +7,23 @@ import { FileTeleport } from "@/components/ui/file-teleport";
 export default function FileTeleportDemo() {
   const [progress, setProgress] = React.useState(0);
   const [failed, setFailed] = React.useState(false);
-  const [bad, setBad] = React.useState(false);
+  const [run, setRun] = React.useState({ breaks: false });
   React.useEffect(() => {
-    if (failed || progress >= 100) return;
-    const timer = setTimeout(() => {
-      if (bad && progress > 55) setFailed(true);
-      else setProgress(Math.min(100, progress + 2 + ((progress * 3) % 5)));
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const steps = Math.floor((Date.now() - started) / 150);
+      // Uploads move in uneven steps.
+      const next = Math.min(run.breaks ? 57 : 100, Math.max(0, Math.round(steps * 4 + Math.sin(steps * 2) * 1.5)));
+      setProgress(next);
+      if (next === 57 && run.breaks) setFailed(true);
+      if (next === 100 || (next === 57 && run.breaks)) clearInterval(timer);
     }, 150);
-    return () => clearTimeout(timer);
-  }, [progress, failed, bad]);
+    return () => clearInterval(timer);
+  }, [run]);
   const start = (breaks: boolean) => {
-    setBad(breaks);
     setFailed(false);
     setProgress(0);
+    setRun({ breaks });
   };
   const busy = !failed && progress < 100;
 
