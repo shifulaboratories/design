@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
+import { CLASSES, designCss } from "../src/design";
+import { pattern } from "../src/rules";
 import { company, git } from "./helpers";
 
 const card = (text = "Note") => ({ name: "note-card", made_here: true, code: `export const NoteCard = () => <p>${text}</p>;` });
@@ -79,6 +81,54 @@ describe("a company's library", () => {
     for (const i of items) for (const f of i.files ?? []) assert.ok(olivia.read(f.path), f.path);
     assert.match(olivia.run("check"), /are fine/);
     assert.match(await agent.tool("get_item", { names: ["price-card"] }), /npx shadcn@latest add acme\/design\/price-card/);
+  });
+
+  test("writes design.md and design.css for agents without the tools", async () => {
+    const md = olivia.read("design.md")!;
+    assert.match(md, /^---\nname: acme-design\ndescription: "How Acme designs/);
+    assert.match(md, /\| primary \| `#164cf4` \|/);
+    assert.match(md, /Patterns to avoid/);
+    assert.match(md, /- `price-card`: /);
+    assert.match(md, /npx shadcn@latest add acme\/design\/name/);
+    // Patterns are for check_code, and names that point at other names are worked out.
+    assert.doesNotMatch(md, /<!-- check|\| `var\(/);
+    const css = olivia.read("design.css")!;
+    assert.match(css, /--primary: #164cf4/);
+    for (const name of CLASSES) assert.ok(css.includes(`.${name}`) && md.includes(`\`${name}\``), name);
+    for (const [, name] of css.matchAll(/\.(ds-[a-z]+)/g)) assert.ok(CLASSES.has(name), name);
+    const alone = await agent.tool("start_building", { task: "a renewal proposal", page: true });
+    assert.ok(alone.includes(join(olivia.root, "design.css")) && alone.includes("ds-opening"));
+    assert.doesNotMatch(alone, /--primary: #164cf4|price-card/);
+    assert.equal((await page.get("/design.md")).text, md);
+  });
+
+  test("keeps a correction as a rule, and checks what a pattern can find", async () => {
+    assert.match(await agent.tool("save_rule", { rule: "Tables use the full width of the page." }), /Kept: corrections/);
+    const word = { rule: 'Say "clients", never "users".', find: "\\busers?\\b", wrong: "<p>Our users</p>" };
+    assert.match(await agent.tool("save_rule", word), /REFUSED Send a line/);
+    assert.match(await agent.tool("save_rule", { ...word, right: "<p>Users</p>" }), /REFUSED The pattern also finds/);
+    assert.match(await agent.tool("save_rule", { ...word, find: "(a+)+b", right: "x" }), /REFUSED That pattern can't be used/);
+    assert.match(await agent.tool("save_rule", { ...word, right: "<p>Our clients</p>" }), /check_code points it out/);
+    assert.match(olivia.read("guides/corrections.md")!, /^---[\s\S]*always: true[\s\S]*- Tables use[^\n]*\n- Say "clients", never "users"\. <!-- check: \/\\busers\?\\b\/iu? -->\n$/);
+    assert.match(await agent.tool("check_code", { code: "<p>\nOur Users</p>" }), /Line 2: This breaks a rule in "Corrections": Say "clients"/);
+    const start = await agent.tool("start_building", {});
+    assert.match(start, /Say "clients", never "users"\.\n/);
+    assert.match(olivia.read("design.md")!, /Say "clients"/);
+    // A better version takes the old one's place.
+    assert.match(await agent.tool("save_rule", { rule: "Make tables look clean.", instead_of: "Tables use the full width of the page." }), /"clean" can be read many ways/);
+    assert.doesNotMatch(olivia.read("guides/corrections.md")!, /full width/);
+    // Writing the guide again without its checks is noticed.
+    assert.match(await agent.tool("save_guide", { name: "corrections", content: "- Say clients." }), /1 of its rules had a check that is gone/);
+  });
+
+  test("finds generated-looking patterns, and names that design.css doesn't have", async () => {
+    const code = `<body class="ds-page">\n<h1 class="ds-title bg-clip-text">Seamless \u2014 and fast</h1>\n<p class="ds-hero" style="font-size: 13px">Hi</p>\n<table class="ds-table"></table>`;
+    const found = await agent.tool("check_code", { code });
+    for (const said of [/Line 2: .*gradient/, /Line 2: .*Long dashes/, /Line 2: .*Empty words/, /Line 3: ds-hero isn't in design\.css/, /Line 3: This page sets its own type/]) assert.match(found, said);
+    assert.doesNotMatch(found, /Line 4/);
+    olivia.write("page.html", code);
+    assert.throws(() => olivia.run("check", "page.html"), (e: { stdout: string }) => /page\.html:2: .*gradient[\s\S]*to look at/.test(e.stdout));
+    rmSync(join(olivia.root, "page.html"));
   });
 
   test("a teammate gets changes and makes their own", async () => {
@@ -249,8 +299,19 @@ describe("a public library", () => {
     assert.ok(olivia.read("out/data/items/button.json"));
     assert.equal(olivia.read("out/data/items/secret.json"), null);
     assert.ok(olivia.read("out/index.html") !== null);
+    assert.match(olivia.read("out/design.md")!, /- `button`/);
+    assert.doesNotMatch(olivia.read("out/design.md")!, /secret/);
+    assert.ok(olivia.read("out/design.css"));
     assert.throws(() => olivia.run("build", "."));
   });
+});
+
+test("design.css works for a style that lacks things", () => {
+  const css = designCss({ name: "Acme */ x", slug: "acme", style: null, review: false }, null);
+  assert.match(css, /--background: #ffffff/);
+  assert.equal(css.split("*/")[0].includes("x: the look"), true);
+  assert.equal(typeof pattern("(\\w+)*x"), "string");
+  assert.equal(typeof pattern("a|"), "string");
 });
 
 test("can be set up from the command line, once", () => {

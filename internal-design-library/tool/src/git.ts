@@ -3,14 +3,16 @@
  * always holds what the company has accepted, and work someone has open in it is never touched.
  */
 import { execFile } from "node:child_process";
-import { mkdtempSync, rmSync, statSync } from "node:fs";
-import { mkdir, rm } from "node:fs/promises";
+import { existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { mkdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Refusal } from "./types";
 
 /** Files to write, or to delete when null. Paths are from the top of the library. */
 export type Changes = Map<string, string | null>;
+/** Files the library makes from the others, each time something is saved. */
+export const MADE = ["registry.json", "design.md", "design.css"];
 export type Outcome =
   /** Shared with everyone. */
   | { now: "saved" }
@@ -162,21 +164,23 @@ export class Git {
    * Saves for everyone, or suggests when this person may not, or when the company wants every change looked at.
    * `prepare` is called once the folder is up to date, and says what to change.
    */
-  save(note: string, prepare: () => Promise<{ changes: Changes; index: Changes }>, review: boolean): Promise<Outcome> {
+  save(note: string, prepare: () => Promise<{ changes: Changes; made: Changes }>, review: boolean): Promise<Outcome> {
     return this.inLine(async () => {
       for (let attempt = 0; ; attempt++) {
         const reached = this.shared && (await this.fetch());
         if (reached) await this.catchUp();
-        // The index is made from the other files, so nobody's work is lost by making it again.
-        if (this.on && (await this.has("HEAD:registry.json"))) await this.run(["checkout", "--quiet", "HEAD", "--", "registry.json"]);
-        const { changes, index } = await prepare();
+        // These are made from the other files, so nobody's work is lost by making them again.
+        for (const file of MADE)
+          if (await this.has(`HEAD:${file}`)) await this.run(["checkout", "--quiet", "HEAD", "--", file]);
+          else if (existsSync(join(this.root, file)) && /Made by library\.mjs|"registryDependencies"|"items": \[\]/.test(await readFile(join(this.root, file), "utf8"))) await rm(join(this.root, file));
+        const { changes, made } = await prepare();
         const [dirty] = (await this.must(["status", "--porcelain", "--", ...changes.keys()])).split("\n");
         if (dirty) throw new Refusal(`Someone is editing this in the library's folder: ${dirty.slice(3)}. Commit or undo that first.`);
         const base = (await this.has("HEAD")) ? (await this.must(["rev-parse", "HEAD"])).trim() : null;
-        // Suggestions leave the index out, so two of them never clash over it. It is remade when one is accepted.
+        // Suggestions leave those files out, so two of them never clash over them. They are remade when one is accepted.
         if (review && this.shared && !reached) throw new Refusal("GitHub couldn't be reached, and changes to this library need someone's OK there. Try again when you're online.");
         if (review && this.shared) return this.suggest(base!, changes, note);
-        const commit = await this.commit(base, new Map([...changes, ...index]), note);
+        const commit = await this.commit(base, new Map([...changes, ...made]), note);
         if (!commit) return { now: "saved" };
         const land = () => (base ? this.must(["merge", "--quiet", "--ff-only", commit]) : this.must(["reset", "--quiet", "--hard", commit]));
         if (!this.shared) return await land(), { now: "saved" };

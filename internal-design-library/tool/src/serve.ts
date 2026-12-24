@@ -1,5 +1,6 @@
 /** How the library hands things out: the shadcn index, stylesheets, and what the gallery and its previews need. */
 import type { Remote } from "./git";
+import { plain } from "./rules";
 import { fileNames, fontsOf, NEUTRAL, toCss } from "./shape";
 import type { Library } from "./store";
 import type { Draft, File, Item, Settings } from "./types";
@@ -60,7 +61,7 @@ export function styleText(style: Item<"style">): string {
     `# Style: ${style.title} (${style.name})`,
     style.description,
     fonts.length ? `Fonts: ${fonts.join(", ")}. Load them with next/font/google, or with <link rel="stylesheet" href="${fontLink(fonts)}">.` : "",
-    style.data.rules ? `\n## How to use it\n${style.data.rules}` : "",
+    style.data.rules ? `\n## How to use it\n${plain(style.data.rules)}` : "",
     `\n## Add to the global stylesheet, after @import "tailwindcss";\n\`\`\`css\n${toCss(style.data.cssVars, style.data.css)}\n\`\`\``,
   ]
     .filter(Boolean)
@@ -102,7 +103,7 @@ export function catalogue(library: Library, publicly = false) {
       when: i.when,
       always: i.always,
       type: i.kind === "component" ? i.data.type : undefined,
-      words: i.kind === "skill" || i.kind === "guide" ? i.data.content.replace(/^#.*$/gm, "").replace(/[*_`#>]|^\s*[-\d]+[.)]?\s/gm, "").trim().slice(0, 260) : undefined,
+      words: i.kind === "skill" || i.kind === "guide" ? plain(i.data.content).replace(/^#.*$/gm, "").replace(/[*_`#>]|^\s*[-\d]+[.)]?\s/gm, "").trim().slice(0, 260) : undefined,
     })),
   };
 }

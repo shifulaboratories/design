@@ -11,8 +11,12 @@ This repository is a company's design library. `library.mjs` is a program that s
 
 ## Building interfaces
 
-Use the library's tools: `start_building` first, then `get_item`, and `check_code` at the end. If the tools aren't connected, read the files: the usual style is named in `library.json`, its colours are in `styles/<name>/style.json`, its rules are in `rules.md` beside it, and guides with `always: true` apply to everything.
+Use the library's tools: `start_building` first, then `get_item`, and `check_code` at the end. For a report, proposal, deck or other page outside a project, call `start_building` with `page: true`.
+
+If the tools aren't connected, read `design.md`. It has the style, the rules and what to build with. Check your work with `node library.mjs check <file>`.
 
 ## Changing the library
 
-Prefer the tools, which keep `registry.json` right and save through git. When editing files by hand, run `node library.mjs check` and `node library.mjs index` before you commit. Don't edit `library.mjs`: it is made from `tool/`.
+When the person corrects something that will hold next time too, keep it with `save_rule`.
+
+Prefer the tools, which keep `registry.json`, `design.md` and `design.css` right and save through git. When editing files by hand, run `node library.mjs check` and `node library.mjs index` before you commit. Don't edit those three by hand, or `library.mjs`, which is made from `tool/`.

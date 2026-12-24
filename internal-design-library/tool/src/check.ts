@@ -1,4 +1,6 @@
 /** Reads code an agent wrote and points out where it leaves the company's style. Plain rules, no model. */
+import { CLASSES } from "./design";
+import type { Rule } from "./rules";
 import { colourNames, libName, localImports } from "./shape";
 import type { Meta, StyleData } from "./types";
 
@@ -21,20 +23,28 @@ export function missingColours(code: string, style: StyleData): string[] {
   return [...new Set([...code.matchAll(USED)].map((m) => m[1]))].filter((n) => !has.has(n)).sort();
 }
 
-export function checkCode(code: string, style: StyleData | null, items: Pick<Meta, "name" | "kind">[]): Finding[] {
+export function checkCode(code: string, style: StyleData | null, items: Pick<Meta, "name" | "kind">[], rules: Rule[] = []): Finding[] {
   const out: Finding[] = [];
   const names = new Set(items.filter((i) => i.kind === "component").map((i) => i.name));
   const has = style ? colourNames(style.cssVars) : new Set<string>();
   const add = (line: number, problem: string, fix: string) => out.push({ line, problem, fix });
 
+  /** A page made with design.css, which has no components to use. */
+  const page = /\bds-page\b/.test(code);
+
   code.split("\n").forEach((text, i) => {
     const line = i + 1;
-    if (/^\s*(\/\/|\*|\/\*)/.test(text)) return;
+    if (/^\s*(\/\/|\*[\s/]|\/\*|<!--)/.test(text)) return;
+    for (const r of rules) if (r.find.test(text.slice(0, 2000))) add(line, `This breaks a rule in "${r.from}": ${r.rule}`, "Rewrite it so the rule holds.");
     for (const m of new Set(text.match(PALETTE))) add(line, `${m} is a Tailwind colour, not one of the company's.`, "Use a colour from the style, like bg-primary.");
     if (!/href=|url\(#|xlinkHref/.test(text)) for (const m of new Set(text.match(HEX))) add(line, `${m} is written straight into the code.`, "Use a colour from the style, so it follows when the brand changes.");
     for (const m of new Set(text.match(SIZES))) add(line, `${m} is a one-off value.`, "Use a size, corner or font from the style.");
     if (has.size) for (const n of new Set([...text.matchAll(USED)].map((m) => m[1]))) if (!has.has(n)) add(line, `"${n}" isn't a colour in this style, so it draws as nothing.`, `The style has ${[...has].slice(0, 12).join(", ")}.`);
-    for (const [, tag] of text.matchAll(/<(button|input|select|textarea|dialog|table)\b/g)) {
+    if (page) {
+      for (const [, value] of text.matchAll(/\bclass="([^"]*)"/g)) for (const n of value.split(/\s+/)) if (n.startsWith("ds-") && !CLASSES.has(n)) add(line, `${n} isn't in design.css, so it does nothing.`, "Use one of the classes in the list.");
+      if (/\bfont-(size|family)\s*:/.test(text)) add(line, "This page sets its own type.", "Use ds-title, ds-heading, ds-lead or ds-small.");
+    }
+    if (!page) for (const [, tag] of text.matchAll(/<(button|input|select|textarea|dialog|table)\b/g)) {
       const own = ELEMENTS[tag].find((n) => names.has(n));
       if (own) add(line, `A plain <${tag}>, though the library has "${own}".`, `Get it with get_item and use that.`);
     }

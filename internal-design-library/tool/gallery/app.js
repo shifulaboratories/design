@@ -692,7 +692,9 @@ function markdown(text) {
   const inline = (s) => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((p) => (p.startsWith("**") ? h("strong", {}, p.slice(2, -2)) : p.startsWith("`") && p.length > 1 ? h("code", {}, p.slice(1, -1)) : p));
   let list = null;
   let code = null;
-  for (const line of text.split("\n")) {
+  for (const raw of text.split("\n")) {
+    // A rule can carry the pattern that check_code looks for.
+    const line = code ? raw : raw.replace(/\s*<!--\s*check:.*?-->/g, " `checked`");
     if (code) {
       if (/^\s*```/.test(line)) code = null;
       else code.textContent += `${line}\n`;
@@ -811,6 +813,7 @@ async function connecting(first = false) {
           button.disabled = false;
         } }, "Connect the agents on this computer"), first && h("button", { class: "btn", onclick: () => dialog.close() }, "See the library")),
         result),
+      h("section", {}, h("div", {}, h("h3", {}, "Any other agent"), h("p", {}, "design.md holds your style and rules in one file. Give it to agents that can’t connect, like ones in a browser. For whole pages, add design.css.")), h("div", { class: "row" }, h("button", { class: "btn", onclick: async (e) => copy(e.currentTarget, await (await fetch("design.md")).text()) }, "Copy design.md"), h("a", { class: "btn", href: "design.md", download: "design.md" }, "Download it"), h("a", { class: "btn", href: "design.css", download: "design.css" }, "Download design.css"))),
       invitation && h("section", {}, h("div", {}, h("h3", {}, "Teammates"), h("p", {}, "Anyone who can open the repository can use the library. Send them this, and they give it to their agent.")), copyable(invitation, true)),
       h("section", {}, h("h3", {}, "By hand"), h("div", { class: "rows" }, agents.map((a) => fold(a.name, () => [h("p", {}, a.how === "command" ? "Run this in a terminal:" : `Add this to its settings: ${a.where}`), copyable(a.text, a.how === "command")])))),
       h("section", {}, h("h3", {}, "Changes"), h("label", { class: "check" }, h("input", { type: "checkbox", checked: lib.review, onchange: async (e) => {

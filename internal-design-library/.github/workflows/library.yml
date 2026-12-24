@@ -1,4 +1,4 @@
-# Keeps registry.json right after edits made on GitHub, and publishes the gallery if GitHub Pages is on.
+# Keeps registry.json, design.md and design.css right after edits made on GitHub, and publishes the gallery if GitHub Pages is on.
 name: Library
 on:
   push:
@@ -21,13 +21,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Update registry.json
+      - name: Update the files made from the others
         run: |
           node library.mjs index
-          if ! git diff --quiet registry.json; then
+          git add registry.json design.md design.css
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update registry.json" registry.json
+            git commit -m "Update registry.json, design.md and design.css"
             git push || echo "This branch is protected. The next change saved with the library's own tools updates it."
           fi
   website:

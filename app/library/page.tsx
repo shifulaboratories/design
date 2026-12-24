@@ -11,11 +11,11 @@ export const metadata: Metadata = pageMetadata("/library");
 
 const does = [
   ["Copy it, say “add this one”", "Take a component from here or almost any other site. Give your agent the link, and it lands in your library with everything it needs."],
-  ["Agents build in your style", "Claude Code, Cursor and Codex read your colours, rules and components before they write a page. They check their work against them too."],
+  ["Agents build in your style", "Claude Code, Cursor and Codex read your colours, rules, skills and components before they write a page. They check their work against them too."],
+  ["Correct it once", "Tell your agent what was wrong. It becomes a rule every agent follows, with an automatic check where one is possible."],
+  ["One file for any agent", "The library writes a design.md with your style and rules, and a stylesheet to build pages from. Give them to agents that can’t connect."],
   ["Change a colour, change it all", "Every component is live. Turn your blue into green and watch the whole library follow before you save."],
-  ["More than components", "Keep design systems, skills and guides next to the code, so agents know how you write, lay out and review a page."],
   ["Private or public", "It’s a GitHub repository. Who sees it, who changes it and what needs a review are settings you already know."],
-  ["Yours to extend", "Add your own tools, checks and component sites with one small file. It’s open source, under the MIT licence."],
 ];
 
 const ask = `Set up our design library. Make a private copy of ${LIBRARY_REPO_URL} for our company with "Use this template", clone it to a folder where it can stay, then follow its AGENTS.md.`;
@@ -26,7 +26,7 @@ export default function LibraryPage() {
       <PageSchema path="/library" />
       <PageHeader
         title="Internal Design Library"
-        description="Your company’s own component library, in your own GitHub. Your agents add to it and build from it. Free, with nothing to host."
+        description="Your company’s own component library, in your own GitHub. Your agents add to it and build from it. Free and open source, with nothing to host."
       >
         <div className="flex flex-wrap items-center gap-3">
           <a href={LIBRARY_REPO_URL} className={buttonVariants({ size: "lg", className: "text-sm" })}>

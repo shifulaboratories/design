@@ -92,6 +92,10 @@ export class Gallery {
         await this.library.refresh();
         return send(200, JSON.stringify({ ...catalogue(this.library), local: true, frames, starters: starters(), broken: this.library.broken }), "application/json");
       }
+      if (path === "/design.md" || path === "/design.css") {
+        await this.library.refresh();
+        return send(200, this.library.made().get(file) ?? "", path.endsWith("css") ? TYPES.css : "text/markdown");
+      }
       const item = path.match(/^\/data\/items\/([\w-]+)\.json$/);
       if (item) return send(200, JSON.stringify(detail(this.library, item[1])), "application/json");
       if (!(file in ASSETS) || FRAME.has(file)) return send(404, "Not found");

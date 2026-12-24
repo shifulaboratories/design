@@ -3,14 +3,15 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { extensions } from "./extensions";
-import { Git, type Changes, type Outcome, type Version } from "./git";
+import { Git, MADE, type Changes, type Outcome, type Version } from "./git";
+import { designCss, designMd } from "./design";
+import { rulesOf } from "./rules";
 import { credited, registry } from "./serve";
 import { fileNames } from "./shape";
 import { KINDS, Refusal, slugify, titled, type Draft, type File, type Item, type Kind, type Meta, type Settings } from "./types";
 
 export const FOLDERS: Record<Kind, string> = { component: "components", style: "styles", skill: "skills", guide: "guides" };
 const SETTINGS = "library.json";
-const INDEX = "registry.json";
 
 const parsed = (text: string, file: string) => {
   try {
@@ -76,9 +77,23 @@ export function toFiles(item: Draft): Map<string, string> {
 
 const split = (s?: string) => (s ?? "").split(",").map((t) => t.trim()).filter(Boolean);
 
-async function readItem(root: string, kind: Kind, name: string): Promise<Item | null> {
-  const home = join(root, homeOf({ kind, name }));
-  const text = (path: string) => readFile(join(home, path), "utf8");
+/** An item's files by path, from the library's folder. */
+async function folderFiles(root: string, kind: Kind, name: string): Promise<Map<string, string>> {
+  const home = homeOf({ kind, name });
+  if (kind === "guide") return new Map([[home, await readFile(join(root, home), "utf8")]]);
+  const all = (await readdir(join(root, home), { recursive: kind === "skill", withFileTypes: true })).filter((f) => f.isFile() && !f.name.startsWith(".") && (kind === "skill" || /\.(tsx?|jsx?|css|json|md)$/.test(f.name)));
+  return new Map(await Promise.all(all.map(async (f) => [join(f.parentPath, f.name).slice(join(root).length + 1).replaceAll("\\", "/"), await readFile(join(f.parentPath, f.name), "utf8")] as const)));
+}
+
+/** Turns files back into an item. Null when there is nothing in them. */
+function fromFiles(kind: Kind, name: string, files: Map<string, string>): Item | null {
+  const home = homeOf({ kind, name });
+  const text = (path: string) => {
+    const found = files.get(`${home}/${path}`);
+    if (found === undefined) throw new Error(`${path} is missing`);
+    return found;
+  };
+  const here = [...files.keys()].map((p) => p.slice(home.length + 1)).sort();
   const meta = (m: Record<string, any>, shareable = m.shareable === true) => ({
     name,
     title: String(m.title || titled(name)),
@@ -90,30 +105,26 @@ async function readItem(root: string, kind: Kind, name: string): Promise<Item | 
     shareable: m.source ? shareable : true,
   });
   if (kind === "component") {
-    const files = (await readdir(home)).filter((f) => /\.(tsx?|jsx?|css)$/.test(f));
-    const m = existsSync(join(home, "component.json")) ? JSON.parse(await text("component.json")) : {};
+    const m = here.includes("component.json") ? JSON.parse(text("component.json")) : {};
     // A folder with only code in it is a component too.
-    const listed: { file: string; path: string; type: string }[] = m.files ?? files.filter((f) => !/^example\./.test(f)).map((f) => ({ file: f, path: `components/ui/${f}`, type: "registry:ui" }));
+    const listed: { file: string; path: string; type: string }[] = m.files ?? here.filter((f) => /\.(tsx?|jsx?|css)$/.test(f) && !/^example\./.test(f)).map((f) => ({ file: f, path: `components/ui/${f}`, type: "registry:ui" }));
     if (!listed.length) return null;
-    const code: File[] = await Promise.all(listed.map(async (f) => ({ ...f, content: await text(f.file) })));
-    const example = files.includes("example.tsx") ? await text("example.tsx") : undefined;
+    const code: File[] = listed.map((f) => ({ ...f, content: text(f.file) }));
+    const example = here.includes("example.tsx") ? text("example.tsx") : undefined;
     const data = { type: m.type ?? "registry:ui", files: code, npm: m.npm ?? [], uses: m.uses ?? [], when: m.when, example, cssVars: m.cssVars, css: m.css };
     return { ...meta(m), kind, when: m.when, helper: /^registry:(lib|hook)$/.test(data.type), data } as Item;
   }
   if (kind === "style") {
-    const m = JSON.parse(await text("style.json"));
-    const rules = existsSync(join(home, "rules.md")) ? (await text("rules.md")).trim() : undefined;
-    return { ...meta(m), kind, data: { cssVars: m.cssVars ?? {}, css: m.css, fonts: m.fonts, rules } } as Item;
+    const m = JSON.parse(text("style.json"));
+    return { ...meta(m), kind, data: { cssVars: m.cssVars ?? {}, css: m.css, fonts: m.fonts, rules: here.includes("rules.md") ? text("rules.md").trim() : undefined } } as Item;
   }
   if (kind === "skill") {
-    const content = await text("SKILL.md");
-    const { facts, body } = readFacts(content);
-    const more = (await readdir(home, { recursive: true, withFileTypes: true })).filter((f) => f.isFile() && f.name !== "SKILL.md" && !f.name.startsWith("."));
-    const files = await Promise.all(more.map(async (f) => ({ path: join(f.parentPath, f.name).slice(home.length + 1).replaceAll("\\", "/"), content: await readFile(join(f.parentPath, f.name), "utf8") })));
+    const { facts, body } = readFacts(text("SKILL.md"));
+    const more = here.filter((f) => f !== "SKILL.md").map((path) => ({ path, content: text(path) }));
     const when = facts.when ?? facts.description;
-    return { ...meta(facts, facts.private !== "true"), kind, when, data: { content: body, files: files.length ? files : undefined, when } } as Item;
+    return { ...meta(facts, facts.private !== "true"), kind, when, data: { content: body, files: more.length ? more : undefined, when } } as Item;
   }
-  const { facts, body } = readFacts(await readFile(home, "utf8"));
+  const { facts, body } = readFacts(files.get(home) ?? "");
   return { ...meta(facts, facts.private !== "true"), kind, always: facts.always === "true", data: { content: body, always: facts.always === "true" } } as Item;
 }
 
@@ -154,8 +165,7 @@ export class Library {
     const broken: string[] = [];
     if (existsSync(join(this.root, SETTINGS))) {
       const s = parsed(await readFile(join(this.root, SETTINGS), "utf8"), SETTINGS) as Partial<Settings>;
-      const name = s.name || "Design library";
-      this.settings = { name, slug: slugify(name) || "library", style: s.style ?? null, review: !!s.review };
+      this.settings = settingsFrom(s);
       this.ready = !!s.name;
     } else this.ready = false;
     for (const kind of KINDS) {
@@ -166,16 +176,18 @@ export class Library {
         .map((f) => f.name.replace(/\.md$/, ""));
       const items = await Promise.all(
         names.map((n) =>
-          readItem(this.root, kind, n).catch((e: Error) => {
-            broken.push(`${FOLDERS[kind]}/${n}: ${e.message}`);
-            return null;
-          }),
+          folderFiles(this.root, kind, n)
+            .then((files) => fromFiles(kind, n, files))
+            .catch((e: Error) => {
+              broken.push(`${FOLDERS[kind]}/${n}: ${e.message}`);
+              return null;
+            }),
         ),
       );
       for (const i of items) if (i && !all.has(i.name)) all.set(i.name, i);
     }
-    this.all = new Map([...all].sort(([, a], [, b]) => a.title.localeCompare(b.title, "en", { sensitivity: "base" })));
-    this.broken = broken;
+    this.all = new Map(byTitle([...all.values()]).map((i) => [i.name, i]));
+    this.broken = [...broken, ...rulesOf(this.list(), null).broken, ...this.list("style").flatMap((s) => rulesOf([], s as Item<"style">).broken)];
   }
 
   private seen?: { at: number; is: Promise<boolean> };
@@ -229,8 +241,7 @@ export class Library {
   /** The style agents build in, unless they ask for another. */
   style(name?: string): Item<"style"> | null {
     if (name) return this.get(name, "style");
-    const usual = this.settings.style ? this.all.get(this.settings.style) : undefined;
-    return (usual?.kind === "style" ? usual : (this.list("style")[0] ?? null)) as Item<"style"> | null;
+    return usualStyle(this.list(), this.settings);
   }
   usedBy(name: string): string[] {
     return this.list("component").filter((i) => i.kind === "component" && i.data.uses.includes(name)).map((i) => i.name);
@@ -317,13 +328,13 @@ export class Library {
       await this.read();
       const changes = make();
       for (const path of changes.keys()) if (path !== SETTINGS && !allowed(path)) throw new Refusal(`${path} isn't a place for the library's files.`);
-      return { changes, index: new Map([[INDEX, await this.indexAfter(changes)]]) as Changes };
+      return { changes, made: await this.madeAfter(changes) };
     };
     let outcome: Outcome = { now: "saved" };
     if (this.git.on) outcome = await this.git.save(note, prepare, this.settings.review && !direct);
     else {
-      const { changes, index } = await prepare();
-      for (const [path, text] of [...changes, ...index]) {
+      const { changes, made } = await prepare();
+      for (const [path, text] of [...changes, ...made]) {
         const file = join(this.root, path);
         if (text === null) await rm(file, { force: true });
         else {
@@ -337,27 +348,54 @@ export class Library {
     return outcome;
   }
 
-  /** registry.json as it will be, so the shadcn command can install from the repository. */
-  private async indexAfter(changes: Changes): Promise<string> {
+  /** The files made from the others, as they will be after some changes. */
+  private async madeAfter(changes: Changes): Promise<Changes> {
     const items = new Map(this.all);
     let settings = this.settings;
-    const touched = new Map<string, Changes>();
+    let ready = this.ready;
+    const touched = new Set<string>();
     for (const [path, text] of changes) {
-      if (path === SETTINGS) settings = { ...settings, ...JSON.parse(text!) };
-      else touched.set(path.split("/").slice(0, 2).join("/"), (touched.get(path.split("/").slice(0, 2).join("/")) ?? new Map()).set(path, text));
+      if (path === SETTINGS) (settings = settingsFrom(JSON.parse(text!))), (ready = true);
+      else touched.add(path.split("/").slice(0, 2).join("/"));
     }
-    for (const [home, files] of touched) {
-      const [folder, last] = home.split("/");
-      const name = last.replace(/\.md$/, "");
-      const facts = files.get(`${home}/component.json`) ?? files.get(`${home}/style.json`);
-      if (facts) {
-        const m = JSON.parse(facts);
-        const kind = folder === "components" ? "component" : "style";
-        items.set(name, { ...m, name, kind, data: kind === "component" ? { ...m, files: m.files.map((f: { file: string }) => ({ ...f, content: files.get(`${home}/${f.file}`) ?? "" })) } : m } as Item);
-      } else if ([...files.values()].every((v) => v === null)) items.delete(name);
+    for (const home of touched) {
+      const kind = KINDS.find((k) => FOLDERS[k] === home.split("/")[0])!;
+      const name = home.split("/")[1].replace(/\.md$/, "");
+      const files: Map<string, string> = await folderFiles(this.root, kind, name).catch(() => new Map());
+      for (const [path, text] of changes) if (path === home || path.startsWith(`${home}/`)) text === null ? files.delete(path) : files.set(path, text);
+      const item = files.size ? fromFiles(kind, name, files) : null;
+      if (item) items.set(name, item);
+      else if (items.get(name)?.kind === kind) items.delete(name);
     }
-    return registry([...items.values()], settings, this.git.remote);
+    return madeFrom([...items.values()], settings, ready, this.git.remote);
   }
+  /** The same, for the library as it is now. */
+  made(): Changes {
+    return madeFrom(this.list(), this.settings, this.ready, this.git.remote);
+  }
+}
+
+const settingsFrom = (s: Partial<Settings>): Settings => {
+  const name = s.name || "Design library";
+  return { name, slug: slugify(name) || "library", style: s.style ?? null, review: !!s.review };
+};
+
+function madeFrom(all: Item[], settings: Settings, ready: boolean, remote: Library["git"]["remote"]): Changes {
+  const items = byTitle(all);
+  const style = usualStyle(items, settings);
+  return new Map([
+    [MADE[0], registry(items, settings, remote)],
+    // Before it has a name there is no company to write these for.
+    ...(ready ? ([[MADE[1], designMd(settings, items, style, remote)], [MADE[2], designCss(settings, style)]] as const) : []),
+  ]);
+}
+
+const byTitle = (items: Item[]) => [...items].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }) || (a.name < b.name ? -1 : 1));
+
+/** The style agents build in, unless they ask for another. */
+export function usualStyle(items: Item[], settings: Settings): Item<"style"> | null {
+  const styles = items.filter((i): i is Item<"style"> => i.kind === "style");
+  return styles.find((s) => s.name === settings.style) ?? styles[0] ?? null;
 }
 
 async function rmEmpty(folder: string, root: string) {

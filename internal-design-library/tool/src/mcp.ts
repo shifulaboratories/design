@@ -3,10 +3,14 @@
  * change the library. Who may save is up to GitHub: someone who can't push gets a pull request instead.
  */
 import { McpServer } from "@modelcontextprotocol/server";
+import { join } from "node:path";
 import { z } from "zod";
-import { checkCode, missingColours } from "./check";
+import { missingColours } from "./check";
+import { pageHelp } from "./design";
 import { extensions } from "./extensions";
 import { Fetcher, frontMatter, npmImports, parseRefs } from "./fetch-remote";
+import { findings, review } from "./review";
+import { pattern, plain, rulesIn } from "./rules";
 import { CN, installCommand, styleText } from "./serve";
 import { completed, componentDraft, libName } from "./shape";
 import { COMPONENT_SETS, STYLES } from "./starters";
@@ -34,12 +38,14 @@ Building or changing any page, screen or component for this company:
 1. Call start_building first, with what you are about to make. It returns the company's style, its rules, the skills that apply and the components that fit.
 2. Use the library's components. Get their code with get_item. Only write a new one when nothing fits.
 3. Run check_code on what you wrote and fix what it finds.
+For a report, proposal, deck or any page outside a project, call start_building with page: true. It gives you a stylesheet to build from.
 ${
   mayWrite
     ? `
 Changing the library:
 - "Add this to our library", with a link, an install command or a name like @shifu/button: call add_component. With pasted code: call save_component.
 - After adding something from another site, offer to change it to match the company's style, following the skill "make-it-ours" if the library has it.
+- When the person corrects how your work looks or reads, and it would hold next time too, offer to keep it with save_rule, so nobody has to say it twice.
 - When you build something reusable that the library lacks, offer to save it. Don't add or remove things nobody asked for.
 - Tell the person what the tools say about licences and about changes that wait on GitHub.`
     : "This connection can read the library but not change it."
@@ -76,10 +82,11 @@ export function mcpServer(ctx: McpContext) {
     "Call this before designing or building any interface for this company. Returns its style (colours, type, corners as CSS), its rules, the design skills that apply and the components that fit the task.",
     z.object({
       task: z.string().max(500).optional().describe("What you are about to make, in plain words: 'pricing page for the new plan'."),
+      page: z.boolean().default(false).describe("True for a page on its own, in plain HTML: a report, proposal, deck or landing page outside any project."),
       style: z.string().optional().describe("A style's name. Leave out for the company's usual one."),
     }),
     READ,
-    async ({ task = "", style: wanted }) => {
+    async ({ task = "", page, style: wanted }) => {
       const all = library.list();
       const style = library.style(wanted);
       const guides = all.filter((m): m is Item<"guide"> => m.kind === "guide" && !!m.always);
@@ -88,15 +95,18 @@ export function mcpServer(ctx: McpContext) {
       const fit = task ? rank(components, task).slice(0, 12) : [];
       const rest = components.filter((c) => !fit.includes(c)).map((c) => c.name);
       const styles = of("style").filter((s) => s.name !== style?.name);
+      const usual = !style || style.name === library.style()?.name;
+      if (page && !usual) throw new Refusal(`design.css is made from the usual style, ${library.style()!.name}. Leave the style out, or build this one in a project.`);
       return [
-        style ? styleText(style) : "This library has no style yet. Keep the look the project already has.",
-        styles.length ? `Other styles: ${list(styles.map((s) => s.name))}` : "",
-        ...guides.map((g) => `\n# ${g.title}\n${g.data.content}`),
+        !style ? "This library has no style yet. Keep the look the project already has." : page ? [`# Style: ${style.title}`, style.description, plain(style.data.rules ?? "")].filter(Boolean).join("\n") : styleText(style),
+        styles.length && !page ? `Other styles: ${list(styles.map((s) => s.name))}` : "",
+        ...guides.map((g) => `\n# ${g.title}\n${plain(g.data.content)}`),
         of("skill").length ? `\n# Skills\nWhen one applies, read it with get_item and follow it.\n${of("skill").map(line).join("\n")}` : "",
         of("guide").some((g) => !g.always) ? `\n# More guides\n${of("guide").filter((g) => !g.always).map(line).join("\n")}` : "",
-        fit.length ? `\n# Components that fit "${task}"\n${fit.map(line).join("\n")}` : "",
-        components.length ? `\n# ${fit.length ? "Other" : "All"} components (${rest.length})\n${list(rest)}` : "\nThere are no components in this library yet.",
-        "\nNext: get_item for the ones you will use. Finish with check_code.",
+        page ? `\n# The page\nCopy ${join(library.root, "design.css")} next to the page and link to it. If it has to be one file, put design.css into a <style> with a command.\n${pageHelp(settings)}\n\nLook at the page at 1440 and 390 pixels wide before you hand it over. Finish with check_code.` : "",
+        page ? "" : fit.length ? `\n# Components that fit "${task}"\n${fit.map(line).join("\n")}` : "",
+        page ? "" : components.length ? `\n# ${fit.length ? "Other" : "All"} components (${rest.length})\n${list(rest)}` : "\nThere are no components in this library yet.",
+        page ? "" : "\nNext: get_item for the ones you will use. Finish with check_code.",
       ]
         .filter(Boolean)
         .join("\n");
@@ -154,15 +164,13 @@ export function mcpServer(ctx: McpContext) {
   tool(
     "check_code",
     "Check code against the style",
-    "Finds places where code leaves the company's style: colours written into the code, colours the style doesn't have, one-off sizes, and handmade elements the library already has. Run it on everything you write or change.",
+    "Finds places where code leaves the company's style: colours written into the code, colours the style doesn't have, one-off sizes, handmade elements the library already has, and whatever breaks the company's own rules. Run it on everything you write or change.",
     z.object({ code: z.string().max(200_000), style: z.string().optional() }),
     READ,
     async ({ code, style }) => {
-      const all = library.list("component");
-      const s = library.style(style);
-      const found = [...checkCode(code, s?.data ?? null, all), ...extensions.flatMap((e) => e.check?.(code, s) ?? [])].sort((a, b) => a.line - b.line);
+      const found = review(library, code, style);
       if (!found.length) return "Nothing to fix.";
-      return `${found.length} to look at. Some may be on purpose.\n${found.slice(0, 60).map((f) => `- Line ${f.line}: ${f.problem} ${f.fix}`).join("\n")}`;
+      return `${found.length} to look at. Some may be on purpose.\n${findings(found.slice(0, 60), "- Line ").join("\n")}`;
     },
   );
 
@@ -416,7 +424,7 @@ export function mcpServer(ctx: McpContext) {
     tool(
       "save_guide",
       "Save a guide",
-      "Saves something people and agents should know when designing here: brand voice, photo style, layout rules. Guides marked always are read before every build, so keep those short.",
+      "Saves something people and agents should know when designing here: brand voice, photo style, layout rules. Guides marked always are read before every build, so keep those short. To change one, get it with get_item first and keep its <!-- check --> marks: check_code uses them. To add one correction, use save_rule.",
       z.object({
         name: z.string(),
         title: z.string().max(80).optional(),
@@ -432,7 +440,59 @@ export function mcpServer(ctx: McpContext) {
         const [old] = library.getMany([name]);
         if (old && old.kind !== "guide") throw new Refusal(`"${name}" is already a ${old.kind}. Choose another name.`, 409);
         const draft: Draft<"guide"> = { ...writing("guide", old, a, name), kind: "guide", data: { content: a.content, always: a.always ?? old?.data.always ?? false } };
-        return saved([name], await library.save([draft], noted(old ? "Change" : "Add", [name], a.note)));
+        const lost = old ? rulesIn(old.data.content, "").rules.length - rulesIn(a.content, "").rules.length : 0;
+        return (await saved([name], await library.save([draft], noted(old ? "Change" : "Add", [name], a.note)))) + (lost > 0 ? `\n${lost} of its rules had a check that is gone now. If that wasn't on purpose, bring back the version before.` : "");
+      },
+    );
+
+    tool(
+      "save_rule",
+      "Keep a correction",
+      `Turns something the person had to correct into a rule every agent follows from now on. Only for what holds beyond this one page. Put each correction in the narrowest place that can hold it:
+- A colour, corner, font or shadow: change it with save_style, not here.
+- One component: change it with save_component.
+- Anything a pattern can find in code, like a word, a class or a tag: here, with find. check_code then points it out every time.
+- Judgement: here, without find.
+Write what can be seen to be true or not: "Tables use the full width of the page", not "Make tables less cramped".`,
+      z.object({
+        rule: z.string().min(8).max(300).describe("One sentence, as an instruction."),
+        find: z.string().max(300).optional().describe("A JavaScript regular expression, without the slashes, that matches one line of code that breaks the rule."),
+        ignore_case: z.boolean().default(true),
+        wrong: z.string().max(1000).optional().describe("A line that breaks the rule. Needed with find, to test it."),
+        right: z.string().max(1000).optional().describe("A line like it that is fine. Needed with find."),
+        instead_of: z.string().max(300).optional().describe("The rule this one replaces, word for word."),
+        note,
+      }),
+      WRITE,
+      async (a) => {
+        const rule = a.rule.replace(/<!--|-->/g, "").replace(/\s+/g, " ").trim();
+        let check = "";
+        if (a.find) {
+          if (a.find.includes("-->") || a.find.includes("\n")) throw new Refusal("The pattern has to fit on one line, without -->.");
+          const find = pattern(a.find, a.ignore_case ? "iu" : "u");
+          const loose = typeof find === "string" ? pattern(a.find, a.ignore_case ? "i" : "") : find;
+          if (typeof loose === "string") throw new Refusal(`That pattern can't be used: ${loose}.`);
+          if (!a.wrong || !a.right) throw new Refusal("Send a line that breaks the rule as wrong, and one that is fine as right, so the pattern can be tested.");
+          if (!loose.test(a.wrong)) throw new Refusal("The pattern doesn't find the line that is wrong. Change it and try again.");
+          if (loose.test(a.right)) throw new Refusal("The pattern also finds the line that is right. Make it narrower.");
+          check = ` <!-- check: /${a.find}/${loose.flags} -->`;
+        }
+        const [old] = library.getMany(["corrections"]);
+        if (old && old.kind !== "guide") throw new Refusal(`The name "corrections" is taken by a ${old.kind}. Rename that first.`, 409);
+        const lines = old ? old.data.content.trim().split("\n") : [];
+        const said = (l: string) => plain(l).replace(/^\s*[-*]\s+/, "").trim().toLowerCase();
+        const at = a.instead_of ? lines.findIndex((l) => said(l) === a.instead_of!.trim().toLowerCase()) : lines.findIndex((l) => said(l) === rule.toLowerCase());
+        if (a.instead_of && at < 0) throw new Refusal(`"${a.instead_of}" isn't one of the corrections. Read them with get_item, under the name corrections.`, 404);
+        if (at < 0) lines.push(`- ${rule}${check}`);
+        else lines[at] = `- ${rule}${check}`;
+        const draft: Draft<"guide"> = {
+          ...writing("guide", old, { title: old?.title ?? "Corrections", description: old?.description || "What people had to say more than once. Read before every build." }, "corrections"),
+          kind: "guide",
+          data: { content: lines.join("\n"), always: true },
+        };
+        const outcome = await library.save([draft], `Rule: ${rule}${a.note ? `\n\n${a.note}` : ""}`);
+        const vague = rule.match(/\b(clean|nice|nicer|modern|better|beautiful|professional|polished|cramped|elegant|good)\b/i);
+        return `${await saved(["corrections"], outcome, "Kept")}\n${check ? "check_code points it out from now on." : "Agents read it before they build."}${vague ? `\n"${vague[0]}" can be read many ways. If you can, say what you would see on the page, and send this one as instead_of.` : ""}`;
       },
     );
 

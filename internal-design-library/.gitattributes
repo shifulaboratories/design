@@ -2,3 +2,5 @@
 *.webp binary
 library.mjs linguist-generated
 registry.json linguist-generated
+design.md linguist-generated
+design.css linguist-generated

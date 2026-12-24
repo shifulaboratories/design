@@ -93,7 +93,6 @@ function nested(css: Css, indent = ""): string {
     .join("\n");
 }
 
-/** Everything a project adds to its global stylesheet, after `@import "tailwindcss"`. */
 /** The names shadcn gave to colours, which nearly every component site uses, and what each one is when a style leaves it out. */
 const STANDARD: [name: string, from: string[], otherwise: string][] = [
   ["card", ["surface"], "var(--background)"],
@@ -135,6 +134,14 @@ export const NEUTRAL: CssVars = completed({ light: { background: "#ffffff", fore
 export const standardNames = (code: string) =>
   code.replace(/(--(?:color-)?|\b(?:text|bg|border|stroke|fill|decoration|outline|ring|divide|from|via|to|caret)-)muted\b(?!-)/g, "$1muted-foreground");
 
+/** A rule that sets CSS variables. */
+export function block(open: string, entries: Record<string, string>) {
+  // A variable that names itself would be a loop.
+  const lines = Object.entries(entries).filter(([k, v]) => v.replace(/\s/g, "") !== `var(--${k})`).map(([k, v]) => rule(k, v));
+  return lines.length ? `${open} {\n${lines.join("\n")}\n}` : "";
+}
+
+/** Everything a project adds to its global stylesheet, after `@import "tailwindcss"`. */
 export function toCss(vars: CssVars = {}, css?: Css): string {
   const light = vars.light ?? {};
   const theme: Record<string, string> = { ...vars.theme };
@@ -142,11 +149,6 @@ export function toCss(vars: CssVars = {}, css?: Css): string {
   for (const [k, v] of Object.entries({ ...vars.dark, ...light })) if (isColour(v) && !theme[`color-${k}`]) theme[`color-${k}`] = `var(--${k})`;
   if (light.radius && !Object.keys(theme).some((k) => k.startsWith("radius")))
     Object.assign(theme, { "radius-sm": "calc(var(--radius) - 4px)", "radius-md": "calc(var(--radius) - 2px)", "radius-lg": "var(--radius)", "radius-xl": "calc(var(--radius) + 4px)" });
-  const block = (open: string, entries: Record<string, string>) => {
-    // A variable that names itself would be a loop.
-    const lines = Object.entries(entries).filter(([k, v]) => v.replace(/\s/g, "") !== `var(--${k})`).map(([k, v]) => rule(k, v));
-    return lines.length ? `${open} {\n${lines.join("\n")}\n}` : "";
-  };
   return [block(":root", light), block(".dark", vars.dark ?? {}), block("@theme inline", theme), css ? nested(css) : ""].filter(Boolean).join("\n\n");
 }
 

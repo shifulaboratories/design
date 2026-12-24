@@ -57,6 +57,8 @@ npm run build     # only makes library.mjs. Commit it with your change
 | `src/fetch-remote.ts` | Reading other component sites |
 | `src/shape.ts` | One form for components and colours from anywhere |
 | `src/check.ts` | What `check_code` looks for |
+| `src/rules.ts`, `src/review.ts` | Rules in guides that carry a check, and running every check at once |
+| `src/design.ts` | `design.md` and `design.css`. Add a class to its list and both get it |
 | `src/serve.ts` | `registry.json`, and what the gallery shows |
 | `src/gallery.ts`, `src/setup.ts` | The gallery's server and what can be done in it |
 | `src/build.ts` | The gallery as a website |
@@ -73,3 +75,5 @@ Pull requests are welcome. Small ones with a test go in fastest. New component s
 - Other frameworks: Vue, Svelte and plain HTML.
 - Reading colours and type from a Figma file.
 - Comparing a finished page with the style from a screenshot.
+- A page that shows two test results side by side, without saying which is which.
+- Checks on pull requests, with a comment that says what to change.

@@ -1,6 +1,5 @@
 /** node library.mjs: opens the gallery, serves agents, and a few small jobs. */
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -12,7 +11,7 @@ import { loadExtensions } from "./extensions";
 import { Fetcher } from "./fetch-remote";
 import { Gallery } from "./gallery";
 import { mcpServer } from "./mcp";
-import { registry } from "./serve";
+import { findings, review } from "./review";
 import { actions } from "./setup";
 import { COMPONENT_SETS, STYLES } from "./starters";
 import { Library } from "./store";
@@ -25,8 +24,8 @@ const HELP = `Internal Design Library ${VERSION}
   node library.mjs            Open the gallery
   node library.mjs setup      Set up a new library without the gallery. See below
   node library.mjs connect    Add the library to the agents on this computer
-  node library.mjs check      Read every file and say what is wrong
-  node library.mjs index      Make registry.json again, after editing files by hand
+  node library.mjs check      Read every file and say what is wrong. Name files to check those against the style
+  node library.mjs index      Make registry.json, design.md and design.css again, after editing files by hand
   node library.mjs build      Write the gallery as a website, into site/
   node library.mjs update     Get the newest version of this tool
   node library.mjs mcp        What agents run. Add --read-only to stop them changing the library
@@ -87,13 +86,25 @@ async function main() {
     if (!done.length) console.log("No agents found here. Run node library.mjs and choose Connect to see how to add it by hand.");
     for (const { name, ok, said } of done) console.log(`${ok ? "✓" : "✗"} ${name}: ${said}`);
   } else if (command === "check") {
-    const same = existsSync(join(root, "registry.json")) && (await readFile(join(root, "registry.json"), "utf8")) === registry(library.list(), library.settings, library.git.remote);
-    const wrong = [...library.broken, ...(same ? [] : ["registry.json is out of date. Run node library.mjs index."])];
+    if (rest.length) {
+      let count = 0;
+      for (const file of rest) {
+        const found = review(library, await readFile(file, "utf8").catch(() => Promise.reject(new Refusal(`${file} can't be read.`))));
+        count += found.length;
+        for (const line of findings(found, `${file}:`)) console.log(line);
+      }
+      console.log(count ? `${count} to look at.` : "Nothing to fix.");
+      process.exitCode = count ? 1 : 0;
+      return;
+    }
+    const wrong = [...library.broken];
+    for (const [file, text] of library.made()) if ((await readFile(join(root, file), "utf8").catch(() => null)) !== text) wrong.push(`${file} is out of date. Run node library.mjs index.`);
     console.log(wrong.length ? wrong.join("\n") : `All ${library.list().length} items are fine.`);
     process.exitCode = wrong.length ? 1 : 0;
   } else if (command === "index") {
-    await writeFile(join(root, "registry.json"), registry(library.list(), library.settings, library.git.remote));
-    console.log("registry.json is up to date.");
+    const made = [...library.made()];
+    for (const [file, text] of made) await writeFile(join(root, file), text!);
+    console.log(`Up to date: ${made.map(([file]) => file).join(", ")}.`);
   } else if (command === "build") {
     const { out, count, left } = await build(library, rest.find((r) => !r.startsWith("-")) ?? "site", rest.includes("--everything"));
     console.log(`Wrote ${count} items to ${out}.`);

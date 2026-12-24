@@ -4,6 +4,7 @@ Your company's own design library, in your own GitHub repository. It holds your 
 
 - **Copy a component from any site, say "add this one".** A link, a shadcn command or pasted code all work. What the component needs comes along.
 - **Every agent builds in your style.** Claude Code, Cursor, Codex and others get your colours, your rules and your components before they write a page.
+- **Corrections stick.** Tell your agent once what was wrong. It becomes a rule every agent follows, with an automatic check where one is possible.
 - **Nothing to host.** No server, no account, no database, no cost. It is files in a repository and one program that runs on your computer.
 - **GitHub does the rest.** Who can see it, who can change it, what needs approval and how to undo it are your repository's own settings.
 
@@ -40,6 +41,8 @@ Ask your agent:
 - "Add this one to our library: https://magicui.design/docs/components/marquee"
 - "That card you just made is good. Save it to our library."
 - "Check this page against our style."
+- "Make a renewal proposal for Harbour Foods." Pages outside a project are built from your `design.css`.
+- "We say clients, not users. Remember that."
 - "Make the corners rounder everywhere." It changes the style, and the next page follows.
 
 Or open the gallery with `node library.mjs`:
@@ -54,6 +57,29 @@ In a project that uses shadcn, components also install straight from your reposi
 ```sh
 npx shadcn@latest add your-company/internal-design-library/button
 ```
+
+## One file for any agent
+
+Every time something is saved, the library also writes two files:
+
+- **`design.md`** holds how your company designs: the style, the rules, the patterns to avoid and what to build with. Any agent that can read a file can use it, in a chat, in v0 or in a browser.
+- **`design.css`** holds your look as about 30 named classes. Agents build pages from the names listed in `design.md` and never have to read the stylesheet, so they stop making up sizes and spacing.
+
+Give an agent both, or a link to the first. They are as private as your repository. If you put the gallery online, they are published with it, at `design.md` and `design.css`.
+
+The idea comes from [how Vercel's agents use design.md](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md).
+
+## Rules that check themselves
+
+A line in a guide can carry a pattern:
+
+```md
+- Say "clients", never "users". <!-- check: /\busers?\b/i -->
+```
+
+People and agents read the sentence. The check finds the pattern, for agents through `check_code` and for you with `node library.mjs check page.html`. Your agent writes these for you when you correct it. New libraries start with a list of patterns that make pages look generated, in `guides/patterns-to-avoid.md`. Change it to your taste.
+
+To see what the library changes, ask your agent to "test our style". It makes the same page with and without the library, from a fixed brief, and shows you both without saying which is which. That uses your agent's own plan, so it asks first.
 
 ## Who can do what
 
@@ -78,10 +104,11 @@ skills/design-review/     SKILL.md, the format Claude and others use
 guides/house-rules.md     Written advice. "always: true" is read before every build
 extensions/               Your own additions to the tool, if any
 registry.json             Made by the tool, for the shadcn command
+design.md, design.css     Made by the tool, for agents without it
 library.mjs               The tool
 ```
 
-Edit any of these by hand if you like. Run `node library.mjs check` afterwards to see if something is off, and `node library.mjs index` to update `registry.json`.
+Edit any of these by hand if you like. Run `node library.mjs check` afterwards to see if something is off, and `node library.mjs index` to update the files made from the others.
 
 `tool/`, `docs/` and `.github/workflows/check.yml` are how the tool itself is made. You can delete them from your copy.
 
@@ -106,7 +133,7 @@ This replaces `library.mjs` with the newest version and touches nothing else. Lo
 
 - Previews load React, Tailwind and npm packages from public addresses, so they need a connection. Your code isn't sent anywhere.
 - Components are React with Tailwind and the usual shadcn names for colours. Colours that other sites use and your style lacks are filled in from your own.
-- Agents that run in a browser, such as claude.ai, can't reach a program on your computer. Give them the repository through their GitHub connection, and they can read the files.
+- Agents that run in a browser, such as claude.ai, can't reach a program on your computer. Give them `design.md` and `design.css`, or the repository through their GitHub connection.
 - Some component sites have no install command for their components. Paste the code to your agent instead.
 
 ## Make it yours
