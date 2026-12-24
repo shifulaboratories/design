@@ -8,7 +8,7 @@ export default function InputDemo() {
   const [email, setEmail] = React.useState("maya@gmail.com");
   const [q, setQ] = React.useState("Northwind");
   return (
-    <div className="grid w-full max-w-2xl gap-5 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
       <Field label="Full name" hint="As it appears on invoices.">
         <Input placeholder="Maya Chen" autoComplete="name" />
       </Field>
@@ -21,7 +21,7 @@ export default function InputDemo() {
       <FormField label="Subdomain" success="northwind.example.com is free">
         <TextField defaultValue="northwind" suffix=".example.com" />
       </FormField>
-      <FormField label="What slows you down?" optional className="sm:col-span-2">
+      <FormField label="What slows you down?" optional className="col-span-full">
         <TextArea autoGrow maxLength={280} showCount defaultValue="Leads come in from three forms and get copied into the CRM by hand." />
       </FormField>
     </div>

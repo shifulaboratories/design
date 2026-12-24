@@ -10,7 +10,7 @@ const columns = [
 
 function JobBoard() {
   return (
-    <div role="img" aria-label="Job board with four columns" className="flex size-full flex-col gap-4 bg-surface-2 p-4 md:p-6">
+    <div role="img" aria-label="Job board with four columns" className="@container flex size-full flex-col gap-4 bg-surface-2 p-(--space-card)">
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm text-muted">This week</p>
@@ -22,7 +22,7 @@ function JobBoard() {
           ))}
         </div>
       </div>
-      <div className="grid flex-1 grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid flex-1 grid-cols-2 gap-3 @2xl:grid-cols-4">
         {columns.map((c) => (
           <div key={c.name} className="flex flex-col gap-2 rounded-ui bg-background p-3">
             <p className="text-sm font-medium">{c.name}</p>

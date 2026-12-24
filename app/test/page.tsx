@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BuildHome } from "@/components/site/home-build/build-home";
-import { CONTACT_URL } from "@/lib/site";
+import { WORK_WITH_US_URL } from "@/lib/showcase";
 import { registry } from "@/registry";
 
 /** An alternative home page, up for comparison with the live one. Not linked or indexed. */
@@ -30,7 +30,7 @@ export default function Test() {
         { title: "Automations", summary: "No more copy-paste and chasing.", image: "/thumbs/examples/ops-dashboard.webp", href: "/examples/ops-dashboard" },
       ]}
       contact="Tell us what you need"
-      contactHref={CONTACT_URL ?? "/"}
+      contactHref={WORK_WITH_US_URL}
     />
   );
 }

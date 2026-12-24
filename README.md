@@ -7,7 +7,7 @@ Lives at **[design.shifulab.com](https://design.shifulab.com)**.
 
 ## What's in it
 
-- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal.
+- **Themes** (`lib/themes.ts`): token sets that restyle every component. Soft (the rounded, clean default), Soft Night, Porcelain and Porcelain Night (crisp, ring-lit, made for AI products), Cobalt (white cards in grey trays and one cobalt, for dashboards and the pages that sell them), Console (dense and dark, for ops tools), Ledger Pro (tabular numbers and hairline rules, for finance), Editorial (big serif type, for agency sites), Glass (frosted surfaces on a gradient, for SaaS landing pages), Field (48px targets, for mobile-first service businesses), Shifu (the shifulab.com look), Paper, Ledger and Signal. See `docs/references.md` for the sites we study and theme ideas for later.
 - **Components** (`components/ui/`): single-file React components in six groups: basics and forms, app screens, data, CRM and automation, AI, and website sections.
 - **Starter kits** (`registry/templates/`, listed in `registry/templates.ts`): whole pages built only from library components, each in one theme: a CRM (Cobalt), a client portal (Porcelain), an internal ops dashboard (Signal) and an agency site (Ledger). One command installs the theme, the components and the page:
 
@@ -42,6 +42,7 @@ npm run dev        # builds the registry, then starts next dev
 npm run build      # builds the registry, then next build
 npm test           # kit, MCP and theme contrast tests
 npm run a11y       # axe + keyboard focus check on every page, every component in every theme (needs a running build; set A11Y_URL)
+npm run responsive # looks for layout bugs in every component from 280px to 1440px wide (needs a running build; set RESPONSIVE_URL)
 ```
 
 `npm run registry` runs `scripts/build-registry.ts`, which writes `public/r/` and `registry/__generated__/` (both git-ignored).
@@ -57,10 +58,6 @@ Every component is written so an agent (or a person) can paste one file and go: 
 5. Hold the house standard: every interactive element gets a hover state and `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`; animations get `motion-reduce:` fallbacks; components that show data take `loading`, `error` and an empty message. `npm run a11y` must pass.
 
 CI runs lint, types, the component format check, unit tests, the build and visual snapshot tests on every PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Run your own
-
-A company can copy this repo, put its own brand on it, choose the components, add its own and keep it private. See [docs/company-library.md](docs/company-library.md).
 
 ## Add a starter kit
 
@@ -105,4 +102,4 @@ Any Node host works too (`npm run build && npm start`), with Upstash for kit sto
 
 ## License
 
-MIT. Use the code for anything. The Shifu name and logo aren't part of that: see [NOTICE.md](NOTICE.md).
+MIT. Use it for anything.

@@ -19,7 +19,6 @@ import { createRequire } from "node:module";
 import { chromium, type Page } from "playwright";
 import { registry } from "../registry";
 import { themes } from "../lib/themes";
-import { isServed } from "../tests/pages";
 
 const BASE = process.env.A11Y_URL ?? "http://localhost:3000";
 const STORAGE_KEY = "sd-preview-theme-v2";
@@ -172,7 +171,7 @@ async function main() {
   const unknown = only?.filter((name) => !registry.some((e) => e.name === name));
   if (unknown?.length) throw new Error(`Unknown components: ${unknown.join(", ")}`);
   const entries = only ? registry.filter((e) => only.includes(e.name)) : registry;
-  const sitePages = !only || args.includes("--pages") ? ["/", "/components", "/examples", "/examples/crm", "/docs"].filter(isServed) : [];
+  const sitePages = !only || args.includes("--pages") ? ["/", "/components", "/examples", "/examples/crm", "/docs"] : [];
 
   const checkSitePage = async (page: Page, path: string) => {
     await load(page, path);

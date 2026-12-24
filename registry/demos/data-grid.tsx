@@ -71,7 +71,7 @@ const columns: DataGridColumn<Account>[] = [
     key: "status",
     header: "Status",
     filter: true,
-    render: (r) => <span className={`rounded-pill px-2 py-0.5 text-xs font-medium ${tone[r.status]}`}>{r.status}</span>,
+    render: (r) => <span className={`whitespace-nowrap rounded-pill px-2 py-0.5 text-xs font-medium ${tone[r.status]}`}>{r.status}</span>,
   },
   { key: "seats", header: "Seats", align: "right", hideBelow: "sm" },
   { key: "mrr", header: "MRR", align: "right", render: (r) => money(r.mrr) },

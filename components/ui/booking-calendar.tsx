@@ -102,9 +102,9 @@ export function BookingCalendar({
   }
 
   return (
-    <section className={cn("w-full max-w-2xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
-      <div className="grid overflow-hidden rounded-ui border border-border bg-surface shadow-ui md:grid-cols-[1fr_13rem]">
-        <div className="p-4">
+    <section className={cn("@container w-full max-w-2xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)} aria-label={title}>
+      <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-ui border border-border bg-surface shadow-ui @lg:grid-cols-[minmax(0,1fr)_minmax(10rem,13rem)]">
+        <div className="p-(--space-card)">
           <div className="mb-4">
             {host && <p className="text-xs text-muted">{host}</p>}
             <h3 className="text-[16px] font-semibold tracking-tight">{title}</h3>
@@ -170,7 +170,7 @@ export function BookingCalendar({
             })}
           </div>
         </div>
-        <div className="flex flex-col border-t border-border p-4 md:border-t-0 md:border-l">
+        <div className="flex flex-col border-t border-border p-4 @lg:border-t-0 @lg:border-l">
           {day ? (
             <>
               <p className="text-[13px] font-semibold">{longDate(day)}</p>

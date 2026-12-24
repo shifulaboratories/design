@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 
 export default function SettingsLayoutDemo() {
   return (
-    <div className="w-full max-w-4xl rounded-ui border border-border bg-background p-6">
+    <div className="w-full max-w-4xl rounded-ui border border-border bg-background p-[clamp(1rem,4cqi,1.5rem)]">
       <SettingsLayout
         title="Settings"
         description="Manage your profile, notifications and security."
@@ -29,10 +29,10 @@ export default function SettingsLayoutDemo() {
                   }
                 >
                   <SettingsRow label="Full name" htmlFor="set-name">
-                    <Input id="set-name" defaultValue="Priya Desai" className="sm:w-64" />
+                    <Input id="set-name" defaultValue="Priya Desai" className="@md:w-64" />
                   </SettingsRow>
                   <SettingsRow label="Email" description="Used to sign in and for receipts." htmlFor="set-email">
-                    <Input id="set-email" type="email" defaultValue="priya@lumen.dev" className="sm:w-64" />
+                    <Input id="set-email" type="email" defaultValue="priya@lumen.dev" className="@md:w-64" />
                   </SettingsRow>
                   <SettingsRow label="Weekly summary" description="A Monday email with last week's numbers.">
                     <Switch label="Weekly summary" defaultChecked />

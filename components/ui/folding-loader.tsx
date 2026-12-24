@@ -108,7 +108,7 @@ export function FoldingLoader({ label = "Thinking", steps, stepSeconds = 2.6, si
   const text = steps?.[Math.min(step, count - 1)] ?? label;
 
   return (
-    <div className={cn("inline-flex items-center text-foreground", size === "sm" ? "gap-1" : "flex-col gap-1", className)}>
+    <div className={cn("inline-flex max-w-full items-center text-foreground", size === "sm" ? "gap-1" : "flex-col gap-1", className)}>
       <style href="sd-folding-loader" precedence="default">{`
         @keyframes sd-folding-in { from { opacity: 0; transform: translateY(0.6em) rotateX(-70deg); } }
         @keyframes sd-folding-shine { from { background-position: 130% 0; } to { background-position: -130% 0; } }
@@ -118,7 +118,7 @@ export function FoldingLoader({ label = "Thinking", steps, stepSeconds = 2.6, si
         pitch={0.55}
         stillTime={(BEAT * 2.4) / speed}
         fallback={<div className="absolute inset-[30%] animate-pulse rounded-ui bg-accent motion-reduce:animate-none" />}
-        className={cn("shrink-0", { sm: "size-16 [&>button]:hidden", md: "size-44", lg: "size-72" }[size])}
+        className={cn(size !== "lg" && "shrink-0", { sm: "size-16 [&>button]:hidden", md: "size-44", lg: "aspect-square w-72 max-w-full" }[size])}
       />
       <p role="status" className={cn("font-medium perspective-[400px]", { sm: "text-sm", md: "text-base", lg: "text-xl tracking-tight" }[size])}>
         <span

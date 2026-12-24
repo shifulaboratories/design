@@ -1,18 +1,18 @@
 import type { CSSProperties } from "react";
-import { ownTheme, themeStyle, themeTokens } from "@/lib/themes";
+import { getTheme, themeStyle } from "@/lib/themes";
 
-const SANS = themeTokens(ownTheme)["body-font"];
+const SANS = "var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif";
 
 /**
- * The look of the site itself: the colours and corners of the theme named in
- * company/settings.ts, in one font family with plain sentence-case labels. Code
- * uses the visitor's own monospace font, so there is nothing extra to download.
+ * The look of the site itself: the Shifu theme's colours and square corners,
+ * in one font family with plain sentence-case labels. Code uses the visitor's
+ * own monospace font, so there is nothing extra to download.
  *
  * Previews set their own tokens through ThemeScope, so none of this reaches
  * them. The site's three text sizes live in globals.css.
  */
 export const siteStyle: CSSProperties = {
-  ...themeStyle(ownTheme),
+  ...themeStyle(getTheme("shifu")),
   ...({
     "--display-font": SANS,
     "--body-font": SANS,

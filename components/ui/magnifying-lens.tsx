@@ -140,7 +140,7 @@ export function MagnifyingLens({
   const strength = size * 0.62 * bend;
 
   return (
-    <div ref={root} onPointerMove={(event) => event.pointerType === "mouse" && !drag.current && point(event)} className={cn("relative isolate overflow-hidden", className)}>
+    <div ref={root} onPointerMove={(event) => event.pointerType === "mouse" && !drag.current && point(event)} className={cn("@container relative isolate overflow-hidden", className)}>
       {children}
       <svg aria-hidden className="absolute size-0">
         <filter id={id} x="0" y="0" width={box} height={box} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">

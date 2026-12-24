@@ -11,21 +11,19 @@ import type { Metadata } from "next";
 import { categories, registry } from "@/registry/index";
 import { examples } from "@/lib/examples";
 import { themes } from "@/lib/themes";
-import { isPrivate, nameInText, settings } from "@/lib/settings";
+import { CONTACT_EMAIL, SERVICES } from "@/lib/site";
 
-export const SITE_URL = settings.url;
-export const SITE_NAME = settings.name;
-/** The browser icon, drawn from the logo by scripts/build-og.tsx. */
-export const ICON_PATH = "/og/icon.svg";
-
-const orgId = `${settings.owner.url ?? SITE_URL}/#org`;
+export const SITE_URL = "https://design.shifulab.com";
+export const SITE_NAME = "Shifu Design Library";
+export const REPO_URL = "https://github.com/shifulaboratories/design";
+export const ORG = { name: "Shifu Labs", url: "https://shifulab.com" } as const;
 
 export type SeoKind = "page" | "component" | "example";
 
 export type SeoPage = {
   /** Path on the site, no trailing slash ("/" for home). */
   path: string;
-  /** Short title; the layout adds the library's name. */
+  /** Short title; the layout adds " · Shifu Design Library". */
   title: string;
   /** Meta description: what's on the page, in one or two sentences. */
   description: string;
@@ -42,30 +40,22 @@ export type SeoPage = {
   card?: { title?: string; text?: string };
 };
 
-const roundDown = (n: number) => (n < 10 ? String(n) : `${Math.floor(n / 10) * 10}+`);
-const counts = (text: string) => text.replaceAll("{themes}", String(themes.length)).replaceAll("{components}", roundDown(registry.length));
+const roundDown = (n: number) => `${Math.floor(n / 10) * 10}+`;
 const themeName = (slug?: string) => themes.find((t) => t.slug === slug)?.name;
-
-const listed = categories
-  .filter((c) => registry.some((e) => e.category === c.slug))
-  .map((c) => c.title.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase()))
-  .join(", ");
 
 const staticPages: SeoPage[] = [
   {
     path: "/",
-    title: settings.home.title,
-    description: counts(settings.home.description),
-    eyebrow: settings.home.eyebrow,
+    title: "Free animated and 3D React components",
+    description: `${themes.length} themes and ${roundDown(registry.length)} copy-paste React components for Next.js and Tailwind v4, from dashboards to 3D scenes and shaders. Open source, free, and wired for AI agents over MCP.`,
+    eyebrow: "Open source · MIT",
     kind: "page",
     priority: 1,
-    card: { title: settings.home.cardTitle },
+    card: { title: "Free React components, 3D and motion included." },
   },
-  { path: "/components", title: "Components", description: `All ${registry.length} components in ${nameInText}, live in any theme: ${listed}.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
-  ...(examples.length
-    ? [{ path: "/examples", title: "Examples", description: `Whole pages and screens built only from library components: ${examples.map((x) => x.title).slice(0, 4).join(", ")}${examples.length > 4 ? " and more" : ""}. Each installs with one command.`, eyebrow: "Examples", kind: "page" as const, priority: 0.9 }]
-    : []),
-  { path: "/docs", title: "Docs", description: `Set up ${nameInText} in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.`, eyebrow: "Docs", kind: "page", priority: 0.8 },
+  { path: "/components", title: "Components", description: `All ${registry.length} components in the Shifu Design Library, live in any theme: primitives, dashboards, CRM, AI agent UI, automation, biz ops and marketing sections.`, eyebrow: `${registry.length} components`, kind: "page", priority: 0.9 },
+  { path: "/examples", title: "Examples", description: "Whole pages and screens built only from library components: a CRM, a client portal, an ops dashboard, an agency site and more. Each installs with one command.", eyebrow: "Examples", kind: "page", priority: 0.9 },
+  { path: "/docs", title: "Docs", description: "Set up the Shifu Design Library in a Next.js and Tailwind v4 project: install a theme, add components with the shadcn CLI and connect your agent.", eyebrow: "Docs", kind: "page", priority: 0.8 },
 ];
 
 function dynamicPages(): SeoPage[] {
@@ -74,7 +64,7 @@ function dynamicPages(): SeoPage[] {
     ...registry.map((e): SeoPage => ({
       path: `/components/${e.name}`,
       title: `${e.title} React component`,
-      description: `${e.description} ${isPrivate ? "A" : "Free, copy-paste"} React + Tailwind component${themeName(e.theme) ? `, designed in the ${themeName(e.theme)} theme` : ""}.`,
+      description: `${e.description} Free, copy-paste React + Tailwind component${themeName(e.theme) ? `, designed in the ${themeName(e.theme)} theme` : ""}.`,
       eyebrow: `Component · ${category(e.category)}`,
       kind: "component",
       theme: e.theme,
@@ -149,15 +139,15 @@ const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
 const organization: Thing = {
   "@type": "Organization",
-  "@id": orgId,
-  name: settings.owner.name,
-  url: settings.owner.url ?? SITE_URL,
+  "@id": `${ORG.url}/#org`,
+  name: ORG.name,
+  url: ORG.url,
   logo: `${SITE_URL}/og/logo.png`,
-  email: settings.contactEmail,
-  sameAs: settings.repoUrl ? [settings.repoUrl.replace(/\/[^/]+$/, "")] : undefined,
-  makesOffer: settings.services?.map((s) => ({
+  email: CONTACT_EMAIL,
+  sameAs: ["https://github.com/shifulaboratories"],
+  makesOffer: Object.values(SERVICES).map((s) => ({
     "@type": "Offer",
-    itemOffered: { "@type": "Service", name: s.title, description: s.blurb, provider: { "@id": orgId } },
+    itemOffered: { "@type": "Service", name: s.title, description: s.blurb, provider: { "@id": `${ORG.url}/#org` } },
   })),
 };
 
@@ -167,7 +157,7 @@ const website: Thing = {
   name: SITE_NAME,
   url: SITE_URL,
   inLanguage: "en",
-  publisher: { "@id": orgId },
+  publisher: { "@id": `${ORG.url}/#org` },
   potentialAction: {
     "@type": "SearchAction",
     target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/components?q={search_term_string}` },
@@ -199,15 +189,16 @@ function mainEntity(page: SeoPage): Thing {
     url: abs(page.path),
     image: `${SITE_URL}${ogImagePath(page.path)}`,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    publisher: { "@id": orgId },
+    publisher: { "@id": `${ORG.url}/#org` },
     inLanguage: "en",
   };
   const code = {
     "@type": "SoftwareSourceCode",
-    codeRepository: settings.repoUrl,
+    codeRepository: REPO_URL,
     programmingLanguage: ["TypeScript", "React"],
     runtimePlatform: "Next.js, Tailwind CSS v4",
-    ...(!isPrivate && { license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true }),
+    license: "https://opensource.org/licenses/MIT",
+    isAccessibleForFree: true,
   };
   switch (page.kind) {
     case "component":

@@ -46,7 +46,7 @@ export function ScrollZoomHero({ title, description, actions, media, screens = 2
           style={{ transform: "translateY(calc(var(--z) * -70cqh)) scale(calc(1 - var(--z) * 0.15))" }}
           className="absolute inset-x-0 top-0 flex h-[46%] flex-col items-center justify-center gap-4 px-5 text-center motion-reduce:static motion-reduce:h-auto motion-reduce:transform-none! motion-reduce:py-12"
         >
-          <h2 className="display max-w-3xl text-4xl text-balance md:text-6xl">{title}</h2>
+          <h2 className="display max-w-3xl text-(length:--type-hero) text-balance">{title}</h2>
           {description && <p className="max-w-xl leading-relaxed text-pretty text-muted">{description}</p>}
           {actions && <div className="flex flex-wrap justify-center gap-3">{actions}</div>}
         </div>

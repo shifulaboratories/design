@@ -52,8 +52,8 @@ export function SiteFooter({
   className,
 }: SiteFooterProps) {
   return (
-    <footer className={cn("overflow-hidden border-t border-border bg-background", className)}>
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.4fr_2fr]">
+    <footer className={cn("@container overflow-hidden border-t border-border bg-background", className)}>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-(--space-section) @4xl:grid-cols-[1.4fr_2fr]">
         <div className="flex max-w-sm flex-col gap-5">
           <a href={brandHref} className={cn("self-start text-lg font-semibold tracking-tight", link)}>
             {brand}
@@ -67,7 +67,7 @@ export function SiteFooter({
           )}
           {signup}
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))]">
+        <nav aria-label="Footer" className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-x-6 gap-y-8">
           {groups.map((g) => (
             <div key={g.title} className="flex flex-col gap-3">
               <p className="label text-muted">{g.title}</p>
@@ -88,7 +88,7 @@ export function SiteFooter({
 
       {(legal || legalLinks?.length || socials?.length) && (
         <div className="border-t border-border">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-xs text-muted @2xl:flex-row @2xl:items-center @2xl:justify-between">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {legal && <p>{legal}</p>}
               {legalLinks?.map((l) => (
@@ -127,7 +127,7 @@ export function SiteFooter({
         <div
           aria-hidden
           data-wordmark={wordmark}
-          className="display pointer-events-none -mb-[0.22em] select-none px-5 text-center text-[clamp(4rem,19vw,15rem)] leading-none text-foreground/[0.06] before:content-[attr(data-wordmark)]"
+          className="display pointer-events-none -mb-[0.22em] select-none px-5 text-center text-[clamp(2.5rem,19cqi,15rem)] leading-none text-foreground/[0.06] before:content-[attr(data-wordmark)]"
         />
       )}
     </footer>

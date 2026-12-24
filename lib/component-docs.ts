@@ -5,7 +5,6 @@
  */
 import { categories, getEntry, registry, type RegistryEntry } from "@/registry";
 import { libsFor } from "@/registry/libs";
-import { installCommand, itemRef } from "@/lib/links";
 
 export type PropDoc = {
   name: string;
@@ -397,8 +396,8 @@ export function componentMarkdown(docs: ComponentDocs, opts: { site: string; dem
   const parts = [
     `${h} ${e.title} (\`${e.name}\`)`,
     `${e.description}${e.useWhen ? ` Use when: ${e.useWhen}` : ""}`,
-    `Category: ${cat}. Page: ${opts.site}/components/${e.name}. Install: \`${installCommand([e.name], opts.site)}\``,
-    ...libsImported(docs).map((l) => `Also needs ${l.path} (the install command adds it): ${itemRef(l.name, opts.site)}`),
+    `Category: ${cat}. Page: ${opts.site}/components/${e.name}. Install: \`npx shadcn@latest add ${opts.site}/r/${e.name}.json\``,
+    ...libsImported(docs).map((l) => `Also needs ${l.path} (the install command adds it): ${opts.site}/r/${l.name}.json`),
     "",
     `${h}# Usage`,
     "```tsx",

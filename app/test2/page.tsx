@@ -5,8 +5,7 @@ import { Factory } from "@/components/site/factory/factory";
 import { Order } from "@/components/site/factory/order";
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { installCommand } from "@/lib/links";
-import { services } from "@/company/home/services";
-import { CONTACT_URL } from "@/lib/site";
+import { services, WORK_WITH_US_URL } from "@/lib/showcase";
 import { registry } from "@/registry";
 
 /** One of three home pages being compared. Kept out of search engines and the sitemap. */
@@ -47,7 +46,7 @@ export default function TinyFactory() {
         title="Place an order"
         description="We’re Shifu Labs, the studio that runs this factory. Tell us what you need and we’ll make it with the same parts."
         action="Tell us what you need"
-        href={CONTACT_URL ?? "/"}
+        href={WORK_WITH_US_URL}
       />
     </>
   );

@@ -3,19 +3,18 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { registry } from "../registry/index";
 import { affected, groups } from "../scripts/affected";
-import { needs } from "./helpers";
 
-const before = { entries: registry, demoIndexes: Object.fromEntries(["registry/demos/index.ts", "company/demos/index.ts"].map((f) => [f, readFileSync(f, "utf8")])) };
+const before = { entries: registry, demoIndex: readFileSync("registry/demos/index.ts", "utf8") };
 const hit = (...changed: string[]) => affected(registry, changed, before);
 
-test("a component change reaches the components that import it, and no others", needs("input", "select", "faq"), () => {
+test("a component change reaches the components that import it, and no others", () => {
   const names = hit("components/ui/input.tsx");
   assert.ok(names.includes("input") && names.includes("select"));
   assert.ok(!names.includes("faq"));
   assert.deepEqual(hit("registry/demos/faq.tsx"), ["faq"]);
 });
 
-test("a shared helper reaches every component built on it", needs("keyboard-3d", "silk-gradient", "card"), () => {
+test("a shared helper reaches every component built on it", () => {
   const names = hit("lib/scene.tsx");
   assert.ok(names.includes("keyboard-3d"));
   assert.ok(names.includes("silk-gradient"), "through lib/shader.tsx");
@@ -28,25 +27,24 @@ test("themes, global styles, packages, checks and unknown files reach everything
 });
 
 test("site pages, docs and thumbnails reach no component", () => {
-  assert.deepEqual(hit("app/page.tsx", "company/home/index.tsx", "README.md", "public/thumbs/soft/button.webp"), []);
+  assert.deepEqual(hit("app/page.tsx", "components/site/home/studio.tsx", "README.md", "public/thumbs/soft/button.webp"), []);
 });
 
-test("the page around the preview is checked on one component", needs("button"), () => {
+test("the page around the preview is checked on one component", () => {
   assert.deepEqual(hit("components/site/site-header.tsx"), ["button"]);
 });
 
-test("demo art reaches the components that show it", needs("scroll-zoom-hero", "xray-hero"), () => {
+test("demo art reaches the components that show it", () => {
   const names = hit("public/heroes/terrace.webp");
   assert.ok(names.length > 0 && names.length < 30 && !names.includes("button"));
 });
 
-test("registry edits reach only the entries that changed", needs("hero", "faq"), () => {
+test("registry edits reach only the entries that changed", () => {
   const entries = registry.map((e) => (e.name === "hero" ? { ...e, layout: undefined } : e));
   assert.deepEqual(affected(registry, ["registry/index.ts"], { ...before, entries }), ["hero"]);
-  const file = "registry/demos/index.ts";
-  const demoIndex = before.demoIndexes[file].replace(/^.*import\("\.\/faq"\).*\n/m, "");
-  assert.notEqual(demoIndex, before.demoIndexes[file]);
-  assert.deepEqual(affected(registry, [file], { ...before, demoIndexes: { ...before.demoIndexes, [file]: demoIndex } }), []);
+  const demoIndex = before.demoIndex.replace(/^.*import\("\.\/faq"\).*\n/m, "");
+  assert.notEqual(demoIndex, before.demoIndex);
+  assert.deepEqual(affected(registry, ["registry/demos/index.ts"], { ...before, demoIndex }), []);
 });
 
 test("groups cover every component once, and the site pages always run", () => {

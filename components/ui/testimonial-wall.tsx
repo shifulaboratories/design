@@ -63,13 +63,13 @@ function tintFor(name: string) {
 
 export function TestimonialWall({ eyebrow, title, titleMuted, description, heading, items, className }: TestimonialWallProps) {
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
       {heading ??
         ((eyebrow || title || description) && (
           <div className="mx-auto mb-10 flex max-w-2xl flex-col items-center gap-4 text-center">
             {eyebrow && <p className="label text-muted">{eyebrow}</p>}
             {(title || titleMuted) && (
-              <h2 className="display text-3xl leading-[1.05] text-balance md:text-5xl">
+              <h2 className="display text-(length:--type-title) leading-[1.05] text-balance">
                 {title}
                 {titleMuted && <span className="block text-muted">{titleMuted}</span>}
               </h2>
@@ -77,7 +77,7 @@ export function TestimonialWall({ eyebrow, title, titleMuted, description, headi
             {description && <p className="max-w-xl text-[15px] leading-relaxed text-muted">{description}</p>}
           </div>
         ))}
-      <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3">
+      <ul className="columns-1 gap-3 @xl:columns-2 @4xl:columns-3">
         {items.map((t, i) => (
           <li key={i} className="mb-3 break-inside-avoid">
             <figure className="flex flex-col gap-4 rounded-ui border border-border bg-surface p-5 shadow-ui">
@@ -127,11 +127,11 @@ export function Testimonial({
   className?: string;
 }) {
   return (
-    <figure className={cn("mx-auto flex max-w-3xl flex-col gap-8 px-5 py-20", className)}>
+    <figure className={cn("@container mx-auto flex w-full max-w-3xl flex-col gap-8 px-5 py-(--space-section)", className)}>
       <span className="display text-6xl leading-none text-accent" aria-hidden>
         &ldquo;
       </span>
-      <blockquote className="display -mt-6 text-2xl md:text-4xl">{quote}</blockquote>
+      <blockquote className="display -mt-6 text-(length:--type-heading) text-pretty">{quote}</blockquote>
       <figcaption className="flex items-center gap-3">
         <Avatar name={name} size={40} />
         <div>

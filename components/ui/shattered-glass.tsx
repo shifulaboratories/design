@@ -338,7 +338,7 @@ const glass = (text: string, breakAfter: number | null, hold: number, pieces: nu
 export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hold = 1.5, pieces = 80, progress, pane, className }: ShatteredGlassProps) {
   const setup = React.useMemo(() => glass(text, breakAfter, hold, pieces, progress, pane), [text, breakAfter, hold, pieces, progress, pane]);
   return (
-    <div className={cn("relative isolate w-full overflow-hidden", className)}>
+    <div className={cn("@container relative isolate w-full overflow-hidden", className)}>
       {/* Colour behind the glass, so there is something to see through it. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(38%_52%_at_72%_64%,color-mix(in_oklab,var(--accent)_55%,transparent),transparent_70%),radial-gradient(34%_46%_at_24%_30%,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_70%)]" />
       <Heading className="sr-only">{text.replaceAll("\n", " ")}</Heading>
@@ -347,8 +347,8 @@ export function ShatteredGlass({ text, as: Heading = "h2", breakAfter = 1.2, hol
         setup={setup}
         drag
         maxPitch={0}
-        fallback={<div className="display grid size-full place-items-center text-center text-6xl whitespace-pre-line">{text}</div>}
-        className="h-[clamp(22rem,60vw,38rem)] w-full cursor-pointer rounded-none! active:cursor-pointer"
+        fallback={<div className="display grid size-full place-items-center text-center text-(length:--type-hero) whitespace-pre-line">{text}</div>}
+        className="h-[clamp(22rem,60cqi,38rem)] w-full cursor-pointer rounded-none! active:cursor-pointer"
       />
     </div>
   );

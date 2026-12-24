@@ -5,7 +5,7 @@ import { CommandDialog } from "@/components/ui/command-dialog";
 
 export default function CommandDialogDemo() {
   return (
-    <div className="relative h-[480px] w-full max-w-3xl overflow-hidden rounded-ui border border-border bg-background p-6">
+    <div className="relative h-[480px] w-full max-w-3xl overflow-hidden rounded-ui border border-border bg-background p-4">
       <CommandDialog
         contained
         defaultOpen
@@ -13,7 +13,7 @@ export default function CommandDialogDemo() {
         trigger={
           <button
             type="button"
-            className="flex h-9 w-64 items-center gap-2 rounded-control border border-border bg-surface px-3 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex h-9 w-64 max-w-full items-center gap-2 rounded-control border border-border bg-surface px-3 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Search aria-hidden className="size-4" />
             <span className="flex-1 text-left">Search…</span>

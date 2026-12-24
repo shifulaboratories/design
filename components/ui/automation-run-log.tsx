@@ -120,7 +120,7 @@ export function AutomationRunLog({
   const rate = finished ? Math.round((counts.success / finished) * 1000) / 10 : null;
   const shown = filter === "all" ? runs : runs.filter((r) => r.status === filter);
 
-  const wrap = cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const wrap = cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
   const card = "overflow-hidden rounded-ui border border-border bg-surface shadow-ui";
 
   if (state === "loading") {
@@ -232,7 +232,7 @@ export function AutomationRunLog({
                       <span className="block truncate text-[13px] font-medium text-foreground">{run.workflow}</span>
                       <span className="block truncate text-xs text-muted">{run.trigger}</span>
                     </span>
-                    <span className="hidden shrink-0 text-right sm:block">
+                    <span className="hidden shrink-0 text-right @md:block">
                       <span className="block text-xs tabular-nums text-foreground">{run.startedAt}</span>
                       {run.duration && <span className="block text-[11px] tabular-nums text-muted">{run.duration}</span>}
                     </span>
@@ -242,7 +242,7 @@ export function AutomationRunLog({
                     />
                   </button>
                   {expanded && (
-                    <div id={panelId} className="flex flex-col gap-3 bg-surface-2/40 px-4 pt-1 pb-4 sm:pl-13">
+                    <div id={panelId} className="flex flex-col gap-3 bg-surface-2/40 px-4 pt-1 pb-4 @md:pl-13">
                       {run.steps && run.steps.length > 0 && (
                         <ol className="flex flex-col">
                           {run.steps.map((s, i) => (
@@ -344,7 +344,7 @@ function rate(history: RunDay[]) {
 export function RunHealth({ workflows, days = 30, title = "Automation health", className }: RunHealthProps) {
   return (
     <section
-      className={cn("w-full max-w-3xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)}
+      className={cn("@container w-full max-w-3xl rounded-[calc(var(--radius)+6px)] bg-surface-2 p-1.5", className)}
       aria-label={title}
     >
       <header className="flex items-baseline justify-between gap-3 px-2.5 pt-1.5 pb-2.5">
@@ -358,21 +358,21 @@ export function RunHealth({ workflows, days = 30, title = "Automation health", c
           const r = rate(padded);
           const tone = r === null ? "text-muted" : r >= 98 ? "text-success" : r >= 90 ? "text-warning" : "text-danger";
           return (
-            <li key={w.name} className="grid grid-cols-1 gap-2 px-3.5 py-3 sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-4">
+            <li key={w.name} className="grid grid-cols-1 gap-2 px-3.5 py-3 @md:grid-cols-[10rem_1fr_auto] @md:items-center @md:gap-4">
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-medium">{w.name}</p>
                 {w.meta && <p className="truncate text-xs text-muted">{w.meta}</p>}
               </div>
-              <div className="flex h-7 items-stretch gap-[2px]" role="img" aria-label={`${w.name}: ${r === null ? "no runs" : `${r.toFixed(1)}% healthy`} over ${days} days`}>
+              <div className="flex h-7 min-w-0 items-stretch gap-px @sm:gap-[2px]" role="img" aria-label={`${w.name}: ${r === null ? "no runs" : `${r.toFixed(1)}% healthy`} over ${days} days`}>
                 {padded.map((d, i) => (
                   <span
                     key={i}
                     title={`${days - i === 1 ? "Today" : `${days - i - 1} days ago`}: ${dayLabel[d]}`}
-                    className={cn("min-w-[3px] flex-1 rounded-[2px] transition-opacity hover:opacity-70", dayStyle[d])}
+                    className={cn("min-w-0 flex-1 rounded-[2px] transition-opacity hover:opacity-70", dayStyle[d])}
                   />
                 ))}
               </div>
-              <div className="flex items-baseline gap-3 text-right tabular-nums sm:block">
+              <div className="flex items-baseline gap-3 text-right tabular-nums @md:block">
                 <p className={cn("text-[13px] font-semibold", tone)}>{r === null ? "–" : `${r.toFixed(1)}%`}</p>
                 <p className="text-xs text-muted">{w.runs.toLocaleString("en-US")} runs</p>
               </div>

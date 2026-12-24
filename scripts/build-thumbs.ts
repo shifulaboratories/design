@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
-import { allComponents, registry } from "../registry/index";
+import { registry } from "../registry/index";
 import { featuredThemes } from "../lib/themes";
 import { templates } from "../registry/templates";
 import { recipes } from "../registry/recipes/index";
@@ -125,8 +125,8 @@ async function main() {
   if (withExamples) await drawExamples(browser);
   await browser.close();
 
-  // Drop images for components and themes that no longer exist. Ones that are only turned off keep theirs.
-  const names = new Set(allComponents.map((e) => `${e.name}.webp`));
+  // Drop images for components and themes that no longer exist.
+  const names = new Set(registry.map((e) => `${e.name}.webp`));
   for (const dir of readdirSync(OUT)) {
     if (dir === "examples") {
       for (const file of readdirSync(join(OUT, dir))) if (!exampleSlugs.includes(file.replace(".webp", ""))) rmSync(join(OUT, dir, file));

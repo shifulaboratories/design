@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { settings } from "./company/settings";
-import { getEntry } from "./registry/index";
 import { movedTo, removed } from "./registry/moved";
 
 // Registry JSON is rebuilt on every deploy. Let browsers and the CDN keep it
@@ -28,8 +26,8 @@ const moved: [string, string][] = [
   ["/tools/:slug*", "/"],
   ["/themes", "/components"],
   ["/kit", "/components?category=saved"],
-  ["/changelog/:slug*", settings.repoUrl ? `${settings.repoUrl}/commits/main` : "/"],
-  ...Object.entries(movedTo).filter(([, to]) => getEntry(to)).flatMap(([from, to]): [string, string][] => [
+  ["/changelog/:slug*", "https://github.com/shifulaboratories/design/commits/main"],
+  ...Object.entries(movedTo).flatMap(([from, to]): [string, string][] => [
     [`/components/${from}`, `/components/${to}`],
     [`/r/${from}.json`, `/r/${to}.json`],
   ]),

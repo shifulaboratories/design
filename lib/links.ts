@@ -2,47 +2,17 @@
  * Every URL, command and prompt the site hands out for copying.
  * Kept in one place so the component pages, recipes and ⌘K agree.
  */
-import { isPrivate, nameInText, settings } from "@/lib/settings";
 
-export const SITE = settings.url;
+export const SITE = "https://design.shifulab.com";
 export const MCP_URL = `${SITE}/api/mcp`;
 
-export const registryUrl = (name: string, site = SITE) => `${site}/r/${name}.json`;
-
-/**
- * How one registry item names another, in install commands and dependencies. A public library uses
- * full URLs, which work with no setup. A private one uses @slug/name: the shadcn CLI only sends a
- * registry's sign-in headers to items named that way, never to a dependency given as a URL.
- */
-export const itemRef = (name: string, site = SITE) => (isPrivate ? `@${settings.slug}/${name}` : registryUrl(name, site));
-
-const headers = Object.entries(settings.accessHeaders ?? {});
-
-/** What a project adds to components.json, once, before installing from a private library. */
-export const registryConfig = JSON.stringify(
-  { registries: { [`@${settings.slug}`]: headers.length ? { url: registryUrl("{name}"), headers: settings.accessHeaders } : registryUrl("{name}") } },
-  null,
-  2,
-);
-
-/** MCP client config for an editor. `extra` adds headers, like a person's agent key. Editors write ${NAME} as ${env:NAME}. */
-export const mcpServer = (url: string, extra: Record<string, string> = {}) => {
-  const access = headers.map(([k, v]) => [k, v.replace(/\$\{(\w+)\}/g, "${env:$1}")]);
-  const all = { ...Object.fromEntries(access), ...extra };
-  return { url, ...(Object.keys(all).length ? { headers: all } : {}) };
-};
+export const registryUrl = (name: string) => `${SITE}/r/${name}.json`;
 
 /** One shadcn command that installs every item named. */
-export const installCommand = (names: string[], site = SITE) => `npx shadcn@latest add ${names.map((n) => itemRef(n, site)).join(" ")}`;
+export const installCommand = (names: string[]) =>
+  `npx shadcn@latest add ${names.map(registryUrl).join(" ")}`;
 
-/** The Claude Code command that connects the library. Header values keep ${NAME}, so the shell fills them in. */
-export const connectCommand = (url: string, extra: Record<string, string> = {}) =>
-  [
-    `claude mcp add --transport http ${settings.slug} ${url}`,
-    ...Object.entries({ ...settings.accessHeaders, ...extra }).map(([k, v]) => `--header "${k}: ${v}"`),
-  ].join(" \\\n  ");
-
-export const mcpCommand = connectCommand(MCP_URL);
+export const mcpCommand = `claude mcp add --transport http shifu-design ${MCP_URL}`;
 
 /** v0 opens any shadcn registry item from its URL. */
 export const v0Url = (name: string) => `https://v0.dev/chat/api/open?url=${encodeURIComponent(registryUrl(name))}`;
@@ -60,8 +30,7 @@ type PromptItem = {
 };
 
 const setupLines = [
-  ...(isPrivate ? [`This library is private. Before installing, merge this into components.json:\n${registryConfig}`] : []),
-  `Theme: the components read CSS variables. If the project has no theme from this library yet, install one first, for example \`${installCommand([`theme-${settings.themes.default}`])}\`. Every theme is listed in ${SITE}/r/manifest.json.`,
+  `Theme: the components read CSS variables. If the project has no Shifu theme yet, install one first, for example \`npx shadcn@latest add ${registryUrl("theme-soft")}\`. Every theme is listed in ${SITE}/r/manifest.json.`,
   `Without the shadcn CLI: each registry URL is JSON whose files[].content is the source. Save it at files[].path, and add lib/utils.ts from ${registryUrl("utils")}.`,
   `For more parts, connect the library's MCP server: ${mcpCommand}`,
 ];
@@ -70,7 +39,7 @@ const setupLines = [
 export function componentPrompt(item: PromptItem) {
   const deps = ["clsx", "tailwind-merge", ...(item.dependencies ?? [])];
   return [
-    `Add the "${item.title}" component from ${nameInText} (${SITE}) to this project.`,
+    `Add the "${item.title}" component from the Shifu Design Library (${SITE}) to this project.`,
     "",
     `What it is: ${item.description}`,
     item.useWhen ? `Use it when: ${item.useWhen}` : null,
@@ -89,7 +58,7 @@ export function componentPrompt(item: PromptItem) {
 
 export function recipePrompt(recipe: { slug: string; title: string; description: string; components: string[] }) {
   return [
-    `Build a "${recipe.title}" from ${nameInText} (${SITE}).`,
+    `Build a "${recipe.title}" from the Shifu Design Library (${SITE}).`,
     "",
     recipe.description,
     "",

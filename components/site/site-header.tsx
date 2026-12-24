@@ -1,19 +1,19 @@
 import { HoverLink as Link } from "@/components/site/hover-link";
 import { Wordmark } from "./logo";
 import { CommandMenu } from "./command-menu";
-import { recipes } from "@/registry/recipes/index";
-import { templates } from "@/registry/templates";
+
+export const GITHUB_URL = "https://github.com/shifulaboratories/design";
 
 const nav = [
   { label: "Components", href: "/components" },
-  ...(templates.length + recipes.length ? [{ label: "Examples", href: "/examples" }] : []),
+  { label: "Examples", href: "/examples" },
   { label: "Docs", href: "/docs" },
 ];
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:gap-8 sm:px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 max-[23.5rem]:[&_a>span>span]:sr-only sm:gap-8 sm:px-5">
         <Link href="/" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark />
         </Link>

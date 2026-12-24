@@ -16,12 +16,9 @@ import { PreviewThemeProvider } from "@/components/site/preview-theme";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteChrome } from "@/components/site/site-chrome";
-import { companyFonts } from "@/company/fonts";
 import { RETRY_MISSING_FILES } from "@/lib/missing-files";
 import { siteStyle } from "@/lib/site-theme";
-import { ICON_PATH, OG_SIZE, SITE_NAME, SITE_URL, ogImagePath } from "@/lib/seo";
-import { isPrivate, settings } from "@/lib/settings";
-import { ownTheme } from "@/lib/themes";
+import { OG_SIZE, ORG, SITE_NAME, SITE_URL, ogImagePath } from "@/lib/seo";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
@@ -36,7 +33,7 @@ const plexSans = IBM_Plex_Sans({ variable: "--font-ibm-plex-sans", subsets: ["la
 const plexMono = IBM_Plex_Mono({ variable: "--font-ibm-plex-mono", subsets: ["latin"], weight: ["400", "500"], preload: false });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-plus-jakarta-sans", subsets: ["latin"], preload: false });
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], preload: false });
-const themeFonts = [...[fraunces, plexSans, plexMono, jakarta, figtree].map((f) => f.variable), ...companyFonts].join(" ");
+const themeFonts = [fraunces, plexSans, plexMono, jakarta, figtree].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,17 +41,16 @@ export const metadata: Metadata = {
     default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
-  description: settings.description,
-  icons: { icon: { url: ICON_PATH, type: "image/svg+xml" } },
-  ...(isPrivate && { robots: { index: false, follow: false } }),
+  description:
+    "Open-source themes and copy-paste React components from Shifu Labs. Pick a theme, copy a part, ship the site.",
   applicationName: SITE_NAME,
-  authors: [settings.owner],
-  creator: settings.owner.name,
-  publisher: settings.owner.name,
+  authors: [{ name: ORG.name, url: ORG.url }],
+  creator: ORG.name,
+  publisher: ORG.name,
   // Pages set their own Open Graph and Twitter cards through pageMetadata(); this is the fallback.
   openGraph: {
     title: SITE_NAME,
-    description: settings.description,
+    description: "Open-source themes and copy-paste React components from Shifu Labs.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_GB",
@@ -64,7 +60,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [ogImagePath("/")] },
 };
 
-export const viewport: Viewport = { themeColor: ownTheme.tokens.background };
+export const viewport: Viewport = { themeColor: "#101010" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

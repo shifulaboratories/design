@@ -162,7 +162,7 @@ export function ExpandingCard({ title, subtitle, media, children, onOpenChange, 
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-1 p-4">
+        <div className="flex flex-col gap-1 p-(--space-card)">
           <h3 className="text-base font-semibold text-foreground">
             <button
               ref={trigger}
@@ -194,13 +194,13 @@ export function ExpandingCard({ title, subtitle, media, children, onOpenChange, 
             aria-labelledby={`${id}-title`}
             tabIndex={-1}
             onKeyDown={onKeyDown}
-            className={cn(pin, "inset-0 z-50 overflow-x-hidden overflow-y-auto overscroll-contain bg-background text-foreground outline-none")}
+            className={cn(pin, "@container inset-0 z-50 overflow-x-hidden overflow-y-auto overscroll-contain bg-background text-foreground outline-none")}
           >
             <div ref={panelMedia} aria-hidden className="h-[46%] min-h-48 w-full overflow-hidden">
               {media}
             </div>
-            <div className="mx-auto w-full max-w-3xl px-5 py-8 md:py-10">
-              <h2 id={`${id}-title`} ref={panelTitle} className="display w-fit origin-top-left text-3xl md:text-4xl">
+            <div className="mx-auto w-full max-w-3xl px-5 py-8 @2xl:py-10">
+              <h2 id={`${id}-title`} ref={panelTitle} className="display w-fit origin-top-left text-(length:--type-heading)">
                 {title}
               </h2>
               <div ref={body}>

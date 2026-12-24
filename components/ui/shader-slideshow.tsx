@@ -230,17 +230,17 @@ export function ShaderSlideshow({ label, slides, effect = "melt", interval = 6, 
   if (!slide) return null;
   const heading = <span key={index} className="block animate-[sd-slide-in_700ms_cubic-bezier(.2,.8,.2,1)_both] motion-reduce:animate-none">{slide.title}</span>;
   return (
-    <section aria-roledescription="carousel" aria-label={label} className={cn("relative h-[clamp(26rem,62vh,44rem)] w-full overflow-hidden rounded-ui bg-black text-white", className)}>
+    <section aria-roledescription="carousel" aria-label={label} className={cn("@container relative h-[clamp(26rem,62vh,44rem)] w-full overflow-hidden rounded-ui bg-black text-white", className)}>
       <style href="sd-shader-slideshow" precedence="default">{`@keyframes sd-slide-in { from { transform: translateY(105%) rotate(2deg); } }`}</style>
       {/* Shown until the shader starts, and instead of it where WebGL is missing. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={slide.src} alt={slide.alt} crossOrigin="anonymous" className="absolute inset-0 size-full object-cover" />
       <Scene setup={show.setup} pauseButton={false} maxDpr={1.5} className="absolute inset-0 rounded-none" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 p-5 sm:p-8">
+      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 p-5 @xl:p-8">
         <div aria-live={playing ? "off" : "polite"} className="min-w-0">
           {slide.caption && <p className="mb-2 text-sm">{slide.caption}</p>}
-          <h3 className="display overflow-hidden pb-1 text-4xl sm:text-6xl">
+          <h3 className="display overflow-hidden pb-1 text-(length:--type-hero)">
             {slide.href ? (
               <a href={slide.href} className="underline-offset-8 hover:underline focus-visible:underline focus-visible:outline-none">
                 {heading}

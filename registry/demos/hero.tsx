@@ -8,7 +8,7 @@ function MockDashboard({ title = "Pipeline this week" }: { title?: string }) {
     { name: "Halden Legal", stage: "Discovery", value: "$21.0k" },
   ];
   return (
-    <div className="grid gap-3 bg-background p-4 sm:grid-cols-[1fr_1.2fr]" role="img" aria-label={`${title} dashboard preview`}>
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3 bg-background p-(--space-card)" role="img" aria-label={`${title} dashboard preview`}>
       <div className="flex flex-col gap-3 rounded-[calc(var(--radius)*0.7)] border border-border bg-surface p-4">
         <p className="text-xs text-muted">{title}</p>
         <p className="display text-3xl tabular-nums">$42.3k</p>

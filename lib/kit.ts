@@ -26,7 +26,7 @@ const names = new Set(registry.map((e) => e.name));
 const themeSlugs = new Set(themes.map((t) => t.slug));
 
 /** Follows components that were folded into another one, so older kits keep their picks. */
-const current = (name: string) => (names.has(name) ? name : (movedTo[name] ?? name));
+const current = (name: string) => movedTo[name] ?? name;
 
 /** Keeps only known components and themes and caps note length, so stored kits stay small and safe to echo. */
 export function sanitizeKit(input: unknown): Kit {

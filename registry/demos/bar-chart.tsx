@@ -7,7 +7,7 @@ const starter = [210, 198, 232, 241, 228, 255, 262, 270, 281, 296];
 
 export default function BarChartDemo() {
   return (
-    <div className="grid w-full max-w-4xl gap-1.5 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-4xl grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-1.5 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5">
       <BarChart
         title="New subscriptions by plan"
         value="531"

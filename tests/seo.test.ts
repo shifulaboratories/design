@@ -2,8 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { registry } from "../registry";
-import { examples } from "../lib/examples";
 import { getSeoPage, jsonLdFor, ogImagePath, pageMetadata, seoPages } from "../lib/seo";
 
 const APP = join(__dirname, "../app");
@@ -24,7 +22,6 @@ test("every page route has SEO entries", () => {
   const paths = seoPages().map((p) => p.path);
   for (const route of pageRoutes()) {
     if (UNINDEXED.some((re) => re.test(route))) continue;
-    if (route.startsWith("/examples") && !examples.length) continue;
     if (route.includes("[")) {
       const prefix = route.slice(0, route.indexOf("["));
       assert.ok(paths.some((p) => p.startsWith(prefix) && p.length > prefix.length), `no SEO entries under ${prefix}`);
@@ -48,11 +45,10 @@ test("titles and descriptions fit search results", () => {
 });
 
 test("page metadata has canonical, Open Graph and Twitter card", () => {
-  const path = `/components/${registry[0].name}`;
-  const md = pageMetadata(path);
-  assert.equal(md.alternates?.canonical, path);
+  const md = pageMetadata("/components/button");
+  assert.equal(md.alternates?.canonical, "/components/button");
   const images = md.openGraph?.images as { url: string }[];
-  assert.equal(images[0].url, ogImagePath(path));
+  assert.equal(images[0].url, ogImagePath("/components/button"));
   assert.equal((md.twitter as { card?: string }).card, "summary_large_image");
 });
 

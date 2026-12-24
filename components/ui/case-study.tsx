@@ -66,10 +66,10 @@ export function CaseStudy({
   className,
 }: CaseStudyProps) {
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
-      <div className="grid gap-8 rounded-ui border border-border bg-surface p-6 shadow-ui md:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
+      <div className="grid grid-cols-1 gap-(--space-gap) rounded-ui border border-border bg-surface p-(--space-panel) shadow-ui @4xl:grid-cols-[1.1fr_1fr]">
         <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-surface-2 text-sm font-semibold">
               {logo ?? initials(client)}
             </span>
@@ -79,8 +79,8 @@ export function CaseStudy({
             </div>
             {eyebrow && <span className="label ml-auto text-muted">{eyebrow}</span>}
           </div>
-          <h3 className="display text-2xl leading-[1.1] text-balance md:text-4xl">{title}</h3>
-          <dl className="grid gap-5 text-[14px] leading-relaxed sm:grid-cols-2">
+          <h3 className="display text-(length:--type-heading) leading-[1.1] text-balance">{title}</h3>
+          <dl className="grid gap-5 text-[14px] leading-relaxed @xl:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <dt className="label text-muted">Before</dt>
               <dd className="text-muted">{challenge}</dd>
@@ -117,7 +117,7 @@ export function CaseStudy({
                     <span className="rounded-pill bg-success/12 px-2 py-0.5 text-[11px] font-medium text-success tabular-nums">{m.delta}</span>
                   )}
                 </div>
-                <div className="flex items-baseline gap-3">
+                <div className="flex flex-wrap items-baseline gap-x-3">
                   <span className="text-base text-muted line-through decoration-muted/40 tabular-nums">{m.before}</span>
                   <ArrowRight className="size-3.5 shrink-0 self-center text-muted" aria-label="to" />
                   <span className="display text-3xl tabular-nums">{m.after}</span>

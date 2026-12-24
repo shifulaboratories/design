@@ -19,8 +19,8 @@ export default function TextWindowDemo() {
           <img src="/heroes/valley.webp" alt="Stone arches standing in orange dunes at dusk" className="size-full object-cover" />
         }
       >
-        <div className="flex max-w-6xl flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h3 className="display max-w-xl text-4xl text-balance md:text-5xl">Six days, no signal, better ideas.</h3>
+        <div className="flex max-w-6xl flex-col gap-5 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+          <h3 className="display max-w-xl text-(length:--type-title) text-balance">Six days, no signal, better ideas.</h3>
           <a href="#" className={buttonVariants()}>
             See the next trip
           </a>

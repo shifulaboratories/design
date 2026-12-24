@@ -11,7 +11,6 @@ import { ComponentDocsView } from "@/components/site/component-docs";
 import type { ComponentDocs } from "@/lib/component-docs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isPrivate } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 import { filterTagsOf, tagLabel } from "@/lib/tags";
 import { PageSchema } from "@/components/site/page-schema";
@@ -69,7 +68,7 @@ export default async function ComponentPage(props: PageProps<"/components/[name]
             ))}
           </ul>
         </div>
-        <UseActions command={installCommand([entry.name])} code={src.source} prompt={componentPrompt(entry)} v0Name={isPrivate ? undefined : entry.name} />
+        <UseActions command={installCommand([entry.name])} code={src.source} prompt={componentPrompt(entry)} v0Name={entry.name} />
       </div>
 
       {/* Components title their own panels with h3, so give the preview an h2 to keep the heading order. */}

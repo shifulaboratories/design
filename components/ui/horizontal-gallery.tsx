@@ -46,7 +46,7 @@ export function HorizontalGallery({ title, items, className }: HorizontalGallery
       className={cn("h-[calc(var(--scroll-view,100svh)*(1+var(--n)*0.6))] motion-reduce:h-auto", className)}
     >
       <div className="@container sticky top-0 flex h-[var(--scroll-view,100svh)] flex-col justify-center gap-6 overflow-clip motion-reduce:static motion-reduce:h-auto motion-reduce:py-12">
-        {title && <h2 className="display px-5 text-center text-3xl md:text-4xl">{title}</h2>}
+        {title && <h2 className="display px-5 text-center text-(length:--type-heading)">{title}</h2>}
         {/* The slider moves the row by its own width less one screen, so the last panel ends centred. */}
         <div
           role="group"

@@ -31,7 +31,7 @@ export default function PagePeelDemo() {
           content: (
             <div className="relative size-full">
               <Landscape turn={c.turn} />
-              <div className="absolute top-6 left-6 max-w-64 rounded-ui bg-background p-5 text-foreground shadow-ui sm:top-8 sm:left-8">
+              <div className="absolute top-6 left-6 right-6 max-w-64 rounded-ui bg-background p-5 text-foreground shadow-ui">
                 <p className="text-sm text-muted">Chapter {c.number}</p>
                 <h3 className="display mt-2 text-3xl">{c.title}</h3>
                 <p className="mt-3 text-sm text-muted">{c.text}</p>

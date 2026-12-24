@@ -4,24 +4,21 @@
  *   npm run new:component -- <name> [--category app] [--theme cobalt] [--title "Deal card"]
  *   npm run new:component -- <name> --category motion --group "scroll effects"
  *
- *   npm run new:component -- <name> --company
- *
  * Writes components/ui/<name>.tsx and registry/demos/<name>.tsx from templates/component/,
  * registers the demo in registry/demos/index.ts and adds a registry entry with TODO metadata.
- * --company puts all of it in company/ instead, for components that belong to the company running this library.
  * --group puts both under that comment ("// Motion: scroll effects") instead of at the end of the file.
  * Fill in the TODOs, then run `npm run check:components`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { allComponents, categories } from "../registry/index";
+import { categories } from "../registry/index";
 import { themes } from "../lib/themes";
 
 const ROOT = join(__dirname, "..");
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { category: { type: "string", default: "app" }, theme: { type: "string" }, title: { type: "string" }, group: { type: "string" }, company: { type: "boolean" } },
+  options: { category: { type: "string", default: "app" }, theme: { type: "string" }, title: { type: "string" }, group: { type: "string" } },
 });
 
 const name = positionals[0];
@@ -35,17 +32,11 @@ if (!categories.some((c) => c.slug === values.category))
 if (values.theme && !themes.some((t) => t.slug === values.theme))
   die(`Unknown theme "${values.theme}". Pick one of: ${themes.map((t) => t.slug).join(", ")}`);
 
-// Paths from the repo root.
-const componentFile = values.company ? `company/components/${name}.tsx` : `components/ui/${name}.tsx`;
-const demoFile = values.company ? `company/demos/${name}.tsx` : `registry/demos/${name}.tsx`;
-const demoIndexFile = values.company ? "company/demos/index.ts" : "registry/demos/index.ts";
-const registryFile = values.company ? "company/registry.ts" : "registry/index.ts";
-
 const pascal = name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 const title = values.title ?? name.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
-const componentPath = join(ROOT, componentFile);
-const demoPath = join(ROOT, demoFile);
-if (allComponents.some((e) => e.name === name) || existsSync(componentPath)) die(`There is already a component called ${name}`);
+const componentPath = join(ROOT, `components/ui/${name}.tsx`);
+const demoPath = join(ROOT, `registry/demos/${name}.tsx`);
+if (existsSync(componentPath)) die(`components/ui/${name}.tsx already exists`);
 
 const fill = (tmpl: string) =>
   readFileSync(join(ROOT, "templates/component", tmpl), "utf8")
@@ -68,30 +59,29 @@ function insert(src: string, listEnd: number, line: string) {
 }
 
 // Work out both lists first, so a wrong --group leaves nothing half-written.
-const demoIndexPath = join(ROOT, demoIndexFile);
+const demoIndexPath = join(ROOT, "registry/demos/index.ts");
 const demoIndexSrc = readFileSync(demoIndexPath, "utf8");
 const demoIndex = insert(demoIndexSrc, demoIndexSrc.indexOf("\n};\n"), `  "${name}": dynamic(() => import("./${name}")),`);
 
-const registryPath = join(ROOT, registryFile);
+const registryPath = join(ROOT, "registry/index.ts");
 const registrySrc = readFileSync(registryPath, "utf8");
 const theme = values.theme ? `, theme: "${values.theme}"` : "";
 const line = `  { name: "${name}", title: "${title}", category: "${values.category}", description: "TODO one sentence for the gallery card.", tags: ["TODO"], useWhen: "TODO one sentence telling an agent when to pick this."${theme} },`;
-const registryIndex = insert(registrySrc, registrySrc.indexOf("\n];", registrySrc.indexOf(values.company ? "export const companyComponents" : "export const library")), line);
+const registryIndex = insert(registrySrc, registrySrc.indexOf("\n];", registrySrc.indexOf("export const registry")), line);
 
 writeFileSync(componentPath, fill("component.tsx.tmpl"));
-writeFileSync(demoPath, fill("demo.tsx.tmpl").replace("@/components/ui/", values.company ? "@/company/components/" : "@/components/ui/"));
+writeFileSync(demoPath, fill("demo.tsx.tmpl"));
 
 writeFileSync(demoIndexPath, demoIndex);
 writeFileSync(registryPath, registryIndex);
 
 console.log(`Created
-  ${componentFile}
-  ${demoFile}
-and registered it in ${demoIndexFile} and ${registryFile}.
+  components/ui/${name}.tsx
+  registry/demos/${name}.tsx
+and registered it in registry/demos/index.ts and registry/index.ts.
 
 Next:
   1. Replace the TODOs in the JSDoc header and the registry entry (tags, useWhen, description).
   2. Build the component; keep imports to react, lucide-react, @/lib/utils and components/ui.
   3. npm run dev, open /components/${name} and check it in every theme.
-  4. npm run check:components && npm run lint
-  5. With a build running, npm run thumbs -- ${name} and npm run clips -- ${name}, and commit what they make.`);
+  4. npm run check:components && npm run lint`);

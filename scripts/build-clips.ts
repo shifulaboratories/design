@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type CDPSession, type Page } from "playwright";
-import { allComponents, registry, type RegistryEntry } from "../registry/index";
+import { registry, type RegistryEntry } from "../registry/index";
 import { featuredThemes } from "../lib/themes";
 import { FIXED_TIME, frame, hideStateSwitch } from "./frame-demo";
 
@@ -321,10 +321,10 @@ async function main() {
   };
   await Promise.all(Array.from({ length: Number(process.env.CLIPS_CONCURRENCY ?? 4) }, worker));
 
-  // Drop clips of components and themes that no longer exist. Ones that are only turned off keep theirs.
+  // Drop clips of components and themes that no longer exist.
   for (const theme of readdirSync(OUT)) {
     if (!featuredThemes.some((t) => t.slug === theme)) rmSync(join(OUT, theme), { recursive: true });
-    else for (const f of readdirSync(join(OUT, theme))) if (!allComponents.some((e) => `${e.name}.webm` === f && !ownPreview(e.name).still)) rmSync(join(OUT, theme, f));
+    else for (const f of readdirSync(join(OUT, theme))) if (!registry.some((e) => `${e.name}.webm` === f && !ownPreview(e.name).still)) rmSync(join(OUT, theme, f));
   }
   console.log(`clips: ${total - failed.length} filmed → public/clips`);
   if (failed.length) throw new Error(`Not filmed: ${failed.join(", ")}`);

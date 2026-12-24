@@ -10,11 +10,11 @@ const ball = "block size-full rounded-full shadow-ui";
 
 export default function ReflowTextDemo() {
   return (
-    <div className="w-full max-w-3xl">
-      <h3 className="display mb-6 text-3xl text-balance text-foreground sm:text-5xl">Throw something at this page</h3>
+    <div className="@container w-full max-w-3xl">
+      <h3 className="display mb-6 text-(length:--type-title) text-balance text-foreground">Throw something at this page</h3>
       <ReflowText
         text={story}
-        className="sm:text-lg"
+        className="@xl:text-lg"
         objects={[
           {
             name: "Planet",

@@ -186,7 +186,7 @@ export function ScrollMorphHero({
 
         <ul
           className={cn(
-            "absolute inset-0 transition-opacity duration-700 transform-3d motion-reduce:static motion-reduce:order-last motion-reduce:mx-auto motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-5xl motion-reduce:grid-cols-4 motion-reduce:gap-3 motion-reduce:px-5 motion-reduce:opacity-100 sm:motion-reduce:grid-cols-8",
+            "absolute inset-0 transition-opacity duration-700 transform-3d motion-reduce:static motion-reduce:order-last motion-reduce:mx-auto motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-5xl motion-reduce:grid-cols-4 motion-reduce:gap-3 motion-reduce:px-5 motion-reduce:opacity-100 @xl:motion-reduce:grid-cols-8",
             !ready && "opacity-0",
           )}
         >

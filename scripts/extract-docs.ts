@@ -1,5 +1,5 @@
 /**
- * Reads every component with the TypeScript compiler and pulls out the docs
+ * Reads every components/ui/<name>.tsx with the TypeScript compiler and pulls out the docs
  * each component page shows: its exported components, their props (type, default, required,
  * JSDoc), the header's summary / "Use when:" / "Usage:" example, and accessibility facts found
  * in the source (roles, aria attributes, keyboard handling, focus rings, reduced motion).
@@ -7,7 +7,6 @@
  * Called by scripts/build-registry.ts, which writes the result to registry/__generated__/docs.json.
  * Nothing here is bundled into the app: the typescript package stays a dev dependency.
  */
-import { componentFile } from "../registry/index";
 import ts from "typescript";
 import { join } from "node:path";
 import type { ComponentDocs, ExportDoc, PropDoc } from "../lib/component-docs";
@@ -162,14 +161,14 @@ export function a11yFacts(src: string): string[] {
 export function extractDocs(names: string[]): Record<string, ComponentDocs> {
   const configPath = join(ROOT, "tsconfig.json");
   const config = ts.parseJsonConfigFileContent(ts.readConfigFile(configPath, ts.sys.readFile).config, ts.sys, ROOT);
-  const files = names.map((n) => join(ROOT, componentFile(n)));
+  const files = names.map((n) => join(ROOT, `components/ui/${n}.tsx`));
   const program = ts.createProgram(files, { ...config.options, noEmit: true });
   const checker = program.getTypeChecker();
 
   const out: Record<string, ComponentDocs> = {};
   for (const [i, name] of names.entries()) {
     const sf = program.getSourceFile(files[i]);
-    if (!sf) throw new Error(`extract-docs: could not read ${componentFile(name)}`);
+    if (!sf) throw new Error(`extract-docs: could not read components/ui/${name}.tsx`);
     const src = sf.getFullText();
     const exports: ExportDoc[] = [];
     const helpers: string[] = [];

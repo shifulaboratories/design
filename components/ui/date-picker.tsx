@@ -121,7 +121,7 @@ export function Calendar({ value, onValueChange, min: minProp, max, disablePast,
     "flex size-8 items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted transition-colors hover:bg-surface-2 hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 
   return (
-    <div className={cn("w-[17.5rem] select-none", className)}>
+    <div className={cn("w-full max-w-[17.5rem] select-none", className)}>
       <div className="mb-2 flex items-center justify-between">
         <button type="button" className={nav} aria-label="Previous month" disabled={!canPrev} onClick={() => setFocus(clamp(addMonths(focus, -1)))}>
           <ChevronLeft className="size-4" />
@@ -133,7 +133,7 @@ export function Calendar({ value, onValueChange, min: minProp, max, disablePast,
           <ChevronRight className="size-4" />
         </button>
       </div>
-      <table ref={grid} role="grid" aria-labelledby={titleId} className="w-full border-collapse" onKeyDown={onKeyDown}>
+      <table ref={grid} role="grid" aria-labelledby={titleId} className="w-full table-fixed border-collapse" onKeyDown={onKeyDown}>
         <thead>
           <tr>
             {dayOrder.map((d) => (
@@ -153,7 +153,7 @@ export function Calendar({ value, onValueChange, min: minProp, max, disablePast,
                 const isToday = sameDay(d, today);
                 const focused = sameDay(d, focus);
                 return (
-                  <td key={d.toISOString()} className="p-0.5 text-center" role="gridcell" aria-selected={picked || undefined}>
+                  <td key={d.toISOString()} className="p-px text-center" role="gridcell" aria-selected={picked || undefined}>
                     <button
                       type="button"
                       tabIndex={focused ? 0 : -1}
@@ -166,7 +166,7 @@ export function Calendar({ value, onValueChange, min: minProp, max, disablePast,
                         onValueChange?.(d);
                       }}
                       className={cn(
-                        "relative mx-auto flex size-9 items-center justify-center rounded-[calc(var(--radius)*0.55)] text-sm tabular-nums transition-colors",
+                        "relative mx-auto flex h-9 w-full max-w-9 min-w-6 items-center justify-center rounded-[calc(var(--radius)*0.55)] text-sm tabular-nums transition-colors",
                         "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
                         picked
                           ? "bg-primary font-semibold text-primary-foreground"

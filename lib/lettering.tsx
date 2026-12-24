@@ -228,7 +228,7 @@ export function LetteringScene({ text, as: Heading = "h2", children, className, 
           <span className="text-[clamp(2rem,13cqw,8rem)]">{text}</span>
         </span>
       }
-      className={cn("h-72 w-full sm:h-80", className)}
+      className={cn("h-[clamp(18rem,38cqi,20rem)] w-full", className)}
     >
       <Heading data-lettering className="display sr-only">
         {text}

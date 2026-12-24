@@ -4,7 +4,7 @@ import { keyFromRequest, readKit, touchKey, writeKit } from "@/lib/kit-server";
 
 /**
  * MCP endpoint (Streamable HTTP, stateless, JSON responses).
- * Connect with: <the library's address>/api/mcp
+ * Connect with: https://design.shifulab.com/api/mcp
  * Personalise with `Authorization: Bearer <agent key>` or `?key=<agent key>`.
  */
 

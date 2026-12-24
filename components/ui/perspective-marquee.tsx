@@ -70,7 +70,7 @@ export function PerspectiveMarquee({ rows, recede = "right", speed = 14, classNa
   const plane = planes[recede];
   const Icon = paused ? Play : Pause;
   return (
-    <div ref={root} className={cn("relative w-full overflow-hidden bg-background py-10", className)}>
+    <div ref={root} className={cn("@container relative w-full overflow-hidden bg-background py-10", className)}>
       <style href="sd-perspective-marquee" precedence="default">{`@keyframes sd-recede{to{transform:translateX(-50%)}}`}</style>
       <ul className="sr-only">
         {rows.flat().map((item, i) => (
@@ -78,7 +78,7 @@ export function PerspectiveMarquee({ rows, recede = "right", speed = 14, classNa
         ))}
       </ul>
       <div aria-hidden className="overflow-hidden [perspective:700px]" style={{ maskImage: plane.mask, perspectiveOrigin: "50% 50%" }}>
-        <div className="display flex flex-col gap-[0.12em] text-6xl sm:text-8xl" style={{ transform: plane.transform, transformOrigin: plane.origin }}>
+        <div className="display flex flex-col gap-[0.12em] text-6xl @xl:text-8xl" style={{ transform: plane.transform, transformOrigin: plane.origin }}>
           {rows.map((items, r) => (
             <Row key={r} items={items} reverse={r % 2 === 1} speed={speed} running={inView && !paused && !reduced} quiet={r % 2 === 1} />
           ))}

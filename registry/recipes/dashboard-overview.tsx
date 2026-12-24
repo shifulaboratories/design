@@ -24,7 +24,7 @@ const tone = (s: string) => (s === "Shipped" ? "success" : s === "Held" ? "warni
 
 export default function DashboardOverview() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10">
+    <div className="@container mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="label text-muted">Operations</p>
@@ -79,7 +79,7 @@ export default function DashboardOverview() {
         />
       </MetricRow>
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
+      <div className="grid gap-6 @4xl:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
         <DataTable<Order>
           caption="Latest orders"
           rows={orders}

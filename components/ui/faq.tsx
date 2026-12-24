@@ -29,14 +29,14 @@ export type FaqProps = {
 export function Faq({ eyebrow, title, items, layout = "accordion", contact, className }: FaqProps) {
   const grid = layout === "grid";
   return (
-    <section className={cn("mx-auto w-full max-w-6xl px-5 py-20", className)}>
-      <div className={cn("grid gap-10", !grid && "md:grid-cols-[1fr_2fr]")}>
+    <section className={cn("@container mx-auto w-full max-w-6xl px-5 py-(--space-section)", className)}>
+      <div className={cn("grid gap-10", !grid && "@3xl:grid-cols-[1fr_2fr]")}>
         <div className="flex flex-col gap-4">
           {eyebrow && <p className="label text-muted">{eyebrow}</p>}
-          {title && <h2 className="display text-3xl text-balance md:text-4xl">{title}</h2>}
+          {title && <h2 className="display text-(length:--type-heading) text-balance">{title}</h2>}
         </div>
         {grid ? (
-          <dl className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <dl className="grid gap-x-12 gap-y-8 @2xl:grid-cols-2">
             {items.map((item) => (
               <div key={item.q} className="flex flex-col gap-2">
                 <dt className="text-base font-medium">{item.q}</dt>
@@ -59,7 +59,7 @@ export function Faq({ eyebrow, title, items, layout = "accordion", contact, clas
         )}
       </div>
       {contact && (
-        <div className="mt-12 flex flex-col gap-5 rounded-ui border border-border bg-surface p-6 shadow-ui sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-5 rounded-ui border border-border bg-surface p-(--space-panel) shadow-ui @xl:flex-row @xl:items-center @xl:justify-between">
           <div className="flex items-start gap-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-pill bg-accent/12 text-accent">
               <MessageCircleQuestion aria-hidden className="size-5" />
@@ -71,7 +71,7 @@ export function Faq({ eyebrow, title, items, layout = "accordion", contact, clas
           </div>
           <a
             href={contact.action.href}
-            className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-control text-sm font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-center"
+            className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-control text-sm font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent @xl:self-center"
           >
             {contact.action.label}
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

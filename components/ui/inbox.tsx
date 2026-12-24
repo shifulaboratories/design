@@ -134,7 +134,7 @@ export function Inbox({
   const threadRef = React.useRef<HTMLDivElement>(null);
   const ids = React.useId();
 
-  const wrap = cn("w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const wrap = cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
   const card = "overflow-hidden rounded-ui border border-border bg-surface shadow-ui";
 
   const current = items.find((c) => c.id === selected) ?? null;
@@ -149,7 +149,7 @@ export function Inbox({
     return (
       <div className={wrap} aria-busy>
         <span className="sr-only">Loading inbox</span>
-        <div className={cn(card, "grid h-[30rem] md:grid-cols-[18rem_1fr]")}>
+        <div className={cn(card, "grid h-[30rem] @2xl:grid-cols-[18rem_1fr]")}>
           <div className="flex flex-col gap-3 border-r border-border p-3">
             <Bone className="h-8 w-full rounded-pill" />
             {Array.from({ length: 5 }).map((_, i) => (
@@ -162,7 +162,7 @@ export function Inbox({
               </div>
             ))}
           </div>
-          <div className="hidden flex-col gap-4 p-5 md:flex">
+          <div className="hidden flex-col gap-4 p-5 @2xl:flex">
             <Bone className="h-5 w-1/3" />
             <Bone className="h-16 w-2/3 rounded-ui" />
             <Bone className="h-12 w-1/2 self-end rounded-ui" />
@@ -239,9 +239,9 @@ export function Inbox({
 
   return (
     <div className={wrap}>
-      <div className={cn(card, "grid h-[34rem] grid-cols-[minmax(0,1fr)] md:grid-cols-[18rem_minmax(0,1fr)]")}>
+      <div className={cn(card, "grid h-[34rem] grid-cols-[minmax(0,1fr)] @2xl:grid-cols-[18rem_minmax(0,1fr)]")}>
         {/* Conversation list */}
-        <div className={cn("flex min-h-0 flex-col border-border md:border-r", mobileThread && "hidden md:flex")}>
+        <div className={cn("flex min-h-0 flex-col border-border @2xl:border-r", mobileThread && "hidden @2xl:flex")}>
           <div className="flex flex-col gap-2 border-b border-border p-3">
             <label className="relative block">
               <span className="sr-only">Search conversations</span>
@@ -326,7 +326,7 @@ export function Inbox({
         </div>
 
         {/* Thread */}
-        <div className={cn("flex min-h-0 flex-col", !mobileThread && "hidden md:flex")}>
+        <div className={cn("flex min-h-0 flex-col", !mobileThread && "hidden @2xl:flex")}>
           {!current ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-[13px] text-muted">
               <InboxIcon className="size-5" />
@@ -334,12 +334,12 @@ export function Inbox({
             </div>
           ) : (
             <>
-              <header className="flex items-center gap-2 border-b border-border px-3 py-2.5 sm:px-4">
+              <header className="flex items-center gap-2 border-b border-border px-3 py-2.5 @md:px-4">
                 <button
                   type="button"
                   aria-label="Back to conversations"
                   onClick={() => setMobileThread(false)}
-                  className={cn("rounded-md p-1 text-muted hover:bg-surface-2 md:hidden", focus)}
+                  className={cn("rounded-md p-1 text-muted hover:bg-surface-2 @2xl:hidden", focus)}
                 >
                   <ArrowLeft className="size-4" />
                 </button>
@@ -359,7 +359,7 @@ export function Inbox({
                     }}
                     className={cn("inline-flex items-center gap-1.5 rounded-pill border border-border px-2.5 py-1 text-xs font-medium text-foreground hover:bg-surface-2", focus)}
                   >
-                    <UserPlus className="size-3.5" /> <span className="hidden sm:inline">Assign to me</span>
+                    <UserPlus className="size-3.5" /> <span className="hidden @md:inline">Assign to me</span>
                   </button>
                 )}
                 <button
@@ -380,13 +380,13 @@ export function Inbox({
                 </button>
               </header>
 
-              <div ref={threadRef} className="min-h-0 flex-1 overflow-y-auto bg-surface-2/30 px-3 py-4 sm:px-4" aria-live="polite">
+              <div ref={threadRef} className="min-h-0 flex-1 overflow-y-auto bg-surface-2/30 px-3 py-4 @md:px-4" aria-live="polite">
                 <ol className="flex flex-col gap-3">
                   {current.messages.map((m) => (
                     <li key={m.id} className={cn("flex max-w-[85%] flex-col gap-1", m.from === "them" ? "self-start" : "items-end self-end")}>
                       <div
                         className={cn(
-                          "rounded-ui px-3 py-2 text-[13px] leading-relaxed whitespace-pre-wrap",
+                          "max-w-full rounded-ui px-3 py-2 text-[13px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]",
                           m.from === "them" && "border border-border bg-surface text-foreground",
                           m.from === "us" && "bg-primary text-primary-foreground",
                           m.from === "note" && "border border-warning/30 bg-warning/10 text-foreground",

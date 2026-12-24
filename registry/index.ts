@@ -2,9 +2,6 @@
  * The component registry. One entry per copy-pasteable item.
  * `scripts/build-registry.ts` reads this to emit public/r/*.json for the shadcn CLI.
  */
-import { companyComponents } from "../company/registry";
-import { settings } from "../company/settings";
-import { enabled } from "./enabled";
 
 export type Category = "basics" | "app" | "data" | "crm" | "ai" | "sections" | "motion";
 
@@ -39,8 +36,7 @@ export const categories: { slug: Category; title: string; description: string }[
   { slug: "motion", title: "Motion", description: "Animated and 3D components: cards, scenes, scroll effects, text, buttons and backgrounds." },
 ];
 
-/** Every component that comes with the library, on or off. */
-export const library: RegistryEntry[] = [
+export const registry: RegistryEntry[] = [
   // Basics and forms
   { name: "button", title: "Button", category: "basics", dependencies: ["lucide-react"], description: "Four variants and three sizes, plus TileButton, a louder call to action with an arrow tile.", tags: ["button", "hover", "action", "cta", "link", "arrow", "primary", "tile button"], useWhen: "Any clickable action; use buttonVariants() on a link, and TileButton for the one main action on a page." },
   { name: "badge", title: "Badge", category: "basics", description: "Status tags with an optional dot, in five tones.", tags: ["text", "status", "tag", "label", "chip"], useWhen: "Showing a status, category or count next to text." },
@@ -319,17 +315,6 @@ export const library: RegistryEntry[] = [
   { name: "prize-slots", title: "Prize slots", category: "motion", description: "A one-armed bandit that always pays out: pull the lever, three reels line up and a ticket prints with the offer.", tags: ["success", "drag", "click", "retro", "3d", "metal", "playful", "slot machine", "discount", "offer", "coupon", "giveaway", "reels", "webgl"], useWhen: "Revealing a discount, a giveaway or a random pick in a way people will want to trigger." },
   { name: "floppy-computer", title: "Floppy computer", category: "motion", description: "An all-in-one computer from 1985: put in a disk and its file loads line by line on a glowing screen.", tags: ["gallery", "click", "retro", "3d", "glow", "computer", "crt", "floppy disk", "terminal", "portfolio", "case studies", "webgl"], useWhen: "Letting people browse a few pieces of text, like case studies, services or an about page, as disks they load." },
 ];
-
-/** Every component there is, including ones company/settings.ts turns off. */
-export const allComponents: RegistryEntry[] = [...library, ...companyComponents];
-
-/** The components this library offers. The site, the installs and the agent tools all read this. */
-export const registry: RegistryEntry[] = enabled(library, companyComponents, settings.components);
-
-const companyNames = new Set(companyComponents.map((e) => e.name));
-/** Where a component's file is in this repo. Installed, it always lands in components/ui. */
-export const componentFile = (name: string) => `${companyNames.has(name) ? "company/components" : "components/ui"}/${name}.tsx`;
-export const demoFile = (name: string) => `${companyNames.has(name) ? "company" : "registry"}/demos/${name}.tsx`;
 
 export function getEntry(name: string) {
   return registry.find((e) => e.name === name);

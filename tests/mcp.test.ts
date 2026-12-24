@@ -2,9 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handleRpc, PROTOCOL_VERSIONS } from "../lib/mcp";
 import { emptyKit, type Kit } from "../lib/kit";
-import { templates } from "../registry/templates";
-import { needs } from "./helpers";
-import { installCommand } from "../lib/links";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- loose JSON-RPC shapes in tests */
 
@@ -34,14 +31,14 @@ test("tools/list exposes every tool with a schema", async () => {
   for (const t of r.result.tools) assert.equal(t.inputSchema.type, "object");
 });
 
-test("search is personalised by the kit", needs("testimonial-wall"), async () => {
+test("search is personalised by the kit", async () => {
   const kit: Kit = { ...emptyKit(), favorites: ["testimonial-wall"], notes: { "testimonial-wall": "keep quotes short" } };
   const t = text(await call("tools/call", { name: "search_components", arguments: { query: "social proof" } }, kit));
   assert.match(t.split("\n")[1], /^- testimonial-wall/);
   assert.match(t, /keep quotes short/);
 });
 
-test("get_component returns source, deps and the note", needs("stat-card"), async () => {
+test("get_component returns source, deps and the note", async () => {
   const kit: Kit = { ...emptyKit(), notes: { "stat-card": "use segments" } };
   const t = text(await call("tools/call", { name: "get_component", arguments: { name: "stat-card" } }, kit));
   assert.match(t, /export function StatCard/);
@@ -50,7 +47,7 @@ test("get_component returns source, deps and the note", needs("stat-card"), asyn
   assert.match(t, /npx shadcn@latest add/);
 });
 
-test("plan_page fills slots without repeats", needs("navbar", "hero", "feature-grid", "pricing", "faq", "site-footer"), async () => {
+test("plan_page fills slots without repeats", async () => {
   const t = text(await call("tools/call", { name: "plan_page", arguments: { page_type: "landing" } }));
   const picks = [...t.matchAll(/^\d+\. [^:]+: ([a-z-]+)/gm)].map((m) => m[1]);
   assert.ok(picks.length >= 6);
@@ -65,7 +62,7 @@ test("get_theme defaults to the kit's first theme", async () => {
   assert.match(t, /--background:/);
 });
 
-test("favorite_component saves through the context and needs a key", needs("faq"), async () => {
+test("favorite_component saves through the context and needs a key", async () => {
   const none = text(await call("tools/call", { name: "favorite_component", arguments: { name: "faq" } }));
   assert.match(none, /No key connected/);
   let saved: Kit | null = null;
@@ -76,16 +73,16 @@ test("favorite_component saves through the context and needs a key", needs("faq"
   assert.equal(saved!.notes.faq, "two columns");
 });
 
-test("starter kits list and return install steps with the page source", { skip: templates.length < 4 }, async () => {
+test("starter kits list and return install steps with the page source", async () => {
   const list = text(await call("tools/call", { name: "get_starter_kit", arguments: {} }));
   for (const slug of ["crm", "client-portal", "ops-dashboard", "agency-site"]) assert.match(list, new RegExp(`- ${slug}:`));
   const crm = text(await call("tools/call", { name: "get_starter_kit", arguments: { slug: "crm" } }));
-  assert.ok(crm.includes(installCommand(["template-crm"])));
+  assert.match(crm, /template-crm\.json/);
   assert.match(crm, /app\/crm\/page\.tsx/);
   assert.match(crm, /export default function CrmPage/);
 });
 
-test("get_component_docs returns props, usage and accessibility without the source", needs("stat-card"), async () => {
+test("get_component_docs returns props, usage and accessibility without the source", async () => {
   const t = text(await call("tools/call", { name: "get_component_docs", arguments: { name: "stat-card" } }));
   assert.match(t, /# StatCard props/);
   assert.match(t, /\| `label` \(required\) \| `string`/);
@@ -95,7 +92,7 @@ test("get_component_docs returns props, usage and accessibility without the sour
   assert.doesNotMatch(t, /export function StatCard/);
 });
 
-test("get_component includes a props summary", needs("button"), async () => {
+test("get_component includes a props summary", async () => {
   const t = text(await call("tools/call", { name: "get_component", arguments: { name: "button", include_example: false } }));
   assert.match(t, /## Props\n- <Button> variant\?: 'primary' \| 'accent' \| 'outline' \| 'ghost'/);
   assert.match(t, /React\.ButtonHTMLAttributes<HTMLButtonElement>/);

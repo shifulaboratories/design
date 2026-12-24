@@ -1,5 +1,5 @@
 /**
- * The library's MCP server: tools an agent calls to find, rank and install
+ * The Shifu Design MCP server: tools an agent calls to find, rank and install
  * components, personalised by the caller's kit (favourites, themes, notes).
  *
  * Transport is MCP Streamable HTTP in stateless mode: every POST is one
@@ -13,28 +13,22 @@ import templateSourcesJson from "@/registry/__generated__/templates.json";
 import docsJson from "@/registry/__generated__/docs-raw.json";
 import { a11yGuidance, componentMarkdown, type ComponentDocs } from "@/lib/component-docs";
 import { getTemplate, templateTarget, templates } from "@/registry/templates";
-import { installCommand, itemRef, registryConfig, SITE as OWN_SITE } from "@/lib/links";
-import { isPrivate, settings } from "@/lib/settings";
-import { defaultTheme, getTheme, themes, themeToCss } from "@/lib/themes";
+import { getTheme, themes, themeToCss } from "@/lib/themes";
 import { emptyKit, NOTE_MAX, rankComponents, type Kit } from "@/lib/kit";
 
-export const SITE = process.env.REGISTRY_URL ?? OWN_SITE;
+export const SITE = process.env.REGISTRY_URL ?? "https://design.shifulab.com";
 const sources = sourcesJson as Record<string, { source: string; demo: string }>;
 const templateSources = templateSourcesJson as Record<string, { source: string }>;
 const docs = docsJson as Record<string, ComponentDocs>;
 
-export const SERVER_INFO = { name: settings.slug, title: settings.name, version: "0.1.0" };
+export const SERVER_INFO = { name: "shifu-design", title: "Shifu Design Library", version: "0.1.0" };
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
-const kitStep = templates.length
-  ? `0. If the project is one of these, call get_starter_kit first (one command installs a whole working page you then adapt): ${templates.map((t) => t.title.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase())).join(", ")}.\n`
-  : "";
-const privateStep = isPrivate ? `Install commands need this in the project's components.json once, or they fail with "not authorized":\n${registryConfig}\n` : "";
-
-export const INSTRUCTIONS = `${settings.name}: copy-paste React + Tailwind v4 components with swappable themes.
-${privateStep}Workflow for building a page or site:
-${kitStep}1. Call get_my_kit once. It returns the person's favourite components, favourite themes and their notes. Respect notes as instructions about how they like a component used.
-2. Call get_theme for the theme to use (their first favourite theme, else "${defaultTheme.slug}") and add its CSS and the cn() helper to the project once.
+export const INSTRUCTIONS = `Shifu Design Library: copy-paste React + Tailwind v4 components with swappable themes.
+Workflow for building a page or site:
+0. If the project is a CRM, client portal, internal ops dashboard or agency site, call get_starter_kit first: one command installs a whole working page you then adapt.
+1. Call get_my_kit once. It returns the person's favourite components, favourite themes and their notes. Respect notes as instructions about how they like a component used.
+2. Call get_theme for the theme to use (their first favourite theme, else "soft") and add its CSS and the cn() helper to the project once.
 3. Call plan_page for each page, or search_components for a specific need. Results are already ranked with the person's favourites and notes weighted in; prefer the top result unless it clearly doesn't fit.
 4. Call get_component for each pick and write its source to components/ui/<name>.tsx (or run its install command). Also fetch everything listed under "Needs".
 5. Use the demo in get_component as the usage reference, replacing its copy with real content. Call get_component_docs for the full props table, accessibility notes and related components (it is lighter than get_component when you only need the API).
@@ -58,7 +52,7 @@ const categorySlugs = categories.map((c) => c.slug);
 const themeSlugs = themes.map((t) => t.slug);
 const componentNames = registry.map((e) => e.name);
 
-const installCmd = (name: string) => installCommand([name], SITE);
+const installCmd = (name: string) => `npx shadcn@latest add ${SITE}/r/${name}.json`;
 
 /** Every registry entry a component needs, depth first, without duplicates. */
 function needs(name: string, seen = new Set<string>()): string[] {
@@ -132,7 +126,7 @@ const PAGE_TYPES: Record<string, { slot: string; query: string; category?: strin
   ],
 };
 
-const everyTool: Tool[] = [
+const tools: Tool[] = [
   {
     name: "get_my_kit",
     title: "Get my kit",
@@ -142,10 +136,10 @@ const everyTool: Tool[] = [
     annotations: { readOnlyHint: true },
     run: (_args, { kit }) => {
       if (!kit)
-        return `No kit connected. Results are unpersonalised. The person can favourite components at ${SITE}/components and connect a key from ${SITE}/components?category=saved. Default theme: ${defaultTheme.slug}.`;
+        return `No kit connected. Results are unpersonalised. The person can favourite components at ${SITE}/components and connect a key from ${SITE}/components?category=saved. Default theme: soft.`;
       const notes = Object.entries(kit.notes);
       return [
-        `Default theme: ${kit.themes[0] ?? defaultTheme.slug}${kit.themes.length > 1 ? ` (also likes: ${kit.themes.slice(1).join(", ")})` : ""}`,
+        `Default theme: ${kit.themes[0] ?? "soft"}${kit.themes.length > 1 ? ` (also likes: ${kit.themes.slice(1).join(", ")})` : ""}`,
         `Favourite components: ${kit.favorites.length ? kit.favorites.join(", ") : "none yet"}`,
         notes.length ? `Notes:\n${notes.map(([n, t]) => `- ${n}: ${t}`).join("\n")}` : "Notes: none",
       ].join("\n");
@@ -194,7 +188,7 @@ const everyTool: Tool[] = [
     run: (args, { kit }) => {
       const name = str(args.name) ?? "";
       const e = getEntry(name);
-      if (!e && getEntry(movedTo[name])) return `"${name}" is now part of "${movedTo[name]}". Call get_component with that name.`;
+      if (!e && movedTo[name]) return `"${name}" is now part of "${movedTo[name]}". Call get_component with that name.`;
       if (!e) return `Unknown component "${name}". Known: ${componentNames.join(", ")}`;
       const src = sources[name];
       const deps = needs(name);
@@ -206,7 +200,7 @@ const everyTool: Tool[] = [
         note ? `\n**The person's note:** ${note}` : "",
         kit?.favorites.includes(name) ? "The person has favourited this." : "",
         `\nInstall: \`${installCmd(name)}\``,
-        `Needs: lib/utils.ts (cn helper)${libsUsed(src.source).map((l) => `, ${l.path} (from ${itemRef(l.name, SITE)})`).join("")}${deps.length ? `, ${deps.map((d) => `components/ui/${d}.tsx`).join(", ")}` : ""}`,
+        `Needs: lib/utils.ts (cn helper)${libsUsed(src.source).map((l) => `, ${l.path} (from ${SITE}/r/${l.name}.json)`).join("")}${deps.length ? `, ${deps.map((d) => `components/ui/${d}.tsx`).join(", ")}` : ""}`,
         `npm: clsx tailwind-merge${(e.dependencies ?? []).map((d) => ` ${d}`).join("")}`,
         propsSummary(name),
         `\n## components/ui/${name}.tsx\n\`\`\`tsx\n${src.source.trim()}\n\`\`\``,
@@ -272,7 +266,7 @@ const everyTool: Tool[] = [
           .map((a) => a.entry.name);
         rows.push(`${rows.length + 1}. ${s.slot}${s.optional ? " (optional)" : ""}: ${pick.entry.name}${why}.${note}${alt.length ? ` Alternatives: ${alt.join(", ")}.` : ""}`);
       }
-      return `${type} page, theme ${k.themes[0] ?? defaultTheme.slug}:\n${rows.join("\n")}\n\nNext: get_component for each pick.`;
+      return `${type} page, theme ${k.themes[0] ?? "soft"}:\n${rows.join("\n")}\n\nNext: get_component for each pick.`;
     },
   },
   {
@@ -287,7 +281,7 @@ const everyTool: Tool[] = [
     },
     annotations: { readOnlyHint: true },
     run: (args, { kit }) => {
-      const slug = str(args.slug) ?? kit?.themes[0] ?? defaultTheme.slug;
+      const slug = str(args.slug) ?? kit?.themes[0] ?? "soft";
       const t = getTheme(slug);
       const others = themes.filter((x) => x.slug !== t.slug).map((x) => `${x.slug} (${x.tagline})`);
       return [
@@ -295,7 +289,7 @@ const everyTool: Tool[] = [
         t.description,
         `Fonts: ${t.fonts.map((f) => `${f.name} for ${f.role.toLowerCase()}`).join("; ")}. Load them with next/font/google or a <link>.`,
         "npm: clsx tailwind-merge (Tailwind CSS v4 required)",
-        `Or install with: ${installCmd(`theme-${t.slug}`)}`,
+        `Or install with: npx shadcn@latest add ${SITE}/r/theme-${t.slug}.json`,
         `\n## Add to app/globals.css after @import "tailwindcss";\n\`\`\`css\n${themeToCss(t)}\n\`\`\``,
         `\n## lib/utils.ts\n\`\`\`ts\nimport { clsx, type ClassValue } from "clsx";\nimport { twMerge } from "tailwind-merge";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\`\`\``,
         `\nOther themes: ${others.join(", ")}`,
@@ -369,9 +363,6 @@ const everyTool: Tool[] = [
     },
   },
 ];
-
-/** Without starter kits there is nothing for that tool to return. */
-const tools = everyTool.filter((t) => t.name !== "get_starter_kit" || templates.length);
 
 /* ---------- JSON-RPC ---------- */
 

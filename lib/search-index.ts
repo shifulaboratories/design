@@ -17,7 +17,7 @@ export function buildSearchIndex(): SearchItem[] {
       tags: e.tags ?? [],
       text: [e.name, e.category, e.description, e.useWhen, e.theme].join(" ").toLowerCase(),
     })),
-    ...filterTags.filter((tag) => registry.some((e) => e.tags?.includes(tag))).map((tag) => ({
+    ...filterTags.map((tag) => ({
       kind: "tag" as const,
       title: tagLabel(tag),
       hint: `${registry.filter((e) => e.tags?.includes(tag)).length} components`,
@@ -44,7 +44,7 @@ export function buildSearchIndex(): SearchItem[] {
     ...[
       { title: "All components", href: "/components", tags: ["browse", "gallery", "grid"] },
       { title: "Saved components", href: "/components?category=saved", tags: ["favorites", "favourites", "hearts", "kit", "mcp", "agent", "claude", "cursor", "setup", "key"] },
-      ...(examples.length ? [{ title: "Examples", href: "/examples", tags: ["pages", "screens", "templates", "starter", "kits", "recipes", "showcase"] }] : []),
+      { title: "Examples", href: "/examples", tags: ["pages", "screens", "templates", "starter", "kits", "recipes", "showcase"] },
       { title: "Docs", href: "/docs", tags: ["install", "setup", "cli", "tailwind"] },
     ].map((p) => ({ kind: "page" as const, hint: "", text: "", ...p })),
   ];

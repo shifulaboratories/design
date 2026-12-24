@@ -3,7 +3,7 @@ import { Select } from "@/components/ui/select";
 
 export default function SelectDemo() {
   return (
-    <div className="grid w-full max-w-2xl gap-5 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
       <FormField label="Team size">
         <Select placeholder="Choose…" options={["Just me", "2–10", "11–50", "51–200", "200+"]} />
       </FormField>

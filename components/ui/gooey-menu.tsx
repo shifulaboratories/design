@@ -122,7 +122,7 @@ export function GooeyMenu({ label, items, icon = <Plus />, angle = 90, spread = 
     main.current?.focus({ preventScroll: true });
   };
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-  const reach = distance + 60;
+  const reach = distance + 52;
 
   return (
     <div ref={root} onKeyDown={keys} className={cn("relative size-16", className)}>

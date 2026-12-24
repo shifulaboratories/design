@@ -19,7 +19,7 @@ const notifications = [
 
 export default function SettingsPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 py-10">
+    <div className="@container mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 py-10">
       <div className="flex flex-col gap-1">
         <h1 className="display text-3xl">Settings</h1>
         <p className="text-sm text-muted">Manage your profile, alerts and plan.</p>
@@ -40,7 +40,7 @@ export default function SettingsPage() {
               </Badge>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @xl:grid-cols-2">
             <Field label="Full name">
               <Input defaultValue="Rosa Romero" />
             </Field>
@@ -90,7 +90,7 @@ export default function SettingsPage() {
             ]}
           />
         </CardContent>
-        <CardFooter className="justify-between">
+        <CardFooter className="flex-wrap justify-between gap-3">
           <p className="text-xs text-muted">Renews March 1 · $480 / year</p>
           <Button variant="outline" size="sm">Manage seats</Button>
         </CardFooter>

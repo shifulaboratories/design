@@ -3,7 +3,7 @@
  *
  *   npm run check:components
  *
- * For every entry in registry/index.ts and company/registry.ts, on or off, it checks that:
+ * For every entry in registry/index.ts it checks that:
  *  - components/ui/<name>.tsx and registry/demos/<name>.tsx exist, and the demo is in registry/demos/index.ts
  *  - the component only imports react, lucide-react, @/lib/utils, the shared helpers in registry/libs.ts and @/components/ui/<dep>
  *    (each <dep> listed in registryDependencies, and lucide-react listed in dependencies)
@@ -21,7 +21,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { allComponents, categories, componentFile, demoFile } from "../registry/index";
+import { categories, registry } from "../registry/index";
 import { sharedLibs } from "../registry/libs";
 import { themes } from "../lib/themes";
 import { tagGroups } from "../lib/tags";
@@ -39,14 +39,14 @@ const pascal = (name: string) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c: str
 const themeSlugs = new Set(themes.map((t) => t.slug));
 const categorySlugs = new Set(categories.map((c) => c.slug));
 const names = new Set<string>();
-const demoIndex = { library: read("registry/demos/index.ts"), company: read("company/demos/index.ts") };
+const demoIndex = read("registry/demos/index.ts");
 
 const RAW_COLOUR =
   /#[0-9a-fA-F]{3,8}\b|\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|decoration|caret|accent)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/;
 
-for (const entry of allComponents) {
+for (const entry of registry) {
   const { name } = entry;
-  if (names.has(name)) fail(name, "registered twice");
+  if (names.has(name)) fail(name, "registered twice in registry/index.ts");
   names.add(name);
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) fail(name, "name must be kebab-case");
@@ -63,18 +63,16 @@ for (const entry of allComponents) {
   if (/TODO/.test(JSON.stringify(entry))) fail(name, "registry entry still has TODOs from the template");
   if (entry.theme && !themeSlugs.has(entry.theme)) fail(name, `theme "${entry.theme}" is not in lib/themes.ts`);
   for (const dep of entry.registryDependencies ?? [])
-    if (!allComponents.some((e) => e.name === dep)) fail(name, `registryDependencies names "${dep}", which is not in the registry`);
+    if (!registry.some((e) => e.name === dep)) fail(name, `registryDependencies names "${dep}", which is not in the registry`);
 
   // Files.
-  const file = componentFile(name);
-  const own = file.startsWith("company/");
+  const file = `components/ui/${name}.tsx`;
   if (!existsSync(join(ROOT, file))) {
     fail(name, `missing ${file}`);
     continue;
   }
-  if (!existsSync(join(ROOT, demoFile(name)))) fail(name, `missing ${demoFile(name)}`);
-  if (!new RegExp(`["']?${name}["']?\\s*:`).test(own ? demoIndex.company : demoIndex.library))
-    fail(name, `demo is not registered in ${own ? "company" : "registry"}/demos/index.ts`);
+  if (!existsSync(join(ROOT, `registry/demos/${name}.tsx`))) fail(name, `missing registry/demos/${name}.tsx`);
+  if (!new RegExp(`["']?${name}["']?\\s*:`).test(demoIndex)) fail(name, "demo is not registered in registry/demos/index.ts");
 
   const src = read(file);
 
@@ -106,11 +104,7 @@ for (const entry of allComponents) {
       if (!entry.dependencies?.includes("lucide-react")) fail(name, 'imports lucide-react; add dependencies: ["lucide-react"] to its registry entry');
       continue;
     }
-    const ui = spec.match(/^@\/(?:components\/ui|company\/components)\/([a-z0-9-]+)$/);
-    if (ui && !own && spec.startsWith("@/company/")) {
-      fail(name, `imports ${spec}; library components can't depend on company ones`);
-      continue;
-    }
+    const ui = spec.match(/^@\/components\/ui\/([a-z0-9-]+)$/);
     if (ui) {
       if (!entry.registryDependencies?.includes(ui[1]))
         fail(name, `imports ${spec}; add "${ui[1]}" to its registryDependencies`);
@@ -133,18 +127,16 @@ for (const entry of allComponents) {
   });
 }
 
-for (const dir of ["components/ui", "company/components"])
-  for (const f of readdirSync(join(ROOT, dir))) {
-    const n = f.replace(/\.tsx$/, "");
-    if (f.endsWith(".tsx") && !(names.has(n) && componentFile(n) === `${dir}/${f}`))
-      fail(n, `${dir}/${f} has no entry in ${dir === "components/ui" ? "registry/index.ts" : "company/registry.ts"}`);
-  }
+for (const f of readdirSync(join(ROOT, "components/ui"))) {
+  const n = f.replace(/\.tsx$/, "");
+  if (f.endsWith(".tsx") && !names.has(n)) fail(n, `components/ui/${f} has no entry in registry/index.ts`);
+}
 for (const n of baseline) if (!names.has(n)) fail(n, "is in scripts/component-format-baseline.json but not in the registry; remove it");
 
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`error ${e}`);
 console.log(
-  `\n${allComponents.length} components checked: ${errors.length} error${errors.length === 1 ? "" : "s"}, ${warnings.length} warning${warnings.length === 1 ? "" : "s"}` +
+  `\n${registry.length} components checked: ${errors.length} error${errors.length === 1 ? "" : "s"}, ${warnings.length} warning${warnings.length === 1 ? "" : "s"}` +
     (baseline.length ? ` (${baseline.length} older components still exempt from the JSDoc header rule)` : ""),
 );
 if (process.env.GITHUB_ACTIONS) {

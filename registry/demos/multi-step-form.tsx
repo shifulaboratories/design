@@ -30,7 +30,7 @@ export default function MultiStepFormDemo() {
             return name.trim() ? [] : [{ field: `${id}-name`, message: "Add your name" }];
           },
           content: (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
               <FormField id={`${id}-name`} label="Your name" required error={tried.name && !name.trim() ? "Add your name" : undefined}>
                 <TextField value={name} onChange={(e) => setName(e.target.value)} placeholder="Maya Chen" autoComplete="name" />
               </FormField>

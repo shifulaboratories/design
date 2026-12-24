@@ -47,9 +47,9 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-3 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}>
+    <div className={cn("@container flex min-w-0 flex-col gap-3 rounded-ui border border-border bg-surface p-4 shadow-ui", className)}>
       <p className="label text-muted">{label}</p>
-      <p className={cn("display text-3xl tabular-nums", valueTone[tone])}>
+      <p className={cn("display text-[clamp(1.25rem,17cqi,1.875rem)] tabular-nums", valueTone[tone])}>
         {value}
         {unit && <span className="ml-1.5 text-sm font-normal tracking-normal text-muted">{unit}</span>}
       </p>
@@ -125,9 +125,9 @@ export function MetricTile({
   const total = segments?.reduce((s, x) => s + Math.max(0, x.value), 0) ?? 0;
   const fallback: SegmentTone = tone === "foreground" ? "accent" : tone;
   return (
-    <div className={cn("flex min-w-0 flex-col gap-2.5 rounded-ui border border-border bg-surface p-3.5 shadow-ui sm:p-4", className)}>
+    <div className={cn("@container flex min-w-0 flex-col gap-2.5 rounded-ui border border-border bg-surface p-(--space-card) shadow-ui", className)}>
       <p className="truncate text-xs text-muted">{label}</p>
-      <p className={cn("display truncate text-[28px] leading-none tabular-nums sm:text-3xl", metricTileValueTone[tone])}>
+      <p className={cn("display truncate text-[clamp(1.25rem,17cqi,1.875rem)] leading-none tabular-nums", metricTileValueTone[tone])}>
         {prefix}
         {value}
         {unit && <span className="ml-1.5 text-sm font-medium tracking-normal">{unit}</span>}
@@ -165,20 +165,21 @@ export function MetricTile({
   );
 }
 
-/** Lays 2–4 MetricTiles side by side inside one grey tray. Stacks on small screens. */
+/** Lays 2–4 MetricTiles side by side inside one grey tray. Stacks when it gets narrow. */
 export function MetricRow({ children, className }: { children: React.ReactNode; className?: string }) {
   const count = React.Children.count(children);
   return (
-    <div
-      className={cn(
-        "grid w-full grid-cols-1 gap-1.5 rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5",
-        count >= 2 && "sm:grid-cols-2",
-        count >= 3 && "lg:grid-cols-3",
-        count >= 4 && "lg:grid-cols-4",
-        className,
-      )}
-    >
-      {children}
+    <div className={cn("@container w-full rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className)}>
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-1.5",
+          count >= 2 && "@md:grid-cols-2",
+          count === 3 && "@2xl:grid-cols-3",
+          count >= 4 && "@3xl:grid-cols-4",
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

@@ -3,8 +3,6 @@
 import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { connectCommand, mcpServer, SITE } from "@/lib/links";
-import { settings } from "@/lib/settings";
 import { featuredThemes, getTheme } from "@/lib/themes";
 import { Command, CopyButton } from "./copy-button";
 import { useKit } from "./kit";
@@ -12,14 +10,22 @@ import { useKit } from "./kit";
 const CLIENTS = ["Claude Code", "Cursor", "VS Code", "Other"] as const;
 
 function snippet(client: (typeof CLIENTS)[number], url: string, key: string | null) {
-  const auth: Record<string, string> = key ? { Authorization: `Bearer ${key}` } : {};
+  const auth = key ? `Bearer ${key}` : null;
   switch (client) {
     case "Claude Code":
-      return connectCommand(url, auth);
+      return `claude mcp add --transport http shifu-design ${url}${auth ? ` \\\n  --header "Authorization: ${auth}"` : ""}`;
     case "Cursor":
-      return JSON.stringify({ mcpServers: { [settings.slug]: mcpServer(url, auth) } }, null, 2);
+      return JSON.stringify(
+        { mcpServers: { "shifu-design": { url, ...(auth ? { headers: { Authorization: auth } } : {}) } } },
+        null,
+        2,
+      );
     case "VS Code":
-      return JSON.stringify({ servers: { [settings.slug]: { type: "http", ...mcpServer(url, auth) } } }, null, 2);
+      return JSON.stringify(
+        { servers: { "shifu-design": { type: "http", url, ...(auth ? { headers: { Authorization: auth } } : {}) } } },
+        null,
+        2,
+      );
     case "Other":
       return key ? `${url}?key=${key}` : url;
   }
@@ -36,7 +42,7 @@ const where: Record<(typeof CLIENTS)[number], string> = {
 export function AgentConnect() {
   const k = useKit();
   const [client, setClient] = React.useState<(typeof CLIENTS)[number]>("Claude Code");
-  const [origin, setOrigin] = React.useState(SITE);
+  const [origin, setOrigin] = React.useState("https://design.shifulab.com");
   const [reveal, setReveal] = React.useState(false);
   const [restore, setRestore] = React.useState("");
   const [busy, setBusy] = React.useState(false);
@@ -183,7 +189,7 @@ export function AgentConnect() {
         )}
         <div className="border-t border-border pt-4">
           <p className="label text-muted">Then ask your agent</p>
-          <p className="mt-2 text-sm">&ldquo;Build a landing page for my product with {settings.shortName}. Use my kit.&rdquo;</p>
+          <p className="mt-2 text-sm">&ldquo;Build a landing page for my product with Shifu Design. Use my kit.&rdquo;</p>
           <p className="mt-3 text-xs text-muted">
             Tools: get_my_kit, search_components, plan_page, get_component, get_theme, favorite_component.
           </p>

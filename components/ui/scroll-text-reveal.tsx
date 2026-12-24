@@ -35,8 +35,8 @@ export function ScrollTextReveal({ text, as: Tag = "p", screens = 2.4, spread = 
       style={{ "--p": 0, "--screens": screens, "--at": `var(--p) * ${words.length + spread}` } as React.CSSProperties}
       className="h-[calc(var(--scroll-view,100svh)*var(--screens))] motion-reduce:h-auto"
     >
-      <div className="sticky top-0 flex h-[var(--scroll-view,100svh)] items-center justify-center overflow-clip px-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-16">
-        <Tag className={cn("display max-w-4xl text-3xl leading-[1.2] text-balance md:text-5xl md:leading-[1.2]", className)}>
+      <div className="@container sticky top-0 flex h-[var(--scroll-view,100svh)] items-center justify-center overflow-clip px-5 motion-reduce:static motion-reduce:h-auto motion-reduce:py-16">
+        <Tag className={cn("display max-w-4xl text-(length:--type-title) leading-[1.2] text-balance", className)}>
           {words.map((word, i) => (
             <React.Fragment key={i}>
               {i > 0 && " "}

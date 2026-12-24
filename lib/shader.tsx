@@ -217,7 +217,7 @@ export function ShaderScene({ children, className, ...props }: ShaderSceneProps)
     <Scene
       {...props}
       fallback={<div className="size-full bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_28%,transparent),transparent_70%)]" />}
-      className={cn("grid min-h-[30rem] w-full place-items-center bg-background", className)}
+      className={cn("@container grid min-h-[30rem] w-full place-items-center bg-background", className)}
     >
       {children && (
         <div data-shader-text className="relative m-6 text-foreground">

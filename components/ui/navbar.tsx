@@ -78,7 +78,7 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
   }, [open, mobile]);
 
   return (
-    <header ref={ref} className={cn("relative z-30", floating ? "px-4 pt-4" : "border-b border-border bg-background", className)}>
+    <header ref={ref} className={cn("@container relative z-30", floating ? "px-4 pt-4" : "border-b border-border bg-background", className)}>
       <nav aria-label="Main" className={cn(
           "mx-auto flex h-16 max-w-6xl items-center gap-6 px-5",
           floating && "h-14 rounded-ui border border-border bg-surface shadow-ui",
@@ -87,7 +87,7 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
           {brand}
         </a>
 
-        <ul className="hidden flex-1 items-center gap-1 md:flex">
+        <ul className="hidden flex-1 items-center gap-1 @3xl:flex">
           {links.map((item, i) => (
             <li key={item.label}>
               {item.groups ? (
@@ -123,7 +123,7 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
           ))}
         </ul>
 
-        <div className="ml-auto hidden items-center gap-2 md:flex">
+        <div className="ml-auto hidden items-center gap-2 @3xl:flex">
           {signIn && (
             <a href={signIn.href} className={buttonVariants({ variant: "ghost", size: "sm" })}>
               {signIn.label}
@@ -143,7 +143,7 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
           aria-controls={`${id}-mobile`}
           aria-label={mobile ? "Close menu" : "Open menu"}
           onClick={() => setMobile((m) => !m)}
-          className={cn("ml-auto grid size-10 place-items-center rounded-control hover:bg-surface-2 md:hidden", focus)}
+          className={cn("ml-auto grid size-10 place-items-center rounded-control hover:bg-surface-2 @3xl:hidden", focus)}
         >
           {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -158,10 +158,10 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
             className={cn(
               "absolute top-full bg-surface shadow-ui",
               floating ? "inset-x-4 mx-auto mt-2 max-w-6xl rounded-ui border border-border" : "inset-x-0 border-b border-border",
-              open === i ? "hidden md:block" : "hidden",
+              open === i ? "hidden @3xl:block" : "hidden",
             )}
           >
-            <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 md:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
+            <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 @3xl:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
               {item.groups.map((g) => (
                 <div key={g.title} className="flex flex-col gap-3">
                   <p className="label text-muted">{g.title}</p>
@@ -213,7 +213,7 @@ export function Navbar({ brand, brandHref = "/", links, cta, signIn, floating, c
       )}
 
       <div id={`${id}-mobile`} hidden={!mobile} className={cn(
-          "md:hidden",
+          "@3xl:hidden",
           floating ? "mt-2 rounded-ui border border-border bg-surface shadow-ui" : "border-t border-border bg-background",
         )}>
         <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto px-5 py-4">

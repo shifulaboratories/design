@@ -15,13 +15,13 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run registry && tsx --test tests/*.test.ts",
     "thumbs": "tsx scripts/build-thumbs.ts",
+    "responsive": "tsx scripts/responsive.ts",
     "clips": "tsx scripts/build-clips.ts",
     "a11y": "tsx scripts/a11y.ts",
     "check:components": "tsx scripts/check-components.ts",
     "new:component": "tsx scripts/new-component.ts",
     "visual": "playwright test --project=visual",
     "visual:baseline": "playwright test --project=visual --update-snapshots=all",
-    "setup:company": "tsx scripts/setup-company.ts",
     "smoke": "playwright test --project=smoke"
   },
   "dependencies": {

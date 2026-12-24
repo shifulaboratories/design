@@ -129,7 +129,7 @@ export function MultiStepForm({
     }
   }
 
-  const shell = cn("w-full max-w-2xl rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
+  const shell = cn("@container w-full max-w-2xl rounded-[calc(var(--radius)+4px)] bg-surface-2 p-1.5", className);
   const card = "rounded-ui border border-border bg-surface shadow-ui";
 
   if (status === "success") {
@@ -164,14 +164,14 @@ export function MultiStepForm({
   return (
     <div className={shell}>
       <form noValidate onSubmit={next} aria-busy={busy || undefined} className={card}>
-        <div className="border-b border-border px-5 pt-4 pb-3 sm:px-6">
+        <div className="border-b border-border px-5 pt-4 pb-3 @lg:px-6">
           {title && (
             <div className="mb-4">
               <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
               {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
             </div>
           )}
-          <ol className="hidden items-center gap-2 sm:flex">
+          <ol className="hidden items-center gap-2 @lg:flex">
             {steps.map((s, i) => {
               const isCurrent = i === index;
               const finished = i < index || (i < reached && !isCurrent);
@@ -205,7 +205,7 @@ export function MultiStepForm({
               );
             })}
           </ol>
-          <div className="flex items-center justify-between gap-3 sm:hidden">
+          <div className="flex items-center justify-between gap-3 @lg:hidden">
             <span className="text-[13px] font-semibold text-foreground">{current.title}</span>
             <span className="text-xs text-muted">
               Step {index + 1} of {steps.length}
@@ -224,7 +224,7 @@ export function MultiStepForm({
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 px-5 py-5 sm:px-6">
+        <div className="flex flex-col gap-5 px-5 py-5 @lg:px-6">
           <div>
             <p className="label text-muted">
               Step {index + 1} of {steps.length}
@@ -251,7 +251,7 @@ export function MultiStepForm({
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 @lg:px-6">
           {index > 0 ? (
             <button
               type="button"
