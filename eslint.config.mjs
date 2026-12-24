@@ -7,7 +7,6 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    "internal-design-library/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
