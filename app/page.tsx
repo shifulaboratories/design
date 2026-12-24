@@ -56,9 +56,14 @@ export default function Home() {
           {
             theme: "editorial",
             title: "In your style",
-            text: "Claude Code or Cursor can put it together for you.",
+            text: "Claude Code or Cursor can put it together for you. Your business can have a library of its own, too.",
             image: "/art/orbs.webp",
-            action: <Link href="/docs" className={buttonVariants({ size: "lg", className: "text-sm" })}>Read how</Link>,
+            action: (
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/library" className={buttonVariants({ size: "lg", className: "text-sm" })}>Get one for your business</Link>
+                <Link href="/docs" className={buttonVariants({ size: "lg", variant: "ghost", className: "text-sm" })}>Read how</Link>
+              </div>
+            ),
           },
         ]}
       >

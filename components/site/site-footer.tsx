@@ -8,6 +8,7 @@ const links: [string, string][] = [
   ["Examples", "/examples"],
   ["Docs", "/docs"],
   ["Resources", "/resources"],
+  ["For business", "/library"],
   ["GitHub", GITHUB_URL],
   ["shifulab.com", "https://shifulab.com"],
   ["Email us", WORK_WITH_US_URL],

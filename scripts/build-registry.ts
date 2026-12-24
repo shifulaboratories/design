@@ -124,6 +124,9 @@ async function main() {
     });
   }
 
+  // Demos name pictures by their path on this site. Anywhere else they need the whole address.
+  const example = (demo: string) => demo.replace(/(["'`(])(\/(?:art|heroes|audio|clips|thumbs)\/)/g, `$1${BASE}$2`);
+
   // Components
   const sources: Record<string, { source: string; sourceHtml: string; demo: string; demoHtml: string }> = {};
   for (const entry of registry) {
@@ -141,7 +144,7 @@ async function main() {
       files: [{ path: `components/ui/${entry.name}.tsx`, type: "registry:ui", content: source }],
       // Projects that set up their theme before the fluid sizes existed get the ones this needs.
       ...(Object.keys(fluid).length ? { cssVars: { light: fluid } } : {}),
-      meta: { category: entry.category, tags: entry.tags ?? [], useWhen: entry.useWhen, theme: entry.theme },
+      meta: { category: entry.category, tags: entry.tags ?? [], useWhen: entry.useWhen, theme: entry.theme, example: example(demo) },
     });
   }
 

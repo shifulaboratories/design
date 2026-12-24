@@ -10,6 +10,10 @@
 /clips/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Stand-in artwork for the gallery demos.
+# Stand-in artwork for the gallery demos. Company libraries draw the same demos from their own address.
 /art/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/heroes/*
+  Access-Control-Allow-Origin: *

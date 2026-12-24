@@ -16,6 +16,7 @@ const PAGES = [
   "/examples/landing-page",
   "/docs",
   "/resources",
+  "/library",
   "/test",
 ];
 
