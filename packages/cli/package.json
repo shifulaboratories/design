@@ -28,9 +28,9 @@
   "homepage": "https://design.shifulab.com/docs#cli",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shifulaboratories/design.git",
+    "url": "git+https://github.com/shifulaboratories/shifu-design.git",
     "directory": "packages/cli"
   },
-  "bugs": "https://github.com/shifulaboratories/design/issues",
+  "bugs": "https://github.com/shifulaboratories/shifu-design/issues",
   "license": "MIT"
 }

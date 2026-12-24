@@ -2,12 +2,14 @@ import { HoverLink as Link } from "@/components/site/hover-link";
 import { Wordmark } from "./logo";
 import { CommandMenu } from "./command-menu";
 
-export const GITHUB_URL = "https://github.com/shifulaboratories/design";
+export const GITHUB_URL = "https://github.com/shifulaboratories/shifu-design";
 
 const nav = [
   { label: "Components", href: "/components" },
   { label: "Examples", href: "/examples" },
   { label: "Docs", href: "/docs" },
+  // The phone header has room for three; the footer links it there.
+  { label: "Resources", href: "/resources", className: "max-sm:hidden" },
 ];
 
 export function SiteHeader() {
@@ -19,7 +21,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Site" className="flex items-center gap-3.5 whitespace-nowrap sm:gap-6">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="label whitespace-nowrap text-muted transition-colors hover:text-foreground">
+            <Link key={n.href} href={n.href} className={`label whitespace-nowrap text-muted transition-colors hover:text-foreground ${n.className ?? ""}`}>
               {n.label}
             </Link>
           ))}

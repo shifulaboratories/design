@@ -7,6 +7,7 @@ const links: [string, string][] = [
   ["Components", "/components"],
   ["Examples", "/examples"],
   ["Docs", "/docs"],
+  ["Resources", "/resources"],
   ["GitHub", GITHUB_URL],
   ["shifulab.com", "https://shifulab.com"],
   ["Email us", WORK_WITH_US_URL],

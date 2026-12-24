@@ -28,6 +28,8 @@ for (const slug of themeSlugs) {
 
         const preview = page.locator(`[data-theme="${slug}"]`).first();
         await expect(preview).toBeVisible();
+        // The site's sticky header covers the top of a tall preview. It isn't part of the component, so a new link in it isn't a change here.
+        await page.addStyleTag({ content: `header:has(> div > nav[aria-label="Site"]) { visibility: hidden !important; }` });
         await page.evaluate(() => document.fonts.ready);
         // The demo must be running before the clock jumps, or anything it does on load happens after the jump and stays.
         await page.waitForFunction((theme) => {
